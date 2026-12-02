@@ -11,7 +11,7 @@
 //   after ~1 hour, and is revoked when you sign out.
 
 import { useSyncExternalStore } from 'react'
-import { getState } from './store'
+import { GOOGLE_CLIENT_ID } from '../config'
 
 const SCOPE = 'https://www.googleapis.com/auth/drive.file'
 const GIS_SRC = 'https://accounts.google.com/gsi/client'
@@ -80,7 +80,7 @@ export function useAuth(): AuthState {
 }
 
 export function getClientId(): string {
-  return (import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined) || getState().settings.clientId
+  return (import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined) || GOOGLE_CLIENT_ID
 }
 
 let gisPromise: Promise<Gis> | null = null
@@ -104,7 +104,7 @@ function loadGis(): Promise<Gis> {
 export async function signIn(): Promise<void> {
   const clientId = getClientId()
   if (!clientId) {
-    setAuth({ error: 'Add your Google OAuth client ID in Settings first.' })
+    setAuth({ error: 'Google sign-in is not set up yet: GOOGLE_CLIENT_ID in src/config.ts is empty.' })
     return
   }
   setAuth({ status: 'signing-in', error: '' })

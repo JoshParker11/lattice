@@ -145,7 +145,32 @@ async function writeValues(id: string, data: { range: string; values: Row[] }[])
   })
 }
 
-async function createSpreadsheet(): Promise<string> {
+// The app tags its sheet with a hidden Drive property, so every browser you
+// sign in from finds the same sheet, even if you rename it.
+const MARKER_KEY = 'latticeHub'
+const MARKER_VALUE = '1'
+
+export class NoSheetError extends Error {
+  constructor() {
+    super('No Lattice sheet in your Drive yet.')
+  }
+}
+
+async function tagSpreadsheet(id: string) {
+  await gfetch(`${DRIVE}/${id}?fields=id`, {
+    method: 'PATCH',
+    body: JSON.stringify({ appProperties: { [MARKER_KEY]: MARKER_VALUE } }),
+  })
+}
+
+async function remember(id: string) {
+  const meta = await gfetch<{ properties: { title: string } }>(`${SHEETS}/${id}?fields=properties.title`)
+  updateSettings({ spreadsheetId: id, spreadsheetTitle: meta.properties.title })
+  return id
+}
+
+/** Creates the shared sheet. Only called when you click "Create my Lattice sheet". */
+export async function createSpreadsheet(): Promise<string> {
   const res = await gfetch<{ spreadsheetId: string }>(SHEETS, {
     method: 'POST',
     body: JSON.stringify({
@@ -159,25 +184,43 @@ async function createSpreadsheet(): Promise<string> {
     { range: 'README!A1', values: README_ROWS },
     ...TABS.map((t) => ({ range: `${t.name}!A1`, values: [t.headers] })),
   ])
-  return res.spreadsheetId
+  await tagSpreadsheet(res.spreadsheetId)
+  return remember(res.spreadsheetId)
 }
 
-/** Finds the app's spreadsheet (or creates it). Only files this app created are visible to it. */
-export async function ensureSpreadsheet(): Promise<string> {
+async function driveSearch(q: string): Promise<string | undefined> {
+  const found = await gfetch<{ files: { id: string }[] }>(
+    `${DRIVE}?q=${encodeURIComponent(`${q} and mimeType='application/vnd.google-apps.spreadsheet' and trashed=false`)}&fields=files(id)&orderBy=createdTime`,
+  )
+  // Oldest first: if there were ever two, the original wins.
+  return found.files[0]?.id
+}
+
+/**
+ * Finds the shared sheet: the one this browser used last, else the tagged
+ * sheet in your Drive. Never creates one; throws NoSheetError instead.
+ */
+export async function findSpreadsheet(): Promise<string> {
   const saved = getState().settings.spreadsheetId
   if (saved) {
     try {
       await gfetch(`${SHEETS}/${saved}?fields=spreadsheetId`)
       return saved
     } catch {
-      /* deleted or no longer accessible: look again */
+      /* deleted or trashed: look it up again */
     }
   }
-  const q = encodeURIComponent(`name='${TITLE}' and mimeType='application/vnd.google-apps.spreadsheet' and trashed=false`)
-  const found = await gfetch<{ files: { id: string }[] }>(`${DRIVE}?q=${q}&fields=files(id)&orderBy=createdTime`)
-  const id = found.files[0]?.id ?? (await createSpreadsheet())
-  updateSettings({ spreadsheetId: id })
-  return id
+  let id = await driveSearch(`appProperties has { key='${MARKER_KEY}' and value='${MARKER_VALUE}' }`)
+  if (!id) {
+    // Sheets made by the first version of the app weren't tagged yet.
+    id = await driveSearch(`name='${TITLE}'`)
+    if (id) await tagSpreadsheet(id)
+  }
+  if (!id) {
+    updateSettings({ spreadsheetId: '', spreadsheetTitle: '' })
+    throw new NoSheetError()
+  }
+  return remember(id)
 }
 
 // ── Sync ────────────────────────────────────────────────────────────────────
@@ -200,7 +243,7 @@ export function sync(): Promise<void> {
 }
 
 async function doSync() {
-  const id = await ensureSpreadsheet()
+  const id = await findSpreadsheet()
   const ranges = TABS.map((t) => `ranges=${encodeURIComponent(`${t.name}!A1:Z`)}`).join('&')
   const res = await gfetch<{ valueRanges: { values?: unknown[][] }[] }>(
     `${SHEETS}/${id}/values:batchGet?${ranges}&valueRenderOption=UNFORMATTED_VALUE`,

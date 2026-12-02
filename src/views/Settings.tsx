@@ -3,108 +3,89 @@ import { getClientId, signIn, signOut, useAuth } from '../lib/google'
 import { importFiles } from '../lib/importer'
 import { sheetUrl } from '../lib/sheets'
 import { importContent, resetLocalData, updateSettings, useStore } from '../lib/store'
-import { syncNow, useSyncStatus } from '../lib/useSync'
-
-const ORIGINS = ['http://localhost:5173', 'https://joshparker11.github.io']
+import { createSheetAndSync, syncNow, useSyncStatus } from '../lib/useSync'
 
 function GoogleSection() {
   const auth = useAuth()
   const sync = useSyncStatus()
   const settings = useStore((s) => s.settings)
   const lastSync = useStore((s) => s.lastSync)
-  const builtInId = !!import.meta.env.VITE_GOOGLE_CLIENT_ID
-  const [draftId, setDraftId] = useState(settings.clientId)
-  const hasClientId = !!getClientId()
+  const configured = !!getClientId()
   const signedIn = auth.status === 'signed-in'
+  const busy = sync.state === 'syncing'
+
+  let body
+  if (!configured) {
+    body = (
+      <div className="notice">
+        Google sign-in isn't switched on for this site yet. It needs a one-time setup in Google Cloud (see the README), after
+        which this becomes a normal “Sign in with Google” button.
+      </div>
+    )
+  } else if (!signedIn) {
+    body = (
+      <div className="row">
+        <button className="btn primary" onClick={() => void signIn()} disabled={auth.status === 'signing-in'}>
+          {auth.status === 'signing-in' ? 'Waiting for Google…' : 'Sign in with Google'}
+        </button>
+        {settings.spreadsheetTitle && <span className="muted small">Last used: {settings.spreadsheetTitle}</span>}
+      </div>
+    )
+  } else if (sync.state === 'needs-sheet') {
+    body = (
+      <div className="stack" style={{ gap: '0.75rem' }}>
+        <div className="notice">
+          You're signed in, but there's no Lattice sheet in your Drive yet. Create it once; every browser you sign in from will
+          then use that same sheet.
+        </div>
+        <div className="row">
+          <button className="btn primary" onClick={() => void createSheetAndSync()} disabled={busy}>
+            Create my Lattice sheet
+          </button>
+          <button className="btn ghost" onClick={signOut}>
+            Sign out
+          </button>
+        </div>
+      </div>
+    )
+  } else {
+    body = (
+      <div className="stack" style={{ gap: '0.75rem' }}>
+        {settings.spreadsheetId && (
+          <p>
+            Saving to{' '}
+            <a href={sheetUrl(settings.spreadsheetId)} target="_blank" rel="noopener noreferrer">
+              <b>{settings.spreadsheetTitle || 'your Lattice sheet'}</b> ↗
+            </a>
+          </p>
+        )}
+        <div className="row">
+          <button className="btn primary" onClick={() => void syncNow()} disabled={busy}>
+            {busy ? 'Syncing…' : 'Sync now'}
+          </button>
+          <button className="btn ghost" onClick={signOut}>
+            Sign out
+          </button>
+        </div>
+        {lastSync && <p className="faint small">Last synced {new Date(lastSync).toLocaleString()}</p>}
+      </div>
+    )
+  }
 
   return (
     <section className="card stack">
       <div className="spread">
         <h2>Google Sheets</h2>
-        {signedIn ? <span className="pill mature">Connected</span> : <span className="pill">Not connected</span>}
+        {signedIn ? <span className="pill mature">Signed in</span> : <span className="pill">Signed out</span>}
       </div>
       <p className="muted small">
-        Lattice keeps your words, sentences, notebook pages and review history in a spreadsheet named{' '}
-        <b>Lattice — Language Hub</b> in your Google Drive. It can only see spreadsheets it created itself, nothing else in your Drive.
-        Your sign-in lasts for this browser tab only and is never stored.
+        Your progress is saved to one sheet in your own Google Drive, the same sheet from every browser, so other tools (like an
+        AI agent with access to your Drive) can read it too. Lattice can only open sheets it created; it can't see anything else
+        in your Drive.
       </p>
-
-      {!builtInId && (
-        <div className="stack" style={{ gap: '0.5rem' }}>
-          <label className="field">
-            OAuth client ID
-            <input
-              className="input"
-              placeholder="1234567890-abc….apps.googleusercontent.com"
-              value={draftId}
-              onChange={(e) => setDraftId(e.target.value.trim())}
-            />
-          </label>
-          <div className="row">
-            <button className="btn" disabled={draftId === settings.clientId} onClick={() => updateSettings({ clientId: draftId })}>
-              Save client ID
-            </button>
-            <span className="faint small">A client ID is public, not a password. See setup steps below.</span>
-          </div>
-        </div>
-      )}
-
       {auth.error && <div className="notice err">{auth.error}</div>}
       {sync.error && <div className="notice err">{sync.error}</div>}
-
-      <div className="row">
-        {signedIn ? (
-          <>
-            <button className="btn primary" onClick={() => void syncNow()} disabled={sync.state === 'syncing'}>
-              {sync.state === 'syncing' ? 'Syncing…' : 'Sync now'}
-            </button>
-            {settings.spreadsheetId && (
-              <a className="btn" href={sheetUrl(settings.spreadsheetId)} target="_blank" rel="noopener noreferrer">
-                Open the sheet ↗
-              </a>
-            )}
-            <button className="btn ghost" onClick={signOut}>
-              Disconnect
-            </button>
-          </>
-        ) : (
-          <button className="btn primary" onClick={() => void signIn()} disabled={!hasClientId || auth.status === 'signing-in'}>
-            {auth.status === 'signing-in' ? 'Waiting for Google…' : auth.wasConnected ? 'Reconnect Google' : 'Sign in with Google'}
-          </button>
-        )}
-      </div>
-      {lastSync && <p className="faint small">Last synced {new Date(lastSync).toLocaleString()}</p>}
-
-      <details>
-        <summary>One-time Google Cloud setup (about 5 minutes)</summary>
-        <ol className="steps">
-          <li>
-            Open <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener noreferrer">Google Cloud Console</a> and
-            create a project (e.g. “Lattice”).
-          </li>
-          <li>
-            Under <b>APIs &amp; Services → Library</b>, enable the <b>Google Sheets API</b> and the <b>Google Drive API</b>.
-          </li>
-          <li>
-            Under <b>Google Auth Platform</b> (OAuth consent screen): choose <b>External</b>, fill in the app name and your email, and add
-            yourself under <b>Test users</b>. Leave it in Testing mode; only listed test users can sign in.
-          </li>
-          <li>
-            Add the scope <code>…/auth/drive.file</code> under <b>Data access</b>.
-          </li>
-          <li>
-            Under <b>Clients</b>, create an OAuth client ID of type <b>Web application</b>. Add these <b>Authorized JavaScript origins</b>:{' '}
-            {ORIGINS.map((o, i) => (
-              <span key={o}>
-                {i > 0 && ' and '}
-                <code>{o}</code>
-              </span>
-            ))}
-            . No redirect URIs are needed.
-          </li>
-          <li>Paste the client ID above (or set <code>VITE_GOOGLE_CLIENT_ID</code> in <code>.env.local</code>) and sign in.</li>
-        </ol>
-      </details>
+      {body}
     </section>
   )
 }

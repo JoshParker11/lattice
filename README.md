@@ -50,9 +50,15 @@ change, and from **Settings → Sync now**.
 4. Under **Data access**, add the scope `https://www.googleapis.com/auth/drive.file`.
 5. Under **Clients**, create an OAuth client ID of type *Web application*. Add these authorized JavaScript origins:
    `http://localhost:5173` and `https://joshparker11.github.io`.
-6. Paste the client ID into **Settings** in the app, or put it in `.env.local` as `VITE_GOOGLE_CLIENT_ID=…`.
-   For the deployed site you can also set a repository variable `GOOGLE_CLIENT_ID`
-   (Settings → Secrets and variables → Actions → Variables).
+6. Put the client ID in [`src/config.ts`](src/config.ts) (`GOOGLE_CLIENT_ID`), then commit and push. It's public by
+   design, so committing it is safe. From then on the site just shows a normal **Sign in with Google** button.
+
+### One sheet, every browser
+
+The app tags its sheet with a hidden Drive property (`appProperties.latticeHub = 1`). When you sign in from any
+browser it looks for that tag, so you always get the same sheet, even after renaming it. It never creates a sheet
+on its own: if none exists you get a **Create my Lattice sheet** button once. Agents can work on the sheet through
+your Google account like any other file in your Drive.
 
 ## Development
 

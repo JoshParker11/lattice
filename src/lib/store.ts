@@ -11,9 +11,9 @@ export interface Settings {
   newPerDay: number
   /** Show romanization on the front of Telugu → English cards. */
   showRomanOnFront: boolean
-  /** OAuth client ID, if not built in via VITE_GOOGLE_CLIENT_ID. */
-  clientId: string
+  /** The connected Lattice sheet (remembered so this browser skips the Drive lookup). */
   spreadsheetId: string
+  spreadsheetTitle: string
 }
 
 export interface State {
@@ -34,8 +34,8 @@ const KEY = 'lattice:v1'
 const DEFAULT_SETTINGS: Settings = {
   newPerDay: 20,
   showRomanOnFront: true,
-  clientId: '',
   spreadsheetId: '',
+  spreadsheetTitle: '',
 }
 
 function load(): State {

@@ -26,8 +26,9 @@ function SyncPill() {
   if (auth.status === 'signed-in') {
     if (sync.state === 'syncing') [cls, label] = ['busy', 'Syncing…']
     else if (sync.state === 'error') [cls, label] = ['err', 'Sync error']
+    else if (sync.state === 'needs-sheet') [cls, label] = ['err', 'Create your sheet']
     else [cls, label] = ['ok', dirty ? 'Changes pending' : 'Synced']
-  } else if (auth.wasConnected) [cls, label] = ['err', 'Reconnect Google']
+  } else if (auth.wasConnected) [cls, label] = ['err', 'Sign in to sync']
   return (
     <a className="sync-pill" href={href('settings')} title="Google Sheets sync">
       <span className={`dot ${cls}`} />
