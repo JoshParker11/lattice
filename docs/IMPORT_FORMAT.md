@@ -78,7 +78,7 @@ The About sheet has two columns: a key in column A and its value in column B. A 
 
 ## What gets recorded
 
-The import writes these tabs in the learner's Google Sheet ("Lattice — Language Hub"):
+The import writes these tabs in the learner's Google Sheet ("Lattice — Language Hub", inside the `Lattice` folder in their Drive):
 
 - `sets`: one row per import, holding the title, the import time, the file name, counts, and **how many of its items were new**.
 - `items`: holds `added` (the date first met), `first_set`, and `sets` (every set the item has appeared in).

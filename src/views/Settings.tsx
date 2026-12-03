@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { getClientId, signIn, signOut, useAuth } from '../lib/google'
 import { importFiles } from '../lib/importer'
+import { folderUrl } from '../lib/drive'
 import { sheetUrl } from '../lib/sheets'
 import { importContent, resetLocalData, updateSettings, useStore } from '../lib/store'
 import { createSheetAndSync, syncNow, useSyncStatus } from '../lib/useSync'
@@ -57,6 +58,14 @@ function GoogleSection() {
             <a href={sheetUrl(settings.spreadsheetId)} target="_blank" rel="noopener noreferrer">
               <b>{settings.spreadsheetTitle || 'your Lattice sheet'}</b> ↗
             </a>
+            {settings.driveFolderId && (
+              <>
+                {' '}in the{' '}
+                <a href={folderUrl(settings.driveFolderId)} target="_blank" rel="noopener noreferrer">
+                  Lattice folder ↗
+                </a>
+              </>
+            )}
           </p>
         )}
         <div className="row">
@@ -80,8 +89,8 @@ function GoogleSection() {
       </div>
       <p className="muted small">
         Your progress is saved to one sheet in your own Google Drive, the same sheet from every browser, so other tools (like an
-        AI agent with access to your Drive) can read it too. Lattice can only open sheets it created; it can't see anything else
-        in your Drive.
+        AI agent with access to your Drive) can read it too. It lives in a <b>Lattice</b> folder in your Drive, with Audio, Sets
+        and Game subfolders for what comes next. Lattice can only open files it created; it can't see anything else in your Drive.
       </p>
       {auth.error && <div className="notice err">{auth.error}</div>}
       {sync.error && <div className="notice err">{sync.error}</div>}

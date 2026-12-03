@@ -10,6 +10,7 @@
 //   sets   union (keyed by id)
 //   log, history  union of both (append-only)
 
+import { ensureLayout } from './drive'
 import { gfetch } from './google'
 import { itemIdFor } from './identity'
 import { applySync, getState, nowIso, updateSettings, withDefaults } from './store'
@@ -216,7 +217,18 @@ async function tagSpreadsheet(id: string) {
 async function remember(id: string) {
   const meta = await gfetch<{ properties: { title: string } }>(`${SHEETS}/${id}?fields=properties.title`)
   updateSettings({ spreadsheetId: id, spreadsheetTitle: meta.properties.title })
+  await organize(id)
   return id
+}
+
+/** Files the sheet into the Lattice folder. A Drive hiccup here never blocks syncing. */
+async function organize(id: string) {
+  try {
+    const folders = await ensureLayout(id)
+    updateSettings({ driveFolderId: folders.root })
+  } catch (e) {
+    console.warn('Could not set up the Lattice folder in Drive:', e)
+  }
 }
 
 /** Creates the shared sheet. Only called when you click "Create my Lattice sheet". */
@@ -269,6 +281,7 @@ export async function findSpreadsheet(): Promise<string> {
   if (saved) {
     try {
       await gfetch(`${SHEETS}/${saved}?fields=spreadsheetId`)
+      if (!getState().settings.driveFolderId) await organize(saved)
       return saved
     } catch {
       /* deleted or trashed: look it up again */
@@ -281,7 +294,7 @@ export async function findSpreadsheet(): Promise<string> {
     if (id) await tagSpreadsheet(id)
   }
   if (!id) {
-    updateSettings({ spreadsheetId: '', spreadsheetTitle: '' })
+    updateSettings({ spreadsheetId: '', spreadsheetTitle: '', driveFolderId: '' })
     throw new NoSheetError()
   }
   return remember(id)

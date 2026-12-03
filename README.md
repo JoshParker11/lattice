@@ -21,6 +21,18 @@ already have is handled, is in [docs/IMPORT_FORMAT.md](docs/IMPORT_FORMAT.md). P
 Lattice is local-first. Everything is cached in the browser, and the durable shared copy lives in a
 Google Sheet called **Lattice — Language Hub** in your Drive. The app creates it the first time you connect.
 
+The sheet lives in a **Lattice** folder that the app creates in your Drive:
+
+```
+Lattice/
+  Lattice — Language Hub   the sheet (tabs below)
+  Audio/                   text-to-speech clips (planned)
+  Sets/                    copies of imported study-set files (planned)
+  Game/                    quests, NPCs and player state as JSON (planned)
+```
+
+The folders are found by a hidden tag (`appProperties.latticeFolder`), so you can rename or move them.
+
 | Tab | Contents | Agents may |
 |---|---|---|
 | `README` | Schema and rules, written for humans and agents | read |

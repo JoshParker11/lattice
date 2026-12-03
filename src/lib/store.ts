@@ -24,6 +24,8 @@ export interface Settings {
   /** The connected Lattice sheet (remembered so this browser skips the Drive lookup). */
   spreadsheetId: string
   spreadsheetTitle: string
+  /** The Lattice folder in Drive that holds the sheet, Audio, Sets and Game. */
+  driveFolderId: string
 }
 
 export interface State {
@@ -48,6 +50,7 @@ const DEFAULT_SETTINGS: Settings = {
   showRomanOnFront: true,
   spreadsheetId: '',
   spreadsheetTitle: '',
+  driveFolderId: '',
 }
 
 function load(): State {
