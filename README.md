@@ -81,3 +81,8 @@ src/world/sky.js      time-of-day + weather palette (WEATHER presets)
   - `4`: coast SDF
   - `5`: transmittance
 - **Debug handle.** `window.isle` exposes `zoomIn(tile)`, `place(q, r)`, `setTime(h)`, `setWeather(name)`, `island`, `fx`, `renderer` and `cam`.
+
+## Parchment UI kit
+
+The study-screen UI prototype (lessons, review cards, tree card, tip book, letters) lives in [ui/](ui/README.md). Open `/ui/` on the dev server.
+
