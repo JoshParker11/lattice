@@ -99,8 +99,9 @@ function ImportSection() {
     if (!files?.length) return
     try {
       const r = await importFiles([...files])
-      importContent(r.items, r.pages)
-      setMsg({ ok: true, text: `Imported ${r.summary}. Review progress for existing items was kept.` })
+      const out = importContent(r.set, r.items, r.pages)
+      const again = out.revisited ? ` ${out.revisited} you'd already met were linked to this set and kept their progress.` : ''
+      setMsg({ ok: true, text: `Imported ${r.summary}: ${out.added} new.${again}` })
     } catch (e) {
       setMsg({ ok: false, text: (e as Error).message })
     }
@@ -108,10 +109,14 @@ function ImportSection() {
 
   return (
     <section className="card stack">
-      <h2>Import notebook export</h2>
+      <h2>Import a study set</h2>
       <p className="muted small">
-        Drop the <code>telugu-notebook-export.zip</code>, or its <code>vocab.csv</code>, <code>sentences.csv</code> and{' '}
-        <code>verb-seed-trees.json</code>. Re-importing updates content and keeps your review history.
+        Drop one study-set workbook (<code>.xlsx</code> with Words and Sentences sheets), or the notebook export{' '}
+        <code>.zip</code>. Each import is dated and kept as a set. Words you already have are matched by their script and
+        keep their progress. Re-importing the same set updates it.{' '}
+        <a href="https://github.com/joshparker11/lattice/blob/main/docs/IMPORT_FORMAT.md" target="_blank" rel="noopener noreferrer">
+          Format guide ↗
+        </a>
       </p>
       <div
         className={`drop ${over ? 'over' : ''}`}
@@ -134,7 +139,7 @@ function ImportSection() {
           ref={input}
           type="file"
           multiple
-          accept=".zip,.csv,.json"
+          accept=".xlsx,.zip,.csv,.json"
           hidden
           onChange={(e) => {
             void handle(e.target.files)

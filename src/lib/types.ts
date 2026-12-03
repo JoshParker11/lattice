@@ -29,7 +29,18 @@ export interface Item {
   /** Where it came from, e.g. "Telugu verbs › Verb timeline". */
   source: string
   tags: string
+  /** Disambiguating hint shown with the English, e.g. "you – informal". */
+  hint: string
+  /** Grouping within its set, e.g. "Verb: go · past" or "3 · Go · past". */
+  group: string
+  /** Sentence form: statement | negative | question | open-question (blank for words). */
+  form: string
+  /** Date (YYYY-MM-DD) you first met this item. Never changes after the first import. */
   added: string
+  /** Id of the study set that first introduced it. */
+  firstSet: string
+  /** Every study set it has appeared in, oldest first, separated by "; ". */
+  sets: string
   status: ItemStatus
   /** Set true (by you or an agent) to drop the item from reviews. */
   suspended: boolean
@@ -57,6 +68,39 @@ export interface Card {
   /** Index into the learning steps while learning / relearning. */
   step: number
   lastReview: string
+}
+
+/** One imported batch of material (a lesson's study set, a notebook export…). */
+export interface StudySet {
+  /** Stable slug of the title, so re-importing the same set updates it instead of duplicating it. */
+  id: string
+  title: string
+  lang: string
+  /** ISO time it was first imported. */
+  imported: string
+  /** Original file name. */
+  file: string
+  words: number
+  sentences: number
+  /** How many of its items were new to you (the rest you had already met in earlier sets). */
+  newItems: number
+  notes: string
+}
+
+/**
+ * The learning path, append-only: when each item was added, when it came back
+ * in a later set, and every status change (new → learning → review → mature).
+ */
+export interface HistoryEvent {
+  ts: string
+  itemId: string
+  /** added | revisited | status */
+  event: 'added' | 'revisited' | 'status'
+  /** For status events "learning → review"; otherwise blank. */
+  detail: string
+  setId: string
+  /** Romanization at the time, so the history reads on its own. */
+  label: string
 }
 
 export type Grade = 1 | 2 | 3 | 4

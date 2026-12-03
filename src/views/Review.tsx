@@ -31,6 +31,7 @@ function Details({ item }: { item: Item }) {
       )}
       {item.pos && item.kind === 'word' && <p className="faint">{item.pos}</p>}
       {item.notes && <p>{item.notes}</p>}
+      {item.group && <p className="faint small">{item.group}</p>}
     </div>
   )
 }
@@ -174,7 +175,8 @@ export default function Review() {
         ) : (
           <>
             <div className="prompt-en">{item.en}</div>
-            {item.kind === 'word' && item.pos && <div className="faint small">{item.pos}</div>}
+            {item.hint && <div className="muted small">{item.hint}</div>}
+            {item.kind === 'word' && (item.pos || item.group) && <div className="faint small">{item.pos || item.group}</div>}
           </>
         )}
 
@@ -183,7 +185,10 @@ export default function Review() {
             <hr />
             <div className="answer">
               {recognize ? (
-                <div className="prompt-en" style={{ fontSize: '1.3rem' }}>{item.en}</div>
+                <>
+                  <div className="prompt-en" style={{ fontSize: '1.3rem' }}>{item.en}</div>
+                  {item.hint && <div className="muted small">{item.hint}</div>}
+                </>
               ) : (
                 <>
                   <div className={`prompt-te ${isSentence ? 'sentence' : ''}`}>{item.target || item.rom}</div>

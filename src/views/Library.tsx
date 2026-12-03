@@ -9,14 +9,22 @@ const PAGE = 100
 function Detail({ item }: { item: Item }) {
   const state = useStore((s) => s)
   const cards = cardsFor(item.id, state)
+  const setTitle = (id: string) => state.sets[id]?.title ?? id
+  const sets = item.sets.split(';').map((x) => x.trim()).filter(Boolean)
+  const path = state.history
+    .filter((h) => h.itemId === item.id)
+    .map((h) => `${h.ts.slice(0, 10)}  ${h.event === 'status' ? h.detail : `${h.event} · ${setTitle(h.setId)}`}`)
   const rows: [string, string][] = [
+    ['Hint', item.hint],
     ['Part of speech', item.pos],
+    ['Group', [item.group, item.form].filter(Boolean).join(' · ')],
     ['Gloss', item.gloss],
     [item.kind === 'word' ? 'Definition' : 'Grammar', item.notes],
     [item.kind === 'word' ? 'Forms' : 'Words', item.forms],
     ['Examples', item.examples.split(' | ').join('\n')],
-    ['Source', item.source],
-    ['Added', item.added],
+    ['First met', [item.added, item.firstSet && setTitle(item.firstSet)].filter(Boolean).join(' · ')],
+    ['Also in', sets.filter((s) => s !== item.firstSet).map(setTitle).join('\n')],
+    ['History', path.join('\n')],
   ]
   return (
     <div className="lib-detail">
@@ -58,6 +66,8 @@ function Fragment2({ k, v }: { k: string; v: string }) {
 
 export default function Library() {
   const items = useStore((s) => s.items)
+  const sets = useStore((s) => s.sets)
+  const [setId, setSetId] = useState('')
   const [q, setQ] = useState('')
   const [kind, setKind] = useState<'all' | 'word' | 'sentence'>('all')
   const [status, setStatus] = useState<'all' | ItemStatus>('all')
@@ -69,9 +79,11 @@ export default function Library() {
     return Object.values(items)
       .filter((i) => kind === 'all' || i.kind === kind)
       .filter((i) => status === 'all' || i.status === status)
+      .filter((i) => !setId || i.sets.split(';').some((x) => x.trim() === setId))
       .filter((i) => !needle || `${i.target} ${i.rom} ${i.en}`.toLowerCase().includes(needle))
       .sort((a, b) => a.rom.localeCompare(b.rom))
-  }, [items, q, kind, status])
+  }, [items, q, kind, status, setId])
+  const setList = Object.values(sets).sort((a, b) => a.imported.localeCompare(b.imported))
 
   return (
     <div className="stack" style={{ gap: '1.25rem' }}>
@@ -79,7 +91,19 @@ export default function Library() {
         <h1>Library</h1>
         <span className="muted small">{list.length} shown</span>
       </div>
-      <input className="input" placeholder="Search Telugu, romanization or English…" value={q} onChange={(e) => setQ(e.target.value)} />
+      <div className="row">
+        <input className="input" style={{ flex: '1 1 14rem' }} placeholder="Search Telugu, romanization or English…" value={q} onChange={(e) => setQ(e.target.value)} />
+        {setList.length > 0 && (
+          <select className="input" style={{ flex: '0 1 16rem' }} value={setId} onChange={(e) => setSetId(e.target.value)}>
+            <option value="">All sets</option>
+            {setList.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.imported.slice(0, 10)} · {s.title}
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
       <div className="spread">
         <div className="seg">
           {(['all', 'word', 'sentence'] as const).map((k) => (

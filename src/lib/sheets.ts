@@ -7,11 +7,13 @@
 //   items  newest `updated` wins; rows added in the sheet are picked up
 //   cards  newest `last_review` wins
 //   pages  the sheet wins
-//   log    union of both (append-only)
+//   sets   union (keyed by id)
+//   log, history  union of both (append-only)
 
 import { gfetch } from './google'
-import { applySync, getState, nowIso, updateSettings } from './store'
-import type { Card, CardState, Direction, Grade, Item, ItemKind, ItemStatus, NotebookPage, ReviewLog } from './types'
+import { itemIdFor } from './identity'
+import { applySync, getState, nowIso, updateSettings, withDefaults } from './store'
+import type { Card, CardState, Direction, Grade, HistoryEvent, Item, ItemKind, ItemStatus, NotebookPage, ReviewLog, StudySet } from './types'
 
 const TITLE = 'Lattice — Language Hub'
 const SHEETS = 'https://sheets.googleapis.com/v4/spreadsheets'
@@ -35,18 +37,23 @@ const bool = (v: unknown) => v === true || str(v).toLowerCase() === 'true'
 
 const ITEMS: Tab<Item> = {
   name: 'items',
-  headers: ['id', 'kind', 'lang', 'target', 'romanized', 'english', 'part_of_speech', 'gloss', 'notes', 'forms', 'examples', 'source', 'tags', 'added', 'status', 'suspended', 'updated'],
-  toRow: (i) => [i.id, i.kind, i.lang, i.target, i.rom, i.en, i.pos, i.gloss, i.notes, i.forms, i.examples, i.source, i.tags, i.added, i.status, i.suspended, i.updated],
+  headers: ['id', 'kind', 'lang', 'target', 'romanized', 'english', 'hint', 'part_of_speech', 'group', 'form', 'gloss', 'notes', 'forms', 'examples', 'source', 'tags', 'added', 'first_set', 'sets', 'status', 'suspended', 'updated'],
+  toRow: (i) => [i.id, i.kind, i.lang, i.target, i.rom, i.en, i.hint, i.pos, i.group, i.form, i.gloss, i.notes, i.forms, i.examples, i.source, i.tags, i.added, i.firstSet, i.sets, i.status, i.suspended, i.updated],
   fromRow: (r) => {
     if (!str(r.target) && !str(r.romanized)) return null
-    return {
-      id: str(r.id) || `a${Math.random().toString(36).slice(2, 9)}`,
-      kind: (str(r.kind) === 'word' ? 'word' : 'sentence') as ItemKind,
-      lang: str(r.lang) || 'te',
+    const kind = (str(r.kind) === 'word' ? 'word' : 'sentence') as ItemKind
+    const lang = str(r.lang) || 'te'
+    return withDefaults({
+      id: str(r.id) || itemIdFor(lang, kind, str(r.target), str(r.romanized)),
+      kind,
+      lang,
       target: str(r.target),
       rom: str(r.romanized),
       en: str(r.english),
+      hint: str(r.hint),
       pos: str(r.part_of_speech),
+      group: str(r.group),
+      form: str(r.form),
       gloss: str(r.gloss),
       notes: str(r.notes),
       forms: str(r.forms),
@@ -54,10 +61,12 @@ const ITEMS: Tab<Item> = {
       source: str(r.source),
       tags: str(r.tags),
       added: str(r.added) || nowIso().slice(0, 10),
+      firstSet: str(r.first_set),
+      sets: str(r.sets),
       status: (str(r.status) || 'new') as ItemStatus,
       suspended: bool(r.suspended),
       updated: str(r.updated),
-    }
+    })
   },
 }
 
@@ -119,12 +128,53 @@ const LOG: Tab<ReviewLog> = {
       : null,
 }
 
+const SETS: Tab<StudySet> = {
+  name: 'sets',
+  headers: ['id', 'title', 'lang', 'imported', 'file', 'words', 'sentences', 'new_items', 'notes'],
+  toRow: (x) => [x.id, x.title, x.lang, x.imported, x.file, x.words, x.sentences, x.newItems, x.notes],
+  fromRow: (r) =>
+    str(r.id)
+      ? {
+          id: str(r.id),
+          title: str(r.title),
+          lang: str(r.lang),
+          imported: str(r.imported),
+          file: str(r.file),
+          words: num(r.words),
+          sentences: num(r.sentences),
+          newItems: num(r.new_items),
+          notes: str(r.notes),
+        }
+      : null,
+}
+
+const HISTORY: Tab<HistoryEvent> = {
+  name: 'history',
+  headers: ['timestamp', 'item_id', 'event', 'detail', 'set_id', 'label'],
+  toRow: (h) => [h.ts, h.itemId, h.event, h.detail, h.setId, h.label],
+  fromRow: (r) =>
+    str(r.timestamp) && str(r.item_id)
+      ? {
+          ts: str(r.timestamp),
+          itemId: str(r.item_id),
+          event: str(r.event) as HistoryEvent['event'],
+          detail: str(r.detail),
+          setId: str(r.set_id),
+          label: str(r.label),
+        }
+      : null,
+}
+
+const FORMAT_DOC = 'https://github.com/joshparker11/lattice/blob/main/docs/IMPORT_FORMAT.md'
+
 const README_ROWS: Row[] = [
   ['Lattice — Language Hub'],
   ['This spreadsheet is the shared store for the Lattice study app (https://joshparker11.github.io/lattice/). Agents may read every tab and add or edit rows in items and pages.'],
   [''],
   ['Tab', 'What it holds', 'Agent rules'],
-  ['items', 'One row per word or sentence. target = native script, romanized, english. status is computed by the app (new / learning / review / mature / suspended).', 'Add new rows freely (id may be left blank — the app assigns one). When editing a row set `updated` to the current ISO time, or the app may overwrite it. Set suspended = TRUE to retire an item. Do not edit status.'],
+  ['items', 'One row per word or sentence. target = native script, romanized, english, hint = disambiguation shown with the English. added = date first met; first_set / sets = the study sets it came from (see sets tab). status is computed by the app (new / learning / review / mature / suspended).', 'Prefer adding material as a study-set workbook imported in the app (format: ' + FORMAT_DOC + '). If you add rows here, leave id blank. When editing a row set `updated` to the current ISO time, or the app may overwrite it. Set suspended = TRUE to retire an item. Do not edit status, added, first_set or sets.'],
+  ['sets', 'One row per imported study set (a lesson, a week, a notebook export), with the time it was imported and how many of its items were new.', 'Read-only. Order by imported to see the learning path.'],
+  ['history', 'The learning path, append-only: added (first time an item appeared), revisited (it came back in a later set), status (e.g. learning → review, review → mature). mature = interval of 21+ days, i.e. known.', 'Read-only.'],
   ['cards', 'SRS state, two cards per item: recognize (target → English) and produce (English → target). due is an ISO time; interval_days, ease, reps, lapses follow an SM-2 scheduler.', 'Read-only for agents. The app creates cards for new items automatically.'],
   ['pages', 'Notebook pages: verb seed trees, pronoun grids, line sets and conversations. json holds the full page.', 'Add or replace whole rows. json must follow the same shape as existing rows.'],
   ['log', 'Every review, append-only. grade 1–4 = again / hard / good / easy. ms = time to answer.', 'Read-only. Use it to see what is hard (many agains / lapses) and how practice is going.'],
@@ -132,7 +182,7 @@ const README_ROWS: Row[] = [
   ['Sync happens when the app opens, after review sessions and every minute while there are unsynced changes. Avoid editing while a practice session is running. Do not rename tabs or headers.'],
 ]
 
-const TABS = [ITEMS, CARDS, PAGES, LOG] as const
+const TABS = [ITEMS, CARDS, PAGES, LOG, SETS, HISTORY] as const
 
 export const sheetUrl = (id: string) => `https://docs.google.com/spreadsheets/d/${id}/edit`
 
@@ -186,6 +236,20 @@ export async function createSpreadsheet(): Promise<string> {
   ])
   await tagSpreadsheet(res.spreadsheetId)
   return remember(res.spreadsheetId)
+}
+
+/** Adds tabs introduced after the sheet was created. */
+async function ensureTabs(id: string) {
+  const meta = await gfetch<{ sheets: { properties: { title: string } }[] }>(`${SHEETS}/${id}?fields=sheets.properties.title`)
+  const have = new Set(meta.sheets.map((s) => s.properties.title))
+  const missing = ['README', ...TABS.map((t) => t.name)].filter((n) => !have.has(n))
+  if (!missing.length) return
+  await gfetch(`${SHEETS}/${id}:batchUpdate`, {
+    method: 'POST',
+    body: JSON.stringify({
+      requests: missing.map((title) => ({ addSheet: { properties: { title, gridProperties: { frozenRowCount: title === 'README' ? 0 : 1 } } } })),
+    }),
+  })
 }
 
 async function driveSearch(q: string): Promise<string | undefined> {
@@ -244,15 +308,18 @@ export function sync(): Promise<void> {
 
 async function doSync() {
   const id = await findSpreadsheet()
+  await ensureTabs(id)
   const ranges = TABS.map((t) => `ranges=${encodeURIComponent(`${t.name}!A1:Z`)}`).join('&')
   const res = await gfetch<{ valueRanges: { values?: unknown[][] }[] }>(
     `${SHEETS}/${id}/values:batchGet?${ranges}&valueRenderOption=UNFORMATTED_VALUE`,
   )
-  const [rItems, rCards, rPages, rLog] = [
+  const [rItems, rCards, rPages, rLog, rSets, rHistory] = [
     parseTab(ITEMS, res.valueRanges[0].values),
     parseTab(CARDS, res.valueRanges[1].values),
     parseTab(PAGES, res.valueRanges[2].values),
     parseTab(LOG, res.valueRanges[3].values),
+    parseTab(SETS, res.valueRanges[4].values),
+    parseTab(HISTORY, res.valueRanges[5].values),
   ]
 
   const local = getState()
@@ -286,23 +353,36 @@ async function doSync() {
   for (const l of local.log) log.set(logKey(l), l)
   const mergedLog = [...log.values()].sort((a, b) => a.ts.localeCompare(b.ts))
 
-  applySync({ items, cards, pages: [...pages.values()], log: mergedLog })
+  const sets = { ...local.sets }
+  for (const r of rSets) sets[r.id] = sets[r.id] && sets[r.id].imported < r.imported ? sets[r.id] : r
+
+  const hKey = (h: HistoryEvent) => `${h.ts}|${h.itemId}|${h.event}|${h.setId}`
+  const history = new Map(rHistory.map((h) => [hKey(h), h]))
+  for (const h of local.history) history.set(hKey(h), h)
+  const mergedHistory = [...history.values()].sort((a, b) => a.ts.localeCompare(b.ts))
+
+  applySync({ items, cards, pages: [...pages.values()], log: mergedLog, sets, history: mergedHistory })
 
   // Write the merged state back (statuses and new cards are now filled in).
   const s = getState()
   await gfetch(`${SHEETS}/${id}/values:batchClear`, {
     method: 'POST',
-    body: JSON.stringify({ ranges: TABS.map((t) => `${t.name}!A2:Z`) }),
+    body: JSON.stringify({ ranges: ['README!A1:Z', ...TABS.map((t) => `${t.name}!A1:Z`)] }),
   })
-  const sortedItems = Object.values(s.items).sort((a, b) => a.kind.localeCompare(b.kind) || a.rom.localeCompare(b.rom))
+  const sortedItems = Object.values(s.items).sort((a, b) => a.kind.localeCompare(b.kind) || a.added.localeCompare(b.added) || a.rom.localeCompare(b.rom))
   const rowsFor: Record<string, Row[]> = {
     items: sortedItems.map(ITEMS.toRow),
     cards: Object.values(s.cards).sort((a, b) => a.id.localeCompare(b.id)).map(CARDS.toRow),
     pages: s.pages.map(PAGES.toRow),
     log: s.log.map(LOG.toRow),
+    sets: Object.values(s.sets).sort((a, b) => a.imported.localeCompare(b.imported)).map(SETS.toRow),
+    history: s.history.map(HISTORY.toRow),
   }
   await writeValues(
     id,
-    TABS.map((t) => ({ range: `${t.name}!A1`, values: [t.headers, ...rowsFor[t.name]] })),
+    [
+      { range: 'README!A1', values: README_ROWS },
+      ...TABS.map((t) => ({ range: `${t.name}!A1`, values: [t.headers, ...rowsFor[t.name]] })),
+    ],
   )
 }

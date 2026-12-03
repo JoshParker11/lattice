@@ -11,7 +11,10 @@ A calm, focused hub for language study, starting with Telugu.
   to build a sentence. Also shows the pronoun grids, extra lines and conversations, with a practice mode
   where you play A or B.
 - **Library:** search every item and see its status and review history; suspend items.
-- **Settings:** import a notebook export, connect Google Sheets, adjust study settings.
+- **Settings:** import a study set, connect Google Sheets, adjust study settings.
+
+New material comes in as one study-set workbook per lesson. The format, and how overlap with words you
+already have is handled, is in [docs/IMPORT_FORMAT.md](docs/IMPORT_FORMAT.md). Point agents there.
 
 ## How data is stored
 
@@ -21,14 +24,16 @@ Google Sheet called **Lattice — Language Hub** in your Drive. The app creates 
 | Tab | Contents | Agents may |
 |---|---|---|
 | `README` | Schema and rules, written for humans and agents | read |
-| `items` | One row per word or sentence: `target` (script), `romanized`, `english`, notes, `status`, `suspended`, `updated` | add rows (blank `id` is fine); edit rows and set `updated` to now; set `suspended` |
+| `items` | One row per word or sentence: `target` (script), `romanized`, `english`, `hint`, `group`, `form`, notes, `added` (date first met), `first_set`, `sets`, `status`, `suspended`, `updated` | add rows (blank `id` is fine); edit rows and set `updated` to now; set `suspended` |
 | `cards` | SRS state: two cards per item (`recognize`, `produce`), with `due`, `interval_days`, `ease`, `reps`, `lapses` | read |
 | `pages` | Notebook pages (seed trees, grids, sets, conversations) as JSON | add or replace rows |
 | `log` | Every review (grade 1–4, timing) | read |
+| `sets` | One row per imported study set: title, import time, file, counts, how many items were new | read |
+| `history` | The learning path: `added`, `revisited` (back in a later set), and every `status` change (e.g. `review → mature`) | read |
 
 How sync merges: the app pulls the sheet, merges it with the local copy and writes the result back.
 For `items` the newest `updated` wins, for `cards` the newest `last_review` wins, `pages` from the sheet win,
-and `log` is the union of both. Sync runs on sign-in, at the end of each review session, a minute after any
+`sets` are merged by id, and `log` and `history` are the union of both. Sync runs on sign-in, at the end of each review session, a minute after any
 change, and from **Settings → Sync now**.
 
 ### Google sign-in (security)
