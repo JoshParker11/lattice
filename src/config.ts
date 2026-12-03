@@ -11,4 +11,4 @@
  * Set once after the Google Cloud setup in the README. VITE_GOOGLE_CLIENT_ID in
  * .env.local overrides it for local experiments.
  */
-export const GOOGLE_CLIENT_ID = ''
+export const GOOGLE_CLIENT_ID = '84562393823-dj47bf956ef5p2o3od47um8b0klbkcgq.apps.googleusercontent.com'
