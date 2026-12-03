@@ -464,11 +464,13 @@ export function villager(rand, shirt) {
 export const STAGES = ['Mound', 'Seed', 'Sprout', 'Seedling', 'Sapling', 'Young tree', 'Tree', 'Shade tree', 'Flowering', 'Fruiting', 'Nesting', 'Old tree', 'Grand tree', 'Elder tree'];
 export const STAGE_PCT = ['not started', 'first review', '2%', '5%', '10%', '20%', '30%', '40%', '50%', '60%', '70%', '80%', '90%', '100%'];
 
-export function stageTree(stage, rand) {
+export function stageTree(stage, rand, withered = false) {
   const mb = new MeshBuilder();
   const lights = [];
   const soil = stage >= 1 ? [0.36, 0.25, 0.17] : [0.5, 0.36, 0.24];
-  const leafC = [0.42, 0.7, 0.3];
+  // A neglected tree droops toward straw colours; it keeps its stage.
+  const dry = (c) => (withered ? mix3(c, [0.62, 0.5, 0.26], 0.6) : c);
+  const leafC = dry([0.42, 0.7, 0.3]);
   if (stage <= 4) addBlob(mb, rand, [0, 0, 0], 0.38, soil, MAT.DIRT, { subdiv: 1, squash: 0.32, flatBottom: true, jitter: 0.08, normalMode: 'cluster' });
   if (stage === 0) addBox(mb, [0.3, 0.3, 0], [0.06, 0.6, 0.06], [0.75, 0.6, 0.4], MAT.WOOD);
   if (stage === 1) addBlob(mb, rand, [0, 0.12, 0], 0.07, [0.85, 0.7, 0.45], MAT.PLAIN, { subdiv: 0, squash: 0.7 });
@@ -504,7 +506,7 @@ export function stageTree(stage, rand) {
       addTube(mb, [0, 0.25, 0], [Math.cos(a) * 0.45, -0.02, Math.sin(a) * 0.45], 0.07, 0.03, 5, PAL.bark, MAT.BARK);
     }
     const cc = [0.03, H + CR * 0.55, 0];
-    const crownCol = stage === 13 ? [0.55, 0.75, 0.36] : stage >= 11 ? [0.24, 0.47, 0.22] : [0.3, 0.54, 0.24];
+    const crownCol = dry(stage === 13 ? [0.55, 0.75, 0.36] : stage >= 11 ? [0.24, 0.47, 0.22] : [0.3, 0.54, 0.24]);
     const sw = (p) => clamp01((p[1] - H * 0.7) / (CR * 2)) * 0.7;
     const ao = (p) => 0.55 + 0.45 * clamp01((p[1] - H) / (CR * 1.6));
     addBlob(mb, rand, cc, CR, crownCol, MAT.LEAF, { swayFn: sw, aoFn: ao, squash: 0.88 });

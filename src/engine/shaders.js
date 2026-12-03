@@ -671,6 +671,7 @@ uniform sampler2D uBlur;
 uniform float uBloomStrength;
 uniform float uExposure;
 uniform float uTilt;
+uniform float uTiltY;
 uniform float uRays;
 uniform vec2 uRayDir;
 uniform vec3 uRayColor;
@@ -715,7 +716,7 @@ float snowLayer(vec2 px, float scale, float speed, float drift) {
 void main() {
   vec3 c = texture(uScene, vUv).rgb;
   // Tilt-shift: soften the top and bottom of the frame so the island reads as a miniature.
-  float k = smoothstep(0.16, 0.5, abs(vUv.y - 0.52)) * uTilt;
+  float k = smoothstep(0.16, 0.5, abs(vUv.y - uTiltY)) * uTilt;
   c = mix(c, texture(uBlur, vUv).rgb, k);
   c += texture(uBloom, vUv).rgb * uBloomStrength;
 

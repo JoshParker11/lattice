@@ -3,76 +3,115 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
-  <title>Telugu Isle · visual prototype</title>
+  <title>Telugu Isle · phase 1</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root { --card: #fffaf1; --ink: #2a2118; --mute: #7a6650; --edge: #e7d6b4; --teal: #2f8f8a; --tur: #e9b23a; }
-    * { box-sizing: border-box; min-width: 0; }
-    html, body { margin: 0; height: 100%; overflow: hidden; background: #0d3a4c; font: 15px/1.45 Fredoka, system-ui, sans-serif; color: var(--ink); user-select: none; -webkit-user-select: none; }
-    canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
-    #labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
-    .lab { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; pointer-events: none; transition: opacity .25s; }
-    .lab .nm { display: inline-block; background: rgba(255, 250, 241, .93); border: 1.5px solid var(--edge); border-radius: 999px; padding: 1px 9px; font-weight: 600; font-size: 12px; box-shadow: 0 2px 6px rgba(0, 30, 40, .25); }
-    .lab .bd { display: inline-block; margin-left: 4px; background: var(--tur); border-radius: 999px; padding: 1px 7px; font-weight: 700; font-size: 12px; box-shadow: 0 2px 0 #b98a22; }
-    .tn { position: absolute; transform: translate(-50%, -100%); width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fffaf1; color: #fff; font: 700 11px/18px Fredoka, sans-serif; text-align: center; pointer-events: auto; cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, .3); padding: 0; }
-    .tn.sel { outline: 3px solid var(--tur); outline-offset: 1px; }
-    #hud { position: fixed; left: 0; right: 0; top: 0; padding: max(10px, env(safe-area-inset-top)) 12px 0; display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; pointer-events: none; }
-    #hud > * { pointer-events: auto; }
-    .btn { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 2px solid var(--edge); background: var(--card); font: 600 14px Fredoka, sans-serif; color: var(--ink); cursor: pointer; }
-    .btn.go { background: #4f9a45; border-color: #4f9a45; color: #fff; }
-    .btn.on { background: var(--tur); border-color: var(--tur); }
-    .btn.sm { min-height: 30px; padding: 0 9px; font-size: 12px; border-radius: 9px; }
-    .btn.sm.on { background: var(--teal); border-color: var(--teal); color: #fff; }
-    #amb { background: rgba(255, 250, 241, .9); border: 2px solid var(--edge); border-radius: 14px; padding: 8px 10px; font-size: 12px; width: 270px; }
-    #amb .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 5px; }
-    #amb input[type=range] { flex: 1; accent-color: var(--teal); }
-    #amb .dim { color: var(--mute); }
-    #sheet { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 2px solid var(--edge); border-radius: 20px 20px 0 0; padding: 12px 16px max(14px, env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform .3s ease; box-shadow: 0 -8px 24px rgba(20, 40, 60, .18); max-width: 640px; margin: 0 auto; }
-    #sheet.on { transform: none; }
-    #sheet h2 { margin: 0; font-size: 19px; }
-    .sub { color: var(--mute); font-size: 13px; }
-    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .dist { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin: 8px 0 4px; background: #ecdfc6; }
-    .dist i { display: block; height: 100%; }
-    .tree { margin-top: 10px; padding: 10px; border-radius: 12px; background: #fff4d9; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
-    #hint { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); background: rgba(20, 35, 50, .85); color: #fff; border-radius: 12px; padding: 8px 14px; font-size: 13px; transition: opacity .3s; pointer-events: none; text-align: center; max-width: 90vw; }
-    body.clean #hud, body.clean #labels, body.clean #hint { display: none; }
-    #error { display: none; position: fixed; inset: 20px; color: #ffb4a8; background: #1a0f0f; padding: 16px; white-space: pre-wrap; font: 12px ui-monospace, Consolas, monospace; overflow: auto; border-radius: 8px; z-index: 9; }
-  </style>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="ui/ui.css" />
+  <link rel="stylesheet" href="src/game/game.css" />
 </head>
-<body>
+<body class="game">
+  <!-- Shared SVG from the parchment kit: rough edges, ink bleed, wax, corner flourish, speaker, plank icon. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="deckle" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="rough" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="3" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="inkbleed" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="11" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="d" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="2" result="speck" />
+        <feColorMatrix in="speck" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6" result="mask" />
+        <feComposite in="d" in2="mask" operator="in" />
+      </filter>
+      <filter id="wax" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="5" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <symbol id="flourish" viewBox="0 0 34 34">
+        <path d="M3 31 V12 Q3 3 12 3 H31" fill="none" stroke="currentColor" stroke-width="1.3" />
+        <path d="M7 27 V14 Q7 7 14 7 H27" fill="none" stroke="currentColor" stroke-width="0.8" />
+        <path d="M11 11 q5 -1 6 3 q1 4 -3 4 q-3 0 -2 -3" fill="none" stroke="currentColor" stroke-width="1" />
+        <circle cx="3" cy="31" r="1.6" fill="currentColor" /><circle cx="31" cy="3" r="1.6" fill="currentColor" />
+      </symbol>
+      <symbol id="speaker" viewBox="0 0 24 24">
+        <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z" fill="currentColor" />
+        <path d="M16 8.5 Q18.5 12 16 15.5 M18.5 6 Q22.5 12 18.5 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+      <symbol id="plank" viewBox="0 0 32 32">
+        <path d="M3 13 L22 6 L29 10 L10 17 Z" fill="#e6c08a" stroke="#7a5428" stroke-width="1.2" />
+        <path d="M10 17 L29 10 L29 14 L10 21 Z" fill="#c28f52" stroke="#7a5428" stroke-width="1.2" />
+        <path d="M3 13 L10 17 L10 21 L3 17 Z" fill="#a8743c" stroke="#7a5428" stroke-width="1.2" />
+        <path d="M3 19 L22 12 L29 16 L10 23 Z" fill="#e6c08a" stroke="#7a5428" stroke-width="1.2" />
+        <path d="M10 23 L29 16 L29 20 L10 27 Z" fill="#c28f52" stroke="#7a5428" stroke-width="1.2" />
+        <path d="M3 19 L10 23 L10 27 L3 23 Z" fill="#a8743c" stroke="#7a5428" stroke-width="1.2" />
+      </symbol>
+    </defs>
+  </svg>
+
   <canvas id="view"></canvas>
   <div id="labels"></div>
-  <div id="hud">
-    <div id="amb">
-      <div class="row"><b id="clock">--:--</b><span id="fps" class="dim" style="margin-left:auto"></span></div>
-      <div class="row"><input id="time" type="range" min="0" max="24" step="0.01" /></div>
-      <div class="row">
-        <button class="btn sm" data-hour="6.6">Dawn</button><button class="btn sm" data-hour="11">Day</button>
-        <button class="btn sm" data-hour="17.4">Golden</button><button class="btn sm" data-hour="18.7">Dusk</button><button class="btn sm" data-hour="22.5">Night</button>
+
+  <header id="hud">
+    <div class="hud-left">
+      <div class="wood parchment smooth" id="woodBox" title="Wood">
+        <svg class="plank"><use href="#plank" /></svg>
+        <div><b id="wood">0</b><small id="rate">+0 / hour</small></div>
       </div>
-      <div class="row"><b class="dim">Weather</b></div>
-      <div class="row">
-        <button class="btn sm" data-weather="clear">Clear</button><button class="btn sm" data-weather="cloudy">Cloudy</button>
-        <button class="btn sm" data-weather="windy">Windy</button><button class="btn sm" data-weather="rain">Rain</button>
-        <button class="btn sm" data-weather="storm">Storm</button><button class="btn sm" data-weather="fog">Fog</button>
-        <button class="btn sm" data-weather="snow">Snow</button>
-      </div>
-      <div class="row">
-        <label><input id="live" type="checkbox" checked /> real clock</label>
-        <label><input id="tilt" type="checkbox" checked /> tilt-shift</label>
-        <label><input id="rays" type="checkbox" checked /> light shafts</label>
-        <label><input id="quality" type="checkbox" /> mobile quality</label>
-      </div>
-      <div class="row"><button class="btn sm" id="boat">Splash!</button><span class="dim">drag pan · wheel zoom · right-drag or Q/E rotate · H hide UI</span></div>
+      <div class="goals parchment smooth" id="goals"></div>
     </div>
-    <span style="flex:1"></span>
-    <button class="btn" id="back" hidden>Back to island</button>
-    <button class="btn go" id="add">Add lesson tile</button>
-  </div>
-  <div id="hint">Tap a tile to zoom in. Drag to move, pinch or scroll to zoom.</div>
-  <div id="sheet" role="dialog" aria-label="Tile"><div id="sheetBody"></div></div>
+    <div class="hud-right">
+      <button class="seal sea step" id="step"><span><span class="glyph" id="stepGlyph">⚑</span><span id="stepLabel">Today</span></span></button>
+      <div class="hud-btns">
+        <button class="btn sm" id="buildBtn" title="Build">⚒ Build</button>
+        <button class="btn sm ghost" id="devBtn" title="Demo controls" aria-label="Demo controls">⚙</button>
+      </div>
+    </div>
+  </header>
+
+  <aside id="panel" class="parchment" aria-live="polite">
+    <button class="close" id="panelClose" aria-label="Close">×</button>
+    <div id="panelBody"></div>
+  </aside>
+
+  <div id="toasts"></div>
+
+  <aside id="dev" class="parchment smooth" hidden>
+    <div class="kicker">Demo controls</div>
+    <div class="dev-row"><b id="clock">--:--</b><span id="fps" class="muted"></span></div>
+    <div class="dev-row"><input id="time" type="range" min="0" max="24" step="0.01" /></div>
+    <div class="dev-row">
+      <button class="btn sm" data-hour="6.6">Dawn</button><button class="btn sm" data-hour="11">Day</button>
+      <button class="btn sm" data-hour="17.4">Golden</button><button class="btn sm" data-hour="18.7">Dusk</button><button class="btn sm" data-hour="22.5">Night</button>
+    </div>
+    <div class="dev-row">
+      <button class="btn sm" data-weather="clear">Clear</button><button class="btn sm" data-weather="cloudy">Cloudy</button>
+      <button class="btn sm" data-weather="windy">Windy</button><button class="btn sm" data-weather="rain">Rain</button>
+      <button class="btn sm" data-weather="storm">Storm</button><button class="btn sm" data-weather="fog">Fog</button><button class="btn sm" data-weather="snow">Snow</button>
+    </div>
+    <div class="dev-row">
+      <label><input id="live" type="checkbox" checked /> real clock</label>
+      <label><input id="tilt" type="checkbox" checked /> tilt-shift</label>
+      <label><input id="quality" type="checkbox" /> mobile quality</label>
+      <label><input id="autoplay" type="checkbox" checked /> auto audio</label>
+    </div>
+    <div class="kicker" style="margin-top:8px">Game clock · <span id="gameDay"></span></div>
+    <div class="dev-row">
+      <button class="btn sm" data-skip="1">+1 hour</button><button class="btn sm" data-skip="12">+12 h</button>
+      <button class="btn sm" data-skip="24">+1 day</button><button class="btn sm" data-skip="72">+3 days</button><button class="btn sm" data-skip="168">+1 week</button>
+    </div>
+    <div class="dev-row">
+      <button class="btn sm" data-sim="14">Play 2 weeks</button><button class="btn sm" data-sim="45">Play 6 weeks</button><button class="btn sm" data-sim="120">Play 4 months</button>
+      <button class="btn sm ghost" id="resetSave">Reset save</button>
+    </div>
+    <div class="muted" style="font-size:13px">“Play” simulates honest daily practice (85% Got it) so you can see later stages. Drag to pan, scroll or pinch to zoom, right-drag or Q/E to rotate, H hides the UI.</div>
+  </aside>
+
   <div id="error"></div>
   <script type="module" src="./src/main.js"></script>
 </body>

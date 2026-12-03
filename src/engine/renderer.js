@@ -228,7 +228,7 @@ export class Renderer {
     bindTarget(gl, null);
     const c = this.shaders.composite.use();
     c.tex('uScene', 0, this.scene.color).tex('uBloom', 1, this.bloom[0].color).tex('uBlur', 2, this.blur[0].color)
-      .f('uBloomStrength', S.bloom ? 0.12 : 0).f('uExposure', e.exposure).f('uTilt', tilt ? f.tilt : 0)
+      .f('uBloomStrength', S.bloom ? 0.12 : 0).f('uExposure', e.exposure).f('uTilt', tilt ? f.tilt : 0).f('uTiltY', f.tiltY ?? 0.52)
       .f('uRays', S.rays ? e.rays : 0).v2('uRayDir', f.rayDir).v3('uRayColor', e.rayColor).f('uTime', f.time)
       .v3('uShadowTint', e.shadowTint).v3('uHighTint', e.highTint).f('uSaturation', e.saturation)
       .f('uRain', e.rain).f('uSnowFall', e.snow).f('uWindAmt', e.wind).f('uFlash', e.flash).v3('uPrecipColor', e.precipColor)

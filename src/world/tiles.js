@@ -7,6 +7,7 @@ import { noise2 } from '../engine/noise.js';
 import { v3 } from '../engine/math.js';
 import { HEX_R, HEX_IN, TOP, BED, hexCorner } from './hex.js';
 import * as P from './props.js';
+import * as P2 from './buildings.js';
 
 const TAU = Math.PI * 2;
 const STONE = [0.55, 0.6, 0.6];
@@ -183,7 +184,6 @@ function house(ctx, x, z, ry, roof) {
 }
 
 // ---------------------------------------------------------------- content per tile kind
-const TREE_SCALE = 0.68;
 const ROOFS = [[0.78, 0.32, 0.24], [0.27, 0.55, 0.55], [0.38, 0.38, 0.62], [0.82, 0.55, 0.22], [0.55, 0.32, 0.5], [0.28, 0.48, 0.68]];
 const FRONT = Math.PI / 4; // rotation that faces the camera (camera sits toward +x +z)
 
@@ -202,6 +202,13 @@ const CONTENT = {
     stamp(ctx.mb, P.bench(ctx.rand), -1.4, TOP, 2.1, 0.5);
     for (const [x, z] of [[-3.2, -1.2], [1.0, 3.3], [3.3, 1.0]]) for (let k = 0; k < 4; k++) placeDecor(ctx, 'flowers', x + (ctx.rand() - 0.5) * 0.8, z + (ctx.rand() - 0.5) * 0.8);
     placeDecor(ctx, 'redtree', -2.6, -2.6, 1.05);
+    const w = ctx.def.world;
+    if (w?.builds.lanterns) for (let i = 0; i < 6; i++) { const a = (i / 6) * TAU + Math.PI / 6 + 0.2; lantern(ctx, Math.sin(a) * 3.75, Math.cos(a) * 3.75, -a); }
+    if ((w?.milestones || 0) >= 1) {
+      const top = [0, TOP + 4.6, 0];
+      for (let i = 0; i < 4; i++) { const a = (i / 4) * TAU + 0.2; P2.bunting(ctx.mb, top, [Math.sin(a) * 2.9, TOP + 1.9, Math.cos(a) * 2.9], 0.35); }
+    }
+    if ((w?.milestones || 0) >= 3) for (const a of [0.9, 2.6, 4.4]) brazier(ctx, Math.sin(a) * 3.6, Math.cos(a) * 3.6);
     scatterRim(ctx, 30, ['grass', 'flowers', 'fern', 'rock', 'bush'], { avoid: [[0, 0, 3.0]] });
   },
   market(ctx) {
@@ -246,7 +253,25 @@ const CONTENT = {
     stamp(mb, P.barrel(rand), 0.4, TOP, 1.4);
     pathStrip(ctx, [[-0.6, -0.4], [start[0] * 0.8, start[1] * 0.8]], 0.5);
     ctx.moorings.push({ pos: v3.add([start[0], 0, start[1]], rotY([1.3, 0, 3.6], ang)), ry: ang });
-    scatterRim(ctx, 24, ['grass', 'rock', 'fern', 'flowers'], { avoid: [[start[0], start[1], 1.6]] });
+    const w = ctx.def.world;
+    const avoid = [[start[0], start[1], 1.6]];
+    if (w?.builds.pier) {
+      const a2 = ang + 1.05, s2 = [Math.sin(a2) * (HEX_IN - 0.4), Math.cos(a2) * (HEX_IN - 0.4)];
+      const d2 = P.dock(4.5, rand);
+      stamp(mb, d2.mb, s2[0], 0, s2[1], a2);
+      ctx.moorings.push({ pos: v3.add([s2[0], 0, s2[1]], rotY([-1.2, 0, 3.0], a2)), ry: a2 + 0.2 });
+      for (let i = 0; i < 3; i++) stamp(mb, P.barrel(rand), s2[0] * 0.7 + (i - 1) * 0.5, TOP, s2[1] * 0.7 + 0.4, 0);
+      avoid.push([s2[0], s2[1], 1.6]);
+    }
+    if (w?.builds.lighthouse) {
+      const lh = P2.lighthouse(rand);
+      const x = 3.0, z = 1.4;
+      stamp(mb, lh.mb, x, TOP - 0.1, z, 0.3);
+      ctx.lights.push({ pos: [x, TOP + lh.lamp[1], z], color: [1, 0.8, 0.5], intensity: 2.2, radius: 11, kind: 'lighthouse', shore: true });
+      ctx.anchors.lighthouse = [x, TOP + lh.lamp[1], z];
+      avoid.push([x, z, 1.8]);
+    }
+    scatterRim(ctx, 24, ['grass', 'rock', 'fern', 'flowers'], { avoid });
     scatterRim(ctx, 4, ['pine'], { backOnly: true });
   },
   board(ctx) {
@@ -260,61 +285,89 @@ const CONTENT = {
     scatterRim(ctx, 28, ['grass', 'flowers', 'fern', 'rock', 'mushrooms']);
   },
   lesson(ctx) {
-    const { rand, def } = ctx;
+    const { def } = ctx;
     const hx = -2.1, hz = -2.1;
     house(ctx, hx, hz, FRONT, ROOFS[def.idx % ROOFS.length]);
     ctx.npcHome = [hx + 1.6, hz + 1.6];
     const door = [hx + 0.9, hz + 1.3];
     const pathPts = [door, [0.2, 0.3], [2.2, 2.3], [3.3, 2.9]];
     pathStrip(ctx, pathPts, 0.42);
-    // Hidden grid of tree slots around the house.
-    const s = 1.02, slots = [];
-    for (let a = -5; a <= 5; a++)
-      for (let b = -5; b <= 5; b++) {
-        const x = s * (a + b * 0.5) + (rand() - 0.5) * 0.12, z = s * b * 0.866 + (rand() - 0.5) * 0.12;
-        if (Math.hypot(x, z) > 3.95 || Math.hypot(x - hx, z - hz) < 2.0) continue;
-        if (segDistPoly(x, z, pathPts) < 0.55) continue;
-        slots.push([x, z]);
-      }
-    slots.sort((p, q) => (p[1] - q[1]) || (p[0] - q[0]));
-    ctx.slots = slots;
-    ctx.trees = def.trees.slice(0, slots.length);
+    // One tree per sentence set, large enough to read from the overview.
+    const spots = [[1.9, -1.4], [-1.4, 1.9], [2.7, 0.6], [0.6, 2.7], [-0.4, -0.2]];
+    ctx.trees = def.trees.slice(0, spots.length);
     ctx.trees.forEach((tr, i) => {
-      const [x, z] = slots[i];
-      const t = P.stageTree(tr.stage, mulberry(def.idx * 100 + i * 7 + 1));
+      const [x, z] = spots[i];
+      const t = P.stageTree(tr.stage, mulberry(def.idx * 100 + i * 7 + 1), tr.withered);
       const ry = (i * 2.399) % TAU;
-      stamp(ctx.mb, t.mb, x, TOP - 0.03, z, ry, TREE_SCALE);
+      const s = LESSON_TREE_SCALE;
+      stamp(ctx.mb, t.mb, x, TOP - 0.03, z, ry, s);
       for (const L of t.lights) {
-        const l = rotY(L.pos, ry).map((v) => v * TREE_SCALE);
+        const l = rotY(L.pos, ry).map((v) => v * s);
         ctx.lights.push({ ...L, pos: [x + l[0], TOP + l[1], z + l[2]] });
       }
       tr.pos = [x, z];
-      tr.height = t.height * TREE_SCALE;
+      tr.height = t.height * s;
+      for (let k = 0; k < 5; k++) { const a = ctx.rand() * TAU; placeDecor(ctx, k % 2 ? 'flowers' : 'grass', x + Math.sin(a) * 1.1, z + Math.cos(a) * 1.1); }
     });
     lantern(ctx, door[0] + 1.0, door[1] - 0.2, 0.6);
+    stamp(ctx.mb, P.bench(ctx.rand), 0.9, TOP, 0.9, FRONT + 0.4);
     scatterRim(ctx, 30, ['grass', 'flowers', 'fern', 'rock', 'mushrooms'], { minR: 3.9, maxR: 4.4 });
     scatterRim(ctx, 6, ['pine', 'bush'], { backOnly: true, minR: 3.6 });
   },
+  village(ctx) {
+    const { mb, rand, def } = ctx;
+    const w = def.world;
+    const spots = [[-2.3, -2.0, 0], [1.4, -2.7, 4], [-2.9, 1.0, 2], [2.8, 0.4, 1], [0.3, 2.9, 3], [-0.5, -3.4, 5], [2.6, -2.0, 0], [-2.0, 2.6, 2]];
+    const n = Math.min(spots.length, 2 + (w?.builds.cottage || 0));
+    pavers(ctx, 0, 0, 1.3, 16);
+    stamp(mb, P.well(rand), 0, TOP, 0, 0.3);
+    for (let i = 0; i < n; i++) {
+      const [x, z, roof] = spots[i];
+      house(ctx, x, z, FRONT + Math.atan2(-x, -z) * 0.25, ROOFS[roof]);
+      pathStrip(ctx, [[x * 0.6, z * 0.6], [x * 0.25, z * 0.25]], 0.35);
+    }
+    ctx.anchors.sleep = [[0.9, 1.4], [1.6, 1.0], [-1.2, 0.9], [0.4, -1.6], [-1.6, -0.4], [1.9, 2.0], [-0.4, 1.9], [2.6, -0.8]];
+    if (w?.builds.windmill) {
+      const wm = P2.windmillTower(rand);
+      const x = -3.0, z = 2.4, ry = FRONT;
+      stamp(mb, wm.mb, x, TOP - 0.05, z, ry);
+      const hub = rotY(wm.hub, ry);
+      ctx.anchors.windmill = { pos: [x + hub[0], TOP + hub[1], z + hub[2]], ry };
+    }
+    lantern(ctx, 1.4, 1.6, 0.4);
+    scatterRim(ctx, 24, ['grass', 'flowers', 'bush', 'rock'], { minR: 3.9 });
+    scatterRim(ctx, 4, ['greentree', 'pine'], { backOnly: true });
+  },
+  forest(ctx) {
+    const { mb, rand } = ctx;
+    for (let i = 0; i < 26; i++) {
+      const a = rand() * TAU, r = 0.8 + Math.sqrt(rand()) * 3.2;
+      placeDecor(ctx, rand() < 0.7 ? 'pine' : 'greentree', Math.sin(a) * r, Math.cos(a) * r, 1.05);
+    }
+    for (const [x, z] of [[1.6, 1.2], [0.4, 2.4], [2.6, 0.2]]) stamp(mb, P.stumpAxe(rand), x, TOP, z, rand() * TAU);
+    stamp(mb, P.logPile(rand), 1.2, TOP, -0.2, FRONT);
+    scatterRim(ctx, 30, ['fern', 'mushrooms', 'grass', 'rock', 'bush'], { minR: 2.5, maxR: 4.4 });
+  },
+  millground(ctx) {
+    const { mb, rand, def } = ctx;
+    // Trodden earth and sawdust; the mill itself is one structure spanning three tiles.
+    for (let i = 0; i < 26; i++) {
+      const a = rand() * TAU, r = Math.sqrt(rand()) * 3.4;
+      addBlob(mb, rand, [Math.sin(a) * r, TOP - 0.02, Math.cos(a) * r], 0.5 + rand() * 0.5, vary(def.part === 'saw' ? [0.62, 0.5, 0.36] : [0.52, 0.4, 0.28], rand, 0.08), MAT.DIRT, { subdiv: 1, squash: 0.05, jitter: 0.1, normalCenter: [Math.sin(a) * r, TOP - 30, Math.cos(a) * r] });
+    }
+    scatterRim(ctx, 18, ['grass', 'rock', 'fern'], { minR: 4.0, maxR: 4.4 });
+  },
 };
 
-function segDistPoly(x, z, pts) {
-  let d = Infinity;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const [ax, az] = pts[i], [bx, bz] = pts[i + 1];
-    const dx = bx - ax, dz = bz - az;
-    const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
-    d = Math.min(d, Math.hypot(x - ax - dx * t, z - az - dz * t));
-  }
-  return d;
-}
+const LESSON_TREE_SCALE = 1.25;
 
-const TOPS = { plaza: [0.42, 0.58, 0.26], market: [0.44, 0.6, 0.25], workshop: [0.36, 0.52, 0.24], harbour: [0.46, 0.6, 0.28], board: [0.38, 0.56, 0.24], lesson: [0.34, 0.56, 0.23] };
+const TOPS = { plaza: [0.42, 0.58, 0.26], market: [0.44, 0.6, 0.25], workshop: [0.36, 0.52, 0.24], harbour: [0.46, 0.6, 0.28], board: [0.38, 0.56, 0.24], lesson: [0.34, 0.56, 0.23], village: [0.42, 0.6, 0.26], forest: [0.3, 0.48, 0.22], millground: [0.4, 0.52, 0.25] };
 
-// Build one tile: returns mesh data plus lights/emitters/tree slots in tile-local space.
+// Build one tile: returns mesh data plus lights/emitters/tree slots/anchors in tile-local space.
 export function buildTile(def) {
   const rand = mulberry(Math.abs(def.q * 73856093 ^ def.r * 19349663) + 17);
   const mb = new MeshBuilder();
-  const ctx = { mb, rand, def, lights: [], emitters: [], moorings: [], slots: [], trees: [], npcHome: null };
+  const ctx = { mb, rand, def, lights: [], emitters: [], moorings: [], slots: [], trees: [], npcHome: null, anchors: {} };
   masonry(mb, rand, BED - 0.5, TOP - 0.1);
   skirt(mb, rand);
   const top = vary(TOPS[def.kind] || TOPS.lesson, rand, 0.04);

@@ -1,5 +1,6 @@
-// Telugu Isle: visual prototype of the island board.
-// Bootstrap, camera (overview <-> tile zoom), picking, tile placement, HUD and the frame loop.
+// Telugu Isle · phase 1 demo: the island board plus the core loop.
+// Bootstrap, island layout (with the three-hex lumber mill), camera framing around the UI panel,
+// game -> world wiring (planks, crabs, villagers, trees, builds), 3D pins and the demo drawer.
 // Exposes window.isle for debugging and for agents.
 
 import { createContext } from './engine/gl.js';
@@ -7,20 +8,21 @@ import { Renderer } from './engine/renderer.js';
 import { WaterFx } from './engine/waterFx.js';
 import { Particles } from './engine/particles.js';
 import { MAX_LIGHTS } from './engine/shaders.js';
-import { mat4, v3, clamp } from './engine/math.js';
+import { v3, clamp, mat4 } from './engine/math.js';
 import { noise1 } from './engine/noise.js';
-import { createMesh, deleteMesh } from './engine/gl.js';
-import { MeshBuilder, MAT } from './engine/meshBuilder.js';
 import { Island } from './world/island.js';
 import { Ambient } from './world/ambient.js';
+import { Town, MILL_HEXES } from './world/town.js';
 import { computeEnvironment, WEATHER } from './world/sky.js';
-import { HEX_R, TOP, key, hexPos, hexCorner, pixelToHex } from './world/hex.js';
-import { STAGES, STAGE_PCT } from './world/props.js';
-import { mulberry } from './world/tiles.js';
+import { HEX_R, TOP, hexPos, pixelToHex } from './world/hex.js';
+import { Game, STAGES, dayIndex } from './game/state.js';
+import { UI } from './game/panel.js';
+import { LESSONS } from './game/content.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('view');
 const FOV = (30 * Math.PI) / 180;
+const TF = Math.tan(FOV / 2);
 
 function fail(err) {
   console.error(err);
@@ -36,30 +38,30 @@ try {
   const particles = new Particles(gl);
   const island = new Island(gl);
   const ambient = new Ambient(gl);
+  const game = new Game();
 
-  // ---------------------------------------------------------------- world content (mirrors the proof of concept)
-  const t0 = performance.now();
+  // ---------------------------------------------------------------- island layout
+  const world = { get builds() { return game.s.builds; }, get milestones() { return game.s.milestones; } };
+  const dock = v3.norm([hexPos(0, 2)[0] - hexPos(0, 1)[0], 0, hexPos(0, 2)[1] - hexPos(0, 1)[1]]);
+  const treeDefs = () => game.trees().map((t) => ({ stage: t.stage, withered: t.withered }));
+  const L1 = LESSONS[0];
   const START = [
-    { q: 0, r: 0, kind: 'plaza', name: 'Square' },
-    { q: 1, r: -1, kind: 'market', name: 'Word market' },
-    { q: -1, r: 0, kind: 'workshop', name: 'Workshop' },
-    { q: 0, r: 1, kind: 'harbour', name: 'Harbour', dockDir: v3.norm([hexPos(0, 2)[0] - hexPos(0, 1)[0], 0, hexPos(0, 2)[1] - hexPos(0, 1)[1]]).filter((_, i) => i !== 1) },
-    { q: -1, r: 1, kind: 'board', name: 'Notice board' },
+    { q: 0, r: 0, kind: 'plaza', name: 'The square' },
+    { q: 1, r: 0, kind: 'lesson', idx: 0, name: `Lesson ${L1.number} · ${L1.title}`, trees: treeDefs() },
+    { q: 1, r: -1, kind: 'village', name: 'Village' },
+    { q: 0, r: 1, kind: 'harbour', name: 'Harbour', dockDir: [dock[0], dock[2]] },
+    { q: 1, r: -2, kind: 'forest', name: 'The old wood' },
+    { q: MILL_HEXES.yard[0], r: MILL_HEXES.yard[1], kind: 'millground', part: 'yard', group: 'mill' },
+    { q: MILL_HEXES.saw[0], r: MILL_HEXES.saw[1], kind: 'millground', part: 'saw', group: 'mill' },
+    { q: MILL_HEXES.house[0], r: MILL_HEXES.house[1], kind: 'millground', part: 'house', group: 'mill' },
   ];
-  const RESERVED = new Set([key(0, 2), key(1, 1)]); // keep the harbour's sea lane open
-  START.forEach((d) => island.add({ ...d, trees: [] }));
-  let lessonIdx = 0;
-  const seeded = mulberry(42);
-  const addLesson = (q, r, name, stages, animate = false) => {
-    const idx = lessonIdx++;
-    const trees = stages.map((s) => ({ stage: s }));
-    const due = stages.filter((s, i) => s > 0 && (i * 7 + idx) % 5 === 0).length;
-    return island.add({ q, r, kind: 'lesson', idx, name, trees, due }, { animate });
-  };
-  addLesson(1, 0, 'Lesson 1 · Go & Do', Array.from({ length: 24 }, (_, i) => Math.max(1, Math.min(13, Math.round(13 - i * 0.45 + (seeded() - 0.5) * 4)))));
-  addLesson(0, -1, 'Lesson 2', Array.from({ length: 25 }, (_, i) => Math.max(0, Math.min(8, Math.round(7 - i * 0.28 + (seeded() - 0.5) * 3)))));
-  addLesson(2, -1, 'Lesson 3', Array.from({ length: 25 }, (_, i) => (i < 9 ? 1 + (i % 3 === 0 ? 1 : 0) : 0)));
-  console.log(`Island built in ${(performance.now() - t0).toFixed(0)} ms`);
+  START.forEach((d) => island.add({ trees: [], ...d, world }));
+  const tileOf = (kind) => island.order.find((t) => t.kind === kind);
+  const town = new Town(gl, island, particles, fx);
+  town.buildStatic(game.s.builds);
+  town.setWood(game.s.wood);
+  town.shown = town.target;
+  town.rebuildYard();
 
   // Ocean surface: one big quad at y = 0.
   const water = (() => {
@@ -76,12 +78,18 @@ try {
     return { vao, count: 6 };
   })();
 
-  // ---------------------------------------------------------------- camera
-  const cam = { target: island.center(), dist: 60, yaw: Math.PI / 4, pitch: 0.93, distGoal: null, fly: null };
-  const fitDist = (radius) => {
-    const a = innerWidth / innerHeight, tf = Math.tan(FOV / 2);
-    return Math.max((radius * 0.92) / tf, (radius * 1.08) / (tf * a));
-  };
+  // ---------------------------------------------------------------- camera, framed around the panel
+  const cam = { target: island.center(), dist: 60, yaw: Math.PI / 4, pitch: 0.93, distGoal: null, fly: null, shift: [0, 0], shiftGoal: [0, 0], focus: 'overview' };
+  // The part of the screen not covered by the panel (and roughly by the HUD).
+  function viewRect() {
+    const on = document.body.classList.contains('panel-on');
+    const portrait = innerWidth <= innerHeight;
+    if (!on) return { w: innerWidth, h: innerHeight - 70, cx: innerWidth / 2, cy: innerHeight / 2 + 30 };
+    if (portrait) { const h = innerHeight * 0.36; return { w: innerWidth, h: h - 40, cx: innerWidth / 2, cy: h / 2 + 24 }; }
+    const pw = Math.min(440, innerWidth * 0.46) + 24;
+    return { w: innerWidth - pw, h: innerHeight - 40, cx: (innerWidth - pw) / 2, cy: innerHeight / 2 + 20 };
+  }
+  const fitDist = (radius) => { const r = viewRect(); return ((radius * innerHeight) / (TF * Math.min(r.w, r.h))) * 1.05; };
   const overviewDist = () => fitDist(island.radius() + 1.5);
   cam.dist = overviewDist();
 
@@ -92,9 +100,23 @@ try {
     const view = mat4.lookAt(pos, cam.target, [0, 1, 0]);
     const near = Math.max(0.5, cam.dist * 0.2), far = cam.dist * 3 + 400;
     const proj = mat4.perspective(FOV, canvas.width / canvas.height, near, far);
+    // Lens shift: keep the focus centred in the uncovered part of the screen.
+    proj[8] = -cam.shift[0];
+    proj[9] = -cam.shift[1];
     return { pos, view, proj, viewProj: mat4.multiply(proj, view), near, far, right: [view[0], view[4], view[8]], up: [view[1], view[5], view[9]] };
   }
   const flyTo = (target, dist) => { cam.fly = { from: cam.target.slice(), to: target, t: 0 }; cam.distGoal = dist; };
+  function frame3D(kind, arg = cam.focusArg) {
+    cam.focus = kind;
+    cam.focusArg = arg;
+    cam.pitchGoal = kind === 'saw' ? 0.66 : 0.93;
+    const r = viewRect();
+    cam.shiftGoal = [(r.cx - innerWidth / 2) / (innerWidth / 2), -(r.cy - innerHeight / 2) / (innerHeight / 2)];
+    if (kind === 'overview' || kind === 'raid') flyTo(island.center(), overviewDist());
+    else if (kind === 'mill') flyTo(v3.lerp(town.center(), [town.wheelPos[0], TOP, town.wheelPos[2]], 0.3), fitDist(HEX_R * 2.3));
+    else if (kind === 'saw') flyTo(town.sawFocus(), fitDist(HEX_R * 1.2));
+    else if (kind === 'tile') flyTo([arg.x, TOP, arg.z], fitDist(HEX_R * 1.15));
+  }
 
   function resize() {
     const q = renderer.q;
@@ -103,7 +125,7 @@ try {
     canvas.height = Math.floor(innerHeight * dpr);
     renderer.resize(canvas.width, canvas.height);
   }
-  addEventListener('resize', () => { resize(); if (!zoomTile) cam.distGoal = overviewDist(); });
+  addEventListener('resize', () => { resize(); frame3D(cam.focus); });
   resize();
 
   const mulV4 = (m, v) => [0, 1, 2, 3].map((r) => m[r] * v[0] + m[4 + r] * v[1] + m[8 + r] * v[2] + m[12 + r] * v[3]);
@@ -116,131 +138,118 @@ try {
     const nx = (sx / innerWidth) * 2 - 1, ny = 1 - (sy / innerHeight) * 2;
     const a = mulV4(inv, [nx, ny, -1, 1]), b = mulV4(inv, [nx, ny, 1, 1]);
     const p0 = a.slice(0, 3).map((x) => x / a[3]), p1 = b.slice(0, 3).map((x) => x / b[3]);
-    const t = (y - p0[1]) / (p1[1] - p0[1]);
-    return v3.lerp(p0, p1, t);
+    return v3.lerp(p0, p1, (y - p0[1]) / (p1[1] - p0[1]));
   }
 
-  // ---------------------------------------------------------------- labels, sheet, placement
+  // ---------------------------------------------------------------- UI and the game -> world wiring
+  let zoomTile = null, lastCam = camera();
+  const screenOf = (p) => { const s = project(lastCam, p); return [s[0], s[1]]; };
+  const collected = (n) => { if (n) { town.from(town.barnDoor); ui.pop(n, screenOf(town.barnDoor)); } };
+  const ui = new UI(game, {
+    chop: () => town.chop(),
+    collected,
+    planted: () => { rebuildTrees(); const t = tileOf('lesson'); sparkle([t.x, TOP + 1, t.z], 60); },
+    currentTile: () => zoomTile,
+    openKind: (kind) => openTile(tileOf(kind)),
+    onOpen: (view) => {
+      if (view !== 'tile') { zoomTile = null; clearTreePins(); }
+      if (view === 'raid') frame3D('raid');
+      else if (view === 'order' || view === 'mill') frame3D('saw');
+      else if (view === 'lesson') frame3D('tile', tileOf('lesson'));
+      else if (view === 'build' || view === 'letter') frame3D('overview');
+    },
+    onClose: () => { zoomTile = null; clearTreePins(); frame3D('overview'); },
+  });
+
+  const sparkle = (p, n = 30, kind = 'spark') => {
+    for (let i = 0; i < n; i++) particles.add('glow', { kind, x: p[0] + (Math.random() - 0.5) * 2, y: p[1] + Math.random() * 1.5, z: p[2] + (Math.random() - 0.5) * 2, vy: 0.6 + Math.random() * 1.2, max: 1 + Math.random(), size: 0.07 });
+  };
+  let treeSig = '';
+  function rebuildTrees(force = false) {
+    const defs = treeDefs();
+    const sig = JSON.stringify(defs);
+    if (!force && sig === treeSig) return;
+    treeSig = sig;
+    const t = tileOf('lesson');
+    t.trees = defs;
+    island.rebuildTile(t);
+    if (zoomTile === t) makeTreePins(t);
+  }
+  const BUILD_SITE = { saw: 'mill', store: 'mill', cottage: 'village', windmill: 'village', lanterns: 'plaza', pier: 'harbour', lighthouse: 'harbour' };
+  game.on((ev) => {
+    if (ev.type === 'wood' && ev.src === 'stage') { const t = tileOf('lesson'); town.from([t.x, TOP + 2, t.z]); }
+    if (ev.type === 'stage') { rebuildTrees(); const t = tileOf('lesson'); const tr = t.trees[+ev.tree.split(':')[1]]; sparkle([t.x + (tr?.pos?.[0] || 0), TOP + 1, t.z + (tr?.pos?.[1] || 0)], 50); }
+    if (ev.type === 'milestone') { const p = tileOf('plaza'); island.rebuildTile(p); sparkle([p.x, TOP + 3, p.z], 80); town.from([p.x, TOP + 3, p.z]); }
+    if (ev.type === 'villager') town.arrive(1);
+    if (ev.type === 'wake') { const v = tileOf('village'); sparkle([v.x, TOP + 1, v.z], 10); }
+    if (ev.type === 'build') {
+      const before = town.shown;
+      town.setWood(game.s.wood);
+      const where = BUILD_SITE[ev.id];
+      let site;
+      if (where === 'mill') { town.buildStatic(game.s.builds); site = ev.id === 'saw' ? [town.center()[0] - 4, TOP + 5, town.center()[2] - 2] : town.barnDoor; }
+      else { const t = tileOf(where); island.rebuildTile(t); site = [t.x, TOP + 2, t.z]; }
+      town.spend(before, site);
+      sparkle(site, 50);
+      if (ui.view === 'build') { if (where === 'mill') frame3D('mill'); else frame3D('tile', tileOf(where)); }
+    }
+    if (ev.type === 'reset' || ev.type === 'time') {
+      island.order.forEach((t) => island.rebuildTile(t));
+      rebuildTrees(true);
+      town.buildStatic(game.s.builds);
+      town.setWood(game.s.wood);
+      if (ev.type === 'reset') { town.shown = town.target; town.yardDirty = true; town.walkers = []; }
+    }
+  });
+  rebuildTrees(true);
+
+  // ---------------------------------------------------------------- labels, pins, tile taps
   const labelsEl = $('labels');
-  const tileLabels = new Map();
-  function makeLabel(t) {
-    if (!t.name) return;
+  const labels = [];
+  const label = (text, pos) => {
     const el = document.createElement('div');
     el.className = 'lab';
-    el.innerHTML = `<span class="nm">${t.name}</span>${t.due ? `<span class="bd">${t.due}</span>` : ''}`;
+    el.innerHTML = `<span class="nm">${text}</span>`;
     labelsEl.appendChild(el);
-    tileLabels.set(t, el);
-  }
-  island.order.forEach(makeLabel);
+    labels.push({ el, pos });
+  };
+  for (const t of island.order) if (t.name) label(t.name, [t.x, TOP + (t.kind === 'lesson' ? 4.6 : 3.4), t.z]);
+  label('Lumber mill', [town.center()[0] - 3, TOP + 5.2, town.center()[2] - 3]);
+  const pin = (cls, pos, onclick) => {
+    const el = document.createElement('button');
+    el.className = `pin ${cls}`;
+    el.onclick = (e) => { e.stopPropagation(); onclick(); };
+    labelsEl.appendChild(el);
+    return { el, pos, set(h) { if (el._h !== h) { el.innerHTML = `<span class="nm">${h}</span>`; el._h = h; } } };
+  };
+  const plankIcon = '<svg><use href="#plank"/></svg>';
+  const pins = {
+    store: pin('store', town.W('yard', 0, TOP + 4.1, -2.2), () => { collected(game.collect()); ui.refreshHud(); }),
+    raid: pin('raid pulse', [tileOf('harbour').x, TOP + 3.2, tileOf('harbour').z], () => ui.open('raid')),
+    lesson: pin('lesson pulse', [tileOf('lesson').x - 2.1, TOP + 4.2, tileOf('lesson').z - 2.1], () => ui.open('lesson', 'l1')),
+  };
 
-  const band = (s) => (s <= 2 ? '#9a6a3e' : s <= 5 ? '#86ad55' : s <= 9 ? '#2f8f8a' : '#e9b23a');
-  let zoomTile = null, selTree = -1, treePins = [];
-  const sheet = $('sheet'), sbody = $('sheetBody');
-
-  function zoomIn(t) {
-    if (placing) togglePlace(false);
-    zoomTile = t;
-    selTree = -1;
-    const portrait = innerWidth < innerHeight;
-    const shift = portrait ? HEX_R * 0.3 : HEX_R * 0.1;
-    flyTo([t.x + Math.sin(cam.yaw) * shift, TOP, t.z + Math.cos(cam.yaw) * shift], fitDist(HEX_R * (portrait ? 1.2 : 1.42)));
-    $('back').hidden = false;
-    $('add').hidden = true;
-    $('hint').style.opacity = 0;
-    treePins.forEach((p) => p.el.remove());
+  let treePins = [];
+  function clearTreePins() { treePins.forEach((p) => p.el.remove()); treePins = []; }
+  function makeTreePins(t) {
+    clearTreePins();
+    const info = game.trees();
     treePins = (t.trees || []).map((tr, i) => {
       const el = document.createElement('button');
-      el.className = 'tn';
-      el.textContent = i + 1;
-      el.style.background = band(tr.stage);
-      el.setAttribute('aria-label', `Tree ${i + 1}, ${STAGES[tr.stage]}`);
-      el.onclick = (e) => { e.stopPropagation(); selTree = i; renderSheet(); treePins.forEach((o, k) => o.el.classList.toggle('sel', k === i)); };
+      el.className = `tn ${info[i].withered ? 'wither' : ''}`;
+      el.innerHTML = `<span>${info[i].name} · ${STAGES[info[i].stage]}</span>`;
+      el.onclick = (e) => { e.stopPropagation(); if (game.s.read.l1) ui.open('mill', info[i].key); else ui.open('lesson', 'l1'); };
       labelsEl.appendChild(el);
       return { el, tr };
     });
-    renderSheet();
-    sheet.classList.add('on');
   }
-  function zoomOut() {
-    zoomTile = null;
-    treePins.forEach((p) => p.el.remove());
-    treePins = [];
-    sheet.classList.remove('on');
-    $('back').hidden = true;
-    $('add').hidden = false;
-    flyTo(island.center(), overviewDist());
-  }
-  $('back').onclick = zoomOut;
-
-  function renderSheet() {
-    const t = zoomTile;
-    if (!t.trees?.length) {
-      sbody.innerHTML = `<h2>${t.name}</h2><div class="sub">A starter tile. Lesson tiles hold the trees.</div>`;
-      return;
-    }
-    const counts = [0, 0, 0, 0];
-    t.trees.forEach((tr) => counts[tr.stage <= 2 ? 0 : tr.stage <= 5 ? 1 : tr.stage <= 9 ? 2 : 3]++);
-    const cols = ['#9a6a3e', '#86ad55', '#2f8f8a', '#e9b23a'], names = ['Seeds', 'Saplings', 'Trees', 'Old and elder'];
-    const tr = t.trees[selTree];
-    sbody.innerHTML = `<div class="row" style="justify-content:space-between"><h2>${t.name}</h2><span class="sub">${t.trees.length} trees${t.due ? ` · ${t.due} to water` : ''}</span></div>
-      <div class="dist">${counts.map((c, i) => (c ? `<i style="width:${(c / t.trees.length) * 100}%;background:${cols[i]}"></i>` : '')).join('')}</div>
-      <div class="sub">${counts.map((c, i) => `<span style="color:${cols[i]};font-weight:600">${c}</span> ${names[i].toLowerCase()}`).join(' · ')}</div>
-      ${tr ? `<div class="tree"><div><b>Tree ${selTree + 1}</b> · ${STAGES[tr.stage]}<div class="sub">Stage ${tr.stage + 1} of 14 · ${STAGE_PCT[tr.stage]}</div></div><button class="btn" id="grow"${tr.stage >= 13 ? ' disabled' : ''}>Grow (demo)</button></div>`
-        : `<div class="sub" style="margin-top:10px">Tap a numbered tree. Each tree is one set of four sentences.</div>`}`;
-    const g = $('grow');
-    if (g) g.onclick = () => {
-      tr.stage++;
-      island.rebuildTile(t);
-      treePins[selTree].el.style.background = band(tr.stage);
-      const [x, z] = tr.pos;
-      for (let i = 0; i < 24; i++) particles.add('glow', { kind: 'ember', x: t.x + x + (Math.random() - 0.5) * 0.8, y: TOP + Math.random() * tr.height, z: t.z + z + (Math.random() - 0.5) * 0.8, vy: 0.6 + Math.random(), max: 1 + Math.random(), size: 0.05 });
-      renderSheet();
-    };
-  }
-
-  let placing = false, ghosts = [], ghostMesh = null;
-  function togglePlace(on) {
-    placing = on;
-    $('add').classList.toggle('on', on);
-    $('add').textContent = on ? 'Cancel' : 'Add lesson tile';
-    ghosts.forEach((g) => g.el.remove());
-    ghosts = [];
-    deleteMesh(gl, ghostMesh);
-    ghostMesh = null;
-    if (!on) return;
-    const mb = new MeshBuilder();
-    for (const { q, r } of island.frontier(RESERVED)) {
-      const [x, z] = hexPos(q, r);
-      for (let i = 0; i < 6; i++) {
-        const a = hexCorner(i, HEX_R * 0.78), b = hexCorner(i + 1, HEX_R * 0.78), c = hexCorner(i + 1, HEX_R * 0.9), d = hexCorner(i, HEX_R * 0.9);
-        mb.quad([x + a[0], 0.12, z + a[1]], [x + d[0], 0.12, z + d[1]], [x + c[0], 0.12, z + c[1]], [x + b[0], 0.12, z + b[1]], [1.0, 0.85, 0.45], MAT.GLOW, { n: [0, 1, 0] });
-      }
-      const el = document.createElement('div');
-      el.className = 'lab';
-      el.innerHTML = '<span class="nm">+</span>';
-      labelsEl.appendChild(el);
-      ghosts.push({ q, r, x, z, el });
-    }
-    ghostMesh = createMesh(gl, mb.toFloat32());
-    toast('Tap a glowing spot in the water to raise a new lesson tile.');
-  }
-  $('add').onclick = () => togglePlace(!placing);
-
-  function place(q, r) {
-    togglePlace(false);
-    const n = lessonIdx + 1;
-    const t = addLesson(q, r, 'Lesson ' + n, Array.from({ length: 25 }, () => 0), true);
-    makeLabel(t);
-    toast(`Lesson ${n} rises from the sea. 25 mounds, ready for seeds.`);
-    setTimeout(() => { if (!zoomTile) cam.distGoal = overviewDist(); }, 2000);
-  }
-
-  function toast(m) {
-    const h = $('hint');
-    h.textContent = m;
-    h.style.opacity = 1;
-    clearTimeout(toast.t);
-    toast.t = setTimeout(() => (h.style.opacity = 0), 3200);
+  function openTile(t) {
+    if (!t) return;
+    ui.open('tile', t);
+    zoomTile = t;
+    if (t.group === 'mill') { frame3D('mill'); clearTreePins(); return; }
+    frame3D('tile', t);
+    if (t.kind === 'lesson') makeTreePins(t); else clearTreePins();
   }
 
   // ---------------------------------------------------------------- input
@@ -268,8 +277,8 @@ try {
     down.moved += Math.abs(dx) + Math.abs(dy);
     if (down.moved < 6) return;
     cam.fly = null;
-    if (down.rotate) { cam.yaw -= dx * 0.006; cam.pitch = clamp(cam.pitch + dy * 0.004, 0.55, 1.35); return; }
-    const upp = (2 * cam.dist * Math.tan(FOV / 2)) / innerHeight;
+    if (down.rotate) { cam.yaw -= dx * 0.006; cam.pitch = clamp(cam.pitch + dy * 0.004, 0.55, 1.35); cam.pitchGoal = null; town.spots = null; return; }
+    const upp = (2 * cam.dist * TF) / innerHeight;
     const right = [Math.cos(cam.yaw), 0, -Math.sin(cam.yaw)], fwd = [-Math.sin(cam.yaw), 0, -Math.cos(cam.yaw)];
     cam.target = v3.add(cam.target, v3.add(v3.scale(right, -dx * upp), v3.scale(fwd, (dy * upp) / Math.sin(cam.pitch))));
   });
@@ -280,68 +289,66 @@ try {
   });
   canvas.addEventListener('wheel', (e) => { e.preventDefault(); cam.distGoal = null; cam.dist = clamp(cam.dist * (1 + e.deltaY * 0.001), 7, 220); }, { passive: false });
   addEventListener('keydown', (e) => {
-    if (e.code === 'KeyQ') cam.yaw += 0.15;
-    if (e.code === 'KeyE') cam.yaw -= 0.15;
-    if (e.code === 'Escape' && zoomTile) zoomOut();
+    if (e.target.closest?.('input')) return;
+    if (e.code === 'KeyQ') { cam.yaw += 0.15; town.spots = null; }
+    if (e.code === 'KeyE') { cam.yaw -= 0.15; town.spots = null; }
     if (e.code === 'KeyH') document.body.classList.toggle('clean');
   });
-
-  let lastCam = camera();
   function tap(sx, sy) {
-    if (placing) {
-      const p = groundAt(lastCam, sx, sy, 0);
-      const h = pixelToHex(p[0], p[2]);
-      if (ghosts.some((g) => g.q === h.q && g.r === h.r)) place(h.q, h.r);
-      return;
-    }
     const p = groundAt(lastCam, sx, sy, TOP);
     const h = pixelToHex(p[0], p[2]);
     const t = island.get(h.q, h.r);
-    if (!t) return;
-    if (zoomTile !== t) zoomIn(t);
+    if (t && !(zoomTile === t && ui.view === 'tile')) openTile(t);
   }
 
-  // ---------------------------------------------------------------- ambience controls
+  // ---------------------------------------------------------------- demo drawer: ambience + game clock
   const state = { live: true, hours: 16.5, time: 0 };
   const nowHours = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
   state.hours = nowHours();
+  $('devBtn').onclick = () => { $('dev').hidden = !$('dev').hidden; };
   $('time').addEventListener('input', (e) => { state.live = false; $('live').checked = false; state.hours = parseFloat(e.target.value); });
   $('live').addEventListener('change', (e) => { state.live = e.target.checked; });
   document.querySelectorAll('[data-hour]').forEach((b) => b.addEventListener('click', () => { state.live = false; $('live').checked = false; state.hours = parseFloat(b.dataset.hour); }));
   $('tilt').addEventListener('change', (e) => (renderer.settings.tiltShift = e.target.checked));
-  $('rays').addEventListener('change', (e) => (renderer.settings.rays = e.target.checked));
-  $('boat').addEventListener('click', () => {
-    const c = island.center(), R = island.radius() + 6, a = Math.random() * Math.PI * 2;
-    fx.ring(c[0] + Math.cos(a) * R, c[2] + Math.sin(a) * R, 2.5);
-    particles.splash(c[0] + Math.cos(a) * R, c[2] + Math.sin(a) * R, 50, 1.1);
-  });
-  // Weather: live values ease toward the selected preset; snow settles and melts slowly.
+  $('autoplay').addEventListener('change', (e) => (ui.autoplay = e.target.checked));
+  $('quality').addEventListener('change', (e) => { renderer.setQuality(e.target.checked ? 'mobile' : 'high'); resize(); });
   const weather = { name: 'clear', live: { ...WEATHER.clear, snowCover: 0, flash: 0 }, nextBolt: 6, bolt: 0 };
-  const setWeather = (name) => {
-    weather.name = name;
-    document.querySelectorAll('[data-weather]').forEach((b) => b.classList.toggle('on', b.dataset.weather === name));
-  };
+  const setWeather = (name) => { weather.name = name; document.querySelectorAll('[data-weather]').forEach((b) => b.classList.toggle('on', b.dataset.weather === name)); };
   document.querySelectorAll('[data-weather]').forEach((b) => b.addEventListener('click', () => setWeather(b.dataset.weather)));
   setWeather('clear');
   function updateWeather(dt) {
     const w = weather.live, tgt = WEATHER[weather.name];
     for (const k of Object.keys(tgt)) w[k] += (tgt[k] - w[k]) * Math.min(1, dt * 0.6);
     w.snowCover += ((tgt.snow > 0.5 ? 1 : 0) - w.snowCover) * Math.min(1, dt * (tgt.snow > 0.5 ? 0.12 : 0.25));
-    // Lightning: a bright double flicker every few seconds during storms.
     weather.nextBolt -= dt;
     if (w.storm > 0.6 && weather.nextBolt <= 0) { weather.bolt = 0.45; weather.nextBolt = 3 + Math.random() * 7; }
     weather.bolt = Math.max(0, weather.bolt - dt);
     const b = weather.bolt;
-    w.flash = b > 0 ? (b > 0.35 ? 1 : b > 0.27 ? 0.15 : b > 0.18 ? 0.8 : b / 0.18 * 0.3) * w.storm : 0;
+    w.flash = b > 0 ? (b > 0.35 ? 1 : b > 0.27 ? 0.15 : b > 0.18 ? 0.8 : (b / 0.18) * 0.3) * w.storm : 0;
   }
-  $('quality').addEventListener('change', (e) => { renderer.setQuality(e.target.checked ? 'mobile' : 'high'); resize(); });
-
-  const fmt = (h) => `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor((h % 1) * 60)).padStart(2, '0')}`;
+  const afterClockChange = () => {
+    ui.refreshHud();
+    if (game.welcome) ui.open('letter', 'welcome');
+    else if (ui.view === 'tile' && zoomTile) ui.open('tile', zoomTile);
+  };
+  document.querySelectorAll('[data-skip]').forEach((b) => b.addEventListener('click', () => { game.skip(+b.dataset.skip); afterClockChange(); }));
+  document.querySelectorAll('[data-sim]').forEach((b) => b.addEventListener('click', () => {
+    b.disabled = true;
+    setTimeout(() => { game.simulate(+b.dataset.sim); b.disabled = false; ui.close(); afterClockChange(); ui.toast('Simulated', `${b.dataset.sim} days of honest practice`); }, 30);
+  }));
+  $('resetSave').onclick = () => { if (confirm('Start the island over from day one?')) { game.reset(); ui.close(); ui.refreshHud(); ui.open('letter', 'intro'); } };
 
   // ---------------------------------------------------------------- frame loop
   const lightPos = new Float32Array(MAX_LIGHTS * 4), lightCol = new Float32Array(MAX_LIGHTS * 4);
-  let last = performance.now(), running = true, fpsAcc = 0, fpsN = 0;
-  document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { last = performance.now(); requestAnimationFrame(frame); } });
+  let last = performance.now(), running = true, fpsAcc = 0, fpsN = 0, slow = 0, saveT = 15;
+  document.addEventListener('visibilitychange', () => {
+    running = !document.hidden;
+    if (!running) game.save();
+    else { last = performance.now(); game.accrue(); game.rollDay(); ui.refreshHud(); requestAnimationFrame(frame); }
+  });
+  addEventListener('pagehide', () => game.save());
+  const fmtClock = (h) => `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor((h % 1) * 60)).padStart(2, '0')}`;
+  const day0 = dayIndex(Date.now());
 
   function frame(now) {
     if (!running) return;
@@ -361,76 +368,102 @@ try {
     }
     if (cam.distGoal) {
       cam.dist += (cam.distGoal - cam.dist) * Math.min(1, dt * 4.5);
-      if (Math.abs(cam.dist - cam.distGoal) < 0.3) cam.dist = cam.distGoal;
       if (Math.abs(cam.dist - cam.distGoal) < 0.01) cam.distGoal = null;
     }
+    for (let i = 0; i < 2; i++) cam.shift[i] += (cam.shiftGoal[i] - cam.shift[i]) * Math.min(1, dt * 5);
+    if (cam.pitchGoal != null) cam.pitch += (cam.pitchGoal - cam.pitch) * Math.min(1, dt * 3);
     const c = camera();
     lastCam = c;
+    const camDir = v3.norm([Math.sin(cam.yaw), 0, Math.cos(cam.yaw)]);
+
+    // Game -> world sync, twice a second.
+    slow -= dt;
+    if (slow <= 0) {
+      slow = 0.5;
+      game.accrue();
+      town.setStore(game.s.store / game.storeCap());
+      const nap = game.napping().length;
+      town.setVillagers(game.villagers().length - nap, nap);
+      town.setCrabs(ui.raidRemaining());
+      rebuildTrees();
+      if ((saveT -= 0.5) <= 0) { saveT = 15; game.save(); }
+      if (game.today() !== game.s.today.day) { game.rollDay(); ui.refreshHud(); }
+      $('gameDay').textContent = `${dayIndex(game.now()) - day0 === 0 ? 'today' : `+${dayIndex(game.now()) - day0} days`} · ${new Date(game.now()).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}`;
+      $('rate').textContent = `+${Math.round(game.rate()).toLocaleString('en-US')} / hour · ${Math.floor(game.s.store).toLocaleString('en-US')} waiting`;
+    }
+    town.setWood(game.s.wood);
 
     island.update(dt);
-    for (const ev of island.events.splice(0)) {
-      if (ev.type === 'emerge') {
-        fx.ring(ev.x, ev.z, HEX_R * 1.6);
-        for (let i = 0; i < 6; i++) { const a = hexCorner(i, HEX_R); particles.splash(ev.x + a[0], ev.z + a[1], 20, 1.1); }
-      }
-    }
     if (island.coastDirty) { fx.updateCoast(island.coast()); island.coastDirty = false; }
-
     const dyn = ambient.update(dt, state.time, { island, water: fx, particles, env, target: cam.target });
-    for (const e of island.worldEmitters()) {
+    const tdyn = town.update(dt, state.time, env, camDir);
+    for (const e of island.worldEmitters().concat(town.emitters)) {
       if (e.type === 'smoke') particles.smoke(e.pos, 3, dt);
       else if (e.type === 'ember' && Math.random() < dt * 4) particles.add('glow', { kind: 'ember', x: e.pos[0], y: e.pos[1], z: e.pos[2], vy: 0.8 + Math.random(), max: 1.2 + Math.random(), size: 0.035 });
     }
     particles.update(dt, state.time, env);
     fx.update(dt);
 
-    // Lights: nearest to the camera target, with flicker.
-    const lights = island.worldLights().concat(ambient.lights);
-    // Nearest lights first; lights near the water get a bonus so the sea keeps its reflections.
-    const score = (L) => Math.hypot(L.pos[0] - cam.target[0], L.pos[2] - cam.target[2]) - (L.shore ? 14 : 0);
+    const lights = island.worldLights().concat(ambient.lights, town.lights);
+    const score = (L) => Math.hypot(L.pos[0] - cam.target[0], L.pos[2] - cam.target[2]) - (L.shore ? 14 : 0) - (L.kind === 'lighthouse' ? 40 : 0);
     lights.sort((a, b) => score(a) - score(b));
     let n = 0;
     for (const L of lights) {
       if (n >= MAX_LIGHTS) break;
-      const t = state.time, s = L.seed || 0;
+      const t = state.time, s = L.seed || (L.pos[0] * 13 + L.pos[2] * 7) % 50;
       let k = 1;
       if (L.kind === 'fire') k = (0.7 + 0.3 * noise1(t * 8 + s, s) + 0.15 * noise1(t * 21, s + 1)) * env.lampK;
       else if (L.kind === 'lantern') k = env.lampK * (0.92 + 0.08 * noise1(t * 3 + s, s));
       else if (L.kind === 'window') k = env.windowGlow * env.lampK;
       else if (L.kind === 'elder') k = 0.3 + env.night * 0.9;
       else if (L.kind === 'monolith') k = 0.6 + 0.4 * Math.sin(t * 1.5) * 0.5 + env.night * 0.6;
+      else if (L.kind === 'lighthouse') k = env.night * (0.5 + 0.7 * Math.max(0, Math.sin(t * 1.4)) ** 6);
       if (k <= 0.01) continue;
       lightPos.set([L.pos[0], L.pos[1], L.pos[2], L.radius], n * 4);
       lightCol.set([L.color[0] * L.intensity * k, L.color[1] * L.intensity * k, L.color[2] * L.intensity * k, 0], n * 4);
       n++;
     }
 
-    const opaque = island.drawables().concat(dyn);
-    if (ghostMesh) opaque.push({ mesh: ghostMesh, noShadow: true, tint: 1, tintColor: [0.6 + 0.4 * Math.sin(state.time * 4), 0.6 + 0.4 * Math.sin(state.time * 4), 0.6 + 0.4 * Math.sin(state.time * 4)] });
+    const opaque = island.drawables().concat(dyn, tdyn);
     const ls = [v3.dot(env.keyDir, c.right), v3.dot(env.keyDir, c.up)];
     const ll = Math.hypot(ls[0], ls[1]) || 1;
     const ic = island.center();
-    const words = 0.62; // fraction of the monolith lit (words known); demo value
+    const settledFrac = Math.min(1, game.settledCount() / Math.max(1, Object.keys(game.s.words).length));
+    const r = viewRect();
     renderer.render({
       camera: c, env, time: state.time, opaque, water, waterFx: fx, particles,
       lights: { pos: lightPos, color: lightCol, count: n },
-      wind: 0.08 + env.wind * 0.2, monolith: TOP + 0.55 + words * 3.1,
+      wind: 0.08 + env.wind * 0.2, monolith: TOP + 0.55 + (game.s.milestones >= 2 ? 3.1 : 1.8 * settledFrac),
       shadowCenter: [ic[0], 0, ic[2]], shadowRadius: island.radius() + 22, fogCenter: [ic[0], island.radius(), ic[2]],
-      tilt: zoomTile ? 0.55 : 1, raysScale: 1, rayDir: [-ls[0] / ll, -ls[1] / ll],
+      tilt: cam.focus === 'overview' ? 1 : 0.55, tiltY: 1 - r.cy / innerHeight, raysScale: 1, rayDir: [-ls[0] / ll, -ls[1] / ll],
     });
 
-    // Labels
-    for (const [t, el] of tileLabels) {
-      const [x, y, vis] = project(c, [t.x, TOP + t.yOff + 3.6, t.z]);
-      el.style.left = x + 'px'; el.style.top = y + 'px';
-      el.style.opacity = !zoomTile && vis && !t.rise ? 1 : 0;
+    // Labels and pins.
+    for (const L of labels) {
+      const [x, y, vis] = project(c, L.pos);
+      L.el.style.left = x + 'px'; L.el.style.top = y + 'px';
+      L.el.style.opacity = !ui.view && vis ? 1 : 0;
     }
+    const place = (P, show) => {
+      const [x, y, vis] = project(c, P.pos);
+      P.el.style.left = x + 'px'; P.el.style.top = y + 'px';
+      const on = show && vis;
+      P.el.style.opacity = on ? 1 : 0;
+      P.el.style.pointerEvents = on ? 'auto' : 'none';
+    };
+    const store = Math.floor(game.s.store);
+    pins.store.set(`${plankIcon}${store.toLocaleString('en-US')} · collect`);
+    place(pins.store, store >= 1 && (!ui.view || ui.view === 'tile'));
+    const rq = game.raidQueue().length;
+    pins.raid.set(`⚔ Raid · ${rq} on the shore`);
+    place(pins.raid, rq > 0 && !ui.view);
+    pins.lesson.set('❦ Read the lesson');
+    place(pins.lesson, !game.s.read.l1 && ui.view !== 'lesson');
     if (zoomTile) for (const { el, tr } of treePins) {
       if (!tr.pos) continue;
-      const [x, y] = project(c, [zoomTile.x + tr.pos[0], TOP + tr.height + 0.35, zoomTile.z + tr.pos[1]]);
+      const [x, y] = project(c, [zoomTile.x + tr.pos[0], TOP + tr.height + 0.4, zoomTile.z + tr.pos[1]]);
       el.style.left = x + 'px'; el.style.top = y + 'px';
     }
-    for (const g of ghosts) { const [x, y] = project(c, [g.x, 0.5, g.z]); g.el.style.left = x + 'px'; g.el.style.top = y + 'px'; }
 
     fpsAcc += dt; fpsN++;
     if (fpsAcc > 0.5) {
@@ -439,13 +472,13 @@ try {
       fpsAcc = fpsN = 0;
     }
     if (document.activeElement !== $('time')) $('time').value = state.hours.toFixed(2);
-    $('clock').textContent = fmt(state.hours) + (state.live ? ' · live' : '');
+    $('clock').textContent = fmtClock(state.hours) + (state.live ? ' · live' : '');
   }
 
-  window.isle = { island, fx, renderer, weather, setWeather, particles, ambient, cam, state, zoomIn, zoomOut, place, togglePlace, setTime: (h) => { state.live = false; $('live').checked = false; state.hours = h; } };
-  cam.target = v3.add(island.center(), [0, 0, 0]);
+  window.isle = { island, fx, renderer, weather, setWeather, particles, ambient, town, cam, state, game, ui, openTile, frame3D, setTime: (h) => { state.live = false; $('live').checked = false; state.hours = h; } };
   requestAnimationFrame(frame);
-  setTimeout(() => ($('hint').style.opacity = 0), 5000);
+  if (game.welcome) ui.open('letter', 'welcome');
+  else if (!Object.keys(game.s.read).length && !game.s.earned) ui.open('letter', 'intro');
 } catch (err) {
   fail(err);
 }

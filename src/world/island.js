@@ -60,6 +60,7 @@ export class Island {
     t.emitters = built.emitters;
     t.moorings = built.moorings;
     t.npcHome = built.npcHome;
+    t.anchors = built.anchors;
     if (built.trees.length) t.trees = built.trees.concat(t.trees.slice(built.trees.length));
   }
 

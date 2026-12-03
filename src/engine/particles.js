@@ -95,7 +95,24 @@ export class Particles {
           p.vx += noise2(p.seed, time) * dt;
           const k = (1 - t) * 3;
           r = 1.0 * k; g = 0.45 * k; b = 0.1 * k;
-        }
+        } else if (p.kind === 'dust') { // sawdust and wood chips, lit like the scene
+          p.vy -= 3.5 * dt; p.vx *= 1 - dt * 1.5; p.vz *= 1 - dt * 1.5;
+          r = light[0] * 0.62; g = light[1] * 0.5; b = light[2] * 0.32;
+          a = 0.9 * (1 - t);
+        } else if (p.kind === 'poof') { // a raid monster vanishing
+          p.vy -= 0.6 * dt; p.vx *= 1 - dt * 2; p.vz *= 1 - dt * 2;
+          size = p.size * (1 + t * 2);
+          const k = (1 - t) * 1.6;
+          r = 0.75 * k; g = 0.45 * k; b = 1.0 * k;
+        } else if (p.kind === 'spark') { // rewards: gold glints
+          p.vy -= 0.5 * dt;
+          const k = Math.sin(Math.PI * t) * 2.4;
+          r = 1.0 * k; g = 0.78 * k; b = 0.35 * k;
+        } else if (p.kind === 'sleep') { // drowsy wisps over napping villagers
+          p.vx = Math.sin(time * 2 + p.seed) * 0.15;
+          const k = Math.sin(Math.PI * t) * 0.5;
+          r = 0.6 * k; g = 0.7 * k; b = 1.0 * k;
+        } else { r = g = b = 0; a = 0; }
         p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
         if (n >= MAX) continue;
         const o = n * FLOATS;

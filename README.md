@@ -1,6 +1,6 @@
-# Telugu Isle: visual prototype
+# Telugu Isle: phase 1 demo
 
-A visual-style prototype for **Telugu Quest · The Island** (see `Spec v3`). It is written in raw WebGL2, with no libraries and no build step. It covers the look and feel only: the island board, the tile zoom and its scale, the stylized shader-only ocean, weather, the growth stages and the ambient life. The study mechanics are not implemented.
+A playable prototype of **Telugu Quest · The Island**, built to test whether the core loop is fun. It is written in raw WebGL2 with plain DOM for the UI: no libraries and no build step. The island engine is the visual prototype (shader-only ocean, weather, 14 tree stages). On top of it sit the phase 1 game loop and the parchment UI kit from [ui/](ui/README.md). All Telugu is shown **romanized in the tutor's spelling** (long vowels doubled, no script). The script is kept only to drive the speech stand-in.
 
 ## Run
 
@@ -8,81 +8,92 @@ A visual-style prototype for **Telugu Quest · The Island** (see `Spec v3`). It 
 ./serve.ps1        # no-cache dev server on http://localhost:8125/
 ```
 
-**Controls**
-- Tap a tile to zoom in; use **Back to island** (or **Esc**) to return.
-- **Drag** to pan.
-- **Wheel** or **pinch** to zoom.
-- **Right-drag** or **Q**/**E** to rotate.
-- **H** hides the UI.
+Progress saves to `localStorage`.
 
-The panel follows your real clock by default. Its time presets let you preview dawn, day, golden hour, dusk and night. **Add lesson tile** raises a new hex out of the sea.
+**Demo controls (⚙)**
+- **Game clock:** skip hours or days to test idle income, due words and the welcome-back letter.
+- **Play 2 weeks / 6 weeks / 4 months:** simulate honest practice (85% Got it) to see later tree stages, ranks and builds.
+- **Reset save.**
+- Time of day, weather and quality.
 
-## What's in it
+**Keys**
+- **Space** turns a card; **1** / **2** grade Again / Got it.
+- **Esc** closes the panel; **H** hides the UI.
+- Drag to pan, scroll or pinch to zoom, right-drag or **Q**/**E** to rotate.
 
-**Island board**
-- Pointy-top hex tiles with a 5 m radius, built as masonry columns. The grass tops have soft lips, and a sandy skirt sits at the waterline.
-- Tile kinds from the spec: the plaza with the **monolith**, whose rune rings light with words known; the word market; the workshop; the harbour with a dock and a moored rowboat; the notice board; and lesson tiles.
+## The loop
 
-**Lesson tiles**
-- Each has an NPC cottage with a wandering villager, a path, and a hidden grid of tree slots.
-- There is one numbered tree per sentence set, procedurally built for all **14 growth stages**: mound with a number stake, seed, sprout, seedling, sapling with a support stake, through blossoms, fruit, birdhouse, roots and swing to the glowing elder tree.
+The big wax seal at the top always shows the next step: **Collect → Raid → Order → Chop**. With one lesson, a full day is about 10 to 15 minutes, and anything after the order is optional.
 
-**Ocean (shader-only, no simulation)**
-- **Clear-water look.** The submerged hex board stays visible: stepped seabed columns, rocks, seaweed and ruined pillars. Colour shifts from turquoise in the shallows through teal to deep blue as depth grows (from the depth buffer), with refraction and animated caustics.
-- **Coastline foam** comes from a signed-distance field of the island. It is a tiny render pass, rebuilt only when the tile layout changes (and each frame while a tile is rising).
-- **Boat wakes** are analytic Kelvin wakes computed in the water shader from each boat's position and heading: two lacy foam arms, transverse ripples and a frothy trail. Nothing is simulated or stored.
-- **Splash rings** (rising tiles, whale breaches, the Splash! button) are expanding, fading foam rings, passed to the shader as a short uniform list.
-- **Lights on the water.** At night each light adds a glint and a shimmering reflection streak. Waterside lanterns, the dock lamp and boat lanterns get priority in the light budget.
-- **Bloom** uses a soft-knee threshold above lit white, so foam, sails and spray don't glow; only real light sources do.
+| Place | What you do | Changes what's "known"? | Pays |
+| --- | --- | --- | --- |
+| **Lesson house** | Read the 7-page lesson book (verb anatomy, endings, word order, negatives, build-a-word). Reading it plants the trees. | No | Stage gifts |
+| **Morning raid** (shore) | Word SRS. Due words wash up as crabs; new words (10 a day) arrive after reviews. Got it / Again. Comes in waves of 12, and stopping between waves is fine. | **Yes** (the only thing that does) | 5 per card, the same either way; more for stubborn words. 30 per wave, 80 for clearing the raid. |
+| **Today's order** (mill) | 8 sentences picked for you (fewest practice days first, trees interleaved): English → say it → turn → check. | No (no sentence SRS) | 15 per card either way, 120 for the full order. Raid + order earns a 100 day bonus. |
+| **Lumber mill** | Free chopping. **Recall** (English → say it) pays 10 per card, ×1.5 for a sentence's first recall of the day, falling for repeats. **Echo** (hear it, say it along) pays 3 per rep. Pick a tree or let the mill pick the sentence that needs it most. | No | Every recall is a log through the saw and a plank on the stacks |
+| **Village** | Every word you've met is a villager earning wood every hour. Rank comes from the longest gap a word has survived in the raid: Newcomer, Settled (1 day), Worker (7 days), Known (20 days). | — | 1 / 2 / 4 / 6 wood per hour |
+| **Storehouse** | Holds 12 hours of income (up to 24 with upgrades), so there is always something to collect when you return. | — | |
+| **Build** | Sharpen the saw (25 levels), cottages, storehouse, lantern path, fishing pier, windmill, lighthouse. Each one visibly changes the island. | — | |
 
-**Weather** (panel buttons; values ease smoothly between presets)
+**Trees** grow from real memory: the first stages need the lesson read and sentences recalled. Later stages need sentences recalled on more and more different days, and the tree's words surviving 7, 20 and then 30-day gaps. **Grand** comes at about 2 to 3 months; see `treeInfo()` in `src/game/state.js`. Every stage-up pays a wood gift. **Milestones** (5, 10, 16 and 22 settled words) add bunting, wake the monolith and light festival fires.
 
-| Preset | What changes |
-| --- | --- |
-| Clear | Sun, cloud shadows, sparkles |
-| Cloudy | Overcast, greyed palette, lamps come on early |
-| Windy | Faster boats, choppier water, whitecaps, wider surf |
-| Rain | Screen-space rain layers, ripple rings on the water, wet darkened surfaces |
-| Storm | Dark slate palette, heavy slanted rain, whitecaps, lightning |
-| Fog | Sea-fog banks that roll around the island and hug the water |
-| Snow | Drifting flakes; snow slowly settles on roofs, grass and trees, and melts when the weather changes |
+**Rules the code enforces**
+- **Again and Got it always pay the same**, everywhere.
+- **Neglect costs a little; honesty costs nothing.**
+  - A lapse never costs income or progress.
+  - A word left due for 2 whole days puts its villager to sleep (no income) and droops its tree, until the word is reviewed.
+  - Ranks, tree stages and planks are never taken away.
+  - There is no looting and no streak to break; the week dots are just a record.
+- **Coming back is gentle.**
+  - A letter says what waited for you.
+  - The raid comes in waves.
+  - New words pause while more than 30 reviews are due.
+- **No mic, no checking.** Recall is self-checked; the game trusts the player.
 
-**Performance:** frame cost went from 3.0 ms to 1.9 ms on High (RTX 5070, 1024×768, render plus GPU sync), and 1.3 ms on Mobile quality. The GPU work alone is about 0.5 ms (shown in the HUD when the browser exposes the GPU timer). **Mobile quality** renders at 75% resolution with no MSAA, a 1024² shadow map, 4 shadow taps and a 3-level bloom.
+## What you see
 
-**Lighting and ambience**
-- Time of day follows the real clock, including moonlit nights.
-- Lanterns, braziers, windows and elder trees flicker on at dusk.
-- Drifting cloud shadows, soft shadows and back-lit foliage.
-- Gulls, a breaching whale, chimney smoke, fireflies at night, light motes and sun shafts by day.
-- Tilt-shift for the "miniature board" feel.
+**The lumber mill** spans three hexes:
+- the mill house, with a pennant per saw level;
+- a water wheel turning in the sea;
+- an open saw bench where each chop sends a log through the spinning blade;
+- the barn storehouse, whose crates fill as income accrues;
+- a wheelbarrow running between the bench and the yard.
+
+Planks fly from the saw (or from the barn when you collect) onto crib stacks. The stacks fill beside the saw first, then the yard, then around the mill house. At first each plank layer is 10 wood; at high totals the yard compresses so spending stays visible. When you build, planks fly off the stacks to the site.
+
+**The island also shows:**
+- Raid crabs on the shore; stubborn words are bigger and redder.
+- New villagers walking in from the dock, and napping villagers lying in the village.
+- Drooping trees, a windmill, the lighthouse beam at night, bunting, and the monolith lighting up.
+
+**Framing.** The camera frames whatever you are doing in the part of the screen the panel leaves free, using a lens shift. The panel is a side sheet on wide screens and a bottom sheet on phones.
+
+**Performance:** about 1.8 ms of GPU time with the island fully built (High, 1024×768).
 
 ## Layout
 
 ```
-src/main.js           bootstrap, camera (overview <-> tile zoom), picking, placement, HUD, frame loop
-src/engine/           gl helpers, mesh builder, shaders, renderer (quality presets), waterFx, particles
-src/world/hex.js      hex math (HEX_R, TOP, axial <-> world)
-src/world/tiles.js    tile geometry (masonry, tops, skirt), per-kind content, seabed columns
-src/world/props.js    procedural models incl. stageTree(stage) for the 14 growth stages
-src/world/island.js   tile state, rise animation, seabed board, coastline for the sim
-src/world/ambient.js  boats + wakes, gulls, whale, villagers, fireflies
-src/world/sky.js      time-of-day + weather palette (WEATHER presets)
+src/main.js            bootstrap, island layout, camera framing (lens shift), game -> world wiring, pins, demo drawer
+src/game/content.js    Lesson 1: words, 3 trees x 4 sentences (romanized + hidden script), lesson-book data
+src/game/state.js      Game: clock, word SRS, villagers and income, storehouse, order/mill, stages, builds, milestones, simulate()
+src/game/panel.js      UI: HUD goals, the step seal, raid/order/mill decks, lesson book, tile cards, builds, letters, toasts
+src/game/game.css      game layer on top of ui/ui.css (HUD, panel, pins, decks)
+src/world/town.js      the 3-hex mill, plank yard + flights, storehouse crates, crabs, villagers, windmill, wheelbarrow
+src/world/buildings.js water wheel, saw blade, barn, plank cribs, windmill, lighthouse, crab, bunting, pennants
+src/world/tiles.js     tile geometry and per-kind content (plaza, lesson, village, forest, harbour, millground)
+src/engine/, sky.js, ambient.js, island.js, props.js   the visual prototype engine (see git history)
+ui/                    the parchment UI kit reference pages
 ```
 
 ## Notes for agents
 
-- **Adding a tile kind.** Add a function to `CONTENT` in `tiles.js`. Push lights with `kind: 'lantern' | 'fire' | 'window' | 'elder' | 'monolith'`, and emitters with `type: 'smoke' | 'ember'`.
-- **Water effects.** `isle.fx.ring(x, z, size)` adds a splash ring; boats are passed with `fx.setBoats([{ x, z, fx, fz }])`.
-- **Weather.** `isle.setWeather('storm')`; presets live in `WEATHER` in `sky.js`.
-- **Debugging the water.** Set `isle.renderer.settings.waterDebug` to:
-  - `1`: foam
-  - `2`: depth
-  - `3`: refraction
-  - `4`: coast SDF
-  - `5`: transmittance
-- **Debug handle.** `window.isle` exposes `zoomIn(tile)`, `place(q, r)`, `setTime(h)`, `setWeather(name)`, `island`, `fx`, `renderer` and `cam`.
-
-## Parchment UI kit
-
-The study-screen UI prototype (lessons, review cards, tree card, tip book, letters) lives in [ui/](ui/README.md). Open `/ui/` on the dev server.
-
+- **Content.** Edit `src/game/content.js`.
+  - Sentences use `ro` (shown), `te` (script, used for audio only), `en` and `gloss`.
+  - Each tree lists the word ids it depends on.
+- **Tuning.** Economy numbers live in `ECON`, `BUILDS` and `MILESTONES` in `state.js`; stage rules are in `treeInfo()`.
+- **Headless checks.** `new Game({ storage })` runs in Node with an in-memory storage. `game.simulate(days)` is the quickest way to check pacing.
+- **Debug handle.** `window.isle` exposes:
+  - `game` (state), `ui` (`open('raid' | 'order' | 'mill' | 'lesson' | 'build' | 'tile', arg)`), `town` and `openTile(tile)`;
+  - `frame3D(kind)`, `setTime(h)`, `setWeather(name)`, `island`, `renderer` and `cam`.
+- **Lights and emitters.** Lights take `kind: 'lantern' | 'fire' | 'window' | 'elder' | 'monolith' | 'lighthouse'`. Town and tile emitters use `type: 'smoke' | 'ember'`. Particle kinds include `dust`, `poof`, `spark` and `sleep`.
+- **Debugging the water.** `isle.renderer.settings.waterDebug = 1..5` shows foam, depth, refraction, coast SDF and transmittance.
