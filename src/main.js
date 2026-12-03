@@ -4,7 +4,7 @@
 
 import { createContext } from './engine/gl.js';
 import { Renderer } from './engine/renderer.js';
-import { WaterSim } from './engine/waterSim.js';
+import { WaterFx } from './engine/waterFx.js';
 import { Particles } from './engine/particles.js';
 import { MAX_LIGHTS } from './engine/shaders.js';
 import { mat4, v3, clamp } from './engine/math.js';
@@ -13,7 +13,7 @@ import { createMesh, deleteMesh } from './engine/gl.js';
 import { MeshBuilder, MAT } from './engine/meshBuilder.js';
 import { Island } from './world/island.js';
 import { Ambient } from './world/ambient.js';
-import { computeEnvironment } from './world/sky.js';
+import { computeEnvironment, WEATHER } from './world/sky.js';
 import { HEX_R, TOP, key, hexPos, hexCorner, pixelToHex } from './world/hex.js';
 import { STAGES, STAGE_PCT } from './world/props.js';
 import { mulberry } from './world/tiles.js';
@@ -32,7 +32,7 @@ try {
   const ctx = createContext(canvas);
   const gl = ctx.gl;
   const renderer = new Renderer(ctx);
-  const sim = new WaterSim(ctx, renderer.shaders);
+  const fx = new WaterFx(ctx, renderer.shaders);
   const particles = new Particles(gl);
   const island = new Island(gl);
   const ambient = new Ambient(gl);
@@ -97,7 +97,8 @@ try {
   const flyTo = (target, dist) => { cam.fly = { from: cam.target.slice(), to: target, t: 0 }; cam.distGoal = dist; };
 
   function resize() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const q = renderer.q;
+    const dpr = Math.min(devicePixelRatio || 1, q.maxDpr) * q.scale;
     canvas.width = Math.floor(innerWidth * dpr);
     canvas.height = Math.floor(innerHeight * dpr);
     renderer.resize(canvas.width, canvas.height);
@@ -311,9 +312,30 @@ try {
   $('rays').addEventListener('change', (e) => (renderer.settings.rays = e.target.checked));
   $('boat').addEventListener('click', () => {
     const c = island.center(), R = island.radius() + 6, a = Math.random() * Math.PI * 2;
-    sim.splat(c[0] + Math.cos(a) * R, c[2] + Math.sin(a) * R, 3, 0.6, 0, 1.2, true);
-    particles.splash(c[0] + Math.cos(a) * R, c[2] + Math.sin(a) * R, 60, 1.1);
+    fx.ring(c[0] + Math.cos(a) * R, c[2] + Math.sin(a) * R, 2.5);
+    particles.splash(c[0] + Math.cos(a) * R, c[2] + Math.sin(a) * R, 50, 1.1);
   });
+  // Weather: live values ease toward the selected preset; snow settles and melts slowly.
+  const weather = { name: 'clear', live: { ...WEATHER.clear, snowCover: 0, flash: 0 }, nextBolt: 6, bolt: 0 };
+  const setWeather = (name) => {
+    weather.name = name;
+    document.querySelectorAll('[data-weather]').forEach((b) => b.classList.toggle('on', b.dataset.weather === name));
+  };
+  document.querySelectorAll('[data-weather]').forEach((b) => b.addEventListener('click', () => setWeather(b.dataset.weather)));
+  setWeather('clear');
+  function updateWeather(dt) {
+    const w = weather.live, tgt = WEATHER[weather.name];
+    for (const k of Object.keys(tgt)) w[k] += (tgt[k] - w[k]) * Math.min(1, dt * 0.6);
+    w.snowCover += ((tgt.snow > 0.5 ? 1 : 0) - w.snowCover) * Math.min(1, dt * (tgt.snow > 0.5 ? 0.12 : 0.25));
+    // Lightning: a bright double flicker every few seconds during storms.
+    weather.nextBolt -= dt;
+    if (w.storm > 0.6 && weather.nextBolt <= 0) { weather.bolt = 0.45; weather.nextBolt = 3 + Math.random() * 7; }
+    weather.bolt = Math.max(0, weather.bolt - dt);
+    const b = weather.bolt;
+    w.flash = b > 0 ? (b > 0.35 ? 1 : b > 0.27 ? 0.15 : b > 0.18 ? 0.8 : b / 0.18 * 0.3) * w.storm : 0;
+  }
+  $('quality').addEventListener('change', (e) => { renderer.setQuality(e.target.checked ? 'mobile' : 'high'); resize(); });
+
   const fmt = (h) => `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor((h % 1) * 60)).padStart(2, '0')}`;
 
   // ---------------------------------------------------------------- frame loop
@@ -328,7 +350,8 @@ try {
     last = now;
     state.time += dt;
     if (state.live) state.hours = nowHours();
-    const env = computeEnvironment(state.hours);
+    updateWeather(dt);
+    const env = computeEnvironment(state.hours, weather.live);
 
     if (cam.fly) {
       cam.fly.t = Math.min(1, cam.fly.t + dt * 1.6);
@@ -347,24 +370,25 @@ try {
     island.update(dt);
     for (const ev of island.events.splice(0)) {
       if (ev.type === 'emerge') {
-        sim.splat(ev.x, ev.z, HEX_R * 1.7, 0.9, 0, 1.6, true);
-        sim.splat(ev.x, ev.z, HEX_R * 1.25, 0, 0, 1.2);
-        for (let i = 0; i < 6; i++) { const a = hexCorner(i, HEX_R); particles.splash(ev.x + a[0], ev.z + a[1], 30, 1.2); }
+        fx.ring(ev.x, ev.z, HEX_R * 1.6);
+        for (let i = 0; i < 6; i++) { const a = hexCorner(i, HEX_R); particles.splash(ev.x + a[0], ev.z + a[1], 20, 1.1); }
       }
     }
-    if (island.coastDirty) { sim.updateCoast(island.coast()); island.coastDirty = false; }
+    if (island.coastDirty) { fx.updateCoast(island.coast()); island.coastDirty = false; }
 
-    const dyn = ambient.update(dt, state.time, { island, sim, particles, env, target: cam.target });
+    const dyn = ambient.update(dt, state.time, { island, water: fx, particles, env, target: cam.target });
     for (const e of island.worldEmitters()) {
       if (e.type === 'smoke') particles.smoke(e.pos, 3, dt);
       else if (e.type === 'ember' && Math.random() < dt * 4) particles.add('glow', { kind: 'ember', x: e.pos[0], y: e.pos[1], z: e.pos[2], vy: 0.8 + Math.random(), max: 1.2 + Math.random(), size: 0.035 });
     }
     particles.update(dt, state.time, env);
-    sim.step(dt);
+    fx.update(dt);
 
     // Lights: nearest to the camera target, with flicker.
-    const lights = island.worldLights();
-    lights.sort((a, b) => Math.hypot(a.pos[0] - cam.target[0], a.pos[2] - cam.target[2]) - Math.hypot(b.pos[0] - cam.target[0], b.pos[2] - cam.target[2]));
+    const lights = island.worldLights().concat(ambient.lights);
+    // Nearest lights first; lights near the water get a bonus so the sea keeps its reflections.
+    const score = (L) => Math.hypot(L.pos[0] - cam.target[0], L.pos[2] - cam.target[2]) - (L.shore ? 14 : 0);
+    lights.sort((a, b) => score(a) - score(b));
     let n = 0;
     for (const L of lights) {
       if (n >= MAX_LIGHTS) break;
@@ -372,7 +396,7 @@ try {
       let k = 1;
       if (L.kind === 'fire') k = (0.7 + 0.3 * noise1(t * 8 + s, s) + 0.15 * noise1(t * 21, s + 1)) * env.lampK;
       else if (L.kind === 'lantern') k = env.lampK * (0.92 + 0.08 * noise1(t * 3 + s, s));
-      else if (L.kind === 'window') k = env.windowGlow * env.night;
+      else if (L.kind === 'window') k = env.windowGlow * env.lampK;
       else if (L.kind === 'elder') k = 0.3 + env.night * 0.9;
       else if (L.kind === 'monolith') k = 0.6 + 0.4 * Math.sin(t * 1.5) * 0.5 + env.night * 0.6;
       if (k <= 0.01) continue;
@@ -388,10 +412,10 @@ try {
     const ic = island.center();
     const words = 0.62; // fraction of the monolith lit (words known); demo value
     renderer.render({
-      camera: c, env, time: state.time, opaque, water, sim, particles,
+      camera: c, env, time: state.time, opaque, water, waterFx: fx, particles,
       lights: { pos: lightPos, color: lightCol, count: n },
-      wind: 0.08, monolith: TOP + 0.55 + words * 3.1,
-      shadowCenter: [ic[0], 0, ic[2]], shadowRadius: island.radius() + 22,
+      wind: 0.08 + env.wind * 0.2, monolith: TOP + 0.55 + words * 3.1,
+      shadowCenter: [ic[0], 0, ic[2]], shadowRadius: island.radius() + 22, fogCenter: [ic[0], island.radius(), ic[2]],
       tilt: zoomTile ? 0.55 : 1, raysScale: 1, rayDir: [-ls[0] / ll, -ls[1] / ll],
     });
 
@@ -409,12 +433,16 @@ try {
     for (const g of ghosts) { const [x, y] = project(c, [g.x, 0.5, g.z]); g.el.style.left = x + 'px'; g.el.style.top = y + 'px'; }
 
     fpsAcc += dt; fpsN++;
-    if (fpsAcc > 0.5) { $('fps').textContent = `${Math.round(fpsN / fpsAcc)} fps`; fpsAcc = fpsN = 0; }
+    if (fpsAcc > 0.5) {
+      const gpu = renderer.gpuMs != null ? ` · GPU ${renderer.gpuMs.toFixed(2)} ms` : '';
+      $('fps').textContent = `${Math.round(fpsN / fpsAcc)} fps${gpu}`;
+      fpsAcc = fpsN = 0;
+    }
     if (document.activeElement !== $('time')) $('time').value = state.hours.toFixed(2);
     $('clock').textContent = fmt(state.hours) + (state.live ? ' · live' : '');
   }
 
-  window.isle = { island, sim, renderer, particles, ambient, cam, state, zoomIn, zoomOut, place, togglePlace, setTime: (h) => { state.live = false; $('live').checked = false; state.hours = h; } };
+  window.isle = { island, fx, renderer, weather, setWeather, particles, ambient, cam, state, zoomIn, zoomOut, place, togglePlace, setTime: (h) => { state.live = false; $('live').checked = false; state.hours = h; } };
   cam.target = v3.add(island.center(), [0, 0, 0]);
   requestAnimationFrame(frame);
   setTimeout(() => ($('hint').style.opacity = 0), 5000);

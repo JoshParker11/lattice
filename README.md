@@ -1,6 +1,6 @@
 # Telugu Isle: visual prototype
 
-A visual-style prototype for **Telugu Quest · The Island** (see `Spec v3`). It is written in raw WebGL2, with no libraries and no build step. It covers the look and feel only: the island board, the tile zoom and its scale, the stylized ocean, the growth stages and the ambient life. The study mechanics are not implemented.
+A visual-style prototype for **Telugu Quest · The Island** (see `Spec v3`). It is written in raw WebGL2, with no libraries and no build step. It covers the look and feel only: the island board, the tile zoom and its scale, the stylized shader-only ocean, weather, the growth stages and the ambient life. The study mechanics are not implemented.
 
 ## Run
 
@@ -27,42 +27,57 @@ The panel follows your real clock by default. Its time presets let you preview d
 - Each has an NPC cottage with a wandering villager, a path, and a hidden grid of tree slots.
 - There is one numbered tree per sentence set, procedurally built for all **14 growth stages**: mound with a number stake, seed, sprout, seedling, sapling with a support stake, through blossoms, fruit, birdhouse, roots and swing to the glowing elder tree.
 
-**Ocean**
+**Ocean (shader-only, no simulation)**
 - **Clear-water look.** The submerged hex board stays visible: stepped seabed columns, rocks, seaweed and ruined pillars. Colour shifts from turquoise in the shallows through teal to deep blue as depth grows (from the depth buffer), with refraction and animated caustics.
-- **Surface sparkle.** Little white sparkle dashes, after the second reference image.
-- **Coastline foam.** The foam is computed from a **signed-distance field of the island**, rebuilt whenever tiles change. It has a hugging line, lapping bands and a crackle network.
-- **GPU wave simulation.** A 512² wave equation runs on the GPU, and the island acts as a reflective obstacle. Boats, whale breaches, swells and rising tiles push impulses into it. Waves bounce off the coast, and the foam they generate shows on the surface.
-- **Stylized boat wakes.** Two sailboats loop the island. Each leaves a lacy V of foam that drifts outward and fades.
-- **Rising tiles.** New tiles rise out of the sea with a splash ring, spray particles and churned foam. The shoreline reshapes immediately.
+- **Coastline foam** comes from a signed-distance field of the island. It is a tiny render pass, rebuilt only when the tile layout changes (and each frame while a tile is rising).
+- **Boat wakes** are analytic Kelvin wakes computed in the water shader from each boat's position and heading: two lacy foam arms, transverse ripples and a frothy trail. Nothing is simulated or stored.
+- **Splash rings** (rising tiles, whale breaches, the Splash! button) are expanding, fading foam rings, passed to the shader as a short uniform list.
+- **Lights on the water.** At night each light adds a glint and a shimmering reflection streak. Waterside lanterns, the dock lamp and boat lanterns get priority in the light budget.
+- **Bloom** uses a soft-knee threshold above lit white, so foam, sails and spray don't glow; only real light sources do.
+
+**Weather** (panel buttons; values ease smoothly between presets)
+
+| Preset | What changes |
+| --- | --- |
+| Clear | Sun, cloud shadows, sparkles |
+| Cloudy | Overcast, greyed palette, lamps come on early |
+| Windy | Faster boats, choppier water, whitecaps, wider surf |
+| Rain | Screen-space rain layers, ripple rings on the water, wet darkened surfaces |
+| Storm | Dark slate palette, heavy slanted rain, whitecaps, lightning |
+| Fog | Sea-fog banks that roll around the island and hug the water |
+| Snow | Drifting flakes; snow slowly settles on roofs, grass and trees, and melts when the weather changes |
+
+**Performance:** frame cost went from 3.0 ms to 1.9 ms on High (RTX 5070, 1024×768, render plus GPU sync), and 1.3 ms on Mobile quality. The GPU work alone is about 0.5 ms (shown in the HUD when the browser exposes the GPU timer). **Mobile quality** renders at 75% resolution with no MSAA, a 1024² shadow map, 4 shadow taps and a 3-level bloom.
 
 **Lighting and ambience**
 - Time of day follows the real clock, including moonlit nights.
 - Lanterns, braziers, windows and elder trees flicker on at dusk.
 - Drifting cloud shadows, soft shadows and back-lit foliage.
-- Gulls (whose shadows cross the island), a breaching whale, chimney smoke, fireflies at night, and light motes and sun shafts by day.
-- Tilt-shift and bloom for the "miniature board" feel.
+- Gulls, a breaching whale, chimney smoke, fireflies at night, light motes and sun shafts by day.
+- Tilt-shift for the "miniature board" feel.
 
 ## Layout
 
 ```
 src/main.js           bootstrap, camera (overview <-> tile zoom), picking, placement, HUD, frame loop
-src/engine/           gl helpers, mesh builder, shaders, renderer, water sim, particles
+src/engine/           gl helpers, mesh builder, shaders, renderer (quality presets), waterFx, particles
 src/world/hex.js      hex math (HEX_R, TOP, axial <-> world)
 src/world/tiles.js    tile geometry (masonry, tops, skirt), per-kind content, seabed columns
 src/world/props.js    procedural models incl. stageTree(stage) for the 14 growth stages
 src/world/island.js   tile state, rise animation, seabed board, coastline for the sim
 src/world/ambient.js  boats + wakes, gulls, whale, villagers, fireflies
-src/world/sky.js      time-of-day palette (incl. water colours)
+src/world/sky.js      time-of-day + weather palette (WEATHER presets)
 ```
 
 ## Notes for agents
 
 - **Adding a tile kind.** Add a function to `CONTENT` in `tiles.js`. Push lights with `kind: 'lantern' | 'fire' | 'window' | 'elder' | 'monolith'`, and emitters with `type: 'smoke' | 'ember'`.
-- **Pushing the water.** `sim.splat(x, z, radius, dHeight, dVelocity, foam, ring)`.
+- **Water effects.** `isle.fx.ring(x, z, size)` adds a splash ring; boats are passed with `fx.setBoats([{ x, z, fx, fz }])`.
+- **Weather.** `isle.setWeather('storm')`; presets live in `WEATHER` in `sky.js`.
 - **Debugging the water.** Set `isle.renderer.settings.waterDebug` to:
   - `1`: foam
   - `2`: depth
   - `3`: refraction
   - `4`: coast SDF
   - `5`: transmittance
-- **Debug handle.** `window.isle` exposes `zoomIn(tile)`, `place(q, r)`, `setTime(h)`, `island`, `sim` and `cam`.
+- **Debug handle.** `window.isle` exposes `zoomIn(tile)`, `place(q, r)`, `setTime(h)`, `setWeather(name)`, `island`, `fx`, `renderer` and `cam`.

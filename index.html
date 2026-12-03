@@ -23,7 +23,8 @@
     .btn.go { background: #4f9a45; border-color: #4f9a45; color: #fff; }
     .btn.on { background: var(--tur); border-color: var(--tur); }
     .btn.sm { min-height: 30px; padding: 0 9px; font-size: 12px; border-radius: 9px; }
-    #amb { background: rgba(255, 250, 241, .9); border: 2px solid var(--edge); border-radius: 14px; padding: 8px 10px; font-size: 12px; width: 250px; }
+    .btn.sm.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+    #amb { background: rgba(255, 250, 241, .9); border: 2px solid var(--edge); border-radius: 14px; padding: 8px 10px; font-size: 12px; width: 270px; }
     #amb .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 5px; }
     #amb input[type=range] { flex: 1; accent-color: var(--teal); }
     #amb .dim { color: var(--mute); }
@@ -51,10 +52,18 @@
         <button class="btn sm" data-hour="6.6">Dawn</button><button class="btn sm" data-hour="11">Day</button>
         <button class="btn sm" data-hour="17.4">Golden</button><button class="btn sm" data-hour="18.7">Dusk</button><button class="btn sm" data-hour="22.5">Night</button>
       </div>
+      <div class="row"><b class="dim">Weather</b></div>
+      <div class="row">
+        <button class="btn sm" data-weather="clear">Clear</button><button class="btn sm" data-weather="cloudy">Cloudy</button>
+        <button class="btn sm" data-weather="windy">Windy</button><button class="btn sm" data-weather="rain">Rain</button>
+        <button class="btn sm" data-weather="storm">Storm</button><button class="btn sm" data-weather="fog">Fog</button>
+        <button class="btn sm" data-weather="snow">Snow</button>
+      </div>
       <div class="row">
         <label><input id="live" type="checkbox" checked /> real clock</label>
         <label><input id="tilt" type="checkbox" checked /> tilt-shift</label>
         <label><input id="rays" type="checkbox" checked /> light shafts</label>
+        <label><input id="quality" type="checkbox" /> mobile quality</label>
       </div>
       <div class="row"><button class="btn sm" id="boat">Splash!</button><span class="dim">drag pan · wheel zoom · right-drag or Q/E rotate · H hide UI</span></div>
     </div>

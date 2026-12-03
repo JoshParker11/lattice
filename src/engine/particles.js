@@ -55,7 +55,7 @@ export class Particles {
   splash(x, z, n, power = 1) {
     for (let i = 0; i < n; i++) {
       const a = R() * 6.283, sp = (0.5 + R() * 1.6) * power;
-      this.add('glow', { kind: 'spray', x: x + Math.cos(a) * 0.3 * power, y: 0.05, z: z + Math.sin(a) * 0.3 * power, vx: Math.cos(a) * sp, vy: (2 + R() * 3.5) * power, vz: Math.sin(a) * sp, max: 0.6 + R() * 0.6, size: 0.05 + R() * 0.08 });
+      this.add('alpha', { kind: 'spray', x: x + Math.cos(a) * 0.3 * power, y: 0.05, z: z + Math.sin(a) * 0.3 * power, vx: Math.cos(a) * sp, vy: (2 + R() * 3.5) * power, vz: Math.sin(a) * sp, max: 0.6 + R() * 0.6, size: 0.05 + R() * 0.08 });
     }
   }
 
@@ -77,8 +77,8 @@ export class Particles {
           a = 0.45 * Math.sin(Math.PI * Math.min(1, t * 1.3)) * (1 - t);
         } else if (p.kind === 'spray') {
           p.vy -= 9.5 * dt;
-          r = light[0] * 0.9 + 0.1; g = light[1] * 0.95 + 0.12; b = light[2] + 0.15;
-          a = 1 - t;
+          r = Math.min(1.2, light[0] * 0.8 + 0.08); g = Math.min(1.25, light[1] * 0.85 + 0.1); b = Math.min(1.3, light[2] * 0.9 + 0.12);
+          a = 0.85 * (1 - t);
         } else if (p.kind === 'firefly') {
           p.vx = noise2(p.seed, time * 0.4) * 0.5;
           p.vz = noise2(p.seed + 5, time * 0.4) * 0.5;

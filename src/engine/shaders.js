@@ -1,14 +1,15 @@
 // All GLSL for Telugu Isle.
 //   mesh        stylized lit surfaces (procedural painterly materials, soft shadows, caustics below water)
-//   water       ocean surface: depth-tinted refraction, sim-driven normals, shore foam, wakes, sparkles
-//   simStep     2D wave equation + foam channel (ping-pong), island is a reflective obstacle
-//   splat       additive impulses into the sim (boat bows, wake foam, tile-rise rings, whale breach)
+//   water       ocean surface (shader-only, no simulation): depth tint, refraction, shore foam,
+//               analytic boat wakes and splash rings, rain ripples, whitecaps, lantern streaks
 //   sdf         signed distance to the island coastline, rebuilt whenever tiles change
 //   particles   soft billboards (smoke, splash, fireflies)
 //   post        bloom, tilt-shift, light shafts, grading
 
 export const MAX_LIGHTS = 32;
 export const MAX_TILES = 128;
+export const MAX_BOATS = 4;
+export const MAX_RINGS = 8;
 
 const HEADER = `#version 300 es
 precision highp float;
@@ -66,6 +67,7 @@ uniform vec4 uLightPos[${MAX_LIGHTS}];
 uniform vec4 uLightColor[${MAX_LIGHTS}];
 uniform float uCloud;
 
+uniform float uShadowTaps;
 const vec2 POISSON[8] = vec2[8](vec2(-0.613, 0.617), vec2(0.170, -0.040), vec2(-0.299, -0.792), vec2(0.645, 0.493),
   vec2(-0.651, -0.141), vec2(0.421, -0.633), vec2(-0.040, 0.958), vec2(0.917, -0.093));
 
@@ -76,8 +78,12 @@ float shadowAt(vec3 P, vec3 N) {
   float sum = 0.0;
   float rot = hash12(gl_FragCoord.xy) * 6.2831;
   mat2 R = mat2(cos(rot), sin(rot), -sin(rot), cos(rot));
-  for (int i = 0; i < 8; i++) sum += texture(uShadowMap, vec3(s.xy + R * POISSON[i] * uShadowTexel * 2.2, s.z - 0.0008));
-  return sum / 8.0;
+  int taps = int(uShadowTaps);
+  for (int i = 0; i < 8; i++) {
+    if (i >= taps) break;
+    sum += texture(uShadowMap, vec3(s.xy + R * POISSON[i] * uShadowTexel * 2.2, s.z - 0.0008));
+  }
+  return sum / float(taps);
 }
 
 // Slow drifting cloud shadows.
@@ -101,9 +107,20 @@ vec3 pointLights(vec3 P, vec3 N) {
   return acc;
 }
 
+uniform vec3 uFogCenter;   // island centre (xz) + radius (z component unused: .y = radius)
+uniform float uSeaFog;
+
 vec3 applyFog(vec3 col, vec3 P) {
   float d = length(P - uCamPos);
   float f = 1.0 - exp(-max(d - 30.0, 0.0) * uFogDensity);
+  // Sea fog: banks of mist that roll in around the island and hug the water.
+  if (uSeaFog > 0.0) {
+    float r = length(P.xz - uFogCenter.xz);
+    float drift = fbm(P.xz * 0.04 + vec2(uTime * 0.02, uTime * 0.01));
+    float bank = smoothstep(uFogCenter.y * 0.55, uFogCenter.y + 26.0, r + (drift - 0.5) * 14.0);
+    float low = 1.0 - smoothstep(0.0, 5.0, P.y);
+    f = max(f, uSeaFog * max(bank, low * 0.45 * (0.6 + 0.4 * drift)));
+  }
   return mix(col, uFogColor, clamp(f, 0.0, 1.0));
 }
 
@@ -152,6 +169,8 @@ uniform float uGlow;
 uniform float uMonolith;
 uniform float uTint;
 uniform vec3 uTintColor;
+uniform float uSnow;
+uniform float uWet;
 in vec3 vWorld;
 in vec3 vNormal;
 in vec4 vColor;
@@ -269,6 +288,16 @@ void main() {
   vec3 albedo = toLinear(base);
   if (m == 17) N = normalize(mix(N, vec3(0.0, 1.0, 0.0), 0.7));
   float ao = vExtra.y;
+  bool dry = P.y > 0.15;
+
+  // Weather on surfaces: snow settles on upward faces; rain darkens and adds a wet sheen.
+  if (uSnow > 0.0 && dry && emit == vec3(0.0)) {
+    float n = fbm(P.xz * 1.7);
+    float cover = smoothstep(0.45, 0.85, N.y) * smoothstep(0.0, 0.25, uSnow + (n - 0.5) * 0.5 - (1.0 - uSnow) * 0.4);
+    albedo = mix(albedo, vec3(0.72, 0.76, 0.84), cover);
+    trans *= 1.0 - cover;
+  }
+  if (uWet > 0.0 && dry) { albedo *= 1.0 - 0.3 * uWet; spec = max(spec, 0.5 * uWet); }
 
   vec3 V = normalize(uCamPos - P);
   float ndl = dot(N, uSunDir);
@@ -313,17 +342,24 @@ void main() {
 const WATER_FS = `
 ${NOISE}
 ${LIGHTING}
-uniform sampler2D uSim;
 uniform sampler2D uSdf;
 uniform sampler2D uRefraction;
 uniform sampler2D uSceneDepth;
 uniform vec2 uRes;
 uniform vec2 uNearFar;
-uniform vec4 uSimRect;   // originX, originZ, size, 1/texels
+uniform vec4 uRect;              // coastline SDF: originX, originZ, size, unused
 uniform vec3 uShallow;
 uniform vec3 uMid;
 uniform vec3 uDeep;
 uniform float uNight;
+uniform float uRain;
+uniform float uWindAmt;          // 0..1 weather wind
+uniform vec3 uCamRight;
+uniform vec3 uCamUp;
+uniform vec4 uBoats[${MAX_BOATS}];   // x, z, forward.x, forward.z
+uniform int uBoatCount;
+uniform vec4 uRings[${MAX_RINGS}];   // x, z, age (s), size
+uniform int uRingCount;
 uniform int uDebug;
 in vec3 vWorld;
 out vec4 outColor;
@@ -333,30 +369,110 @@ float linearDepth(float d) {
   return 2.0 * n * f / (f + n - (d * 2.0 - 1.0) * (f - n));
 }
 
-vec2 waveGrad(vec2 p) {
+vec2 waveGrad(vec2 p, float amp) {
   vec2 g = vec2(0.0);
-  g += vec2(0.8, 0.3) * 0.06 * cos(dot(p, vec2(0.8, 0.3)) * 0.9 + uTime * 1.3);
-  g += vec2(-0.4, 0.9) * 0.05 * cos(dot(p, vec2(-0.4, 0.9)) * 1.3 + uTime * 1.7);
-  g += vec2(0.2, -1.0) * 0.03 * cos(dot(p, vec2(0.2, -1.0)) * 2.3 + uTime * 2.2);
+  float t = uTime * (1.0 + uWindAmt * 0.8);
+  g += vec2(0.8, 0.3) * 0.06 * cos(dot(p, vec2(0.8, 0.3)) * 0.9 + t * 1.3);
+  g += vec2(-0.4, 0.9) * 0.05 * cos(dot(p, vec2(-0.4, 0.9)) * 1.3 + t * 1.7);
+  g += vec2(0.2, -1.0) * 0.03 * cos(dot(p, vec2(0.2, -1.0)) * 2.3 + t * 2.2);
   float e = 0.15;
-  float n0 = fbm(p * 0.6 + uTime * vec2(0.08, 0.05));
-  g += vec2(fbm((p + vec2(e, 0.0)) * 0.6 + uTime * vec2(0.08, 0.05)) - n0, fbm((p + vec2(0.0, e)) * 0.6 + uTime * vec2(0.08, 0.05)) - n0) / e * 0.12;
-  return g;
+  vec2 o = t * vec2(0.08, 0.05);
+  float n0 = fbm(p * 0.6 + o);
+  g += vec2(fbm((p + vec2(e, 0.0)) * 0.6 + o) - n0, fbm((p + vec2(0.0, e)) * 0.6 + o) - n0) / e * 0.12;
+  return g * amp;
+}
+
+// Analytic, stylized Kelvin wakes: two foam arms at ~19.5 deg, a churned centre line and a bow wave.
+// Returns foam; adds ripple slope into g.
+float wakes(vec2 p, float lace, inout vec2 g) {
+  float foam = 0.0;
+  for (int i = 0; i < ${MAX_BOATS}; i++) {
+    if (i >= uBoatCount) break;
+    vec2 d = p - uBoats[i].xy;
+    vec2 fwd = uBoats[i].zw, side = vec2(-fwd.y, fwd.x);
+    float a = -dot(d, fwd) - 1.1;            // distance behind the stern
+    float s = dot(d, side);
+    if (a < -3.5 || a > 24.0 || abs(s) > 10.0) continue;
+    float fade = pow(clamp(1.0 - a / 24.0, 0.0, 1.0), 1.6);
+    if (a > 0.0) {
+      float w = 0.1 + a * 0.03;
+      float edge = abs(abs(s) - a * 0.36);
+      float arm = 1.0 - smoothstep(w * 0.3, w, edge);
+      // Break the arm into lacy foam that frays more the further it trails.
+      float fray = smoothstep(0.15 + a * 0.02, 0.55 + a * 0.012, lace);
+      foam += arm * fade * mix(1.0, fray, smoothstep(0.0, 4.0, a));
+      // Soft outer wash so the arms don't read as hard lines.
+      foam += (1.0 - smoothstep(0.0, w * 3.5, edge)) * fade * 0.22 * fray;
+      g += side * sign(s) * sin(edge * 9.0) * exp(-edge * 1.4) * 0.12 * fade;
+      // Curved transverse ripples between the arms.
+      if (abs(s) < a * 0.36) {
+        float tr = smoothstep(0.82, 0.95, sin(a * 2.3 + s * s * 0.25 - uTime * 3.0) * 0.5 + 0.5);
+        foam += tr * fade * 0.2 * lace;
+        g += fwd * cos(a * 2.3 - uTime * 3.0) * 0.05 * fade;
+      }
+      // Churned propeller-less "prop wash": a frothy trail straight behind the hull.
+      float c = exp(-s * s / pow(0.3 + a * 0.06, 2.0)) * exp(-a / 7.0);
+      foam += c * smoothstep(0.2, 0.6, lace + 0.15 * sin(a * 3.0 - uTime * 4.0));
+    }
+    // Bow wave hugging the hull.
+    float bow = length(vec2(s * 1.7, a + 2.2));
+    foam += exp(-pow((bow - 0.75) / 0.14, 2.0)) * smoothstep(-0.6, -2.4, a) * 0.8;
+  }
+  return foam;
+}
+
+// Splash rings (tile rising, whale breach, splash button): expanding foam rings and ripples.
+float rings(vec2 p, float lace, inout vec2 g) {
+  float foam = 0.0;
+  for (int i = 0; i < ${MAX_RINGS}; i++) {
+    if (i >= uRingCount) break;
+    vec4 rg = uRings[i];
+    vec2 d = p - rg.xy;
+    float r = length(d);
+    float age = rg.z, size = rg.w;
+    float R = size * 0.55 + age * 2.6 * sqrt(size / 3.0);
+    float thick = 0.15 + age * 0.22;
+    float fade = exp(-age * 0.85);
+    float k = (r - R) / thick;
+    foam += exp(-k * k) * fade * mix(0.4, 1.0, lace);
+    float R2 = R * 0.6;
+    foam += exp(-pow((r - R2) / (thick * 0.8), 2.0)) * fade * 0.5 * lace;
+    foam += exp(-r * r / (size * size * 0.35)) * exp(-age * 1.3) * smoothstep(0.3, 0.7, lace);
+    g += (d / max(r, 1e-3)) * sin((r - R) * 4.5) * exp(-pow((r - R) / (thick * 3.0), 2.0)) * 0.35 * fade;
+  }
+  return foam;
+}
+
+// Raindrop ripples: one expanding ring per small cell, random phase.
+float rainRipples(vec2 p, inout vec2 g) {
+  vec2 cell = floor(p * 0.9);
+  float acc = 0.0;
+  for (int oy = 0; oy <= 1; oy++)
+  for (int ox = 0; ox <= 1; ox++) {
+    vec2 c = cell + vec2(ox, oy);
+    float h = hash12(c);
+    if (h > uRain) continue;
+    vec2 center = (c + hash22(c * 1.7)) / 0.9;
+    float ph = fract(uTime * 1.1 + h * 13.0);
+    vec2 d = p - center;
+    float r = length(d);
+    float ring = 1.0 - smoothstep(0.0, 0.045, abs(r - ph * 0.6));
+    acc += ring * (1.0 - ph);
+    g += (d / max(r, 1e-3)) * ring * (1.0 - ph) * 0.4;
+  }
+  return acc;
 }
 
 void main() {
   vec3 P = vWorld;
-  vec2 suv = (P.xz - uSimRect.xy) / uSimRect.z;
-  bool inSim = all(greaterThan(suv, vec2(0.0))) && all(lessThan(suv, vec2(1.0)));
-  vec4 sim = inSim ? texture(uSim, suv) : vec4(0.0);
-  float sd = inSim ? texture(uSdf, suv).r : 60.0;
-  float tx = uSimRect.w;
-  vec2 sg = vec2(0.0);
-  if (inSim) {
-    sg.x = texture(uSim, suv + vec2(tx, 0.0)).x - texture(uSim, suv - vec2(tx, 0.0)).x;
-    sg.y = texture(uSim, suv + vec2(0.0, tx)).x - texture(uSim, suv - vec2(0.0, tx)).x;
-  }
-  vec2 g = waveGrad(P.xz) * smoothstep(0.0, 1.5, sd) + sg * 9.0;
+  vec2 suv = (P.xz - uRect.xy) / uRect.z;
+  bool inRect = all(greaterThan(suv, vec2(0.0))) && all(lessThan(suv, vec2(1.0)));
+  float sd = inRect ? texture(uSdf, suv).r : 60.0;
+
+  float lace = vnoise(P.xz * 4.5 + uTime * 0.4) * 0.6 + vnoise(P.xz * 11.0 - uTime * 0.3) * 0.4;
+  vec2 g = waveGrad(P.xz, 1.0 + uWindAmt * 1.6) * smoothstep(0.0, 1.5, sd);
+  float fx = wakes(P.xz, lace, g) + rings(P.xz, lace, g);
+  float rr = uRain > 0.01 ? rainRipples(P.xz, g) : 0.0;
   vec3 N = normalize(vec3(-g.x, 1.0, -g.y));
 
   vec3 Vv = uCamPos - P;
@@ -369,13 +485,12 @@ void main() {
   vec2 ruv = px + N.xz * 0.035 * clamp(thick0 * 0.3, 0.0, 1.0);
   float sceneLin = linearDepth(texture(uSceneDepth, ruv).r);
   if (sceneLin < fragLin) { ruv = px; sceneLin = fragLin + max(thick0, 0.0); }
-  float depthV = max(sceneLin - fragLin, 0.0) * V.y;       // approx vertical water depth
+  float depthV = max(sceneLin - fragLin, 0.0) * V.y;
   vec3 refr = texture(uRefraction, ruv).rgb;
 
   float sh = shadowAt(P, vec3(0.0, 1.0, 0.0)) * cloudShade(P.xz);
   vec3 light = (uAmbSky * 1.3 + uSunColor * max(uSunDir.y, 0.0) * (0.3 + 0.7 * sh)) * 0.5;
 
-  // Stylized depth ramp: turquoise shallows -> teal -> deep blue. Clear water keeps the hex board visible.
   vec3 tint = mix(uShallow, uMid, smoothstep(0.3, 3.0, depthV));
   tint = mix(tint, uDeep, smoothstep(2.5, 11.0, depthV));
   vec3 trans = exp(-depthV * vec3(0.5, 0.16, 0.12));
@@ -383,48 +498,61 @@ void main() {
   vec3 col = seen * trans + tint * light * 0.9 * (1.0 - trans);
   col = mix(col, tint * light * 0.9, smoothstep(6.0, 16.0, depthV));
 
-  // Light the surface by its normal (crests catch light, troughs go darker).
   float ndl = dot(N, uSunDir);
   col *= 0.9 + 0.22 * smoothstep(0.85, 1.0, ndl) - 0.12 * smoothstep(0.7, 0.3, ndl);
-  col += light * clamp(sim.x * 0.5, -0.1, 0.25) * 0.5;
 
-  // Sun glitter: instead of a mirror sheet, the glint region breaks into the little white dashes of the reference art.
   vec3 H = normalize(uSunDir + V);
   float nh = max(dot(N, H), 0.0);
   float glintZone = smoothstep(0.94, 0.995, nh);
   vec2 sc = P.xz * vec2(2.2, 7.0) + vec2(uTime * 0.3, 0.0);
   float dash = hash12(floor(sc) + floor(uTime * 1.5) * 7.0);
   float spark = step(0.996 - glintZone * 0.012, dash) * smoothstep(1.0, 3.0, depthV);
-  col += vec3(1.0) * spark * (0.6 + glintZone) * sh * (1.0 - uNight);
+  col += vec3(0.9) * spark * (0.5 + glintZone) * sh * (1.0 - uNight) * (1.0 - uRain);
 
-  // Coastline foam: a solid hugging line, lapping bands moving inward, and crackle lines in the shallows.
+  // Coastline foam.
   float wob = 0.12 * sin(uTime * 1.2 + P.x * 0.9 + P.z * 0.7) + (vnoise(P.xz * 1.5 + uTime * 0.3) - 0.5) * 0.35;
-  float lap = 0.5 + 0.5 * sin(uTime * 0.9 + vnoise(P.xz * 0.2) * 6.0);
-  float foam = 1.0 - smoothstep(0.08, 0.28, sd + wob - lap * 0.25);
-  float bandPh = fract(sd * 0.45 + uTime * 0.18 + vnoise(P.xz * 0.35) * 0.6);
+  float lap = 0.5 + 0.5 * sin(uTime * (0.9 + uWindAmt) + vnoise(P.xz * 0.2) * 6.0);
+  float foam = 1.0 - smoothstep(0.08, 0.28 + uWindAmt * 0.12, sd + wob - lap * (0.25 + uWindAmt * 0.12));
+  float bandPh = fract(sd * 0.45 + uTime * (0.18 + uWindAmt * 0.15) + vnoise(P.xz * 0.35) * 0.6);
   float band = smoothstep(0.86, 0.93, bandPh) * (1.0 - smoothstep(0.95, 1.0, bandPh));
-  band *= (1.0 - smoothstep(0.4, 4.5, sd)) * smoothstep(0.45, 0.6, vnoise(P.xz * 0.8 - uTime * 0.1));
-  foam += band * 0.5;
+  band *= (1.0 - smoothstep(0.4, 4.5 + uWindAmt * 3.0, sd)) * smoothstep(0.45, 0.6, vnoise(P.xz * 0.8 - uTime * 0.1));
+  foam += band * (0.5 + uWindAmt * 0.4);
   float crack = 1.0 - smoothstep(0.0, 0.05, voronoiEdge(P.xz * 0.7, uTime * 0.6));
   foam += crack * (1.0 - smoothstep(0.3, 3.0, sd)) * 0.3;
-  // Simulated foam: wakes, splashes, waves breaking on the shore.
-  float lace = vnoise(P.xz * 4.5 + uTime * 0.4) * 0.6 + vnoise(P.xz * 11.0 - uTime * 0.3) * 0.4;
-  float sf = sim.z * (0.35 + 1.1 * lace);
-  float simFoam = smoothstep(0.22, 0.4, sf) * 0.85 + smoothstep(0.06, 0.14, sim.z) * 0.07;
-  foam += simFoam;
+  // Wind whitecaps out on open water: short streaks stretched along the wind, only in real wind.
+  float capK = smoothstep(0.35, 1.0, uWindAmt);
+  if (capK > 0.0) {
+    vec2 wdir = normalize(vec2(0.95, 0.3));
+    vec2 q = vec2(dot(P.xz, wdir) * 0.12, dot(P.xz, vec2(-wdir.y, wdir.x)) * 0.45) + uTime * vec2(0.25, 0.0);
+    float cap = smoothstep(0.66, 0.74, fbm(q)) * smoothstep(0.35, 0.7, lace);
+    foam += cap * capK * smoothstep(2.0, 6.0, sd);
+  }
+  foam += smoothstep(0.3, 0.6, fx);
+  foam += rr * uRain * 0.6;
   foam = clamp(foam, 0.0, 1.0);
-  vec3 foamCol = light * 2.0 + vec3(0.04);
-  col = mix(col, foamCol, foam * 0.92);
+  vec3 foamCol = min(light * 1.35 + vec3(0.03), vec3(1.25));     // stays under the bloom threshold
+  col = mix(col, foamCol, foam * 0.9);
 
-  // Night: lanterns glint on the water.
+  // Lanterns on the water: a sharp glint plus a long vertical shimmer streak toward the camera.
+  vec3 dirP = normalize(P - uCamPos);
   for (int i = 0; i < ${MAX_LIGHTS}; i++) {
     if (i >= uLightCount) break;
-    vec3 L = uLightPos[i].xyz - P;
+    vec3 Lp = uLightPos[i].xyz;
+    vec3 L = Lp - P;
     float d2 = dot(L, L);
     float r = uLightPos[i].w * 2.2;
     float win = clamp(1.0 - d2 / (r * r), 0.0, 1.0);
     vec3 Hl = normalize(normalize(L) + V);
-    col += uLightColor[i].rgb * (pow(max(dot(N, Hl), 0.0), 120.0) * 2.0 + 0.012 * win) * win;
+    col += uLightColor[i].rgb * (pow(max(dot(N, Hl), 0.0), 120.0) * 1.5 + 0.01 * win) * win;
+    vec3 Lm = vec3(Lp.x, -Lp.y, Lp.z);
+    vec3 toL = Lm - uCamPos;
+    float dl = length(toL);
+    vec3 dd = dirP - toL / dl;
+    float dr = dot(dd, uCamRight) * dl, du = dot(dd, uCamUp) * dl;
+    float wr = 0.22 + abs(N.x + N.z) * 0.8;
+    float streak = exp(-dr * dr / (wr * wr) - du * du / (3.2 * 3.2)) * exp(-length(Lp.xz - P.xz) * 0.08);
+    float shimmer = smoothstep(0.35, 0.75, vnoise(vec2(P.x * 0.7 + P.z * 0.7, (du + uTime * 0.6) * 3.0)));
+    col += uLightColor[i].rgb * streak * (0.25 + shimmer) * 0.3;
   }
   outColor = vec4(applyFog(col, P), 1.0);
   if (uDebug == 1) outColor = vec4(vec3(foam), 1.0);
@@ -434,7 +562,6 @@ void main() {
   else if (uDebug == 5) outColor = vec4(trans, 1.0);
 }`;
 
-// ------------------------------------------------------------------ simulation
 const FULLSCREEN_VS = `
 out vec2 vUv;
 void main() {
@@ -443,71 +570,16 @@ void main() {
   gl_Position = vec4(p, 0.0, 1.0);
 }`;
 
-const SIM_FS = `
-uniform sampler2D uPrev;
-uniform sampler2D uSdf;
-uniform vec2 uTexel;
-uniform float uC2;
-uniform float uDamp;
-uniform float uFoamDecay;
-in vec2 vUv;
-out vec4 outColor;
-void main() {
-  float sd = texture(uSdf, vUv).r;
-  if (sd < 0.0) { outColor = vec4(0.0); return; }
-  vec4 c = texture(uPrev, vUv);
-  vec4 l = texture(uPrev, vUv - vec2(uTexel.x, 0.0)), r = texture(uPrev, vUv + vec2(uTexel.x, 0.0));
-  vec4 d = texture(uPrev, vUv - vec2(0.0, uTexel.y)), u = texture(uPrev, vUv + vec2(0.0, uTexel.y));
-  float lap = l.x + r.x + d.x + u.x - 4.0 * c.x;
-  float v = (c.y + uC2 * lap) * uDamp;
-  float h = (c.x + v) * 0.9992;
-  vec2 e = min(vUv, 1.0 - vUv);
-  h *= mix(0.94, 1.0, smoothstep(0.0, 0.04, min(e.x, e.y)));
-  float f = mix(c.z, (l.z + r.z + d.z + u.z) * 0.25, 0.06) * uFoamDecay;
-  f += smoothstep(0.12, 0.3, h) * 0.04;
-  float shore = 1.0 - smoothstep(0.0, 0.7, sd);
-  f += shore * smoothstep(0.035, 0.12, abs(v)) * 0.12;
-  outColor = vec4(h, v, clamp(f, 0.0, 1.6), 0.0);
-}`;
-
-const SPLAT_VS = `
-layout(location=0) in vec2 aCorner;
-layout(location=1) in vec4 iPosRad;   // x, z, radius, ring (0 = gaussian blob, 1 = ring)
-layout(location=2) in vec4 iAmt;      // dh, dv, dfoam
-uniform vec4 uSimRect;
-out vec2 vLocal;
-flat out vec4 vAmt;
-flat out float vRing;
-void main() {
-  vec2 w = iPosRad.xy + aCorner * iPosRad.z;
-  vec2 uv = (w - uSimRect.xy) / uSimRect.z;
-  vLocal = aCorner;
-  vAmt = iAmt;
-  vRing = iPosRad.w;
-  gl_Position = vec4(uv * 2.0 - 1.0, 0.0, 1.0);
-}`;
-
-const SPLAT_FS = `
-in vec2 vLocal;
-flat in vec4 vAmt;
-flat in float vRing;
-out vec4 outColor;
-void main() {
-  float r = length(vLocal);
-  if (r > 1.0) discard;
-  float g = vRing > 0.5 ? exp(-pow((r - 0.75) / 0.12, 2.0)) : exp(-r * r * 3.5);
-  outColor = vec4(vAmt.xyz * g, 0.0);
-}`;
-
+// Signed distance to the island coastline; rebuilt only when tiles change.
 const SDF_FS = `
 ${NOISE}
-uniform vec4 uSimRect;
-uniform vec4 uTiles[${MAX_TILES}];   // x, z, inradius at waterline (0 = submerged), unused
+uniform vec4 uRect;
+uniform vec4 uTiles[${MAX_TILES}];   // x, z, inradius at waterline (0 = submerged)
 uniform int uTileCount;
 in vec2 vUv;
 out vec4 outColor;
 void main() {
-  vec2 p = uSimRect.xy + vUv * uSimRect.z;
+  vec2 p = uRect.xy + vUv * uRect.z;
   float d = 99.0;
   for (int i = 0; i < ${MAX_TILES}; i++) {
     if (i >= uTileCount) break;
@@ -560,6 +632,7 @@ const DOWN_FS = `
 uniform sampler2D uSrc;
 uniform vec2 uTexel;
 uniform float uPrefilter;
+uniform float uThreshold;
 in vec2 vUv;
 out vec4 outColor;
 void main() {
@@ -567,9 +640,13 @@ void main() {
          + texture(uSrc, vUv + uTexel * vec2(-1.0, 1.0)).rgb + texture(uSrc, vUv + uTexel * vec2(1.0, 1.0)).rgb;
   c *= 0.25;
   if (uPrefilter > 0.5) {
+    // Soft-knee threshold well above lit white surfaces, so only real light sources (lamps, fire, glints) bloom.
     c = min(c, vec3(30.0));
     float br = max(c.r, max(c.g, c.b));
-    c *= max(br - 1.1, 0.0) / max(br, 1e-4);
+    float knee = 0.6;
+    float soft = clamp(br - uThreshold + knee, 0.0, 2.0 * knee);
+    soft = soft * soft / (4.0 * knee + 1e-4);
+    c *= max(soft, br - uThreshold) / max(br, 1e-4);
   }
   outColor = vec4(c, 1.0);
 }`;
@@ -601,9 +678,40 @@ uniform float uTime;
 uniform vec3 uShadowTint;
 uniform vec3 uHighTint;
 uniform float uSaturation;
+uniform float uRain;
+uniform float uSnowFall;
+uniform float uWindAmt;
+uniform float uFlash;
+uniform vec3 uPrecipColor;
+uniform vec2 uRes;
 in vec2 vUv;
 out vec4 outColor;
 vec3 aces(vec3 x) { return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
+
+// Screen-space precipitation: a few parallax layers of slanted streaks / drifting flakes.
+// Costs a handful of ALU ops per pixel and nothing when the weather is clear.
+float rainLayer(vec2 px, float scale, float speed, float density, float slant) {
+  vec2 p = px / scale;
+  p.x += p.y * slant;
+  float col = floor(p.x);
+  float h = hash12(vec2(col, scale));
+  if (h > density) return 0.0;
+  float y = fract(p.y * 0.035 + uTime * speed + h * 17.0);
+  float len = 0.22;
+  float streak = smoothstep(0.0, 0.03, y) * (1.0 - smoothstep(len * 0.6, len, y));
+  float x = abs(fract(p.x) - 0.5);
+  return streak * (1.0 - smoothstep(0.03, 0.12, x));
+}
+float snowLayer(vec2 px, float scale, float speed, float drift) {
+  vec2 p = px / scale + vec2(sin(uTime * 0.7 + px.y / scale * 0.15) * drift, uTime * speed);
+  vec2 cell = floor(p);
+  vec2 h = hash22(cell);
+  if (h.x > 0.22) return 0.0;
+  vec2 c = cell + 0.2 + h * 0.6;
+  float d = length(p - c);
+  return 1.0 - smoothstep(0.03, 0.06 + h.y * 0.04, d);
+}
+
 void main() {
   vec3 c = texture(uScene, vUv).rgb;
   // Tilt-shift: soften the top and bottom of the frame so the island reads as a miniature.
@@ -621,6 +729,21 @@ void main() {
     c += uRayColor * beams * fade * uRays;
   }
 
+  vec2 px = gl_FragCoord.xy * (1080.0 / uRes.y);       // resolution-independent pixel space
+  if (uRain > 0.01) {
+    float slant = 0.08 + uWindAmt * 0.35;
+    float r = rainLayer(px, 9.0, 1.6, uRain * 0.55, slant) * 0.35
+            + rainLayer(px + 371.0, 14.0, 2.1, uRain * 0.5, slant) * 0.55
+            + rainLayer(px + 913.0, 22.0, 2.8, uRain * 0.35, slant) * 0.8;
+    c = mix(c, uPrecipColor, clamp(r, 0.0, 1.0) * 0.38);
+  }
+  if (uSnowFall > 0.01) {
+    float s = snowLayer(px, 26.0, 0.35, 0.6 + uWindAmt) * 0.6
+            + snowLayer(px + 517.0, 44.0, 0.55, 0.9 + uWindAmt * 1.5) * 0.85
+            + snowLayer(px + 1291.0, 72.0, 0.8, 1.2 + uWindAmt * 2.0);
+    c = mix(c, uPrecipColor * 1.3, clamp(s, 0.0, 1.0) * uSnowFall * 0.75);
+  }
+  c += uFlash * vec3(0.7, 0.75, 0.9);
   c = aces(c * uExposure);
   float l = dot(c, vec3(0.299, 0.587, 0.114));
   c *= mix(uShadowTint, uHighTint, smoothstep(0.05, 0.75, l));
@@ -636,8 +759,6 @@ export const SHADERS = {
   mesh: [HEADER + MESH_VS, HEADER + MESH_FS],
   depth: [HEADER + MESH_VS, HEADER + DEPTH_FS],
   water: [HEADER + WATER_VS, HEADER + WATER_FS],
-  sim: [HEADER + FULLSCREEN_VS, HEADER + SIM_FS],
-  splat: [HEADER + SPLAT_VS, HEADER + SPLAT_FS],
   sdf: [HEADER + FULLSCREEN_VS, HEADER + SDF_FS],
   particles: [HEADER + PARTICLE_VS, HEADER + PARTICLE_FS],
   down: [HEADER + FULLSCREEN_VS, HEADER + DOWN_FS],

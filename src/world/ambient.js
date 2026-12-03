@@ -22,16 +22,19 @@ export class Ambient {
     const g = P.gullParts();
     this.meshes.gull = { body: createMesh(gl, g.body.toFloat32()), wingL: createMesh(gl, g.wingL.toFloat32()), wingR: createMesh(gl, g.wingR.toFloat32()) };
     this.boats = [
-      { mesh: this.meshes.sail[0], ang: 0.4, dir: 1, ring: 9, speed: 3.4, wake: [], acc: 0, len: 1.6 },
-      { mesh: this.meshes.sail[1], ang: 3.4, dir: -1, ring: 17, speed: 4.0, wake: [], acc: 0, len: 1.6 },
+      { mesh: this.meshes.sail[0], ang: 0.4, dir: 1, ring: 9, speed: 3.4 },
+      { mesh: this.meshes.sail[1], ang: 3.4, dir: -1, ring: 17, speed: 4.0 },
     ];
+    this.lights = [];
     this.gulls = Array.from({ length: 7 }, (_, i) => ({ ph: i * 0.9, r: 0.55 + (i % 4) * 0.22, h: 9 + (i % 3) * 1.6, sp: (0.16 + (i % 2) * 0.05) * (i % 3 ? 1 : -1) }));
     this.whale = { t: -1, next: 8, x: 0, z: 0, ry: 0 };
     this.ringR = null;
   }
 
   update(dt, time, ctx) {
-    const { island, sim, particles, env } = ctx;
+    const { island, water, particles, env } = ctx;
+    this.lights = [];
+    const wakeBoats = [];
     const c = island.center(), IR = island.radius();
     this.ringR = this.ringR === null ? IR : this.ringR + (IR - this.ringR) * Math.min(1, dt * 0.5);
     const out = [];
@@ -39,35 +42,23 @@ export class Ambient {
     // Sailboats on elliptical loops around the island.
     for (const b of this.boats) {
       const R = this.ringR + b.ring;
-      b.ang += (b.dir * b.speed * dt) / R;
+      b.ang += (b.dir * b.speed * (1 + env.wind * 0.6) * dt) / R;
       const x = c[0] + Math.cos(b.ang) * R, z = c[2] + Math.sin(b.ang) * R * 0.85;
       const vx = -Math.sin(b.ang) * b.dir, vz = Math.cos(b.ang) * 0.85 * b.dir;
       const vl = Math.hypot(vx, vz), fx = vx / vl, fz = vz / vl;
       const heading = Math.atan2(fx, fz);
-      const roll = Math.sin(time * 1.1 + b.ang) * 0.05 + 0.08 * b.dir * 0.5, pitch = Math.sin(time * 1.6 + b.ring) * 0.025;
+      const roll = Math.sin(time * 1.1 + b.ang) * (0.05 + env.wind * 0.08) + 0.08 * b.dir * 0.5, pitch = Math.sin(time * 1.6 + b.ring) * 0.025;
       const bob = Math.sin(time * 1.7 + b.ring) * 0.05 - 0.12;
       b.model = mat4.chain(mat4.translation(x, bob, z), mat4.rotationY(heading), mat4.rotationZ(roll), mat4.rotationX(pitch));
       out.push({ mesh: b.mesh, model: b.model });
 
-      // Bow pushes water down (ripples); stern churns foam; two arms of foam spread into a V.
-      const sx = -fz, sz = fx;
-      sim.splat(x + fx * 1.6, z + fz * 1.6, 1.0, -0.03, 0, 0.012);
-      sim.splat(x - fx * 1.4, z - fz * 1.4, 0.35, 0.008, 0, 0.12);
-      b.acc += dt;
-      while (b.acc > 0.04) {
-        b.acc -= 0.04;
-        for (const sd of [-1, 1])
-          b.wake.push({ x: x - fx * 1.0 + sx * sd * 0.55, z: z - fz * 1.0 + sz * sd * 0.55, vx: sx * sd * b.speed * 0.36 - fx * 0.3, vz: sz * sd * b.speed * 0.36 - fz * 0.3, age: 0 });
-      }
-      for (let i = b.wake.length - 1; i >= 0; i--) {
-        const w = b.wake[i];
-        w.age += dt;
-        if (w.age > 3.2) { b.wake.splice(i, 1); continue; }
-        w.x += w.vx * dt; w.z += w.vz * dt;
-        w.vx *= 1 - dt * 0.25; w.vz *= 1 - dt * 0.25;
-        sim.splat(w.x, w.z, 0.12 + w.age * 0.03, 0, 0, 0.085 * (1 - w.age / 3.2));
+      wakeBoats.push({ x, z, fx, fz });
+      if (env.lampK > 0.05) {
+        const lp = [x - fx * 1.25, 1.35 + bob, z - fz * 1.25];
+        this.lights.push({ pos: lp, color: [1, 0.7, 0.36], intensity: 2.4, radius: 4, kind: 'lantern', seed: b.ring, shore: true });
       }
     }
+    water.setBoats(wakeBoats);
 
     // Moored rowboats at harbours.
     for (const t of island.order)
@@ -117,22 +108,16 @@ export class Ambient {
       if (k > 0.18 && !w.splashed[0]) {
         w.splashed[0] = true;
         const sx = w.x + fx * along, sz = w.z + fz * along;
-        sim.splat(sx, sz, 4.5, 0.5, 0, 1.4, true); sim.splat(sx, sz, 2.5, -0.4, 0, 1.2);
-        particles.splash(sx, sz, 80, 1.3);
+        water.ring(sx, sz, 3);
+        particles.splash(sx, sz, 60, 1.3);
       }
       if (k > 0.82 && !w.splashed[1]) {
         w.splashed[1] = true;
         const sx = w.x + fx * along, sz = w.z + fz * along;
-        sim.splat(sx, sz, 6, 0.7, 0, 1.6, true); sim.splat(sx, sz, 3.5, -0.6, 0, 1.4);
-        particles.splash(sx, sz, 140, 1.7);
+        water.ring(sx, sz, 4.5);
+        particles.splash(sx, sz, 100, 1.7);
       }
       if (k >= 1) { w.t = -1; w.next = 22 + Math.random() * 18; }
-    }
-
-    // Gentle swells now and then so the coast always has something to play with.
-    if (Math.random() < dt * 1.5) {
-      const a = Math.random() * TAU, R = this.ringR + 4 + Math.random() * 14;
-      sim.splat(c[0] + Math.cos(a) * R, c[2] + Math.sin(a) * R, 3 + Math.random() * 2, 0.06, 0, 0, true);
     }
 
     // Fireflies at night over the grass; motes drifting in the sunbeams by day.

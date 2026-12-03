@@ -158,11 +158,11 @@ function pathStrip(ctx, pts, width, mat = MAT.DIRT, col = [0.55, 0.42, 0.3]) {
   }
 }
 
-function lantern(ctx, x, z, ry = 0) {
+function lantern(ctx, x, z, ry = 0, shore = false) {
   const lp = proto('lantern', () => P.lanternPost(mulberry(5)));
   stamp(ctx.mb, lp.mb, x, TOP, z, ry);
   const l = rotY(lp.light, ry);
-  ctx.lights.push({ pos: [x + l[0], TOP + l[1], z + l[2]], color: [1, 0.7, 0.36], intensity: 2.2, radius: 4.2, kind: 'lantern' });
+  ctx.lights.push({ pos: [x + l[0], TOP + l[1], z + l[2]], color: [1, 0.7, 0.36], intensity: 2.2, radius: 4.2, kind: 'lantern', shore });
 }
 
 function brazier(ctx, x, z) {
@@ -240,7 +240,7 @@ const CONTENT = {
     const dk = P.dock(6, rand);
     stamp(mb, dk.mb, start[0], 0, start[1], ang);
     const l = rotY(dk.light, ang);
-    ctx.lights.push({ pos: [start[0] + l[0], l[1], start[1] + l[2]], color: [1, 0.72, 0.38], intensity: 2.6, radius: 6, kind: 'lantern' });
+    ctx.lights.push({ pos: [start[0] + l[0], l[1], start[1] + l[2]], color: [1, 0.72, 0.38], intensity: 2.6, radius: 6, kind: 'lantern', shore: true });
     house(ctx, -1.6, -1.5, FRONT + 0.3, ROOFS[5]);
     for (const [x, z] of [[1.0, -0.4], [1.5, 0.1], [1.2, 0.6]]) stamp(mb, P.crate(rand, 0.5), x, TOP, z, rand());
     stamp(mb, P.barrel(rand), 0.4, TOP, 1.4);
@@ -326,6 +326,11 @@ export function buildTile(def) {
     stamp(mb, proto('srock' + (i % 3), () => P.rock(mulberry(200 + i))), c0[0] + (c1[0] - c0[0]) * t, -0.15, c0[1] + (c1[1] - c0[1]) * t, rand() * TAU, 0.6 + rand() * 0.9);
   }
   (CONTENT[def.kind] || CONTENT.lesson)(ctx);
+  // One waterside lantern per tile, on a seaward edge, so the sea catches reflections at night.
+  if (def.kind !== 'harbour') {
+    const a = Math.PI / 6 + Math.floor(rand() * 6) * (Math.PI / 3);
+    lantern(ctx, Math.sin(a) * 4.25, Math.cos(a) * 4.25, a + Math.PI / 2, true);
+  }
   return ctx;
 }
 

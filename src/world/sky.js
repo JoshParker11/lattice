@@ -24,7 +24,23 @@ function sample(e, k) {
   return K[K.length - 1][k];
 }
 
-export function computeEnvironment(hours) {
+// Weather presets (targets). main.js eases the live values toward the chosen preset.
+//   cloud: overcast amount   rain / snow: precipitation   wind: gusts, chop, whitecaps
+//   fog: thick sea fog       storm: lightning
+export const WEATHER = {
+  clear:  { cloud: 0.0,  rain: 0, snow: 0, wind: 0.15, fog: 0, storm: 0 },
+  cloudy: { cloud: 0.75, rain: 0, snow: 0, wind: 0.3,  fog: 0, storm: 0 },
+  windy:  { cloud: 0.3,  rain: 0, snow: 0, wind: 1.0,  fog: 0, storm: 0 },
+  rain:   { cloud: 0.85, rain: 0.7, snow: 0, wind: 0.4, fog: 0.15, storm: 0 },
+  storm:  { cloud: 1.0,  rain: 1.0, snow: 0, wind: 1.0, fog: 0.2, storm: 1 },
+  fog:    { cloud: 0.55, rain: 0, snow: 0, wind: 0.05, fog: 1, storm: 0 },
+  snow:   { cloud: 0.65, rain: 0, snow: 1, wind: 0.25, fog: 0.25, storm: 0 },
+};
+
+const grey = (c, k) => { const l = (c[0] + c[1] + c[2]) / 3; return v3.lerp(c, [l, l * 1.02, l * 1.08], k); };
+
+// w: live weather values (see WEATHER) plus snowCover (0..1 accumulated) and flash (lightning 0..1).
+export function computeEnvironment(hours, w = { ...WEATHER.clear, snowCover: 0, flash: 0 }) {
   const ang = ((hours - 6) / 12) * Math.PI;
   const sunDir = v3.norm([-Math.cos(ang) * 0.75 - 0.2, Math.sin(ang) * 1.05, -0.38]);
   const e = sunDir[1];
@@ -32,25 +48,40 @@ export function computeEnvironment(hours) {
   const night = smoothstep(0.02, -0.18, e);
   const moonDir = v3.norm([-0.35, 0.85, -0.45]);
   const useSun = sunVis >= night;
-  const keyColor = useSun ? v3.scale(sample(e, 'sun'), sunVis) : v3.scale([0.13, 0.2, 0.48], night * 0.6);
   const golden = Math.exp(-(((e - 0.12) / 0.14) ** 2));
+  const oc = w.cloud, fl = w.flash || 0, st = w.storm || 0;
+  // Overcast: direct light drops, everything greys out, lamps come on earlier.
+  let keyColor = useSun ? v3.scale(sample(e, 'sun'), sunVis) : v3.scale([0.13, 0.2, 0.48], night * 0.6);
+  keyColor = v3.scale(grey(keyColor, oc * 0.6), (1 - oc * 0.72) * (1 - st * 0.6));
+  keyColor = v3.add(keyColor, v3.scale([2.6, 2.8, 3.4], fl));
+  const dim = (1 - oc * 0.3) * (1 - st * 0.45);
+  const ambSky = v3.add(v3.scale(grey(sample(e, 'sky'), oc * 0.7), dim), v3.scale([0.4, 0.45, 0.6], fl));
+  const fogBase = grey(sample(e, 'fog'), oc * 0.6);
+  let fogColor = v3.lerp(fogBase, v3.scale([0.55, 0.62, 0.68], 0.25 + 0.75 * (1 - night)), w.fog * 0.85);
+  fogColor = v3.lerp(fogColor, v3.scale([0.16, 0.2, 0.25], 1 - night * 0.7), st * 0.7);
+  const water = (k) => v3.scale(grey(sample(e, k), oc * 0.45), 1 - oc * 0.2);
+  const darkness = Math.max(night, smoothstep(0.2, -0.02, e), oc * 0.55 + w.rain * 0.25);
   return {
     hours, sunDir, night,
     keyDir: useSun ? sunDir : moonDir,
     keyColor,
-    ambSky: sample(e, 'sky'),
-    ambGround: sample(e, 'gnd'),
-    fogColor: sample(e, 'fog'),
-    fog: 0.0045,
-    shallow: sample(e, 'sh'), mid: sample(e, 'mid'), deep: sample(e, 'dp'),
+    ambSky,
+    ambGround: v3.scale(sample(e, 'gnd'), dim),
+    fogColor,
+    fog: 0.0045 + w.fog * 0.002 + w.rain * 0.003,
+    seaFog: w.fog * 0.95,
+    shallow: water('sh'), mid: water('mid'), deep: water('dp'),
     rayColor: sample(e, 'ray'),
-    rays: sunVis * (0.04 + golden * 0.08),
-    shadowTint: sample(e, 'st'), highTint: sample(e, 'ht'),
-    saturation: lerp(1.22, 0.72, night),
-    exposure: lerp(0.86, 1.2, night) + (1 - sunVis) * (1 - night) * 0.35,
-    windowGlow: lerp(0.25, 1.0, smoothstep(0.2, -0.02, e)),
-    glow: lerp(1.6, 4.2, smoothstep(0.25, -0.05, e)),
-    lampK: lerp(0.0, 1.0, smoothstep(0.22, -0.02, e)),
-    cloud: sunVis,
+    rays: sunVis * (0.04 + golden * 0.08) * (1 - oc) * (1 - w.fog),
+    shadowTint: v3.lerp(sample(e, 'st'), [0.82, 0.92, 1.1], st * 0.6), highTint: v3.lerp(sample(e, 'ht'), [0.92, 0.97, 1.05], st * 0.6),
+    saturation: lerp(1.22, 0.72, night) * (1 - oc * 0.22 - w.fog * 0.15 - st * 0.15),
+    exposure: lerp(0.86, 1.2, night) + (1 - sunVis) * (1 - night) * 0.35 + oc * 0.12 - st * 0.1,
+    windowGlow: lerp(0.25, 1.0, darkness),
+    glow: lerp(1.4, 2.8, darkness),
+    lampK: smoothstep(0.15, 0.6, darkness),
+    cloud: sunVis * (1 - oc),
+    rain: w.rain, snow: w.snow, wind: w.wind, flash: fl,
+    snowCover: w.snowCover || 0, wet: Math.min(1, w.rain * 1.4),
+    precipColor: v3.add(v3.scale(ambSky, 2.2), v3.scale(keyColor, 0.25)).map((c) => Math.min(c + 0.05, 0.95)),
   };
 }
