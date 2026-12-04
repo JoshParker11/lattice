@@ -15,8 +15,8 @@
 
 import { LESSONS, getLesson, variant } from './content.js';
 import { installDungeons } from './dungeon.js';
-import { allocate } from '../world/worldmap.js';
-import { DIRS, key, hexPos } from '../world/hex.js';
+import { allocate } from '../../world/worldmap.js';
+import { DIRS, key, hexPos } from '../../world/hex.js';
 
 export const HOUR = 3600e3, DAY = 24 * HOUR;
 const KEY = 'telugu-isle-v2';

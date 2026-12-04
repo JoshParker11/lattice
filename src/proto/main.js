@@ -3,22 +3,22 @@
 // the UI panel (lens shift), level of detail, game -> world wiring, 3D pins and the demo drawer.
 // Exposes window.isle for debugging and for agents.
 
-import { createContext, updateMesh } from './engine/gl.js';
-import { MeshBuilder, MAT } from './engine/meshBuilder.js';
-import { Renderer } from './engine/renderer.js';
-import { WaterFx } from './engine/waterFx.js';
-import { Particles } from './engine/particles.js';
-import { MAX_LIGHTS } from './engine/shaders.js';
-import { v3, clamp, mat4 } from './engine/math.js';
-import { noise1 } from './engine/noise.js';
-import { Island } from './world/island.js';
-import { Ambient } from './world/ambient.js';
-import { Town } from './world/town.js';
-import { Life } from './world/life.js';
-import { Square } from './world/statue.js';
-import { buildWorld, topOf, dirVec } from './world/worldmap.js';
-import { computeEnvironment, WEATHER } from './world/sky.js';
-import { HEX_R, hexPos, hexCorner, pixelToHex } from './world/hex.js';
+import { createContext, updateMesh } from '../engine/gl.js';
+import { MeshBuilder, MAT } from '../engine/meshBuilder.js';
+import { Renderer } from '../engine/renderer.js';
+import { WaterFx } from '../engine/waterFx.js';
+import { Particles } from '../engine/particles.js';
+import { MAX_LIGHTS } from '../engine/shaders.js';
+import { v3, clamp, mat4 } from '../engine/math.js';
+import { noise1 } from '../engine/noise.js';
+import { Island } from '../world/island.js';
+import { Ambient } from '../world/ambient.js';
+import { Town } from '../world/town.js';
+import { Life } from '../world/life.js';
+import { Square } from '../world/statue.js';
+import { buildWorld, topOf, dirVec } from '../world/worldmap.js';
+import { computeEnvironment, WEATHER } from '../world/sky.js';
+import { HEX_R, hexPos, hexCorner, pixelToHex } from '../world/hex.js';
 import { Game, STAGES, dayIndex } from './game/state.js';
 import { UI, fmt } from './game/panel.js';
 import { getLesson } from './game/content.js';
