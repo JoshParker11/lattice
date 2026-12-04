@@ -8,11 +8,13 @@
 //              most need it keeps the load bounded however big the island gets.
 //   Lumber camp  shadowing reps per sentence, with a ladder of milestone payouts up to 1,000.
 //   Quests     speaking practice outside the game; passing one is what makes a tree Grand.
+//   Dungeons   real-world sources as islets with quest lines and chambers (installed from dungeon.js).
 //
 // Rules: Again and Got it pay the same; neglect (words left due for 2 days) makes villagers nap
 // and trees droop, but nothing earned is ever taken away.
 
 import { LESSONS, getLesson, variant } from './content.js';
+import { installDungeons } from './dungeon.js';
 import { allocate } from '../world/worldmap.js';
 import { DIRS, key, hexPos } from '../world/hex.js';
 
@@ -585,3 +587,5 @@ export class Game {
     this.save();
   }
 }
+
+installDungeons(Game);

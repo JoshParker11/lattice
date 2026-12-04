@@ -69,6 +69,25 @@ try {
     for (const t of fresh) addLabels(t);
     return fresh;
   }
+  // Dungeon islets: one per real-world source, offshore and outside the planned map.
+  const dunTiles = new Map();
+  const dunState = (src) => { const st = game.dungeon(src.id); return { key: !!st.key, cleared: Object.keys(st.chambers).length, total: src.chambers.length, done: !!st.cleared }; };
+  function raiseDungeons() {
+    game.sources.forEach((src, i) => {
+      const site = world.isles[i];
+      if (!site) return;
+      const list = site.tiles.map((c) => {
+        // Gateways face the default camera so they read from the overview.
+        return island.raise({ q: c.q, r: c.r, kind: 'dungeon', part: c.part, source: src.id, face: Math.PI / 4, dungeon: dunState(src) }, { bulk: true });
+      });
+      dunTiles.set(src.id, list);
+    });
+    island.finishBulk();
+  }
+  function refreshDungeon(id) {
+    const src = game.sources.find((s) => s.id === id);
+    for (const t of dunTiles.get(id) || []) { t.dungeon = dunState(src); island.rebuildTile(t); }
+  }
   const tileByKey = (k) => island.tiles.get(k);
   const treeTileMap = new Map();
   const tileOf = (kind) => island.order.find((t) => t.kind === kind);
@@ -92,6 +111,7 @@ try {
     labels.push({ el, pos: [t.x, t.top + h, t.z], prio });
   }
   syncTiles();
+  raiseDungeons();
   const town = new Town(gl, island, particles, fx, world.starter.mill);
   town.buildStatic(game.s.builds);
   town.setWood(game.s.logs);
@@ -160,6 +180,7 @@ try {
     else if (kind === 'saw') flyTo(town.sawFocus(), fitDist(HEX_R * 1.2));
     else if (kind === 'square') flyTo([sq.x, sq.top + 2, sq.z], fitDist(HEX_R * 2.6));
     else if (kind === 'tile' && arg) flyTo([arg.x, arg.top, arg.z], fitDist(HEX_R * 1.15));
+    else if (kind === 'isle' && arg) { const ts = dunTiles.get(arg.source) || [arg]; const c = ts.reduce((a, t) => [a[0] + t.x / ts.length, 0, a[2] + t.z / ts.length], [0, 0, 0]); flyTo([c[0], arg.top + 0.5, c[2]], fitDist(HEX_R * 1.9)); }
     else if (kind === 'tree' && arg) flyTo([arg.x, arg.y, arg.z], fitDist(HEX_R * 1.1));
   }
 
@@ -228,6 +249,7 @@ try {
       else if (view === 'shadow') frame3D('saw');
       else if (view === 'lesson') { const t = island.order.find((x) => x.lesson === (arg || 'l1') && x.part === 0); if (t) frame3D('tile', t); }
       else if (['market', 'sort', 'drill', 'quests'].includes(view)) frame3D('tile', tileOf('market'));
+      else if (['dungeon', 'dquest', 'chamber'].includes(view)) { const id = String(arg || '').split('|')[0]; const t = dunTiles.get(id)?.[0]; if (t && cam.focusArg !== t) frame3D('isle', t); }
       else if (view === 'build' || view === 'letter') frame3D('overview');
     },
     onClose: () => { zoomTile = null; selectLesson(null); frame3D('overview'); },
@@ -348,11 +370,17 @@ try {
       sparkle(site, 50);
     }
     if (ev.type === 'reset' || ev.type === 'time') resync(ev.type === 'reset');
+    if (ev.type === 'key' || ev.type === 'chamber') {
+      refreshDungeon(ev.source);
+      const gate = dunTiles.get(ev.source)?.[0];
+      if (gate) sparkle([gate.x, gate.top + 1.5, gate.z], ev.type === 'key' || ev.cleared ? 120 : 40);
+    }
   });
   function resync(full) {
     if (full) {
       // A reset or a long simulation: rebuild the island from the plan.
       const plan = new Set(game.s.tiles.map((e) => e.key));
+      for (const list of dunTiles.values()) for (const t of list) plan.add(t.key);
       if ([...island.tiles.keys()].some((k) => !plan.has(k))) location.reload();
     }
     syncTiles();
@@ -361,6 +389,7 @@ try {
     island.flush();
     town.buildStatic(game.s.builds);
     town.setWood(game.s.logs);
+    for (const id of dunTiles.keys()) refreshDungeon(id);
     if (full) { town.shown = town.target; town.yardDirty = true; }
   }
 
@@ -379,6 +408,7 @@ try {
     lesson: pin('lesson pulse', () => ui.open('lesson', game.unreadLessons()[0])),
     market: pin('store pulse', () => ui.open('sort')),
     water: [0, 1, 2].map(() => pin('store', () => {})),
+    dungeons: game.sources.map((src) => Object.assign(pin('raid', () => ui.open('dungeon', src.id)), { src })),
   };
   pins.store.pos = town.W('yard', 0, 5.1, -2.2);
 
@@ -387,6 +417,7 @@ try {
     zoomTile = t;
     if (t.kind === 'square') { ui.open('tile', sq); frame3D('square'); return; }
     if (t.kind === 'market') { ui.open('market'); zoomTile = t; frame3D('tile', t); return; }
+    if (t.kind === 'dungeon') { ui.open('dungeon', t.source); return; }
     ui.open('tile', t);
     zoomTile = t;
     frame3D(t.kind === 'millground' ? 'mill' : 'tile', t);
@@ -446,7 +477,7 @@ try {
       t.slots.forEach((s, i) => { const d = Math.hypot(t.x + s[0] - p[0], t.z + s[1] - p[2]); if (i < keys.length && d < bd) { bd = d; best = i; } });
       if (best >= 0 && cam.dist < 70) { const k = keys[best]; zoomTile = t; return ui.open(game.s.read[t.lesson] ? 'tree' : 'lesson', game.s.read[t.lesson] ? k : t.lesson); }
     }
-    if (!(zoomTile === t && ui.view === 'tile')) openTile(t);
+    if (!(zoomTile === t && ui.view === 'tile') && !(t.kind === 'dungeon' && ['dungeon', 'dquest', 'chamber'].includes(ui.view))) openTile(t);
   }
 
   // ---------------------------------------------------------------- demo drawer
@@ -482,6 +513,15 @@ try {
   document.querySelectorAll('[data-skip]').forEach((b) => b.addEventListener('click', () => { game.skip(+b.dataset.skip); afterClockChange(); }));
   $('importLesson').onclick = () => { ui.close(); const added = game.importDemoLesson(); ui.toast('A lesson arrives', `${getLesson(game.s.lessons[game.s.lessons.length - 1]).title}: ${added.length} tiles rise`); ui.refreshHud(); };
   $('mapView').onclick = () => frame3D(cam.focus === 'map' ? 'overview' : 'map');
+  // Demo: mark every quest of the first dungeon done (words are not touched) and forge its key.
+  $('skipQuests').onclick = () => {
+    const src = game.sources[0], st = game.dungeon(src.id);
+    for (const q of src.quests) st.quests[q.id] = { ...(st.quests[q.id] || {}), done: true, read: true };
+    game.dirty();
+    game.checkDungeons();
+    game.forgeKey(src.id);
+    ui.open('dungeon', src.id);
+  };
   // Long simulations run in slices so the page stays responsive.
   document.querySelectorAll('[data-sim]').forEach((b) => b.addEventListener('click', () => {
     const total = +b.dataset.sim;
@@ -567,6 +607,7 @@ try {
       pinData.raid = game.raidQueue().length;
       pinData.unsorted = st.unsorted;
       pinData.unread = game.unreadLessons()[0];
+      pinData.dun = game.sources.map((src) => { const I = game.dungeonInfo(src.id); return { g: I.grade.g, open: !!I.st.key, ready: I.ready && !I.st.key, cleared: I.chambersCleared, total: src.chambers.length }; });
       const left = game.wateringLeft(), byTile = new Map();
       for (const k of left) { const t = treeTile(k); if (t) { if (!byTile.has(t)) byTile.set(t, []); byTile.get(t).push(k); } }
       pinData.water = [...byTile.entries()].sort((a, b) => Math.hypot(a[0].x - cam.target[0], a[0].z - cam.target[2]) - Math.hypot(b[0].x - cam.target[0], b[0].z - cam.target[2])).slice(0, 3);
@@ -681,6 +722,13 @@ try {
       place(P, !!e && !ui.view && !pinData.unread);
     });
     placeMarks(c);
+    pins.dungeons.forEach((P, i) => {
+      const t = dunTiles.get(P.src.id)?.[0], d = pinData.dun?.[i];
+      if (!t || !d) return place(P, false);
+      P.pos = [t.x, t.top + 7.4, t.z];
+      P.set(`⚔ ${(P.src.titleEn || P.src.title).replace(/ of the .*/, '')} · <b>${d.g}</b>${d.ready ? ' · forge the key!' : d.open ? ` · ${d.cleared}/${d.total}` : ''}`);
+      place(P, !ui.view);
+    });
     fpsAcc += dt; fpsN++;
     if (fpsAcc > 0.5) {
       const gpu = renderer.gpuMs != null ? ` · GPU ${renderer.gpuMs.toFixed(2)} ms` : '';

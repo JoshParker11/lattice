@@ -94,10 +94,43 @@ export function buildWorld(seed = 13) {
     c.prio = Math.hypot(c.x - ax, c.z - az) / (HEX_R * 1.6) + e * 0.35 + hash2(c.q, c.r, seed + 5) * 1.2;
   }
   let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
-  for (const c of cells.values()) { minX = Math.min(minX, c.x); maxX = Math.max(maxX, c.x); minZ = Math.min(minZ, c.z); maxZ = Math.max(maxZ, c.z); }
+  const isles = offshoreSites(cells, starter, 3);
+  const pts = [...cells.values()].map((c) => [c.x, c.z]).concat(isles.flatMap((s) => s.tiles.map((t) => hexPos(t.q, t.r))));
+  for (const [x, z] of pts) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z); }
   const pad = HEX_R * 5;
   const size = Math.max(maxX - minX, maxZ - minZ) + pad * 2;
-  return { cells, starter, seed, rect: [(minX + maxX) / 2 - size / 2, (minZ + maxZ) / 2 - size / 2, size] };
+  return { cells, starter, seed, isles, rect: [(minX + maxX) / 2 - size / 2, (minZ + maxZ) / 2 - size / 2, size] };
+}
+
+// Islets off the coast for dungeons (real-world sources): three hexes each, two hexes of open
+// water from any planned land so the island can never grow into them, near the starter town and
+// off to the left of the default view, spread around the coast.
+function offshoreSites(cells, starter, n) {
+  const LEFT = [-FRONT[1], FRONT[0]];
+  const minDist = (q, r) => { let d = Infinity; for (const c of cells.values()) { const h = hexDistance(q, r, c.q, c.r); if (h < d) d = h; if (d < 3) return d; } return d; };
+  const [hx, hz] = hexPos(...starter.harbour.key.split(',').map(Number));
+  const out = [];
+  const cand = [];
+  for (let q = -28; q <= 28; q++) for (let r = -28; r <= 28; r++) {
+    if (cells.has(key(q, r))) continue;
+    const [x, z] = hexPos(q, r);
+    const d = Math.hypot(x - hx, z - hz);
+    if (d > HEX_R * 22) continue;
+    for (let a = 0; a < 6; a++) {
+      const b = (a + 1) % 6;
+      const tri = [[q, r], [q + DIRS[a][0], r + DIRS[a][1]], [q + DIRS[b][0], r + DIRS[b][1]]];
+      if (tri.some(([tq, tr]) => Math.abs(tq) > 29 || Math.abs(tr) > 29 || minDist(tq, tr) < 3)) continue;
+      cand.push({ q, r, a, b, tri, x, z, s: d / HEX_R - 0.35 * ((x - hx) * LEFT[0] + (z - hz) * LEFT[1]) / HEX_R });
+      break;
+    }
+  }
+  cand.sort((u, v) => u.s - v.s);
+  for (const c of cand) {
+    if (out.length >= n) break;
+    if (out.some((o) => hexDistance(o.q, o.r, c.q, c.r) < 7)) continue;
+    out.push({ q: c.q, r: c.r, tiles: c.tri.map(([q, r], i) => ({ q, r, key: key(q, r), part: ['gate', 'ruin', 'shrine'][i] })) });
+  }
+  return out;
 }
 
 function pickStarter(cells, land) {

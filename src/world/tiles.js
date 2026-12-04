@@ -6,7 +6,7 @@
 // town (villages that grow with known words), orchard (lesson trees), wild (biome land).
 // Orchard trees are not baked in: the island instances them from the slots returned here.
 
-import { MeshBuilder, MAT, addBox, addBlob, vary, mix3, stamp, rotY } from '../engine/meshBuilder.js';
+import { MeshBuilder, MAT, addBox, addBlob, addTube, vary, mix3, stamp, rotY } from '../engine/meshBuilder.js';
 import { noise2 } from '../engine/noise.js';
 import { v3 } from '../engine/math.js';
 import { HEX_R, HEX_IN, BED, hexCorner } from './hex.js';
@@ -437,7 +437,106 @@ const CONTENT = {
     } else if (b === 'redearth') animals(ctx, [['goat', 4]]);
     else if (b === 'palm') { const p = spot(ctx, 1); if (p) both(ctx, F.fishingRack(rand), p[0], ctx.top, p[1], rand() * TAU); animals(ctx, [['chicken', 2], ['dog', 1]]); }
     else if (b === 'highland') animals(ctx, [['goat', 2]]);
-    biomeDecor(ctx, amt);
+  },
+  // Dungeon islets (real-world sources). def.part: gate | ruin | shrine; def.dungeon: live state
+  // ({ key, cleared, chambers, total }); def.face: angle toward the main island.
+  dungeon(ctx) {
+    const { rand, def } = ctx;
+    const D = def.dungeon || { key: false, cleared: 0, total: 10, done: false };
+    const face = def.face || 0;
+    const GS = def.part === 'gate' ? 1.3 : 1;   // the gateway is built at 1:1 and stamped larger
+    const W = (x, y, z) => { const p = rotY([x * GS, y * GS, z * GS], face); return [p[0], ctx.top + p[1], p[2]]; };
+    ctx.people = 0;
+    if (def.part === 'gate') {
+      const mb = new MeshBuilder();
+      const granite = [0.7, 0.63, 0.57], dark = [0.52, 0.46, 0.42];
+      // The cave hill behind the gate, and the dark mouth the doors close over.
+      for (const [x, z, s] of [[0, -2.3, 2.3], [-1.9, -1.6, 1.5], [1.9, -1.7, 1.6], [0.9, -3.1, 1.7], [-1.0, -3.0, 1.6]]) stamp(mb, proto('rock' + (Math.abs(x * 3) | 0) % 3, () => P.rock(mulberry(71 + (Math.abs(x * 3) | 0) % 3))), x, -0.3, z, rand() * TAU, s * 1.6);
+      addBox(mb, [0, 1.25, -0.55], [2.2, 2.5, 0.6], [0.04, 0.035, 0.03]);
+      // Kakatiya-style gateway: two pillars, brackets, a lintel and a crest.
+      for (const sx of [-1.3, 1.3]) {
+        addBox(mb, [sx, 0.2, 0], [0.95, 0.4, 0.95], dark, MAT.STONE, { bevel: 0.06 });
+        addBox(mb, [sx, 1.85, 0], [0.62, 2.9, 0.62], granite, MAT.STONE, { bevel: 0.05 });
+        for (const y of [0.9, 1.9, 2.8]) addBox(mb, [sx, y, 0], [0.7, 0.14, 0.7], dark, MAT.STONE);
+        addBox(mb, [sx, 3.42, 0], [0.86, 0.26, 0.86], granite, MAT.STONE, { bevel: 0.05 });
+        addBox(mb, [sx * 0.78, 3.05, 0], [0.5, 0.16, 0.36], granite, MAT.STONE, { rx: 0, ry: 0 });
+      }
+      addBox(mb, [0, 3.72, 0], [3.6, 0.36, 0.7], granite, MAT.STONE, { bevel: 0.06 });
+      addBox(mb, [0, 3.98, 0], [3.2, 0.16, 0.6], dark, MAT.STONE);
+      for (let i = -2; i <= 2; i++) addBox(mb, [i * 0.7, 4.25 - Math.abs(i) * 0.08, 0], [0.32, 0.42 - Math.abs(i) * 0.06, 0.3], granite, MAT.STONE, { ry: Math.PI / 4 });
+      addBlob(mb, rand, [0, 4.7, 0], 0.28, granite, MAT.STONE, { subdiv: 1, squash: 1.4, jitter: 0.02 });
+      // Doors: shut and studded until the key is forged, then swung in on a warm glow.
+      const wood = [0.35, 0.22, 0.13];
+      for (const s of [-1, 1]) {
+        const hinge = [s * 0.98, 0, 0.05];
+        const ang = D.key ? s * 1.35 : 0;
+        const c = [hinge[0] - s * Math.cos(ang) * 0.5, 1.25, hinge[2] - Math.sin(Math.abs(ang)) * 0.5];
+        addBox(mb, c, [0.98, 2.45, 0.12], wood, MAT.WOOD, { ry: -ang });
+        if (!D.key) for (const y of [0.5, 1.2, 1.9]) for (const k of [0.25, 0.7]) addBox(mb, [s * (0.98 - k), y, 0.13], [0.07, 0.07, 0.05], [0.25, 0.25, 0.27], MAT.STONE);
+      }
+      if (D.key) {
+        // Firelight spilling from inside: bright low down, fading up into the dark.
+        for (let b = 0; b < 12; b++) { const k = Math.exp(-b * 0.32); addBox(mb, [0, 0.1 + b * 0.2, -0.18], [1.75, 0.2, 0.04], [0.62 * k, 0.3 * k, 0.1 * k], MAT.GLOW); }
+        ctx.lights.push({ pos: W(0, 1.3, 0.4), color: [1, 0.55, 0.25], intensity: 2.4, radius: 5.5, kind: 'fire' });
+      }
+      // One torch per chamber, in an arc before the gate; each lights when its chamber is cleared.
+      const n = D.total || 10;
+      for (let i = 0; i < n; i++) {
+        const a = -1.25 + (2.5 * i) / Math.max(1, n - 1);
+        const x = Math.sin(a) * 2.6, z = 0.75 + Math.cos(a) * 1.75;
+        addTube(mb, [x, 0, z], [x, 0.85, z], 0.05, 0.04, 6, [0.3, 0.22, 0.15], MAT.WOOD);
+        addTube(mb, [x, 0.85, z], [x, 1.0, z], 0.07, 0.11, 6, [0.25, 0.25, 0.27], MAT.STONE);
+        if (i < D.cleared) {
+          addBlob(mb, rand, [x, 1.1, z], 0.09, [1.0, 0.7, 0.3], MAT.GLOW, { subdiv: 1, squash: 1.5, jitter: 0 });
+          ctx.lights.push({ pos: W(x, 1.2, z), color: [1, 0.6, 0.25], intensity: 1.1, radius: 2.6, kind: 'fire' });
+          ctx.emitters.push({ type: 'ember', pos: W(x, 1.15, z) });
+        }
+      }
+      both(ctx, mb, 0, ctx.top, 0, face, GS);
+      for (const sx of [-1.95, 1.95]) { const p = W(sx, 0, 0.55); brazier(ctx, p[0], p[2]); }
+      ctx.avoid.push([0, 0, 4.3]);
+      pathStrip(ctx, [W(0, 0, 0.5), W(0, 0, 3.2)].map((p) => [p[0], p[2]]), 0.5, [0.5, 0.47, 0.42]);
+      scatter(ctx, 10, ['rock', 'fern', 'grass']);
+    } else if (def.part === 'ruin') {
+      // Broken pillars and an inscribed stone: the chronicle's ruins.
+      const granite = [0.66, 0.6, 0.55];
+      for (const [x, z, h] of [[-1.6, -0.8, 2.4], [-0.2, -1.6, 1.1], [1.3, -0.6, 1.8], [0.4, 1.2, 0.6]]) {
+        addBox(ctx.mb, [x, ctx.top + h / 2, z], [0.5, h, 0.5], vary(granite, rand, 0.05), MAT.STONE, { bevel: 0.05, ry: rand() });
+        addBox(ctx.lite, [x, ctx.top + h / 2, z], [0.5, h, 0.5], granite, MAT.STONE);
+        ctx.avoid.push([x, z, 0.6]);
+      }
+      addBox(ctx.mb, [0.3, ctx.top + 0.25, 0.1], [2.4, 0.4, 0.5], granite, MAT.STONE, { ry: 0.5, rx: 0.15, bevel: 0.05 });
+      // The stele: a tall slab with carved lines.
+      const sx = 1.8, sz = 1.4;
+      addBox(ctx.mb, [sx, ctx.top + 0.95, sz], [0.9, 1.9, 0.22], [0.5, 0.5, 0.48], MAT.STONE, { ry: face, bevel: 0.04 });
+      for (let i = 0; i < 6; i++) { const o = rotY([0, 0, 0.12], face); addBox(ctx.mb, [sx + o[0], ctx.top + 0.5 + i * 0.22, sz + o[2]], [0.62, 0.04, 0.02], [0.2, 0.2, 0.2], MAT.STONE, { ry: face }); }
+      ctx.avoid.push([sx, sz, 0.8], [0.3, 0.1, 1.3]);
+      const t = F.speciesTree('banyan', 12, mulberry(31));
+      both(ctx, t.mb, -1.9, ctx.top - 0.05, 1.7, 1.1, 0.95);
+      ctx.avoid.push([-1.9, 1.7, 2.0]);
+      scatter(ctx, 16, ['rock', 'grass', 'fern', 'bush']);
+      animals(ctx, [['egret', 2]]);
+    } else {
+      // The shrine: a pedestal that holds the key once forged, and a banner for a cleared dungeon.
+      const ped = [0.6, 0.56, 0.5];
+      addBox(ctx.mb, [0, ctx.top + 0.4, 0], [0.9, 0.8, 0.9], ped, MAT.STONE, { bevel: 0.06, ry: face });
+      addBox(ctx.mb, [0, ctx.top + 0.85, 0], [1.1, 0.12, 1.1], ped, MAT.STONE, { ry: face });
+      addBox(ctx.lite, [0, ctx.top + 0.45, 0], [1.0, 0.9, 1.0], ped, MAT.STONE, { ry: face });
+      if (D.key) {
+        addTube(ctx.mb, [0, ctx.top + 1.0, 0], [0, ctx.top + 1.5, 0], 0.04, 0.04, 6, [0.95, 0.72, 0.25], MAT.GLOW);
+        addBlob(ctx.mb, rand, [0, ctx.top + 1.62, 0], 0.13, [0.95, 0.72, 0.25], MAT.GLOW, { subdiv: 1, jitter: 0 });
+        ctx.lights.push({ pos: [0, ctx.top + 1.6, 0], color: [1, 0.78, 0.35], intensity: 1.4, radius: 3, kind: 'lantern' });
+      }
+      ctx.avoid.push([0, 0, 0.9]);
+      const bx = 1.6, bz = -1.2;
+      addTube(ctx.mb, [bx, ctx.top, bz], [bx, ctx.top + 3.4, bz], 0.06, 0.05, 6, [0.35, 0.25, 0.16], MAT.WOOD);
+      const cloth = D.done ? [0.95, 0.72, 0.22] : [0.66, 0.2, 0.18];
+      const f = rotY([0.9, 0, 0], face);
+      ctx.mb.quad([bx, ctx.top + 3.3, bz], [bx + f[0], ctx.top + 3.2, bz + f[2]], [bx + f[0], ctx.top + 2.5, bz + f[2]], [bx, ctx.top + 2.4, bz], cloth, MAT.CLOTH, { n: rotY([0, 0, 1], face) });
+      ctx.avoid.push([bx, bz, 0.5]);
+      scatter(ctx, 4, ['palm'], { r: 0.9, minR: 1.6 });
+      scatter(ctx, 14, ['grass', 'rock', 'flowers']);
+    }
   },
 };
 
@@ -483,8 +582,9 @@ export function buildTile(def) {
   const biome = BIOMES[def.cell?.biome] || BIOMES.meadow;
   let ground = def.kind === 'square' ? [0.6, 0.62, 0.6] : def.kind === 'market' ? [0.5, 0.56, 0.36] : biome.ground;
   if (def.kind === 'millground') ground = [0.4, 0.52, 0.25];
+  if (def.kind === 'dungeon') ground = def.part === 'shrine' ? [0.5, 0.58, 0.32] : def.part === 'ruin' ? [0.46, 0.5, 0.34] : [0.5, 0.48, 0.42];
   ground = vary(ground, rand, 0.04);
-  const mat = def.kind === 'square' ? MAT.PAVER : MAT.GRASS;
+  const mat = def.kind === 'square' ? MAT.PAVER : def.kind === 'dungeon' && def.part === 'gate' ? MAT.DIRT : MAT.GRASS;
   hexTop(mb, top, ground, mat, { seed: def.q * 3.1 + def.r * 7.7 });
   hexTop(lite, top, ground, mat, { n: 2, lip: 0.12, noiseAmp: 0 });
   riverWork(ctx);

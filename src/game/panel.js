@@ -5,6 +5,7 @@
 
 import { LESSONS, getLesson } from './content.js';
 import { ECON, BUILDS, STAGES, STAGE_POINTS } from './state.js';
+import { installDungeonViews } from './dungeonPanel.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const html = (s) => { const t = document.createElement('template'); t.innerHTML = s.trim(); return t.content.firstElementChild; };
@@ -70,9 +71,10 @@ export class UI {
     document.body.classList.add('panel-on');
     this.body.scrollTop = 0;
     const r = {
-      tile: () => this.renderTile(arg), raid: () => this.startRaid(), market: () => this.renderMarket(arg), sort: () => this.startSort(),
+      tile: () => this.renderTile(arg), raid: () => this.startRaid(), market: () => this.renderMarket(arg), sort: () => this.startSort(arg),
       drill: () => this.startDrill(arg), water: () => this.startWater(arg), tree: () => this.renderTree(arg), shadow: () => this.startShadow(arg),
       lesson: () => this.startLesson(arg), build: () => this.renderBuild(), letter: () => this.renderLetter(arg), quests: () => this.renderQuests(),
+      dungeon: () => this.renderDungeon(arg), dquest: () => this.renderQuest(arg), chamber: () => this.renderChamber(arg),
     }[view];
     r();
     this.h.onOpen?.(view, arg);
@@ -96,7 +98,7 @@ export class UI {
       else if (card.classList.contains('flipped') && (e.code === 'Digit2' || e.code === 'ArrowRight' || e.code === 'Space')) { e.preventDefault(); card.querySelector('[data-g="got"]')?.click(); }
       return;
     }
-    if (this.session?.kind === 'shadow' && e.code === 'Space') { e.preventDefault(); this.body.querySelector('#chop')?.click(); }
+    if (['shadow', 'dshadow'].includes(this.session?.kind) && e.code === 'Space') { e.preventDefault(); this.body.querySelector('#chop')?.click(); }
     if (this.session?.kind === 'sort' && (e.code === 'Digit1' || e.code === 'Digit2')) this.body.querySelector(e.code === 'Digit2' ? '[data-sort="known"]' : '[data-sort="learn"]')?.click();
   }
 
@@ -222,7 +224,7 @@ export class UI {
   // ---------------------------------------------------------------- the market: sort, drill, word list
   renderMarket(tab = 'home') {
     const g = this.g, st = g.stats();
-    const lessons = g.lessons;
+    const sets = g.wordSets();
     const board = g.questReadyList().length;
     this.set(html(`<div>${this.head('The market', 'where new words arrive')}
       <div class="rowx"><span><b class="big-num" style="font-size:26px">${fmt(st.unsorted)}</b> <span class="muted">new words to sort</span></span>
@@ -235,9 +237,9 @@ export class UI {
         <button class="chip" data-drill="known">Known (${fmt(st.known)})</button>
         <button class="chip" data-drill="all">Every word (${fmt(st.villagers + st.queued)})</button>
       </div>
-      <div class="rowx" style="margin:6px 0"><select id="drillLesson" class="pick" style="flex:1">${lessons.map((L) => `<option value="${L.id}">${esc(L.demo ? L.title : `Lesson ${L.number} · ${L.title}`)}</option>`).join('')}</select><button class="btn sm" data-drill="lesson">Drill lesson</button></div>
+      <div class="rowx" style="margin:6px 0"><select id="drillLesson" class="pick" style="flex:1">${sets.map((x) => `<option value="${x.id}">${esc(x.label)}</option>`).join('')}</select><button class="btn sm" data-drill="lesson">Drill set</button></div>
       <h3 class="title">Words</h3>
-      <div class="rowx" style="margin:6px 0"><select id="listLesson" class="pick" style="flex:1">${lessons.map((L) => `<option value="${L.id}">${esc(L.demo ? L.title : `Lesson ${L.number} · ${L.title}`)}</option>`).join('')}</select><button class="btn sm" id="showList">Show</button></div>
+      <div class="rowx" style="margin:6px 0"><select id="listLesson" class="pick" style="flex:1">${sets.map((x) => `<option value="${x.id}">${esc(x.label)}</option>`).join('')}</select><button class="btn sm" id="showList">Show</button></div>
       <ul class="list" id="wordList"></ul>
       <h3 class="title">The quest board ${board ? `<span class="chip due">${board}</span>` : ''}</h3>
       <p class="need">Speaking quests come from your tutor sessions. Using a pattern for real is what makes its tree Grand.</p>
@@ -251,7 +253,7 @@ export class UI {
   }
   renderWordList(lessonId) {
     const g = this.g;
-    const ids = g.lessons.find((L) => L.id === lessonId).words.map((w) => w.id).filter((id) => g.s.words[id]);
+    const ids = (g.wordSets().find((x) => x.id === lessonId)?.ids || []).filter((id) => g.s.words[id]);
     const label = (id) => { const w = g.s.words[id]; if (w.st === 'new') return 'UNSORTED'; if (w.st === 'queued') return 'TO LEARN'; return g.isNapping(id) ? 'NAPPING' : ECON.rankNames[g.rank(id)].toUpperCase(); };
     const row = (id) => {
       const w = g.word(id), r = g.rank(id);
@@ -270,8 +272,10 @@ export class UI {
     };
   }
 
-  startSort() {
-    const ids = this.g.unsorted();
+  startSort(set = null) {
+    let ids = this.g.unsorted();
+    // Opened from a word set (a dungeon's quest): sort that set's words first.
+    if (set) ids = [...ids.filter((id) => this.g.word(id)?.lesson === set), ...ids.filter((id) => this.g.word(id)?.lesson !== set)];
     if (!ids.length) return this.renderMarket();
     this.session = { kind: 'sort', ids, i: 0, known: 0 };
     this.nextSort();
@@ -309,7 +313,7 @@ export class UI {
   startDrill(scope) {
     const ids = this.g.drillWords(scope).sort(() => Math.random() - 0.5);
     if (!ids.length) { this.set(html(`<div class="interlude">${this.head('Nothing to drill', 'no words in that set yet')}<div class="actions"><button class="btn" data-act="market">Back to the market</button></div></div>`)); return this.wireActs(); }
-    const name = { all: 'Every word', learning: 'Words still learning', known: 'Known words', lesson: getLesson(scope.id || 'l1')?.title, tree: 'One tree' }[scope.type];
+    const name = { all: 'Every word', learning: 'Words still learning', known: 'Known words', lesson: this.g.wordSets().find((x) => x.id === scope.id)?.label, tree: 'One tree' }[scope.type];
     this.session = { kind: 'drill', ids, i: 0, name, again: 0 };
     this.nextDrill();
   }
@@ -647,6 +651,7 @@ export class UI {
     if (ev.type === 'tiles' && ev.town) this.toast('A new village', `Village ${ev.town + 1} rises for ${ev.town * ECON.wordsPerTown} Known words`, 'leaf');
     if (ev.type === 'dayDone') this.toast("The day's work is done", `+${ECON.dayBonus} logs. Anything more is extra timber.`, 'leaf');
     if (ev.type === 'build') { const b = BUILDS.find((x) => x.id === ev.id); this.toast('Built', `${b.name}${b.max > 1 ? ` · level ${ev.level}` : ''}`); }
+    if (ev.type === 'dquest') this.toast('Quest complete', `${ev.title} · +${fmt(ev.pay)}`, 'leaf');
     clearTimeout(this.hudT);
     this.hudT = setTimeout(() => this.refreshHud(), 30);
   }
@@ -773,9 +778,16 @@ function wireTryIt(root, L) {
 function exampleFor(g, id) {
   const w = g.word(id);
   if (!w || w.demo) return null;
+  if (w.source) {
+    // The shortest sentence of the source that uses the word, with its translation.
+    const src = g.sources.find((x) => x.id === w.source), wi = src.byKey.get(w.key);
+    const s = src.sentences.filter((x) => x.en && x.k.includes(wi)).sort((a, b) => a.k.length - b.k.length)[0];
+    return s ? { ro: s.ro, te: s.te, en: s.en } : null;
+  }
   const needle = w.ro.replace(/[^a-z]/gi, '').toLowerCase();
   const same = [...g.sentenceIndex.values()].filter((s) => s.lesson === w.lesson);
   return same.find((s) => s.ro.toLowerCase().replace(/[^a-z ]/g, '').split(' ').includes(needle))
     || same.find((s) => s.ro.toLowerCase().includes(needle))
     || [...g.treeIndex.values()].filter((t) => t.lesson.id === w.lesson && t.T.words.includes(id)).map((t) => g.sentenceIndex.get(t.sids[0]))[0] || null;
 }
+installDungeonViews(UI, { html, esc, corners, audioBtn, say, fmt });

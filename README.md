@@ -45,6 +45,24 @@ Progress saves to `localStorage`. The ⚙ drawer has these demo controls:
 
 **Known by hand.** Marking a word Known ranks it straight away. It keeps one safety check 45 days out; missing that check steps it down to Worker. Nothing else is ever taken away, and Again and Got it always pay the same.
 
+## Dungeons: real-world content
+
+Real sources (videos, podcasts, articles) are ingested into **dungeon islets** off the coast. The first is *The Chronicle of the Telugu People*: a 15-minute documentary of 1,679 running words and 822 different words, graded **S+** for a beginner.
+
+- **Grade.** It comes live from the share of the source's running words you know, from S+ (under 60%) to D (98% and up). The dungeon panel shows the length, word counts, speech rate, coverage, how many more words reach the next grade, key phrases and the grammar the source leans on.
+- **Quest line.** It prepares you for that source only:
+  - its 100 most frequent words, brought to the market and met in the raid;
+  - six grammar quests, each a teaching page plus recall of real excerpts;
+  - one shadowing set of lines from the source.
+- **The key.** Finishing every quest forges the key, which opens the gate.
+- **Chambers.** The source itself, read section by section:
+  - words are coloured known, learning, new or name;
+  - tap a word for its gloss and to sort it there and then;
+  - **EN** shows a sentence's translation.
+- **Clearing.** You clear a chamber by saying how much you followed. Each clear lights a torch before the gate, and clearing the whole dungeon turns the banner gold.
+
+The process for adding a source is in [docs/INGESTION.md](docs/INGESTION.md); the analysis of the first one is in [sources/vidya-telugu-history/report.md](sources/vidya-telugu-history/report.md). In the ⚙ drawer, **Dungeon: skip the quest line** opens the chambers right away.
+
 ## The world
 
 **Planned map.** `src/world/worldmap.js` generates a fixed hex map once, from a seed:
@@ -95,10 +113,18 @@ Progress saves to `localStorage`. The ⚙ drawer has these demo controls:
 src/main.js            bootstrap, tiles from the game plan, camera framing (lens shift, map view), wiring, pins, demo drawer
 src/game/content.js    Lesson 1 (romanized + hidden script, noun variations), demo lessons, variant()
 src/game/state.js      Game: market, word SRS, trees (thirst, growth), shadow ladder, quests, income, island plan, simulate()
+src/game/dungeon.js    dungeons on Game: source words, live coverage/grade, quest progress, key, chambers
 src/game/panel.js      UI: HUD, market (sort/drill/word list/quest board), raid, watering, tree card, lumber camp, lesson book, builds, letters
+src/game/dungeonPanel.js  dungeon overview, quests (words, grammar recall, shadowing), the chamber reader
+src/game/telugu.js     normalize, tokenize, tutor-style romanize, stem: shared by the game and the ingest tool
+src/game/grading.js    coverage and grade bands; sources.js lists the ingested sources
+src/game/sources/      generated source modules (do not edit; re-run the ingest tool)
+tools/ingest/          ingest.mjs: transcript -> cleaned, analysed, annotated game module + report
+sources/<id>/          transcript.txt, meta.json, annotations.json (agent-written), report.md
+docs/INGESTION.md      how to ingest a new source
 src/world/worldmap.js  the planned map: land, elevation, rivers, biomes, starter town, allocate()
 src/world/island.js    raised tiles, chunked LOD meshes, instanced trees, seabed of the future island, coastline
-src/world/tiles.js     per-tile geometry: walls, tops, rivers/waterfalls, biome dressing, kinds (square, market, harbour, camp, town, orchard, wild)
+src/world/tiles.js     per-tile geometry: walls, tops, rivers/waterfalls, biome dressing, kinds (square, market, harbour, camp, town, orchard, wild, dungeon)
 src/world/flora.js     species trees, palms, paddies, lotus ponds, village houses, temple, stepwell, shrine, small props, animals
 src/world/life.js      instanced villagers, nappers and animals
 src/world/statue.js    the ten-tier statue and the word mosaic
@@ -115,6 +141,7 @@ ui/                    the parchment UI kit reference pages
   - `game.importLesson(id)` raises its tiles.
 - **Tuning.** `ECON`, `STAGE_POINTS` and `BUILDS` live in `state.js`. The map size is `MAP_R` and the edge radius in `worldmap.js`.
 - **Headless.** `new Game({ storage, world: buildWorld() })` runs in Node; `simulate(days)` checks pacing.
+- **Sources.** `node tools/ingest/ingest.mjs sources/<id> [--review]`; see [docs/INGESTION.md](docs/INGESTION.md). `game.dungeonInfo(id)` gives coverage, grade and quest progress.
 - **Debug handle.** `window.isle` exposes:
   - `game`, `ui` (`open('market' | 'sort' | 'raid' | 'water' | 'tree' | 'shadow' | 'quests' | …, arg)`), `world`, `island`, `life` and `square`;
   - `frame3D('overview' | 'map' | 'square' | …)` and `setTime(h)`.
