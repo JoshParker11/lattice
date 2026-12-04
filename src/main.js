@@ -3,7 +3,8 @@
 // the UI panel (lens shift), level of detail, game -> world wiring, 3D pins and the demo drawer.
 // Exposes window.isle for debugging and for agents.
 
-import { createContext } from './engine/gl.js';
+import { createContext, updateMesh } from './engine/gl.js';
+import { MeshBuilder, MAT } from './engine/meshBuilder.js';
 import { Renderer } from './engine/renderer.js';
 import { WaterFx } from './engine/waterFx.js';
 import { Particles } from './engine/particles.js';
@@ -17,7 +18,7 @@ import { Life } from './world/life.js';
 import { Square } from './world/statue.js';
 import { buildWorld, topOf, dirVec } from './world/worldmap.js';
 import { computeEnvironment, WEATHER } from './world/sky.js';
-import { HEX_R, hexPos, pixelToHex } from './world/hex.js';
+import { HEX_R, hexPos, hexCorner, pixelToHex } from './world/hex.js';
 import { Game, STAGES, dayIndex } from './game/state.js';
 import { UI, fmt } from './game/panel.js';
 import { getLesson } from './game/content.js';
@@ -214,20 +215,91 @@ try {
     chop: () => town.chop(),
     collected,
     planted: (id) => { refreshTrees(); const t = island.order.find((x) => x.lesson === id && x.part === 0); if (t) sparkle([t.x, t.top + 1, t.z], 60); },
-    watered: (key, pay) => { const p = treeWorld(key); if (p) { sparkle(p, pay ? 40 : 10); if (pay) town.from(p); } refreshTrees(); },
+    watered: (key, pay) => { const p = treeWorld(key); if (p) { sparkle(p, pay ? 40 : 10); if (pay) town.from(p); } refreshTrees(); refreshMarks(); },
     focusTree: (key) => { const p = treeWorld(key); if (p) frame3D('tree', { x: p[0], y: p[1] - 1, z: p[2] }); },
     currentTile: () => zoomTile,
+    lessonTiles: (id) => lessonTiles(id),
+    gotoTile: (t) => openTile(t),
     openKind: (kind) => { if (kind === 'square') { ui.open('tile', sq); frame3D('square'); } else openTile(tileOf(kind)); },
     onOpen: (view, arg) => {
       if (view !== 'tile') { zoomTile = null; }
+      selectLesson(view === 'tile' ? arg?.lesson : view === 'lesson' ? arg || 'l1' : ['tree', 'water'].includes(view) && typeof arg === 'string' ? arg.split(':')[0] : null);
       if (view === 'raid') frame3D('raid');
       else if (view === 'shadow') frame3D('saw');
       else if (view === 'lesson') { const t = island.order.find((x) => x.lesson === (arg || 'l1') && x.part === 0); if (t) frame3D('tile', t); }
       else if (['market', 'sort', 'drill', 'quests'].includes(view)) frame3D('tile', tileOf('market'));
       else if (view === 'build' || view === 'letter') frame3D('overview');
     },
-    onClose: () => { zoomTile = null; frame3D('overview'); },
+    onClose: () => { zoomTile = null; selectLesson(null); frame3D('overview'); },
   });
+
+  // ---------------------------------------------------------------- the selected lesson
+  // Every tile of the selected lesson gets a pulsing gold rim, and its trees get watering badges.
+  const lessonTiles = (id) => island.order.filter((t) => t.kind === 'orchard' && t.lesson === id).sort((a, b) => a.part - b.part);
+  const sel = { lesson: null, mesh: null, bounds: null, n: 0 };
+  function selectLesson(id) {
+    id = id || null;
+    const tiles = id ? lessonTiles(id) : [];
+    if (sel.lesson === id && sel.n === tiles.length) return;
+    sel.lesson = id; sel.n = tiles.length;
+    const mb = new MeshBuilder();
+    const gold = [0.95, 0.66, 0.24];
+    for (const t of tiles) {
+      const P = (c, y) => [t.x + c[0], y, t.z + c[1]];
+      const y0 = t.top - 0.3, y1 = t.top + 0.16;
+      for (let i = 0; i < 6; i++) {
+        const a = hexCorner(i, HEX_R * 0.99), b = hexCorner((i + 1) % 6, HEX_R * 0.99);
+        const ai = hexCorner(i, HEX_R * 0.93), bi = hexCorner((i + 1) % 6, HEX_R * 0.93);
+        mb.quad(P(a, y0), P(b, y0), P(b, y1), P(a, y1), gold, MAT.GLOW);
+        mb.quad(P(a, y1), P(b, y1), P(bi, y1), P(ai, y1), gold, MAT.GLOW);
+      }
+    }
+    sel.mesh = tiles.length ? updateMesh(gl, sel.mesh, mb.toFloat32()) : sel.mesh;
+    if (tiles.length) {
+      const c = tiles.reduce((s, t) => [s[0] + t.x / tiles.length, s[1] + t.top / tiles.length, s[2] + t.z / tiles.length], [0, 0, 0]);
+      sel.bounds = [c[0], c[1], c[2], Math.max(...tiles.map((t) => Math.hypot(t.x - c[0], t.z - c[2]))) + HEX_R + 1];
+    }
+    refreshMarks();
+  }
+  // Watering badges above the selected lesson's trees; refreshed in the slow tick.
+  const markEls = [], markData = [];
+  function refreshMarks() {
+    markData.length = 0;
+    if (!sel.lesson || !game.s.read[sel.lesson]) return;
+    const today = new Set(game.wateringLeft()), day = game.today();
+    for (const t of lessonTiles(sel.lesson)) {
+      game.treesOnTile(t).forEach((k, i) => {
+        const s = t.slots[i], tr = t.trees?.[i];
+        if (!s) return;
+        const st = game.s.trees[k], wait = st.lw + game.cadence(st.stage) - day;
+        const state = today.has(k) ? 'due' : game.thirsty(k) ? 'later' : 'ok';
+        const tip = state === 'due' ? 'Thirsty: water it today' : state === 'later' ? 'Thirsty, but not on today\'s list' : `Watered · thirsty again in ${wait} day${wait === 1 ? '' : 's'}`;
+        markData.push({ key: k, state, tip, pos: [t.x + s[0], t.top + (tr?.height || 2) + 0.5, t.z + s[1]] });
+      });
+    }
+  }
+  function placeMarks(c) {
+    const on = sel.lesson && cam.dist < 95 && !(ui.session && ['water', 'raid', 'shadow', 'drill', 'sort'].includes(ui.session.kind));
+    for (let i = 0; i < Math.max(markEls.length, markData.length); i++) {
+      let el = markEls[i];
+      const m = on ? markData[i] : null;
+      if (!m) { if (el && el.style.display !== 'none') el.style.display = 'none'; continue; }
+      if (!el) {
+        el = markEls[i] = document.createElement('button');
+        el.onclick = (e) => { e.stopPropagation(); ui.open(el._state === 'ok' ? 'tree' : 'water', el._key); };
+        labelsEl.appendChild(el);
+      }
+      if (el._state !== m.state || el._key !== m.key) {
+        el._state = m.state; el._key = m.key;
+        el.className = `tmark ${m.state}`;
+        el.innerHTML = m.state === 'ok' ? '<i>✓</i>' : '<i></i>';
+        el.title = m.tip;
+      }
+      const [x, y, vis] = project(c, m.pos);
+      el.style.display = vis ? '' : 'none';
+      el.style.left = x + 'px'; el.style.top = y + 'px';
+    }
+  }
 
   // Tree stages and drooping, refreshed per tile when they change.
   const treeSig = new Map();
@@ -490,6 +562,7 @@ try {
       life.setPopulation(st.villagers - st.napping, st.napping);
       town.setCrabs(ui.raidRemaining());
       if ((treeT -= 0.5) <= 0) { treeT = 1; refreshTrees(); }
+      refreshMarks();
       // Pin data for the UI, computed here rather than every frame.
       pinData.raid = game.raidQueue().length;
       pinData.unsorted = st.unsorted;
@@ -543,6 +616,7 @@ try {
 
     island.detailRange = cam.dist < 150 ? 90 : 0;
     const opaque = island.drawables(c.pos).concat(square.drawables(), dyn, tdyn, ldyn);
+    if (sel.lesson && sel.n && sel.mesh) opaque.push({ mesh: sel.mesh, bounds: sel.bounds, noShadow: true, tint: 0.45 * (0.5 + 0.5 * Math.sin(state.time * 3)), tintColor: [0.35, 0.35, 0.35] });
     const ls = [v3.dot(env.keyDir, c.right), v3.dot(env.keyDir, c.up)];
     const ll = Math.hypot(ls[0], ls[1]) || 1;
     const r = viewRect();
@@ -606,6 +680,7 @@ try {
       if (e) { P.pos = [e[0].x, e[0].top + 3, e[0].z]; P.set(`💧 ${e[1].length} thirsty`); P.el.onclick = (ev) => { ev.stopPropagation(); ui.open('water', e[1][0]); }; }
       place(P, !!e && !ui.view && !pinData.unread);
     });
+    placeMarks(c);
     fpsAcc += dt; fpsN++;
     if (fpsAcc > 0.5) {
       const gpu = renderer.gpuMs != null ? ` · GPU ${renderer.gpuMs.toFixed(2)} ms` : '';

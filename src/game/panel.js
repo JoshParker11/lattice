@@ -499,15 +499,19 @@ export class UI {
       const keys = g.treesOnTile(t);
       const read = g.s.read[L.id];
       const infos = keys.map((k) => g.treeInfo(k));
-      const thirsty = infos.filter((i) => i.thirsty).length;
-      this.set(html(`<div>${this.head(L.demo ? L.title : `Lesson ${L.number} · ${L.title}`, `${t.part === 0 ? 'the teacher\'s house and orchard' : `orchard ${t.part + 1}`} · ${keys.length} trees`)}
+      const thirsty = infos.filter((i) => i.thirsty).length, due = new Set(g.wateringLeft());
+      const sibs = this.h.lessonTiles?.(L.id) || [t];
+      const nav = sibs.length > 1 ? `<p class="need" style="margin:0">This lesson spans ${sibs.length} tiles, rimmed in gold on the map.</p><div class="tiles-nav">${sibs.map((s, i) => `<button class="btn sm ${s === t ? 'on' : ''}" data-goto="${i}">${i === 0 ? 'House' : `Orchard ${i + 1}`}</button>`).join('')}</div>` : '';
+      this.set(html(`<div>${this.head(L.demo ? L.title : `Lesson ${L.number} · ${L.title}`, `${t.part === 0 ? 'the teacher\'s house and orchard' : `orchard ${t.part + 1} of ${sibs.length}`} · ${keys.length} trees`)}
+        ${nav}
         <div class="actions" style="justify-content:flex-start">${read ? '<button class="btn" data-act="lesson" data-arg="' + L.id + '">Reread the summary</button>' : `<button class="seal" data-act="lesson" data-arg="${L.id}"><span><span class="glyph">❦</span>Read</span></button><span class="p-sub">Read the summary to plant its trees</span>`}</div>
-        <p class="need">${thirsty ? `${thirsty} thirsty tree${thirsty > 1 ? 's' : ''} here.` : 'Every tree here is watered.'} Tap a tree to water it: a quick recall of its four sentences with noun variations.</p>
+        <p class="need">${thirsty ? `${thirsty} thirsty tree${thirsty > 1 ? 's' : ''} here, ${infos.filter((i) => due.has(i.key)).length} on today's list.` : 'Every tree here is watered.'} Tap a tree to water it: a quick recall of its four sentences with noun variations.</p>
         <ul class="list">${infos.map((i) => `<li class="tree-row ${i.withered ? 'wither' : ''}" data-tree="${i.key}" style="cursor:pointer">
-          <div class="head"><span class="ro" style="font-size:18px">${esc(i.name)}</span><span class="sn">${i.thirsty ? '💧 ' : ''}${STAGES[i.stage].toUpperCase()}</span></div>
+          <div class="head"><span class="ro" style="font-size:18px">${esc(i.name)}</span><span class="sn">${due.has(i.key) ? '💧 ' : i.thirsty ? '<span style="opacity:.45">💧</span> ' : ''}${STAGES[i.stage].toUpperCase()}</span></div>
           <div class="mini-stages">${STAGES.map((_, s) => `<i class="${s < i.stage ? 'done' : s === i.stage ? 'now' : ''}"></i>`).join('')}</div>
           <div class="need">${esc(g.sentenceIndex.get(i.sids[0]).ro)} · ${i.points} pts</div></li>`).join('')}</ul></div>`));
       this.body.querySelectorAll('[data-tree]').forEach((li) => (li.onclick = () => this.open(read ? 'water' : 'tree', li.dataset.tree)));
+      this.body.querySelectorAll('[data-goto]').forEach((b) => (b.onclick = () => this.h.gotoTile?.(sibs[+b.dataset.goto])));
     } else if (t.kind === 'millground') {
       g.accrue();
       const cap = g.storeCap();

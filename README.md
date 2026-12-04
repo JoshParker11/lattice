@@ -41,6 +41,7 @@ Progress saves to `localStorage`. The ⚙ drawer has these demo controls:
 - **Daily list:** a list of at most 20 trees per day keeps the load bounded however big the island gets.
 - **Growth points** come from days watered, the tree's words being Known, shadow reps, drills and the quest.
 - **No demotion:** stages are never taken away. Neglected words make a tree droop until they are reviewed.
+- **On the map:** selecting a lesson (a tile, its summary or one of its trees) rims all of its tiles in pulsing gold, and each of its trees gets a badge: blue drop = water today, pale drop = thirsty but not on today's list, ✓ = watered. Tap a badge to water that tree. The tile card links to the lesson's other tiles.
 
 **Known by hand.** Marking a word Known ranks it straight away. It keeps one safety check 45 days out; missing that check steps it down to Worker. Nothing else is ever taken away, and Again and Got it always pay the same.
 

@@ -170,3 +170,19 @@ kbd { font: 12px ui-monospace, Consolas, monospace; padding: 0 4px; border: 1px 
 
 .pick { font: 15px var(--f-body); color: var(--ink); padding: 6px 8px; border: 1.5px solid var(--ink-soft); background: var(--parch-hi); border-radius: 5px; min-width: 0; }
 .lab .nm { max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+
+/* Watering badges above the selected lesson's trees */
+.tmark { position: absolute; transform: translate(-50%, -100%); pointer-events: auto; cursor: pointer; border: 0; background: none; padding: 0 0 6px; }
+.tmark i { display: grid; place-items: center; width: 24px; height: 24px; position: relative; border-radius: 0 50% 50% 50%; transform: rotate(45deg); font: 700 11px/1 sans-serif;
+  background: linear-gradient(135deg, #3aa3c4, #1f6f8c); border: 1px solid #0f3e50; box-shadow: 0 3px 8px rgba(0, 25, 35, 0.45); }
+.tmark.due i { animation: tmarkBob 1.4s ease-in-out infinite; }
+.tmark.later i { background: linear-gradient(135deg, #a9c3c8, #77959b); border-color: #4a6267; opacity: 0.85; width: 18px; height: 18px; font-size: 9px; }
+.tmark.ok i { width: 16px; height: 16px; font-size: 10px; color: #f3ead2; background: linear-gradient(135deg, #6e9a45, #476f2a); border-color: #2c4a1c; opacity: 0.8; }
+.tmark i::after { content: ''; position: absolute; left: 28%; top: 28%; width: 22%; height: 22%; border-radius: 50%; background: rgba(255, 255, 255, 0.75); }
+.tmark.ok i { transform: none; border-radius: 50%; }
+.tmark.ok i::after { display: none; }
+.tmark:hover i { filter: brightness(1.12); }
+@keyframes tmarkBob { 50% { translate: 0 -3px; } }
+.tiles-nav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 2px 0 8px; }
+.tiles-nav .btn.on { color: #f5ecd6; }
+.tiles-nav .btn.on::before { background: linear-gradient(180deg, #c48a1c, #8f5f10); border-color: #5e3d08; }
