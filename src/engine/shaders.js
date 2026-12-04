@@ -137,6 +137,10 @@ layout(location=0) in vec3 aPos;
 layout(location=1) in vec3 aNormal;
 layout(location=2) in vec4 aColor;
 layout(location=3) in vec2 aExtra;
+#ifdef INSTANCED
+layout(location=4) in vec4 iPosRot;   // world position, rotation about Y
+layout(location=5) in vec4 iScale;    // uniform scale, unused
+#endif
 uniform mat4 uViewProj;
 uniform mat4 uModel;
 uniform float uTime;
@@ -146,7 +150,15 @@ out vec3 vNormal;
 out vec4 vColor;
 out vec2 vExtra;
 void main() {
+#ifdef INSTANCED
+  float rc = cos(iPosRot.w), rs = sin(iPosRot.w);
+  vec3 sp = aPos * iScale.x;
+  vec4 wp = vec4(rc * sp.x + rs * sp.z + iPosRot.x, sp.y + iPosRot.y, -rs * sp.x + rc * sp.z + iPosRot.z, 1.0);
+  vec3 nrm = vec3(rc * aNormal.x + rs * aNormal.z, aNormal.y, -rs * aNormal.x + rc * aNormal.z);
+#else
   vec4 wp = uModel * vec4(aPos, 1.0);
+  vec3 nrm = mat3(uModel) * aNormal;
+#endif
   float sw = aExtra.x;
   if (sw > 0.0) {
     float ph = uTime * 1.6 + wp.x * 0.45 + wp.z * 0.3;
@@ -155,7 +167,7 @@ void main() {
     wp.z += cos(ph * 0.8) * sw * uWind * 0.5 * gust;
   }
   vWorld = wp.xyz;
-  vNormal = mat3(uModel) * aNormal;
+  vNormal = nrm;
   vColor = aColor;
   vExtra = aExtra;
   gl_Position = uViewProj * wp;
@@ -274,6 +286,14 @@ vec3 surface(int m, vec3 c, vec3 P, vec3 N, out vec3 emit, out float translucent
     }
   } else if (m == 17) { // grass blades
     translucent = 0.4;
+  } else if (m == 18) { // rivers, ponds, paddy water and waterfalls
+    float n = fbm(P.xz * 0.9 + vec2(uTime * 0.35, uTime * 0.2));
+    c = mix(c * 0.8, c * 1.35, n);
+    if (abs(N.y) < 0.5) {
+      float fall = smoothstep(0.55, 0.9, vnoise(vec2((P.x + P.z) * 3.0, P.y * 2.0 + uTime * 5.0)));
+      c = mix(c, vec3(0.92, 0.97, 1.0), 0.35 + fall * 0.5);
+    } else c += smoothstep(0.8, 0.95, vnoise(P.xz * vec2(2.4, 1.2) + uTime * 0.9)) * 0.25;
+    spec = 0.9;
   }
   return c;
 }
@@ -570,27 +590,36 @@ void main() {
   gl_Position = vec4(p, 0.0, 1.0);
 }`;
 
-// Signed distance to the island coastline; rebuilt only when tiles change.
+// Signed distance to the island coastline, from a mask texture of raised hexes (texel = axial q,r
+// offset by 32; value = inradius at the waterline). Only the 19 hexes around each texel are tested,
+// so the cost does not grow with the island.
 const SDF_FS = `
 ${NOISE}
 uniform vec4 uRect;
-uniform vec4 uTiles[${MAX_TILES}];   // x, z, inradius at waterline (0 = submerged)
-uniform int uTileCount;
+uniform sampler2D uMask;
 in vec2 vUv;
 out vec4 outColor;
 void main() {
+  const float HR = 5.0;
   vec2 p = uRect.xy + vUv * uRect.z;
-  float d = 99.0;
-  for (int i = 0; i < ${MAX_TILES}; i++) {
-    if (i >= uTileCount) break;
-    vec4 t = uTiles[i];
-    if (t.z <= 0.0) continue;
-    vec2 q = p - t.xy;
-    d = min(d, sdHex(vec2(q.y, q.x), t.z));
+  float hr = p.y / (1.5 * HR), hq = p.x / (1.7320508 * HR) - hr * 0.5;
+  vec3 cube = vec3(hq, -hq - hr, hr), rc = floor(cube + 0.5), df = abs(rc - cube);
+  if (df.x > df.y && df.x > df.z) rc.x = -rc.y - rc.z; else if (df.z > df.y) rc.z = -rc.x - rc.y;
+  int q0 = int(rc.x), r0 = int(rc.z);
+  float d = 30.0;
+  for (int dq = -2; dq <= 2; dq++)
+  for (int dr = -2; dr <= 2; dr++) {
+    if (abs(dq + dr) > 2) continue;
+    ivec2 t = ivec2(q0 + dq + 32, r0 + dr + 32);
+    if (t.x < 0 || t.y < 0 || t.x > 63 || t.y > 63) continue;
+    float ir = texelFetch(uMask, t, 0).r;
+    if (ir <= 0.0) continue;
+    float fq = float(q0 + dq), fr = float(r0 + dr);
+    vec2 v = p - vec2(HR * 1.7320508 * (fq + fr * 0.5), HR * 1.5 * fr);
+    d = min(d, sdHex(vec2(v.y, v.x), ir));
   }
   outColor = vec4(d, 0.0, 0.0, 1.0);
 }`;
-
 // ------------------------------------------------------------------ particles
 const PARTICLE_VS = `
 layout(location=0) in vec2 aCorner;
@@ -759,6 +788,8 @@ void main() {
 export const SHADERS = {
   mesh: [HEADER + MESH_VS, HEADER + MESH_FS],
   depth: [HEADER + MESH_VS, HEADER + DEPTH_FS],
+  meshInst: [HEADER + '#define INSTANCED\n' + MESH_VS, HEADER + MESH_FS],
+  depthInst: [HEADER + '#define INSTANCED\n' + MESH_VS, HEADER + DEPTH_FS],
   water: [HEADER + WATER_VS, HEADER + WATER_FS],
   sdf: [HEADER + FULLSCREEN_VS, HEADER + SDF_FS],
   particles: [HEADER + PARTICLE_VS, HEADER + PARTICLE_FS],

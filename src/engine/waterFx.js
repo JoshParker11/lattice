@@ -1,38 +1,48 @@
 // Shader-driven water effects (no simulation).
-//  - sdf:   signed distance to the island coastline, rebuilt only when the tile layout changes
-//           (every frame only while a tile is rising).
+//  - sdf:   signed distance to the island coastline. Rebuilt only when the raised tiles change
+//           (every frame only while a tile is rising), from a small mask texture of raised hexes,
+//           so the cost does not grow with the island.
 //  - boats: up to MAX_BOATS boats -> analytic Kelvin wakes in the water shader.
 //  - rings: up to MAX_RINGS splash rings (rising tiles, whale breaches) that expand and fade.
 
 import { createTarget, bindTarget } from './gl.js';
-import { MAX_TILES, MAX_BOATS, MAX_RINGS } from './shaders.js';
+import { MAX_BOATS, MAX_RINGS } from './shaders.js';
 
 const RING_LIFE = 4.5;
+const MASK = 64, OFF = 32;
 
 export class WaterFx {
-  constructor(ctx, shaders, { size = 160, res = 384, origin = [-80, -80] } = {}) {
-    this.gl = ctx.gl;
+  constructor(ctx, shaders, { rect = [-160, -160, 320], res = 1024 } = {}) {
+    const gl = (this.gl = ctx.gl);
     this.shaders = shaders;
-    this.rect = [origin[0], origin[1], size, 0];
+    this.rect = [rect[0], rect[1], rect[2], 0];
     this.sdf = createTarget(ctx, res, res, { color: 'r16f' });
-    this.emptyVao = this.gl.createVertexArray();
-    this.tileData = new Float32Array(MAX_TILES * 4);
+    this.emptyVao = gl.createVertexArray();
+    this.maskData = new Float32Array(MASK * MASK);
+    this.mask = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, this.mask);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, MASK, MASK, 0, gl.RED, gl.FLOAT, this.maskData);
+    for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, p, gl.NEAREST);
     this.boatData = new Float32Array(MAX_BOATS * 4);
     this.ringData = new Float32Array(MAX_RINGS * 4);
     this.boatCount = 0;
     this.rings = [];
   }
 
-  // tiles: [{ x, z, r }] where r = coastline inradius (0 when submerged).
+  // tiles: [{ q, r, ir }] where ir = coastline inradius at the waterline (0 when submerged).
   updateCoast(tiles) {
     const gl = this.gl;
-    const n = Math.min(tiles.length, MAX_TILES);
-    this.tileData.fill(0);
-    for (let i = 0; i < n; i++) this.tileData.set([tiles[i].x, tiles[i].z, tiles[i].r, 0], i * 4);
+    this.maskData.fill(0);
+    for (const t of tiles) {
+      const x = t.q + OFF, y = t.r + OFF;
+      if (x >= 0 && y >= 0 && x < MASK && y < MASK) this.maskData[y * MASK + x] = t.ir;
+    }
+    gl.bindTexture(gl.TEXTURE_2D, this.mask);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, MASK, MASK, gl.RED, gl.FLOAT, this.maskData);
     bindTarget(gl, this.sdf);
     gl.disable(gl.DEPTH_TEST);
     gl.disable(gl.BLEND);
-    this.shaders.sdf.use().v4a('uRect', this.rect).v4a('uTiles', this.tileData).i('uTileCount', n);
+    this.shaders.sdf.use().v4a('uRect', this.rect).tex('uMask', 0, this.mask);
     gl.bindVertexArray(this.emptyVao);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }

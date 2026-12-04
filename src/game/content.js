@@ -21,6 +21,9 @@ export const LESSONS = [
       { id: 'illu', ro: 'illu', te: 'ఇల్లు', en: 'house, home', pos: 'noun' },
       { id: 'intiki', ro: 'intiki', te: 'ఇంటికి', en: 'to home', pos: 'noun + ki', note: 'illu changes to inti- before an ending.' },
       { id: 'pani', ro: 'pani', te: 'పని', en: 'work', pos: 'noun' },
+      { id: 'gudi', ro: 'gudi', te: 'గుడి', en: 'temple', pos: 'noun', note: 'gudi + ki = gudiki, to the temple.' },
+      { id: 'badi', ro: 'badi', te: 'బడి', en: 'school', pos: 'noun', note: 'badi + ki = badiki, to school.' },
+      { id: 'vanta', ro: 'vanta', te: 'వంట', en: 'cooking', pos: 'noun', note: 'vanta chestaanu: I will cook.' },
       { id: 'ki', ro: '-ki / -ku', te: 'బజారుకి', en: 'to (a place)', pos: 'ending', note: 'bazaaru + ki = bazaaruki, to the market.' },
       { id: 'ekkadiki', ro: 'ekkadiki', te: 'ఎక్కడికి', en: 'to where?', pos: 'question word' },
       { id: 'emi', ro: 'emi', te: 'ఏమి', en: 'what?', pos: 'question word' },
@@ -38,7 +41,9 @@ export const LESSONS = [
     trees: [
       {
         name: 'Going tomorrow',
-        words: ['nenu', 'nuvvu', 'repu', 'bazaaru', 'ki', 'ekkadiki', 'aa', 'vellatam', 'veltaanu', 'vellanu'],
+        words: ['nenu', 'nuvvu', 'repu', 'bazaaru', 'ki', 'ekkadiki', 'aa', 'vellatam', 'veltaanu', 'vellanu', 'gudi', 'badi'],
+        // Noun variations grafted into the place slot (branches).
+        vars: [['bazaaruki', 'gudiki', 'బజారుకి', 'గుడికి', 'the market', 'the temple', 'to the temple'], ['bazaaruki', 'badiki', 'బజారుకి', 'బడికి', 'the market', 'school', 'to school']],
         sentences: [
           { k: 'S', ro: 'Nenu repu bazaaruki veltaanu.', te: 'నేను రేపు బజారుకి వెళ్తాను.', en: 'I will go to the market tomorrow.', gloss: [['Nenu', 'I'], ['repu', 'tomorrow'], ['bazaaruki', 'to the market'], ['veltaanu', 'will go']] },
           { k: 'N', ro: 'Nenu repu bazaaruki vellanu.', te: 'నేను రేపు బజారుకి వెళ్ళను.', en: 'I won’t go to the market tomorrow.', gloss: [['Nenu', 'I'], ['repu', 'tomorrow'], ['bazaaruki', 'to the market'], ['vellanu', 'won’t go']] },
@@ -48,7 +53,8 @@ export const LESSONS = [
       },
       {
         name: 'Went yesterday',
-        words: ['nenu', 'atanu', 'ninna', 'illu', 'intiki', 'ekkadiki', 'aa', 'vellatam', 'vellaanu', 'vellaledu'],
+        words: ['nenu', 'atanu', 'ninna', 'illu', 'intiki', 'ekkadiki', 'aa', 'vellatam', 'vellaanu', 'vellaledu', 'bazaaru', 'gudi'],
+        vars: [['intiki', 'bazaaruki', 'ఇంటికి', 'బజారుకి', 'home', 'to the market', 'to the market'], ['intiki', 'gudiki', 'ఇంటికి', 'గుడికి', 'home', 'to the temple', 'to the temple']],
         sentences: [
           { k: 'S', ro: 'Nenu ninna intiki vellaanu.', te: 'నేను నిన్న ఇంటికి వెళ్ళాను.', en: 'I went home yesterday.', gloss: [['Nenu', 'I'], ['ninna', 'yesterday'], ['intiki', 'to home'], ['vellaanu', 'went']] },
           { k: 'N', ro: 'Nenu ninna intiki vellaledu.', te: 'నేను నిన్న ఇంటికి వెళ్ళలేదు.', en: 'I didn’t go home yesterday.', gloss: [['Nenu', 'I'], ['ninna', 'yesterday'], ['intiki', 'to home'], ['vellaledu', 'didn’t go']] },
@@ -58,7 +64,8 @@ export const LESSONS = [
       },
       {
         name: 'Work today',
-        words: ['nenu', 'nuvvu', 'eeroju', 'pani', 'emi', 'aa', 'cheyatam', 'chestaanu', 'cheyyanu'],
+        words: ['nenu', 'nuvvu', 'eeroju', 'pani', 'emi', 'aa', 'cheyatam', 'chestaanu', 'cheyyanu', 'vanta'],
+        vars: [['pani', 'vanta', 'పని', 'వంట', 'work', 'cook', 'cooking']],
         sentences: [
           { k: 'S', ro: 'Nenu eeroju pani chestaanu.', te: 'నేను ఈరోజు పని చేస్తాను.', en: 'I will work today.', gloss: [['Nenu', 'I'], ['eeroju', 'today'], ['pani', 'work'], ['chestaanu', 'will do']] },
           { k: 'N', ro: 'Nenu eeroju pani cheyyanu.', te: 'నేను ఈరోజు పని చెయ్యను.', en: 'I won’t work today.', gloss: [['Nenu', 'I'], ['eeroju', 'today'], ['pani', 'work'], ['cheyyanu', 'won’t do']] },
@@ -96,16 +103,44 @@ export const LESSONS = [
   },
 ];
 
-// Every sentence on the island, with stable ids "lessonId:tree:sentence".
-export function allSentences() {
-  const out = [];
-  for (const L of LESSONS)
-    L.trees.forEach((t, ti) => t.sentences.forEach((s, si) => out.push({ ...s, id: `${L.id}:${ti}:${si}`, lesson: L.id, tree: ti })));
-  return out;
+// ---------------------------------------------------------------- lessons, variations, demo filler
+const cache = new Map();
+
+// Placeholder lessons for the long-horizon demo: real lessons come from the tutor pipeline.
+// They reuse Lesson 1's sentences (clearly marked) and carry placeholder words so the island,
+// the statue and the economy can be tested at thousands of words.
+export function demoLesson(n) {
+  const id = `d${n}`;
+  if (cache.has(id)) return cache.get(id);
+  const L1 = LESSONS[0];
+  const h = (k) => { let x = Math.imul(n * 2654435761 + k * 40503, 2246822519) >>> 0; x = (x ^ (x >>> 15)) >>> 0; return (x % 1000) / 1000; };
+  const nSeeds = 18 + Math.floor(h(1) * 15), nWords = 64 + Math.floor(h(2) * 30);
+  const words = Array.from({ length: nWords }, (_, k) => ({ id: `${id}.${k}`, ro: `demo-${n}-${k + 1}`, te: '', en: `placeholder word ${k + 1} of demo lesson ${n}`, pos: 'demo', demo: true }));
+  const trees = Array.from({ length: nSeeds }, (_, ti) => {
+    const src = L1.trees[ti % L1.trees.length];
+    const w = Array.from({ length: 8 }, (_, k) => words[(ti * 5 + k * 7) % nWords].id);
+    return { name: `Seed ${ti + 1}`, words: [...new Set(w)], vars: src.vars, sentences: src.sentences.map((s) => ({ ...s, demo: true })) };
+  });
+  const L = { id, number: n, title: `Demo lesson ${n}`, demo: true, intro: 'A placeholder lesson for the long-horizon demo. Its sentences repeat Lesson 1 and its words are stand-ins.', learn: [], words, trees };
+  cache.set(id, L);
+  return L;
 }
 
-export function allWords() {
-  const out = [];
-  for (const L of LESSONS) for (const w of L.words) out.push({ ...w, lesson: L.id });
-  return out;
+export function getLesson(id) {
+  if (id.startsWith('d')) return demoLesson(+id.slice(1));
+  return LESSONS.find((l) => l.id === id);
+}
+
+// A sentence with one of its tree's noun variations swapped in (or the original).
+export function variant(s, tree, pick) {
+  const vars = (tree.vars || []).filter((v) => s.ro.includes(v[0]));
+  if (!vars.length || pick == null) return s;
+  const i = Math.floor(pick * (vars.length + 1)) - 1;
+  if (i < 0) return s;
+  const [ro0, ro1, te0, te1, en0, en1, gl] = vars[i];
+  return {
+    ...s,
+    ro: s.ro.replace(ro0, ro1), te: s.te.replace(te0, te1), en: s.en.replace(en0, en1),
+    gloss: s.gloss.map(([a, b]) => (a === ro0 ? [ro1, gl] : [a, b])), variation: true,
+  };
 }

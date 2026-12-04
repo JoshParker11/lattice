@@ -165,3 +165,53 @@ export function blit(gl, src, dst, bits) {
   gl.bindFramebuffer(gl.READ_FRAMEBUFFER, null);
   gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
 }
+
+// Instancing: one prototype mesh drawn many times. Per instance: vec4 (x, y, z, rotY), vec4 (scale, 0, 0, 0).
+export const INSTANCE_FLOATS = 8;
+export function createInstanced(gl, proto, data = new Float32Array(0)) {
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, proto.buf);
+  const S = VERTEX_FLOATS * 4;
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, S, 0);
+  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, S, 12);
+  gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, S, 24);
+  gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 2, gl.FLOAT, false, S, 40);
+  const ibuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, ibuf);
+  gl.bufferData(gl.ARRAY_BUFFER, Math.max(data.byteLength, 64), gl.DYNAMIC_DRAW);
+  if (data.length) gl.bufferSubData(gl.ARRAY_BUFFER, 0, data);
+  gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.FLOAT, false, INSTANCE_FLOATS * 4, 0); gl.vertexAttribDivisor(4, 1);
+  gl.enableVertexAttribArray(5); gl.vertexAttribPointer(5, 4, gl.FLOAT, false, INSTANCE_FLOATS * 4, 16); gl.vertexAttribDivisor(5, 1);
+  gl.bindVertexArray(null);
+  return { vao, ibuf, count: proto.count, n: data.length / INSTANCE_FLOATS, cap: Math.max(data.byteLength, 64) };
+}
+
+export function updateInstances(gl, inst, data, n = data.length / INSTANCE_FLOATS) {
+  gl.bindBuffer(gl.ARRAY_BUFFER, inst.ibuf);
+  const bytes = n * INSTANCE_FLOATS * 4;
+  if (bytes > inst.cap) { inst.cap = bytes * 2; gl.bufferData(gl.ARRAY_BUFFER, inst.cap, gl.DYNAMIC_DRAW); }
+  if (bytes) gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, n * INSTANCE_FLOATS);
+  inst.n = n;
+}
+
+export function deleteInstanced(gl, inst) {
+  if (!inst) return;
+  gl.deleteVertexArray(inst.vao);
+  gl.deleteBuffer(inst.ibuf);
+}
+
+export function drawInstanced(gl, inst) {
+  if (!inst || !inst.n || !inst.count) return;
+  gl.bindVertexArray(inst.vao);
+  gl.drawArraysInstanced(gl.TRIANGLES, 0, inst.count, inst.n);
+}
+
+// Mesh that can be re-filled cheaply (chunks, yards).
+export function updateMesh(gl, m, data) {
+  if (!m) return createMesh(gl, data);
+  gl.bindBuffer(gl.ARRAY_BUFFER, m.buf);
+  gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+  m.count = data.length / VERTEX_FLOATS;
+  return m;
+}

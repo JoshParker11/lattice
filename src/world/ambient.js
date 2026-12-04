@@ -124,11 +124,11 @@ export class Ambient {
     if (env.night > 0.3 && particles.count('firefly') < 90 * env.night && Math.random() < dt * 40) {
       const t = island.order[Math.floor(Math.random() * island.order.length)];
       const a = Math.random() * TAU, r = Math.random() * 4;
-      particles.add('glow', { kind: 'firefly', x: t.x + Math.sin(a) * r, y: TOP + 0.4 + Math.random() * 1.4, z: t.z + Math.cos(a) * r, max: 5 + Math.random() * 5, size: 0.06 });
+      particles.add('glow', { kind: 'firefly', x: t.x + Math.sin(a) * r, y: (t.top || TOP) + 0.4 + Math.random() * 1.4, z: t.z + Math.cos(a) * r, max: 5 + Math.random() * 5, size: 0.06 });
     }
     if (env.night < 0.2 && particles.count('mote') < 60 && Math.random() < dt * 14) {
       const tgt = ctx.target;
-      particles.add('glow', { kind: 'mote', x: tgt[0] + (Math.random() - 0.5) * 24, y: TOP + 1 + Math.random() * 5, z: tgt[2] + (Math.random() - 0.5) * 24, max: 6 + Math.random() * 4, size: 0.05 });
+      particles.add('glow', { kind: 'mote', x: tgt[0] + (Math.random() - 0.5) * 24, y: (tgt[1] || TOP) + 1 + Math.random() * 5, z: tgt[2] + (Math.random() - 0.5) * 24, max: 6 + Math.random() * 4, size: 0.05 });
     }
     return out;
   }

@@ -7,7 +7,7 @@ import { VERTEX_FLOATS } from './gl.js';
 
 export const MAT = {
   PLAIN: 0, GRASS: 1, STONE: 2, WOOD: 3, ROOF: 4, PLASTER: 5, WINDOW: 6, LEAF: 7, SAND: 8, DIRT: 9,
-  GLOW: 10, BARK: 11, PAVER: 12, SEABED: 13, CLOTH: 14, MOSS: 15, CRYSTAL: 16, BLADE: 17,
+  GLOW: 10, BARK: 11, PAVER: 12, SEABED: 13, CLOTH: 14, MOSS: 15, CRYSTAL: 16, BLADE: 17, WATER: 18,
 };
 
 export class MeshBuilder {

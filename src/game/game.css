@@ -167,3 +167,6 @@ kbd { font: 12px ui-monospace, Consolas, monospace; padding: 0 4px; border: 1px 
 #dev .btn.sm.on::before { background: linear-gradient(180deg, #2d8279, #1c5953); border-color: #123d39; }
 #dev label { white-space: nowrap; }
 #dev .kicker { font-size: 11px; }
+
+.pick { font: 15px var(--f-body); color: var(--ink); padding: 6px 8px; border: 1.5px solid var(--ink-soft); background: var(--parch-hi); border-radius: 5px; min-width: 0; }
+.lab .nm { max-width: 260px; overflow: hidden; text-overflow: ellipsis; }

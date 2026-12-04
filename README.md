@@ -1,6 +1,11 @@
-# Telugu Isle: phase 1 demo
+# Telugu Isle
 
-A playable prototype of **Telugu Quest · The Island**, built to test whether the core loop is fun. It is written in raw WebGL2 with plain DOM for the UI: no libraries and no build step. The island engine is the visual prototype (shader-only ocean, weather, 14 tree stages). On top of it sit the phase 1 game loop and the parchment UI kit from [ui/](ui/README.md). All Telugu is shown **romanized in the tutor's spelling** (long vowels doubled, no script). The script is kept only to drive the speech stand-in.
+A playable prototype of **Telugu Quest · The Island**. It is written in raw WebGL2 with a plain-DOM parchment UI: no libraries and no build step. The island grows with what you learn:
+- each lesson raises orchard tiles from the sea;
+- every word becomes a villager;
+- every thousand Known words lights another tier of the statue.
+
+All Telugu is shown **romanized in the tutor's spelling**. The script is kept only to drive the speech stand-in.
 
 ## Run
 
@@ -8,92 +13,107 @@ A playable prototype of **Telugu Quest · The Island**, built to test whether th
 ./serve.ps1        # no-cache dev server on http://localhost:8125/
 ```
 
-Progress saves to `localStorage`.
-
-**Demo controls (⚙)**
-- **Game clock:** skip hours or days to test idle income, due words and the welcome-back letter.
-- **Play 2 weeks / 6 weeks / 4 months:** simulate honest practice (85% Got it) to see later tree stages, ranks and builds.
-- **Reset save.**
-- Time of day, weather and quality.
+Progress saves to `localStorage`. The ⚙ drawer has these demo controls:
+- the game clock (skip ahead hours or days);
+- **Import a demo lesson** (placeholder content, so the island can grow);
+- **Map view** (**M**);
+- **Play 3 months / 1 year / 2½ years**: simulated honest practice up to 10,000 words;
+- time of day, weather and quality.
 
 **Keys**
 - **Space** turns a card; **1** / **2** grade Again / Got it.
+- **Space** chops at the camp.
 - **Esc** closes the panel; **H** hides the UI.
-- Drag to pan, scroll or pinch to zoom, right-drag or **Q**/**E** to rotate.
 
-## The loop
+## The learning loop
 
-The big wax seal at the top always shows the next step: **Collect → Raid → Order → Chop**. With one lesson, a full day is about 10 to 15 minutes, and anything after the order is optional.
-
-| Place | What you do | Changes what's "known"? | Pays |
+| Place | Practice | Changes what's known? | Pays |
 | --- | --- | --- | --- |
-| **Lesson house** | Read the 7-page lesson book (verb anatomy, endings, word order, negatives, build-a-word). Reading it plants the trees. | No | Stage gifts |
-| **Morning raid** (shore) | Word SRS. Due words wash up as crabs; new words (10 a day) arrive after reviews. Got it / Again. Comes in waves of 12, and stopping between waves is fine. | **Yes** (the only thing that does) | 5 per card, the same either way; more for stubborn words. 30 per wave, 80 for clearing the raid. |
-| **Today's order** (mill) | 8 sentences picked for you (fewest practice days first, trees interleaved): English → say it → turn → check. | No (no sentence SRS) | 15 per card either way, 120 for the full order. Raid + order earns a 100 day bonus. |
-| **Lumber mill** | Free chopping. **Recall** (English → say it) pays 10 per card, ×1.5 for a sentence's first recall of the day, falling for repeats. **Echo** (hear it, say it along) pays 3 per rep. Pick a tree or let the mill pick the sentence that needs it most. | No | Every recall is a log through the saw and a plank on the stacks |
-| **Village** | Every word you've met is a villager earning wood every hour. Rank comes from the longest gap a word has survived in the raid: Newcomer, Settled (1 day), Worker (7 days), Known (20 days). | — | 1 / 2 / 4 / 6 wood per hour |
-| **Storehouse** | Holds 12 hours of income (up to 24 with upgrades), so there is always something to collect when you return. | — | |
-| **Build** | Sharpen the saw (25 levels), cottages, storehouse, lantern path, fishing pier, windmill, lighthouse. Each one visibly changes the island. | — | |
+| **Teacher's house** | The lesson summary; reading it plants the lesson's verb seeds | No | Seeds |
+| **Market** | New words arrive here. **Sort** each into Known (a working villager now) or Learn (goes to the raid). **Drill** any scope: every word, still learning, Known, one lesson or one tree. **Mark known** or **send back to learning** any time. | **Yes, by hand** | 1 log per drill card |
+| **Raid** (shore) | Word spaced repetition for words being learned: due words plus 10 new a day, in waves of 12. Got it / Again. | **Yes** | 5 per card either way; wave and clear bonuses |
+| **Trees** (orchards) | One tree per verb seed. Watering is active recall of its 4 sentences, with **noun variations** swapped in (e.g. *bazaaruki → gudiki*). | No | 25 to 90 logs the first time a thirsty tree is watered |
+| **Lumber camp** | Shadowing: hear it, say it along, chop. Each sentence has a milestone ladder: 10, 25, 50, 100, 250, 500, 1000. | No | Logs per rep, plus lumps at each milestone |
+| **Quest board** (market) | Speaking sessions with the tutor happen outside the game. Passing one is what makes a tree **Grand**. | No | Tree growth |
 
-**Trees** grow from real memory: the first stages need the lesson read and sentences recalled. Later stages need sentences recalled on more and more different days, and the tree's words surviving 7, 20 and then 30-day gaps. **Grand** comes at about 2 to 3 months; see `treeInfo()` in `src/game/state.js`. Every stage-up pays a wood gift. **Milestones** (5, 10, 16 and 22 settled words) add bunting, wake the monolith and light festival fires.
+**Trees.**
+- **Thirst cadence:** each tree is thirsty every 1, 2, 3, 4… up to 14 days, depending on its stage.
+- **Daily list:** a list of at most 20 trees per day keeps the load bounded however big the island gets.
+- **Growth points** come from days watered, the tree's words being Known, shadow reps, drills and the quest.
+- **No demotion:** stages are never taken away. Neglected words make a tree droop until they are reviewed.
 
-**Rules the code enforces**
-- **Again and Got it always pay the same**, everywhere.
-- **Neglect costs a little; honesty costs nothing.**
-  - A lapse never costs income or progress.
-  - A word left due for 2 whole days puts its villager to sleep (no income) and droops its tree, until the word is reviewed.
-  - Ranks, tree stages and planks are never taken away.
-  - There is no looting and no streak to break; the week dots are just a record.
-- **Coming back is gentle.**
-  - A letter says what waited for you.
-  - The raid comes in waves.
-  - New words pause while more than 30 reviews are due.
-- **No mic, no checking.** Recall is self-checked; the game trusts the player.
+**Known by hand.** Marking a word Known ranks it straight away. It keeps one safety check 45 days out; missing that check steps it down to Worker. Nothing else is ever taken away, and Again and Got it always pay the same.
 
-## What you see
+## The world
 
-**The lumber mill** spans three hexes:
-- the mill house, with a pennant per saw level;
-- a water wheel turning in the sea;
-- an open saw bench where each chop sends a log through the spinning blade;
-- the barn storehouse, whose crates fill as income accrues;
-- a wheelbarrow running between the bench and the yard.
+**Planned map.** `src/world/worldmap.js` generates a fixed hex map once, from a seed:
+- **Size:** about 530 land cells.
+- **Shape:** a mountain spine at the back and lowlands toward the camera.
+- **Rivers:** traced downhill to the sea, with waterfalls at each drop.
+- **Nine biomes:** palm shore, lotus ponds, meadow, paddy terraces, red earth, teak forest, coffee hills, highlands and river delta.
 
-Planks fly from the saw (or from the barn when you collect) onto crib stacks. The stacks fill beside the saw first, then the yard, then around the mill house. At first each plank layer is 10 wood; at high totals the yard compresses so spending stays visible. When you build, planks fly off the stacks to the site.
+**What raises tiles.** Topography and biomes are static; what gets raised depends on what you learn:
+- **Lessons:** ⌈(seeds − 16) / 24⌉ + 1 orchard tiles, plus one wild tile.
+- **Villages:** one per 250 Known words.
 
-**The island also shows:**
-- Raid crabs on the shore; stubborn words are bigger and redder.
-- New villagers walking in from the dock, and napping villagers lying in the village.
-- Drooping trees, a windmill, the lighthouse beam at night, bunting, and the monolith lighting up.
+**Sizing.** About 125 lessons of 25 seeds plus 40 villages fills it at 10,000 words. A full 900-day simulation lands at ~530 tiles. A lesson with 100 seeds just takes 5 orchard tiles.
 
-**Framing.** The camera frames whatever you are doing in the part of the screen the panel leaves free, using a lens shift. The panel is a side sheet on wide screens and a bottom sheet on phones.
+**Unraised land** sits as shallows under the water, so the shape of the future island is always visible.
 
-**Performance:** about 1.8 ms of GPU time with the island fully built (High, 1024×768).
+**Variation per tile**
+- **Biome dressing:** palms and banana, paddy plots with egrets, lotus ponds with ducks, coffee rows under silver oaks, teak and bamboo, tamarind and termite mounds, pines and boulders.
+- **Orchards:** four layouts (rows, scatter, ring, terraces) and six tree species chosen by biome (mango, neem, banyan with aerial roots, tamarind, jackfruit, coconut palm). All 14 growth stages work for every species.
+- **Landmarks:** each lesson's first tile has the teacher's house plus one landmark (gopuram temple, stepwell, shrine or banyan).
+- **Villages:** whitewashed houses with terracotta roofs, verandas and rangoli, plus clotheslines, water pots, haystacks and bullock carts.
+
+**Life**
+- **Villagers:** instanced people, men and women in saris; the crowd grows with the population.
+- **Napping:** villagers whose words are overdue lie down by the houses.
+- **Animals** on every tile: cows, goats, chickens, ducks, egrets and dogs.
+- **Raid:** crabs on the shore during a raid.
+
+**The great square.** A seven-hex plaza with a ten-tier statue, one tier per 1,000 Known words, whose runes climb as you learn. Around it, a mosaic of 100 rosettes gains **one tile per Known word**.
+
+**The lumber camp.**
+- A woodcutter splits a log on the block for every shadow rep.
+- Split logs fly onto cord stacks that show your logs.
+- There is also a water wheel in the sea, the barn storehouse and a wheelbarrow run.
+
+## Engine notes (scaling)
+
+- **Chunks and detail levels.** Tiles are baked into chunks of 5×5 hexes, each with a detailed and a light mesh. Only changed chunks rebuild, a few per frame. Frustum culling covers both the main pass and the shadow pass.
+- **Walls only where visible.** A tile wall is built only down to the sea or to a lower neighbour, so interior tiles are cheap.
+- **Instancing.** Lesson trees, villagers and animals are instanced: one draw per mesh type per chunk. Instanced shaders are `meshInst` and `depthInst`.
+- **Coastline.** The coastline field is computed from a 64×64 mask texture of raised hexes, testing only the 19 hexes near each texel, so its cost doesn't grow with the island.
+- **Following the camera.** Shadows, fog and the 32-light budget follow the camera. The overview frames the home town; **M** shows the whole island.
+- **Measured on the full 530-tile island** (10,000+ words, 360 villagers, 1,000+ animals, 1024×768, RTX-class GPU): about 2.5 ms GPU and 2 to 3 ms CPU per frame. The save is about 2.5 MB.
 
 ## Layout
 
 ```
-src/main.js            bootstrap, island layout, camera framing (lens shift), game -> world wiring, pins, demo drawer
-src/game/content.js    Lesson 1: words, 3 trees x 4 sentences (romanized + hidden script), lesson-book data
-src/game/state.js      Game: clock, word SRS, villagers and income, storehouse, order/mill, stages, builds, milestones, simulate()
-src/game/panel.js      UI: HUD goals, the step seal, raid/order/mill decks, lesson book, tile cards, builds, letters, toasts
-src/game/game.css      game layer on top of ui/ui.css (HUD, panel, pins, decks)
-src/world/town.js      the 3-hex mill, plank yard + flights, storehouse crates, crabs, villagers, windmill, wheelbarrow
-src/world/buildings.js water wheel, saw blade, barn, plank cribs, windmill, lighthouse, crab, bunting, pennants
-src/world/tiles.js     tile geometry and per-kind content (plaza, lesson, village, forest, harbour, millground)
-src/engine/, sky.js, ambient.js, island.js, props.js   the visual prototype engine (see git history)
+src/main.js            bootstrap, tiles from the game plan, camera framing (lens shift, map view), wiring, pins, demo drawer
+src/game/content.js    Lesson 1 (romanized + hidden script, noun variations), demo lessons, variant()
+src/game/state.js      Game: market, word SRS, trees (thirst, growth), shadow ladder, quests, income, island plan, simulate()
+src/game/panel.js      UI: HUD, market (sort/drill/word list/quest board), raid, watering, tree card, lumber camp, lesson book, builds, letters
+src/world/worldmap.js  the planned map: land, elevation, rivers, biomes, starter town, allocate()
+src/world/island.js    raised tiles, chunked LOD meshes, instanced trees, seabed of the future island, coastline
+src/world/tiles.js     per-tile geometry: walls, tops, rivers/waterfalls, biome dressing, kinds (square, market, harbour, camp, town, orchard, wild)
+src/world/flora.js     species trees, palms, paddies, lotus ponds, village houses, temple, stepwell, shrine, small props, animals
+src/world/life.js      instanced villagers, nappers and animals
+src/world/statue.js    the ten-tier statue and the word mosaic
+src/world/town.js      the lumber camp: woodcutter, split-log stacks, storehouse, wheel, wheelbarrow, crabs, windmill
+src/engine/            WebGL helpers (instancing), renderer (culling), shaders, water, particles
 ui/                    the parchment UI kit reference pages
 ```
 
 ## Notes for agents
 
-- **Content.** Edit `src/game/content.js`.
-  - Sentences use `ro` (shown), `te` (script, used for audio only), `en` and `gloss`.
-  - Each tree lists the word ids it depends on.
-- **Tuning.** Economy numbers live in `ECON`, `BUILDS` and `MILESTONES` in `state.js`; stage rules are in `treeInfo()`.
-- **Headless checks.** `new Game({ storage })` runs in Node with an in-memory storage. `game.simulate(days)` is the quickest way to check pacing.
+- **Content.**
+  - Lessons live in `src/game/content.js`: words (`ro`, `te`, `en`) and trees of four sentences.
+  - Each tree has `words` and `vars`: noun swaps `[ro, ro2, te, te2, en, en2, gloss]`.
+  - `game.importLesson(id)` raises its tiles.
+- **Tuning.** `ECON`, `STAGE_POINTS` and `BUILDS` live in `state.js`. The map size is `MAP_R` and the edge radius in `worldmap.js`.
+- **Headless.** `new Game({ storage, world: buildWorld() })` runs in Node; `simulate(days)` checks pacing.
 - **Debug handle.** `window.isle` exposes:
-  - `game` (state), `ui` (`open('raid' | 'order' | 'mill' | 'lesson' | 'build' | 'tile', arg)`), `town` and `openTile(tile)`;
-  - `frame3D(kind)`, `setTime(h)`, `setWeather(name)`, `island`, `renderer` and `cam`.
-- **Lights and emitters.** Lights take `kind: 'lantern' | 'fire' | 'window' | 'elder' | 'monolith' | 'lighthouse'`. Town and tile emitters use `type: 'smoke' | 'ember'`. Particle kinds include `dust`, `poof`, `spark` and `sleep`.
-- **Debugging the water.** `isle.renderer.settings.waterDebug = 1..5` shows foam, depth, refraction, coast SDF and transmittance.
+  - `game`, `ui` (`open('market' | 'sort' | 'raid' | 'water' | 'tree' | 'shadow' | 'quests' | …, arg)`), `world`, `island`, `life` and `square`;
+  - `frame3D('overview' | 'map' | 'square' | …)` and `setTime(h)`.

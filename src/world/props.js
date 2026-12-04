@@ -464,7 +464,7 @@ export function villager(rand, shirt) {
 export const STAGES = ['Mound', 'Seed', 'Sprout', 'Seedling', 'Sapling', 'Young tree', 'Tree', 'Shade tree', 'Flowering', 'Fruiting', 'Nesting', 'Old tree', 'Grand tree', 'Elder tree'];
 export const STAGE_PCT = ['not started', 'first review', '2%', '5%', '10%', '20%', '30%', '40%', '50%', '60%', '70%', '80%', '90%', '100%'];
 
-export function stageTree(stage, rand, withered = false) {
+export function stageTree(stage, rand, withered = false, sp = {}) {
   const mb = new MeshBuilder();
   const lights = [];
   const soil = stage >= 1 ? [0.36, 0.25, 0.17] : [0.5, 0.36, 0.24];
@@ -493,8 +493,8 @@ export function stageTree(stage, rand, withered = false) {
     addBlob(mb, rand, [0, 1.12, 0], 0.26, leafC, MAT.LEAF, { swayFn: () => 0.6 });
   }
   if (stage >= 5) {
-    const H = [0, 0, 0, 0, 0, 1.2, 1.4, 1.5, 1.55, 1.55, 1.6, 1.7, 1.95, 2.05][stage];
-    const CR = [0, 0, 0, 0, 0, 0.42, 0.56, 0.68, 0.7, 0.7, 0.72, 0.8, 0.86, 0.9][stage];
+    const H = [0, 0, 0, 0, 0, 1.2, 1.4, 1.5, 1.55, 1.55, 1.6, 1.7, 1.95, 2.05][stage] * (sp.h || 1);
+    const CR = [0, 0, 0, 0, 0, 0.42, 0.56, 0.68, 0.7, 0.7, 0.72, 0.8, 0.86, 0.9][stage] * (sp.w || 1);
     const TW = stage >= 11 ? 0.15 : stage >= 6 ? 0.1 : 0.06;
     if (stage >= 7) {
       addBlob(mb, rand, [0, 0, 0], 1.05, [0.42, 0.68, 0.3], MAT.GRASS, { subdiv: 1, squash: 0.06, flatBottom: true, jitter: 0.1 });
@@ -506,16 +506,16 @@ export function stageTree(stage, rand, withered = false) {
       addTube(mb, [0, 0.25, 0], [Math.cos(a) * 0.45, -0.02, Math.sin(a) * 0.45], 0.07, 0.03, 5, PAL.bark, MAT.BARK);
     }
     const cc = [0.03, H + CR * 0.55, 0];
-    const crownCol = dry(stage === 13 ? [0.55, 0.75, 0.36] : stage >= 11 ? [0.24, 0.47, 0.22] : [0.3, 0.54, 0.24]);
+    const crownCol = dry(sp.leaf ? (stage === 13 ? mix3(sp.leaf, [0.62, 0.9, 0.5], 0.35) : stage >= 11 ? sp.leaf.map((c) => c * 0.85) : sp.leaf) : stage === 13 ? [0.55, 0.75, 0.36] : stage >= 11 ? [0.24, 0.47, 0.22] : [0.3, 0.54, 0.24]);
     const sw = (p) => clamp01((p[1] - H * 0.7) / (CR * 2)) * 0.7;
     const ao = (p) => 0.55 + 0.45 * clamp01((p[1] - H) / (CR * 1.6));
-    addBlob(mb, rand, cc, CR, crownCol, MAT.LEAF, { swayFn: sw, aoFn: ao, squash: 0.88 });
+    addBlob(mb, rand, cc, CR, crownCol, MAT.LEAF, { swayFn: sw, aoFn: ao, squash: sp.squash || 0.88 });
     if (stage >= 6) {
       const n = stage >= 11 ? 5 : 3;
       for (let i = 0; i < n; i++) {
         const a = (i / n) * TAU + rand();
         addBlob(mb, rand, [cc[0] + Math.cos(a) * CR * 0.62, cc[1] + (rand() - 0.5) * CR * 0.5, cc[2] + Math.sin(a) * CR * 0.62], CR * (0.55 + rand() * 0.15),
-          vary(crownCol, rand, 0.1), MAT.LEAF, { normalCenter: cc, swayFn: sw, aoFn: ao, squash: 0.85 });
+          vary(crownCol, rand, 0.1), MAT.LEAF, { normalCenter: cc, swayFn: sw, aoFn: ao, squash: (sp.squash || 0.88) * 0.97 });
       }
     }
     if (stage === 5) {
@@ -527,10 +527,11 @@ export function stageTree(stage, rand, withered = false) {
         const a = rand() * TAU, e = rand() * 1.1 - 0.15;
         const p = [cc[0] + Math.cos(a) * Math.cos(e) * CR * 1.12, cc[1] + Math.sin(e) * CR * 0.95, cc[2] + Math.sin(a) * Math.cos(e) * CR * 1.12];
         const fruit = stage >= 9 && i % 2 === 0;
-        addBlob(mb, rand, p, fruit ? 0.075 : 0.06, fruit ? [0.98, 0.52, 0.2] : i % 3 ? [1.0, 0.72, 0.8] : [1, 0.97, 0.95], MAT.PLAIN,
+        addBlob(mb, rand, p, fruit ? 0.075 * (sp.fruitSize || 1) : 0.06, fruit ? sp.fruit || [0.98, 0.52, 0.2] : i % 3 ? sp.blossom || [1.0, 0.72, 0.8] : [1, 0.97, 0.95], MAT.PLAIN,
           { subdiv: 0, jitter: 0, swayFn: sw, normalCenter: cc });
       }
     }
+    if (sp.extra) sp.extra(mb, rand, { stage, H, CR, cc, TW, crownCol });
     if (stage >= 10) {
       addBox(mb, [0.03, H * 0.75, TW + 0.12], [0.2, 0.22, 0.18], [0.75, 0.55, 0.35], MAT.WOOD);
       addBox(mb, [0.03, H * 0.75 + 0.15, TW + 0.12], [0.26, 0.06, 0.24], PAL.red, MAT.ROOF);

@@ -220,3 +220,52 @@ export function bunting(mb, a, b, sag = 0.5, cols = [[0.85, 0.3, 0.24], [0.95, 0
     mb.tri(v3.sub(m, l), v3.add(m, l), [m[0], m[1] - 0.28, m[2]], c, MAT.CLOTH, { sw: [0.3, 0.3, 0.8] });
   }
 }
+
+// ---------------------------------------------------------------- split logs (the currency)
+const BARK = [0.46, 0.31, 0.2], SPLIT = [0.9, 0.74, 0.5];
+// Half a log along local x: bark on the round side, pale split face and pale ends.
+export function halfLog(mb, cx, cy, cz, ry, len = 1.0, r = 0.12, up = true, bark = BARK, split = SPLIT) {
+  const c = Math.cos(ry), s = Math.sin(ry);
+  const P = (x, y, z) => [cx + c * x + s * z, cy + y, cz - s * x + c * z];
+  const N = (x, y, z) => [c * x + s * z, y, -s * x + c * z];
+  const seg = 5, sg = up ? 1 : -1;
+  for (let i = 0; i < seg; i++) {
+    const a0 = (i / seg) * Math.PI, a1 = ((i + 1) / seg) * Math.PI;
+    const y0 = Math.sin(a0) * r * sg, z0 = Math.cos(a0) * r, y1 = Math.sin(a1) * r * sg, z1 = Math.cos(a1) * r;
+    const n = N(0, Math.sin((a0 + a1) / 2) * sg, Math.cos((a0 + a1) / 2));
+    mb.quad(P(-len / 2, y0, z0), P(len / 2, y0, z0), P(len / 2, y1, z1), P(-len / 2, y1, z1), bark, MAT.BARK, { n, ao: [0.8, 0.8, 1, 1] });
+    for (const ex of [-len / 2, len / 2]) mb.tri(P(ex, 0, 0), P(ex, y0, z0), P(ex, y1, z1), split, MAT.PLAIN, { n: N(Math.sign(ex), 0, 0) });
+  }
+  mb.quad(P(-len / 2, 0, -r), P(len / 2, 0, -r), P(len / 2, 0, r), P(-len / 2, 0, r), split, MAT.PLAIN, { n: N(0, -sg, 0) });
+}
+
+// One layer of a cord stack: four split halves, crossing direction each layer.
+export function splitLogLayer(mb, rand, x, y, z, ry, layer) {
+  const along = layer % 2 === 0;
+  for (let i = 0; i < 4; i++) {
+    const off = (i - 1.5) * 0.26;
+    const lx = along ? 0 : off, lz = along ? off : 0;
+    const c = Math.cos(ry), s = Math.sin(ry);
+    const t = 0.88 + rand() * 0.24;
+    halfLog(mb, x + c * lx + s * lz, y + 0.01, z - s * lx + c * lz, ry + (along ? 0 : Math.PI / 2), 1.0, 0.12, (i + layer) % 2 === 0, BARK.map((v) => v * t), SPLIT.map((v) => v * (0.94 + rand() * 0.1)));
+  }
+}
+
+export function halfLogMesh() {
+  const mb = new MeshBuilder();
+  halfLog(mb, 0, 0, 0, 0, 0.5, 0.12, true);
+  return mb;
+}
+export function roundLog(rand, h = 0.42, r = 0.17) {
+  const mb = new MeshBuilder();
+  addTube(mb, [0, 0, 0], [0, h, 0], r, r * 0.97, 9, BARK, MAT.BARK, { caps: false });
+  addTube(mb, [0, h, 0], [0, h + 0.001, 0], r * 0.97, r * 0.9, 9, SPLIT, MAT.PLAIN);
+  return mb;
+}
+// Axe, pivoting at the woodcutter's shoulder (origin); the handle points along +y.
+export function axe() {
+  const mb = new MeshBuilder();
+  addTube(mb, [0, 0, 0], [0, 0.85, 0], 0.025, 0.022, 5, PAL.wood, MAT.PLAIN);
+  addBox(mb, [0, 0.82, 0.08], [0.04, 0.14, 0.2], [0.65, 0.68, 0.72], MAT.PLAIN);
+  return mb;
+}

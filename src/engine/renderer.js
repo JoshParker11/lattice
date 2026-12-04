@@ -7,11 +7,24 @@
 //
 // Quality presets trade cost for looks; 'mobile' is the target for phones.
 
-import { Shader, createTarget, deleteTarget, bindTarget, blit, drawMesh } from './gl.js';
+import { Shader, createTarget, deleteTarget, bindTarget, blit, drawMesh, drawInstanced } from './gl.js';
 import { SHADERS, MAX_LIGHTS } from './shaders.js';
 import { mat4, v3 } from './math.js';
 
 const IDENTITY = mat4.identity();
+
+// Frustum planes (a, b, c, d) from a view-projection matrix; works for perspective and ortho.
+function frustum(m) {
+  const row = (i) => [m[i], m[4 + i], m[8 + i], m[12 + i]];
+  const r0 = row(0), r1 = row(1), r2 = row(2), r3 = row(3);
+  return [[1, r0], [-1, r0], [1, r1], [-1, r1], [1, r2], [-1, r2]].map(([s, r]) => {
+    const p = [r3[0] + s * r[0], r3[1] + s * r[1], r3[2] + s * r[2], r3[3] + s * r[3]];
+    const l = Math.hypot(p[0], p[1], p[2]) || 1;
+    return [p[0] / l, p[1] / l, p[2] / l, p[3] / l];
+  });
+}
+// Bounds: [x, y, z, radius]. Items without bounds are always drawn.
+const inside = (planes, b) => !b || planes.every((p) => p[0] * b[0] + p[1] * b[1] + p[2] * b[2] + p[3] > -b[3]);
 
 export const QUALITY = {
   high: { scale: 1, maxDpr: 2, msaa: true, shadowSize: 2048, shadowTaps: 8, bloomLevels: 5, blur: true },
@@ -80,17 +93,25 @@ export class Renderer {
 
   drawOpaque(f, viewProj) {
     const gl = this.gl;
-    const s = this.shaders.mesh.use();
-    this.setLighting(s, f);
-    s.m4('uViewProj', viewProj).f('uWind', f.wind)
-      .f('uWindowGlow', f.env.windowGlow).f('uGlow', f.env.glow).f('uMonolith', f.monolith)
-      .f('uSnow', f.env.snowCover).f('uWet', f.env.wet);
-    for (const o of f.opaque) {
-      s.m4('uModel', o.model || IDENTITY).f('uTint', o.tint || 0).v3('uTintColor', o.tintColor || [1, 1, 1]);
-      drawMesh(gl, o.mesh);
+    const planes = frustum(viewProj);
+    let drawn = 0;
+    for (const name of ['mesh', 'meshInst']) {
+      const inst = name === 'meshInst';
+      const s = this.shaders[name].use();
+      this.setLighting(s, f);
+      s.m4('uViewProj', viewProj).f('uWind', f.wind)
+        .f('uWindowGlow', f.env.windowGlow).f('uGlow', f.env.glow).f('uMonolith', f.monolith)
+        .f('uSnow', f.env.snowCover).f('uWet', f.env.wet);
+      for (const o of f.opaque) {
+        if (!!o.inst !== inst || !inside(planes, o.bounds)) continue;
+        s.f('uTint', o.tint || 0).v3('uTintColor', o.tintColor || [1, 1, 1]);
+        if (inst) drawInstanced(gl, o.inst);
+        else { s.m4('uModel', o.model || IDENTITY); drawMesh(gl, o.mesh); }
+        drawn++;
+      }
     }
+    this.stats = { drawn, total: f.opaque.length };
   }
-
   fullscreen() {
     this.gl.bindVertexArray(this.emptyVao);
     this.gl.drawArrays(this.gl.TRIANGLES, 0, 3);
@@ -128,14 +149,18 @@ export class Renderer {
     bindTarget(gl, this.shadow);
     gl.clear(gl.DEPTH_BUFFER_BIT);
     if (this.settings.shadows) {
-      const s = this.shaders.depth.use();
-      s.m4('uViewProj', this.shadowVP).f('uTime', f.time).f('uWind', f.wind);
+      const planes = frustum(this.shadowVP);
       gl.enable(gl.POLYGON_OFFSET_FILL);
       gl.polygonOffset(1.1, 2);
-      for (const o of f.opaque) {
-        if (o.noShadow) continue;
-        s.m4('uModel', o.model || IDENTITY);
-        drawMesh(gl, o.mesh);
+      for (const name of ['depth', 'depthInst']) {
+        const inst = name === 'depthInst';
+        const s = this.shaders[name].use();
+        s.m4('uViewProj', this.shadowVP).f('uTime', f.time).f('uWind', f.wind);
+        for (const o of f.opaque) {
+          if (o.noShadow || !!o.inst !== inst || !inside(planes, o.bounds)) continue;
+          if (inst) drawInstanced(gl, o.inst);
+          else { s.m4('uModel', o.model || IDENTITY); drawMesh(gl, o.mesh); }
+        }
       }
       gl.disable(gl.POLYGON_OFFSET_FILL);
     }
