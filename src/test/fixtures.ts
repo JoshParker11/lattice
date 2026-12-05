@@ -1,26 +1,29 @@
-// Test helpers: a small study set (2 words, one tree of 4 sentences) loaded into the store.
+// Test helpers: a small lesson (2 words, one tree of 4 sentences) loaded the way the app loads
+// repo content.
 
-import { _setState, emptyState, getState, importContent, withDefaults } from '../lib/store'
-import type { Card, Item, StudySet } from '../lib/types'
+import { _setState, applyContent, emptyState, getState } from '../lib/store'
+import type { Card, ContentItem, IslandManifest } from '../lib/types'
 
 export const SET_ID = 'lesson-1'
 export const GROUP = '1 · Go · past'
 
-const item = (id: string, kind: Item['kind'], rom: string, extra: Partial<Item> = {}) =>
-  withDefaults({ id, kind, lang: 'te', target: rom, rom, en: rom, added: '2026-12-01', ...extra })
+const item = (id: string, kind: ContentItem['kind'], rom: string, extra: Partial<ContentItem> = {}): ContentItem => ({ id, kind, lang: 'te', target: rom, rom, en: rom, ...extra })
 
-export function loadLesson() {
+export const LESSON_ITEMS: ContentItem[] = [
+  item('w-nenu', 'word', 'nenu'),
+  item('w-vellaanu', 'word', 'vellaanu'),
+  ...['statement', 'negative', 'question', 'open-question'].map((form, i) => item(`s-${i}`, 'sentence', `sentence ${i}`, { group: GROUP, form })),
+]
+
+export const lessonBundle = (island?: Omit<IslandManifest, 'setId'>) => ({
+  set: { set: { id: SET_ID, title: 'Lesson 1', lang: 'te', date: '2026-12-01T00:00:00.000Z' }, items: LESSON_ITEMS },
+  island: island && { setId: SET_ID, ...island },
+})
+
+/** Fresh state with the test lesson loaded (optionally with an island file). */
+export function loadLesson(island?: Omit<IslandManifest, 'setId'>) {
   _setState(emptyState())
-  const set: StudySet = { id: SET_ID, title: 'Lesson 1', lang: 'te', imported: '2026-12-01T00:00:00Z', file: 'l1.xlsx', words: 2, sentences: 4, newItems: 0, notes: '' }
-  importContent(
-    set,
-    [
-      item('w-nenu', 'word', 'nenu'),
-      item('w-vellaanu', 'word', 'vellaanu'),
-      ...['statement', 'negative', 'question', 'open-question'].map((form, i) => item(`s-${i}`, 'sentence', `sentence ${i}`, { group: GROUP, form })),
-    ],
-    [],
-  )
+  applyContent([lessonBundle(island)])
   return getState()
 }
 

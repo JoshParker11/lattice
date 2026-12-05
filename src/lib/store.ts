@@ -3,12 +3,13 @@
 // you and other agents share. Call initStore() once before rendering.
 
 import { useSyncExternalStore } from 'react'
-import { itemKey } from './identity'
 import { idbGet, idbSet } from './idb'
 import { deriveStatus, newCard, schedule } from './srs'
 import {
   DIRECTIONS,
+  type AgentTask,
   type Card,
+  type ContentSet,
   type Grade,
   type HistoryEvent,
   type IslandManifest,
@@ -46,8 +47,10 @@ export interface State {
   history: HistoryEvent[]
   /** Game quest log, append-only (see QuestEvent). */
   quests: QuestEvent[]
-  /** Island files by study set id: lesson book, quest line, species, pictures. */
+  /** Island files by study set id: lesson book, quest line, species, pictures (from the repo). */
   islands: Record<string, IslandManifest>
+  /** Speaking tasks for the conversation agent (sheet tab "agent"). */
+  agent: AgentTask[]
   /** Reviews not yet appended to the sheet's log tab. */
   pendingLog: ReviewLog[]
   /** Local changes not yet written to the sheet. */
@@ -81,6 +84,7 @@ export function emptyState(): State {
     history: [],
     quests: [],
     islands: {},
+    agent: [],
     pendingLog: [],
     dirty: false,
     lastSync: '',
@@ -93,7 +97,7 @@ export function fromSaved(saved: Partial<State> | undefined | null): State {
   const empty = emptyState()
   if (!saved) return empty
   const items = Object.fromEntries(Object.entries(saved.items ?? {}).map(([id, i]) => [id, withDefaults(i)]))
-  return { ...empty, ...saved, items, quests: saved.quests ?? [], islands: saved.islands ?? {}, settings: { ...DEFAULT_SETTINGS, ...saved.settings } }
+  return { ...empty, ...saved, items, quests: saved.quests ?? [], islands: saved.islands ?? {}, agent: saved.agent ?? [], settings: { ...DEFAULT_SETTINGS, ...saved.settings } }
 }
 
 /** Fills fields added after an item was first stored. */
@@ -244,70 +248,89 @@ export function updateSettings(patch: Partial<Settings>) {
   set_({ ...state, settings: { ...state.settings, ...patch } })
 }
 
-const CONTENT_FIELDS = ['target', 'rom', 'en', 'pos', 'gloss', 'notes', 'forms', 'examples', 'source', 'tags', 'hint', 'group', 'form'] as const
-
-const splitSets = (v: string) => v.split(';').map((x) => x.trim()).filter(Boolean)
-
-export interface ImportOutcome {
-  added: number
-  revisited: number
+/** One lesson from the repo: content/sets/<id>/set.json and its optional island.json. */
+export interface ContentBundle {
+  set: ContentSet
+  island?: IslandManifest
 }
 
-/**
- * Brings in one study set. Items already in your library (same script text)
- * keep their id, progress and first-seen date; the set is appended to their
- * `sets` and their empty fields are filled in. Re-importing a set is a no-op
- * for history.
- */
-export function importContent(set: StudySet, newItems: Item[], newPages: NotebookPage[]): ImportOutcome {
-  const items = { ...state.items }
-  const byKey = new Map(Object.values(items).map((i) => [itemKey(i.lang, i.kind, i.target, i.rom), i.id]))
-  const history = [...state.history]
-  const ts = nowIso()
-  let added = 0
-  let revisited = 0
+const picKey = (s: string) => s.toLowerCase().replace(/[^a-z]/g, '')
 
-  for (const incoming of newItems) {
-    const key = itemKey(incoming.lang, incoming.kind, incoming.target, incoming.rom)
-    const existingId = items[incoming.id] ? incoming.id : byKey.get(key)
-    const prev = existingId ? items[existingId] : undefined
-    if (!prev) {
-      const it = { ...incoming, firstSet: set.id, sets: set.id, updated: ts }
-      items[it.id] = it
-      byKey.set(key, it.id)
-      history.push({ ts, itemId: it.id, event: 'added', detail: '', setId: set.id, label: it.rom })
-      added++
-      continue
+/**
+ * Loads the lessons that ship with the app (content/sets in the repo) into the store. Content
+ * always comes from the repo; your progress (cards, log, history, suspensions) is kept and
+ * attached by item id. Called at every start.
+ *
+ * - An item's sets are every lesson it appears in, oldest first; history gets an "added" event
+ *   for its first lesson and "revisited" for each later one, once.
+ * - Items no longer in any lesson are dropped, unless you already have progress on them (then
+ *   they stay, so nothing you studied disappears).
+ */
+export function applyContent(bundles: ContentBundle[]) {
+  const ordered = [...bundles].sort((a, b) => a.set.set.date.localeCompare(b.set.set.date))
+  const items: Record<string, Item> = {}
+  const setsOf = new Map<string, string[]>()
+  for (const { set, island } of ordered) {
+    const pics = new Map(Object.entries(island?.pics ?? {}).map(([rom, pic]) => [picKey(rom), pic]))
+    for (const c of set.items) {
+      ;(setsOf.get(c.id) ?? setsOf.set(c.id, []).get(c.id)!).push(set.set.id)
+      if (items[c.id]) continue
+      const prev = state.items[c.id]
+      items[c.id] = withDefaults({
+        ...c,
+        pic: c.pic || pics.get(picKey(c.rom)) || '',
+        added: c.added || set.set.date.slice(0, 10),
+        firstSet: set.set.id,
+        status: prev?.status ?? 'new',
+        suspended: prev?.suspended ?? false,
+        updated: prev?.updated ?? '',
+      })
     }
-    const sets = splitSets(prev.sets)
-    const seenInThisSet = sets.includes(set.id)
-    if (!seenInThisSet) {
-      sets.push(set.id)
-      history.push({ ts, itemId: prev.id, event: 'revisited', detail: '', setId: set.id, label: prev.rom })
-      revisited++
-    }
-    // A later set only fills in blanks, so it can't clobber richer notes from
-    // an earlier one. Re-importing the same set (a corrected file) updates it.
-    const merged: Item = { ...prev }
-    for (const k of CONTENT_FIELDS) {
-      const v = incoming[k]
-      if (v && (seenInThisSet || !prev[k])) merged[k] = v
-    }
-    merged.sets = sets.join('; ')
-    merged.firstSet = prev.firstSet || set.id
-    merged.added = prev.added || incoming.added
-    merged.updated = ts
-    items[prev.id] = merged
+  }
+  for (const [id, sets] of setsOf) items[id].sets = sets.join('; ')
+  // Items with progress but no lesson any more stay, so nothing you studied disappears.
+  for (const it of Object.values(state.items)) {
+    if (items[it.id]) continue
+    if (cardsFor(it.id).some((c) => c.state !== 'new')) items[it.id] = it
   }
 
+  const history = [...state.history]
+  const had = new Set(history.filter((h) => h.event !== 'status').map((h) => `${h.itemId}|${h.setId}`))
+  const added = new Set(history.filter((h) => h.event === 'added').map((h) => h.itemId))
+  let fresh = 0
+  for (const { set } of ordered)
+    for (const c of set.items) {
+      if (had.has(`${c.id}|${set.set.id}`)) continue
+      had.add(`${c.id}|${set.set.id}`)
+      const first = !added.has(c.id)
+      added.add(c.id)
+      history.push({ ts: set.set.date, itemId: c.id, event: first ? 'added' : 'revisited', detail: '', setId: set.set.id, label: c.rom })
+      fresh++
+    }
+  history.sort((a, b) => a.ts.localeCompare(b.ts))
+
+  const sets: Record<string, StudySet> = {}
+  for (const { set } of ordered) {
+    const words = set.items.filter((i) => i.kind === 'word').length
+    sets[set.set.id] = {
+      id: set.set.id,
+      title: set.set.title,
+      lang: set.set.lang,
+      imported: set.set.date,
+      file: set.set.file ?? '',
+      words,
+      sentences: set.items.length - words,
+      newItems: set.items.filter((i) => items[i.id]?.firstSet === set.set.id).length,
+      notes: set.set.notes ?? '',
+    }
+  }
+  const islands = Object.fromEntries(ordered.filter((b) => b.island).map((b) => [b.set.set.id, b.island!]))
+  const pages = ordered.flatMap((b) => b.set.pages ?? [])
+
   const cards = { ...state.cards }
+  const before = Object.keys(cards).length
   normalize(items, cards)
-  const pages = new Map(state.pages.map((p) => [p.id, p]))
-  for (const p of newPages) pages.set(p.id, p)
-  const prevSet = state.sets[set.id]
-  const sets = { ...state.sets, [set.id]: prevSet ? { ...set, imported: prevSet.imported, newItems: prevSet.newItems + added } : { ...set, newItems: added } }
-  set_({ ...state, items, cards, pages: [...pages.values()], sets, history, dirty: true })
-  return { added, revisited }
+  set_({ ...state, items, cards, sets, islands, pages, history, dirty: state.dirty || fresh > 0 || Object.keys(cards).length !== before })
 }
 
 /** History rows for every item whose status changed between two snapshots. */
@@ -443,22 +466,17 @@ function commitCards(cards: Record<string, Card>, itemIds: string[], reason: str
   set_({ ...state, items, cards, history: [...state.history, ...events], dirty: true })
 }
 
-const picKey = (s: string) => s.toLowerCase().replace(/[^a-z]/g, '')
-
-/**
- * Adds or replaces an island file. Its pictures are copied onto the set's matching words
- * (by romanization) so they sync with the items like any other field.
- */
-export function saveIsland(m: IslandManifest) {
+/** Adds a speaking task for the conversation agent (it picks it up from the sheet). */
+export function addAgentTask(islandId: string, questId: string, request: unknown): AgentTask {
   const ts = nowIso()
-  const items = { ...state.items }
-  const pics = new Map(Object.entries(m.pics ?? {}).map(([rom, pic]) => [picKey(rom), pic]))
-  if (pics.size)
-    for (const it of Object.values(items)) {
-      const pic = pics.get(picKey(it.rom))
-      if (pic && it.pic !== pic && it.sets.split(';').some((x) => x.trim() === m.setId)) items[it.id] = { ...it, pic, updated: ts }
-    }
-  set_({ ...state, items, islands: { ...state.islands, [m.setId]: { ...m, updated: ts } }, dirty: true })
+  const task: AgentTask = { id: `t${Date.now().toString(36)}`, created: ts, islandId, questId, status: 'open', request: JSON.stringify(request), result: '', updated: ts }
+  set_({ ...state, agent: [...state.agent, task], dirty: true })
+  return task
+}
+
+export function cancelAgentTask(id: string) {
+  const ts = nowIso()
+  set_({ ...state, agent: state.agent.map((t) => (t.id === id && t.status === 'open' ? { ...t, status: 'cancelled', updated: ts } : t)), dirty: true })
 }
 
 /** Appends to the quest log (synced to the sheet's quests tab). */
@@ -467,16 +485,24 @@ export function logQuest(islandId: string, questId: string, event: QuestEvent['e
   set_({ ...state, quests: [...state.quests, entry], dirty: true })
 }
 
-/** Replace local content with the merged result of a sheet sync. */
-export function applySync(patch: Pick<State, 'items' | 'cards' | 'pages' | 'log' | 'sets' | 'history' | 'quests' | 'islands'>) {
-  const items = { ...patch.items }
+/**
+ * Takes in the merged result of a sheet sync: your progress only. Content comes from the repo
+ * (applyContent); the only per-item thing the sheet carries back is suspension.
+ */
+export function applySync(patch: Pick<State, 'cards' | 'log' | 'history' | 'quests' | 'agent'> & { suspended: Record<string, { suspended: boolean; updated: string }> }) {
+  const items = { ...state.items }
+  for (const [id, r] of Object.entries(patch.suspended)) {
+    const it = items[id]
+    if (it && r.updated > it.updated && it.suspended !== r.suspended) items[id] = { ...it, suspended: r.suspended, updated: r.updated }
+  }
   const cards = { ...patch.cards }
   normalize(items, cards)
-  set_({ ...state, ...patch, items, cards, pendingLog: [], dirty: false, lastSync: nowIso() })
+  set_({ ...state, items, cards, log: patch.log, history: patch.history, quests: patch.quests, agent: patch.agent, pendingLog: [], dirty: false, lastSync: nowIso() })
 }
 
+/** Forgets this device's progress (the sheet keeps its copy). Lessons are reloaded from the repo by the caller. */
 export function resetLocalData() {
-  set_({ ...state, items: {}, cards: {}, pages: [], sets: {}, history: [], quests: [], islands: {}, log: [], pendingLog: [], dirty: false, lastSync: '' })
+  set_({ ...state, items: {}, cards: {}, pages: [], sets: {}, history: [], quests: [], islands: {}, agent: [], log: [], pendingLog: [], dirty: false, lastSync: '' })
 }
 
 // ── Derived stats (the hook for the future gamified layer) ──────────────────

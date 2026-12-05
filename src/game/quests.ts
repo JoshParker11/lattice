@@ -10,6 +10,7 @@
 import { getState, logQuest, type State } from '../lib/store'
 import type { QuestDef } from '../lib/types'
 import type { IslandModel } from './islands'
+import { agentPassed } from './agent'
 import { villagersOf } from './ranks'
 import { getSave, setFlag, updateSave, type GameSave } from './save'
 import { STAGES } from './trees'
@@ -80,8 +81,11 @@ export function questStatus(def: QuestDef, setId: string, model: IslandModel, s:
       return one(flag(`built:${def.build ?? 'dock'}:${setId}`), flag(`built:${def.build ?? 'dock'}:${setId}`) ? 'built' : `${def.cost ?? DOCK_COST} timber`)
     case 'puzzle':
       return one(flag(`puzzle:${setId}:${def.id}`), flag(`puzzle:${setId}:${def.id}`) ? 'solved' : 'not solved yet')
-    case 'speak':
-      return one(flag(`spoke:${setId}:${def.id}`), flag(`spoke:${setId}:${def.id}`) ? 'done' : 'after your next session')
+    case 'speak': {
+      const byAgent = agentPassed(setId, def.id, s)
+      const done = flag(`spoke:${setId}:${def.id}`) || byAgent
+      return one(done, done ? (byAgent ? 'passed with your speaking partner' : 'done') : 'after your next conversation')
+    }
   }
 }
 
@@ -96,7 +100,7 @@ export const onwardOpen = (statuses: QuestStatus[]) => statuses.length > 0 && st
  * Writes the quest log: "started" the first time a quest is seen, "done" the first time it's
  * complete. Returns the quests completed just now (for a toast).
  */
-export function recordQuests(setId: string, statuses: QuestStatus[]): QuestDef[] {
+export function recordQuests(setId: string, statuses: QuestStatus[], treeKeys: string[] = []): QuestDef[] {
   const save = getSave()
   const fresh: QuestDef[] = []
   const flags: string[] = []
@@ -111,6 +115,8 @@ export function recordQuests(setId: string, statuses: QuestStatus[]): QuestDef[]
       flags.push(done)
       logQuest(setId, q.def.id, 'done', q.def.title)
       fresh.push(q.def)
+      // A speaking quest passed (by the agent, or self-reported) counts toward every tree's Grand stage.
+      if (q.def.kind === 'speak') flags.push(...treeKeys.map((k) => `spoke:${k}`))
     }
   }
   if (flags.length) updateSave((s) => flags.reduce((acc, f) => setFlag(acc, f), s))

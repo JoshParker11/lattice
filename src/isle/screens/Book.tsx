@@ -6,7 +6,10 @@ import type { IslandModel } from '../../game/islands'
 import { DOCK_COST, markFlag, onwardOpen, type QuestStatus } from '../../game/quests'
 import { balance, setFlag, spend, updateSave, useSave } from '../../game/save'
 import { say } from '../../game/audio'
-import { useStore } from '../../lib/store'
+import { buildRequest, resultOf, taskFor } from '../../game/agent'
+import { isSignedIn } from '../../lib/google'
+import { addAgentTask, cancelAgentTask, useStore } from '../../lib/store'
+import { syncNow } from '../../lib/useSync'
 import type { BookPage, BuildPuzzle, QuestDef } from '../../lib/types'
 import { AudioButton, Head, Seal } from '../kit'
 
@@ -254,7 +257,7 @@ export function LessonBook({ model, onDone }: { model: IslandModel; onDone: () =
     return (
       <>
         <Head title="The teacher's house" sub={model.title} />
-        <p>This island has no lesson book yet. An island file adds one (Ledger › Import).</p>
+        <p>This island has no lesson book yet. An island file in the repo adds one (docs/ISLAND_FORMAT.md).</p>
       </>
     )
   const last = book.length
@@ -383,6 +386,58 @@ export function Signpost({ model, quest, onDone }: { model: IslandModel; quest: 
   )
 }
 
+/** Send a speaking quest to the conversation agent, or report a session with your tutor. */
+function SpeakActions({ model, quest, onSelfReport }: { model: IslandModel; quest: QuestDef; onSelfReport: () => void }) {
+  const task = useStore((s) => taskFor(model.id, quest.id, s))
+  const ask = () => {
+    addAgentTask(model.id, quest.id, buildRequest(model, quest))
+    if (isSignedIn()) void syncNow()
+  }
+  return (
+    <span className="speak-actions">
+      {task?.status === 'open' ? (
+        <>
+          <span className="chip due">waiting for your partner</span>
+          <button className="btn sm ghost" onClick={() => cancelAgentTask(task.id)}>
+            Cancel
+          </button>
+        </>
+      ) : (
+        <button className="btn sm sea" onClick={ask} title="Writes this task to your sheet for the conversation agent">
+          Ask my speaking partner
+        </button>
+      )}
+      <button className="btn sm" onClick={onSelfReport} title="You had this conversation with your tutor">
+        I spoke with my tutor
+      </button>
+    </span>
+  )
+}
+
+/** What the agent wrote back for the latest task. */
+function AgentOutcome({ islandId, questId }: { islandId: string; questId: string }) {
+  const task = useStore((s) => taskFor(islandId, questId, s))
+  const r = task && resultOf(task)
+  if (!r) return null
+  return (
+    <div className="agent-outcome">
+      <div className="hand">
+        {r.passed ? '✓ Passed' : 'Not yet'}: {r.summary}
+      </div>
+      {r.mistakes?.length ? (
+        <ul className="need">
+          {r.mistakes.map((m, i) => (
+            <li key={i}>
+              <s>{m.said}</s> → <b>{m.better}</b>
+              {m.note ? ` (${m.note})` : ''}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  )
+}
+
 export function QuestBoard({ model, statuses, go }: { model: IslandModel; statuses: QuestStatus[]; go: (screen: string, arg?: string) => void }) {
   const timber = useSave((s) => balance(s, 'timber'))
   const open = onwardOpen(statuses)
@@ -424,7 +479,7 @@ export function QuestBoard({ model, statuses, go }: { model: IslandModel; status
       case 'puzzle':
         return <button className="btn sm" onClick={() => go('puzzle', q.def.id)}>Solve</button>
       case 'speak':
-        return <button className="btn sm" onClick={() => speak(q.def)}>I did it</button>
+        return <SpeakActions model={model} quest={q.def} onSelfReport={() => speak(q.def)} />
     }
   }
   return (
@@ -449,6 +504,7 @@ export function QuestBoard({ model, statuses, go }: { model: IslandModel; status
               </div>
             )}
             <div className="need">{q.label}</div>
+            {q.def.kind === 'speak' && <AgentOutcome islandId={model.id} questId={q.def.id} />}
           </li>
         ))}
       </ul>

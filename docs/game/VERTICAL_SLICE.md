@@ -492,3 +492,19 @@ reachable on day 1 by sorting, on purpose.
 - Trees per day: **6** (raised from 2 at the user's request). Shadow cap: **10 paid reps per sentence per day**.
 - Sail-onward gate for Lesson 1: **every tree at Sapling**.
 - Dark mode: **none**. Parchment by day, and the world's own night sky.
+
+## After the slice: lessons in the repo (2026-12-04)
+
+- Lessons now live in the repository, in `content/sets/<id>/set.json` and
+  `island.json`. They're bundled with the app and loaded by `applyContent` at
+  every start (`docs/CONTENT.md`; `npm run content` converts workbooks).
+- Google Drive keeps only progress:
+  - cards, log, history, quests;
+  - `items` as a read-only status view (only `suspended` is read back);
+  - the game save;
+  - the new `agent` tab.
+- The old `pages`, `sets` and `islands` tabs are no longer used.
+- The in-app import is gone.
+- Speaking quests can be sent to the conversation agent through the `agent`
+  tab (`docs/AGENT_PROTOCOL.md`), or self-reported after a tutor session.
+

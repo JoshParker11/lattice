@@ -45,14 +45,15 @@ export default function IsleView({ islandId }: { islandId?: string }) {
   const ledger = useSave((s) => s.ledger)
   const islands = useStore((s) => s.islands)
   const log = useStore((s) => s.log)
+  const agentTasks = useStore((s) => s.agent)
   const timber = useSave((s) => balance(s, 'timber'))
   const model = useMemo(() => islandModel(id), [id, items, cards, sets, peaks, flags, islands]) // eslint-disable-line react-hooks/exhaustive-deps
   // The island's quests, measured from the data; completions go to the quest log (and a toast).
-  const quests: QuestStatus[] = useMemo(() => (model.kind === 'lesson' ? islandQuests(id, model) : []), [model, flags, ledger, log]) // eslint-disable-line react-hooks/exhaustive-deps
+  const quests: QuestStatus[] = useMemo(() => (model.kind === 'lesson' ? islandQuests(id, model) : []), [model, flags, ledger, log, agentTasks]) // eslint-disable-line react-hooks/exhaustive-deps
   const [toast, setToast] = useState('')
   useEffect(() => {
     if (model.kind !== 'lesson') return
-    const fresh = recordQuests(id, quests)
+    const fresh = recordQuests(id, quests, model.trees.map((t) => t.key))
     if (fresh.length) setToast(`Quest complete: ${fresh.map((q) => q.title).join(', ')}`)
   }, [quests]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
@@ -289,7 +290,7 @@ function Dock({ model, quests, timber, onSail, go }: { model: IslandModel; quest
       <h3 className="title">Onward</h3>
       {open ? (
         <p className="need">
-          Uncharted water. The next island rises when you import your next lesson in the <a href={href('ledger', 'import')}>Ledger</a>.
+          Uncharted water. The next island rises when your next lesson is added to the app.
         </p>
       ) : (
         <p className="need">

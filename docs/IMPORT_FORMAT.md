@@ -1,8 +1,13 @@
 # Lattice study-set format
 
 Read this before you write new study material for Lattice. It describes the
-file that the app imports (**Settings → Import a study set**) and how the app
-deals with words and sentences it has already seen.
+study-set workbook a lesson is written in. The workbook is converted into the
+repo's content with `npm run content -- add <file.xlsx>`; see
+[CONTENT.md](CONTENT.md) for the whole flow. This guide also covers how words and
+sentences already in other lessons are handled.
+
+The repository is public, so keep personal details (real names, family) out of
+notes and hints.
 
 ## The short version
 
@@ -21,7 +26,7 @@ The About sheet has two columns: a key in column A and its value in column B. A 
 | `Title` | `Telugu Lesson 2 — Week 2 Study Set` | The set's name. If you leave it out, the file name is used. Keep it the same when you re-issue a corrected file, so the import updates the set instead of making a second one. |
 | `Language` | `Telugu` | A language name or BCP-47 code (`te`). If you leave it out, the app takes the language from the script column's header. |
 | `Date` | `2026-12-09` | When the lesson happened (YYYY-MM-DD). It becomes each new item's `added` date. If you leave it out, the import date is used. |
-| `Notes` | `Lesson with Sasank: past tense of eat/drink` | Free text that describes the set. |
+| `Notes` | `Lesson 2: past tense of eat/drink` | Free text that describes the set. |
 
 ## Words sheet
 
@@ -31,7 +36,7 @@ The About sheet has two columns: a key in column A and its value in column B. A 
 | `Meaning` (or `English`) | yes | `I went` | The English meaning. Any text in `[...]` at the end becomes the hint (see below). |
 | `Telugu` | yes* | `వెళ్ళాను` | The native script. The header is the language name: `Telugu`, `Hindi`, `Tamil`, … (`Target` also works). |
 | `Group` | recommended | `Verb: go · past` | A grouping inside the set. Suggested values: `Pronoun`, `Ending`, `Question word`, `Other`, `Verb: <verb>`, `Verb: <verb> · past/future/now/negative`, `Phrase with <verb>`. |
-| `Note` | no | `with meeru / vaallu` | Usage notes. Write anything a reviewer must check here as well, e.g. `Check spelling with Sasank`. |
+| `Note` | no | `with meeru / vaallu` | Usage notes. Write anything a reviewer must check here as well, e.g. `Check spelling with your tutor`. |
 | `Hint` | no | `informal` | Disambiguation that appears next to the English on the card. |
 | `Picture` | no | `🛕` | A picture for picture → Telugu cards in the island's Market. An emoji for now. |
 | `Part of speech` | no | `verb` | |

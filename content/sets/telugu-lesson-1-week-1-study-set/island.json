@@ -1,0 +1,683 @@
+{
+  "setId": "telugu-lesson-1-week-1-study-set",
+  "title": "Lesson 1 · Going and doing",
+  "theme": "market-town",
+  "species": {
+    "go": "mango",
+    "do": "neem"
+  },
+  "pics": {
+    "Ninna": "🌙",
+    "Repu": "🌅",
+    "Ippudu": "⏳",
+    "Intiki": "🏠",
+    "Vanta cheyatam": "🍳",
+    "Help cheyatam": "🤝",
+    "Phone cheyatam": "📞",
+    "Message cheyatam": "💬",
+    "Avunu": "👍",
+    "Ledu": "👎",
+    "Ekkadiki": "🧭",
+    "Eppudu": "⏰",
+    "Emi": "❓",
+    "Vellatam": "🚶",
+    "Cheyatam": "🛠️"
+  },
+  "book": [
+    {
+      "kind": "title",
+      "kicker": "Lesson 1 · the walkthrough",
+      "title": "Going and doing",
+      "intro": "Two verbs carry this whole lesson: vellatam, to go, and cheyatam, to do. Learn how one of them is built and you can build the other, in the past, the future and right now, for every person.",
+      "learn": [
+        "The pronouns, and their \"to me / for me\" forms with -ku and -ki",
+        "How a verb is put together: what, when, who",
+        "Go and do in three tenses, and why \"she\" breaks the pattern",
+        "Saying no, asking yes/no questions, and asking where and when"
+      ],
+      "tip": "Say the pronoun first, then reach for the ending that echoes it."
+    },
+    {
+      "kind": "table",
+      "kicker": "I · who",
+      "title": "The pronouns",
+      "text": "Every pronoun has a second form meaning \"to\" or \"for\" them: add -ku or -ki, and the pronoun changes shape a little first.",
+      "columns": [
+        "who",
+        "to / for them"
+      ],
+      "rows": [
+        {
+          "label": "I",
+          "cells": [
+            "nenu",
+            "naaku"
+          ]
+        },
+        {
+          "label": "we (not you)",
+          "cells": [
+            "memu",
+            "maaku"
+          ]
+        },
+        {
+          "label": "we (you and me)",
+          "cells": [
+            "manamu",
+            "manaku"
+          ]
+        },
+        {
+          "label": "you (informal)",
+          "cells": [
+            "nuvvu",
+            "neeku"
+          ]
+        },
+        {
+          "label": "you (formal / plural)",
+          "cells": [
+            "meeru",
+            "meeku"
+          ]
+        },
+        {
+          "label": "he / she (semi-formal)",
+          "cells": [
+            "thanu",
+            "thanaki"
+          ]
+        },
+        {
+          "label": "that man",
+          "cells": [
+            "athanu",
+            "athaniki"
+          ]
+        },
+        {
+          "label": "this man",
+          "cells": [
+            "ithanu",
+            "ithaniki"
+          ]
+        },
+        {
+          "label": "that woman",
+          "cells": [
+            "aame",
+            "aameki"
+          ]
+        },
+        {
+          "label": "this woman",
+          "cells": [
+            "eeme",
+            "eemeki"
+          ]
+        },
+        {
+          "label": "those people",
+          "cells": [
+            "vaallu",
+            "vaallaki"
+          ]
+        },
+        {
+          "label": "these people",
+          "cells": [
+            "veellu",
+            "veellaki"
+          ]
+        }
+      ],
+      "tip": "i / ee means this, a / aa means that: ithanu, athanu · eeme, aame · veellu, vaallu."
+    },
+    {
+      "kind": "morpheme",
+      "kicker": "II · the anatomy of a verb",
+      "title": "What, when, who",
+      "text": "Read a verb from left to right: what is done, then when, then who does it.",
+      "examples": [
+        {
+          "parts": [
+            [
+              "vell",
+              "stem",
+              "go"
+            ],
+            [
+              "aa",
+              "tense",
+              "past"
+            ],
+            [
+              "nu",
+              "person",
+              "I"
+            ]
+          ],
+          "te": "వెళ్ళాను",
+          "en": "I went"
+        },
+        {
+          "parts": [
+            [
+              "vel",
+              "stem",
+              "go"
+            ],
+            [
+              "thaa",
+              "tense",
+              "future"
+            ],
+            [
+              "nu",
+              "person",
+              "I"
+            ]
+          ],
+          "te": "వెళ్తాను",
+          "en": "I will go"
+        },
+        {
+          "parts": [
+            [
+              "vel",
+              "stem",
+              "go"
+            ],
+            [
+              "thunnaa",
+              "tense",
+              "now"
+            ],
+            [
+              "nu",
+              "person",
+              "I"
+            ]
+          ],
+          "te": "వెళ్తున్నాను",
+          "en": "I am going"
+        }
+      ],
+      "note": "The endings echo the pronouns: nenu → -nu, memu → -mu, nuvvu → -vu, meeru → -ru."
+    },
+    {
+      "kind": "table",
+      "kicker": "III · go",
+      "title": "vellatam, to go",
+      "text": "The stem and the time marker stay put; only the ending moves with the person.",
+      "columns": [
+        "past",
+        "future",
+        "now"
+      ],
+      "rows": [
+        {
+          "label": "I",
+          "sub": "nenu",
+          "cells": [
+            [
+              "vell",
+              "aa",
+              "nu"
+            ],
+            [
+              "vel",
+              "thaa",
+              "nu"
+            ],
+            [
+              "vel",
+              "thunnaa",
+              "nu"
+            ]
+          ]
+        },
+        {
+          "label": "we",
+          "sub": "memu · manamu",
+          "cells": [
+            [
+              "vell",
+              "aa",
+              "mu"
+            ],
+            [
+              "vel",
+              "thaa",
+              "mu"
+            ],
+            [
+              "vel",
+              "thunnaa",
+              "mu"
+            ]
+          ]
+        },
+        {
+          "label": "you",
+          "sub": "nuvvu (informal)",
+          "cells": [
+            [
+              "vell",
+              "aa",
+              "vu"
+            ],
+            [
+              "vel",
+              "thaa",
+              "vu"
+            ],
+            [
+              "vel",
+              "thunnaa",
+              "vu"
+            ]
+          ]
+        },
+        {
+          "label": "you · they",
+          "sub": "meeru · vaallu · veellu",
+          "cells": [
+            [
+              "vell",
+              "aa",
+              "ru"
+            ],
+            [
+              "vel",
+              "thaa",
+              "ru"
+            ],
+            [
+              "vel",
+              "thunnaa",
+              "ru"
+            ]
+          ]
+        },
+        {
+          "label": "he",
+          "sub": "athanu · ithanu · thanu",
+          "cells": [
+            [
+              "vell",
+              "aa",
+              "du"
+            ],
+            [
+              "vel",
+              "thaa",
+              "du"
+            ],
+            [
+              "vel",
+              "thunnaa",
+              "du"
+            ]
+          ]
+        },
+        {
+          "label": "she",
+          "sub": "aame · eeme · thanu",
+          "cells": [
+            "vellindi",
+            "velthundi",
+            "velthondi"
+          ]
+        }
+      ],
+      "highlight": [
+        5
+      ],
+      "tip": "\"She\" breaks the pattern: vellindi, velthundi, velthondi. Listen for it!"
+    },
+    {
+      "kind": "table",
+      "kicker": "IV · do",
+      "title": "cheyatam, to do",
+      "text": "Same machine, new stem: chey- becomes ches- in all three tenses.",
+      "columns": [
+        "past",
+        "future",
+        "now"
+      ],
+      "rows": [
+        {
+          "label": "I",
+          "sub": "nenu",
+          "cells": [
+            [
+              "ches",
+              "aa",
+              "nu"
+            ],
+            [
+              "ches",
+              "thaa",
+              "nu"
+            ],
+            [
+              "ches",
+              "thunnaa",
+              "nu"
+            ]
+          ]
+        },
+        {
+          "label": "we",
+          "sub": "memu · manamu",
+          "cells": [
+            [
+              "ches",
+              "aa",
+              "mu"
+            ],
+            [
+              "ches",
+              "thaa",
+              "mu"
+            ],
+            [
+              "ches",
+              "thunnaa",
+              "mu"
+            ]
+          ]
+        },
+        {
+          "label": "you",
+          "sub": "nuvvu (informal)",
+          "cells": [
+            [
+              "ches",
+              "aa",
+              "vu"
+            ],
+            [
+              "ches",
+              "thaa",
+              "vu"
+            ],
+            [
+              "ches",
+              "thunnaa",
+              "vu"
+            ]
+          ]
+        },
+        {
+          "label": "you · they",
+          "sub": "meeru · vaallu · veellu",
+          "cells": [
+            [
+              "ches",
+              "aa",
+              "ru"
+            ],
+            [
+              "ches",
+              "thaa",
+              "ru"
+            ],
+            [
+              "ches",
+              "thunnaa",
+              "ru"
+            ]
+          ]
+        },
+        {
+          "label": "he",
+          "sub": "athanu · ithanu · thanu",
+          "cells": [
+            [
+              "ches",
+              "aa",
+              "du"
+            ],
+            [
+              "ches",
+              "thaa",
+              "du"
+            ],
+            [
+              "ches",
+              "thunnaa",
+              "du"
+            ]
+          ]
+        },
+        {
+          "label": "she",
+          "sub": "aame · eeme · thanu",
+          "cells": [
+            "chesindi",
+            "chesthundi",
+            "chesthondi"
+          ]
+        }
+      ],
+      "highlight": [
+        5
+      ],
+      "tip": "English words become verbs with cheyatam: help cheyatam, phone cheyatam, message cheyatam."
+    },
+    {
+      "kind": "branches",
+      "kicker": "V · saying no",
+      "title": "Three kinds of no",
+      "text": "Past and present negatives are one word for everybody. The future one keeps its ending.",
+      "branches": [
+        {
+          "rom": "vellaledu · cheyaledu",
+          "te": "వెళ్ళలేదు",
+          "meaning": "didn't go · didn't do",
+          "how": "Stem + ledu, the same for every person. The pronoun alone says who."
+        },
+        {
+          "rom": "vellanu · cheyanu",
+          "te": "వెళ్ళను",
+          "meaning": "I won't go · I won't do",
+          "how": "Drop the -th- and shorten the vowel: velthaanu → vellanu. The ending stays: vellamu, vellaru, cheyaru."
+        },
+        {
+          "rom": "vellatledu · cheyatledu",
+          "te": "వెళ్ళట్లేదు",
+          "meaning": "isn't going · isn't doing",
+          "how": "vellatam + ledu, said vellatledu. One form for everybody."
+        }
+      ],
+      "tip": "He won't go is velladu (డ). She won't go is velladhu (ద), a softer d."
+    },
+    {
+      "kind": "text",
+      "kicker": "VI · questions and order",
+      "title": "The verb comes last",
+      "paragraphs": [
+        "English says \"I went to the gym yesterday\". Telugu says \"I yesterday gym-to went\": nenu ninna gym ki vellaanu. Places take -ki for \"to\", the same -ki you saw on the pronouns.",
+        "A yes/no question adds -aa to the very end: vellaavu (you went) → vellaavaa? (did you go?).",
+        "An open question swaps in a question word and keeps the plain ending, no -aa: ekkadiki vellaavu? (where did you go?) · eppudu velthaavu? (when will you go?) · emi chesaavu? (what did you do?).",
+        "Doing something for someone: that person takes -ku / -ki. nuvvu naaku help chesaavu (you helped me)."
+      ],
+      "tip": "illu (house) becomes inti- before -ki: intiki, to home."
+    },
+    {
+      "kind": "try",
+      "kicker": "VII · try it",
+      "title": "They will do",
+      "text": "Tap the pieces in order: what, when, who.",
+      "puzzle": {
+        "tiles": [
+          [
+            "ru",
+            "person"
+          ],
+          [
+            "ches",
+            "stem"
+          ],
+          [
+            "aa",
+            "tense"
+          ],
+          [
+            "thaa",
+            "tense"
+          ],
+          [
+            "nu",
+            "person"
+          ],
+          [
+            "chey",
+            "stem"
+          ]
+        ],
+        "answer": [
+          "ches",
+          "thaa",
+          "ru"
+        ],
+        "result": "chesthaaru",
+        "te": "చేస్తారు",
+        "wrong": "Not quite: which stem, which time, and the ending for \"they\"?"
+      }
+    }
+  ],
+  "quests": [
+    {
+      "id": "read-book",
+      "kind": "book",
+      "title": "Read the lesson book",
+      "text": "Open the teacher's house (the first orchard) and read it to the end."
+    },
+    {
+      "id": "sort",
+      "kind": "sort",
+      "title": "Open the market",
+      "text": "Sort every Lesson 1 word: the ones you know, and the ones to learn."
+    },
+    {
+      "id": "say-words",
+      "kind": "produce",
+      "title": "Say each word",
+      "text": "Say every word you chose to learn in Telugu, from English, once."
+    },
+    {
+      "id": "first-raid",
+      "kind": "raid",
+      "title": "Repel the first raid",
+      "text": "Clear the shore once."
+    },
+    {
+      "id": "plant",
+      "kind": "plant",
+      "title": "Plant the grove",
+      "text": "Plant all 24 trees, a few each day."
+    },
+    {
+      "id": "signposts",
+      "kind": "puzzle",
+      "title": "Fix the signposts",
+      "text": "Someone painted the wrong endings on the signs. Pick the right form for each, all in one go.",
+      "puzzle": {
+        "rounds": [
+          {
+            "prompt": "Aame ninna gym ki ___ (she went)",
+            "options": [
+              "vellaadu",
+              "vellindi",
+              "vellaaru"
+            ],
+            "answer": 1,
+            "explain": "\"She\" takes -indi in the past: vellindi."
+          },
+          {
+            "prompt": "Athanu repu office ki ___ (he will go)",
+            "options": [
+              "velthaadu",
+              "velthundi",
+              "velthaanu"
+            ],
+            "answer": 0,
+            "explain": "He: -du. velthaadu."
+          },
+          {
+            "prompt": "Thanu ippudu vanta ___ (she is cooking)",
+            "options": [
+              "chesthunnaadu",
+              "chesthondi",
+              "chesthunnaaru"
+            ],
+            "answer": 1,
+            "explain": "\"She\" shortens in the present: chesthondi."
+          },
+          {
+            "prompt": "Eeme repu park ki ___ (she won’t go)",
+            "options": [
+              "velladu",
+              "velladhu",
+              "vellamu"
+            ],
+            "answer": 1,
+            "explain": "She won’t: velladhu, with the soft ద. velladu is \"he won’t\"."
+          },
+          {
+            "prompt": "Vaallu ninna intiki ___ (they went)",
+            "options": [
+              "vellaaru",
+              "vellaadu",
+              "vellindi"
+            ],
+            "answer": 0,
+            "explain": "They (and formal you): -ru."
+          },
+          {
+            "prompt": "Ithanu naaku help ___ (he didn’t help)",
+            "options": [
+              "cheyadu",
+              "cheyaledu",
+              "chesaadu"
+            ],
+            "answer": 1,
+            "explain": "The past negative is one form for everybody: cheyaledu. cheyadu is \"he won’t\"."
+          }
+        ]
+      }
+    },
+    {
+      "id": "timber",
+      "kind": "timber",
+      "title": "Gather timber",
+      "text": "Shadow your sentences at the lumber camp.",
+      "n": 60
+    },
+    {
+      "id": "dock",
+      "kind": "build",
+      "title": "Repair the dock",
+      "text": "The harbour needs a second pier before you can sail on.",
+      "build": "dock",
+      "cost": 60
+    },
+    {
+      "id": "grow",
+      "kind": "grow",
+      "title": "Grow the grove",
+      "text": "Every tree at Sapling or higher: a few days of remembering each sentence.",
+      "n": 4
+    },
+    {
+      "id": "speak",
+      "kind": "speak",
+      "title": "Speak with your tutor",
+      "text": "Tell your speaking partner (or your tutor) where you went and what you did yesterday, in five past-tense sentences."
+    }
+  ]
+}

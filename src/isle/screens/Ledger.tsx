@@ -1,22 +1,22 @@
-// The Ship's ledger: Google sign-in and sync, importing study sets (each one raises an island),
-// settings, every word and sentence, and this device's copy. Replaces Lattice's Settings and
-// Library pages; the classic pages stay reachable under #/classic until the slice is done.
+// The Ship's ledger: Google sign-in and sync, the lessons that ship with the app (each one is an
+// island), settings, every word and sentence, and this device's copy. Lessons are added in the
+// repo (docs/CONTENT.md), not here.
 
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { folderUrl } from '../../lib/drive'
 import { getClientId, signIn, signOut, useAuth } from '../../lib/google'
-import { importFiles } from '../../lib/importer'
+import { CONTENT } from '../../lib/content'
 import { href } from '../../lib/router'
 import { sheetUrl } from '../../lib/sheets'
 import { formatInterval } from '../../lib/srs'
-import { cardsFor, getState, importContent, markKnown, resetLocalData, saveIsland, setSuspended, updateSettings, useStore } from '../../lib/store'
-import type { IslandManifest, Item } from '../../lib/types'
+import { applyContent, cardsFor, markKnown, resetLocalData, setSuspended, updateSettings, useStore } from '../../lib/store'
+import type { Item } from '../../lib/types'
 import { createSheetAndSync, syncNow, useSyncStatus } from '../../lib/useSync'
 import { Corners, Head, SvgDefs, useParchment } from '../kit'
 
 const TABS = [
   ['sync', 'Sync'],
-  ['import', 'Import'],
+  ['lessons', 'Lessons'],
   ['words', 'Words'],
   ['settings', 'Settings'],
   ['device', 'This device'],
@@ -49,7 +49,7 @@ export default function Ledger({ tab: initial }: { tab?: string }) {
         </div>
         <div className="rule" />
         {tab === 'sync' && <SyncTab />}
-        {tab === 'import' && <ImportTab />}
+        {tab === 'lessons' && <LessonsTab />}
         {tab === 'words' && <WordsTab />}
         {tab === 'settings' && <SettingsTab />}
         {tab === 'device' && <DeviceTab />}
@@ -69,8 +69,9 @@ function SyncTab() {
     <section>
       <Head title="Google Drive" sub={signedIn ? 'signed in' : 'signed out'} />
       <p className="need">
-        Everything you learn is kept in one sheet in your own Google Drive, in a <b>Lattice</b> folder with Audio, Sets and Game. The game
-        save is backed up there too. The app can only open files it created.
+        Your progress (what you've studied and when, your quests, your speaking tasks) is kept in one sheet in your own Google Drive, in
+        a <b>Lattice</b> folder, with the game save beside it. The lessons themselves ship with the app. The app can only open files it
+        created.
       </p>
       {auth.error && <p className="ledger-err">{auth.error}</p>}
       {sync.error && <p className="ledger-err">{sync.error}</p>}
@@ -128,66 +129,40 @@ function SyncTab() {
   )
 }
 
-function ImportTab() {
-  const input = useRef<HTMLInputElement>(null)
-  const [msg, setMsg] = useState<{ ok: boolean; text: string; setId?: string } | null>(null)
-  const handle = async (files: FileList | null) => {
-    if (!files?.length) return
-    try {
-      // An island file (lesson book, quests, pictures) rather than a study set.
-      const island = [...files].find((f) => /\.json$/i.test(f.name) && /island/i.test(f.name))
-      if (island) {
-        const m = JSON.parse(await island.text()) as IslandManifest
-        if (!m.setId) throw new Error('This island file has no setId: which study set is it for?')
-        saveIsland(m)
-        const title = m.title ?? getState().sets[m.setId]?.title ?? m.setId
-        setMsg({ ok: true, text: `Island file for ${title}: ${m.book?.length ?? 0} book pages, ${m.quests?.length ?? 0} quests.`, setId: m.setId })
-        return
-      }
-      const r = await importFiles([...files])
-      const out = importContent(r.set, r.items, r.pages)
-      const again = out.revisited ? ` ${out.revisited} you'd already met kept their progress.` : ''
-      setMsg({ ok: true, text: `Imported ${r.summary}: ${out.added} new.${again}`, setId: r.set.id })
-    } catch (e) {
-      setMsg({ ok: false, text: (e as Error).message })
-    }
-  }
+function LessonsTab() {
+  const sets = useStore((st) => st.sets)
+  const islands = useStore((st) => st.islands)
+  const list = Object.values(sets).sort((a, b) => a.imported.localeCompare(b.imported))
   return (
     <section>
-      <Head title="A new island" sub="import a study set" />
+      <Head title="The lessons" sub="each one is an island" />
       <p className="need">
-        Pick one study-set workbook (<code>.xlsx</code> with Words and Sentences sheets) or the notebook export <code>.zip</code>. Each set
-        rises as its own island. An island file (<code>…island.json</code>) adds a lesson book and quests to an island. Words you already have keep their progress; re-importing a set updates it.{' '}
-        <a href="https://github.com/joshparker11/lattice/blob/main/docs/IMPORT_FORMAT.md" target="_blank" rel="noopener noreferrer">
-          Format guide ↗
+        Lessons ship with the app: they live in the app's repository, so they're versioned and the same on every device. Your Google
+        Drive keeps only your progress. To add a lesson, see{' '}
+        <a href="https://github.com/joshparker11/lattice/blob/main/docs/CONTENT.md" target="_blank" rel="noopener noreferrer">
+          the content guide ↗
         </a>
+        .
       </p>
-      <div className="actions">
-        <button className="btn sea" onClick={() => input.current?.click()}>
-          Choose a file
-        </button>
-        <input
-          ref={input}
-          type="file"
-          multiple
-          accept=".xlsx,.zip,.csv,.json"
-          hidden
-          onChange={(e) => {
-            void handle(e.target.files)
-            e.target.value = ''
-          }}
-        />
-      </div>
-      {msg && (
-        <p className={msg.ok ? 'hand' : 'ledger-err'}>
-          {msg.text}{' '}
-          {msg.setId && (
-            <a className="btn sm" href={href('isle', msg.setId)}>
+      <ul className="list">
+        {list.map((s) => (
+          <li key={s.id} className="rowx">
+            <span>
+              <b className="sc">{islands[s.id]?.title ?? s.title}</b>
+              <br />
+              <span className="need">
+                {s.imported.slice(0, 10)} · {s.words} words · {s.sentences} sentences
+                {islands[s.id]?.book?.length ? ` · lesson book` : ''}
+                {islands[s.id]?.quests?.length ? ` · ${islands[s.id]!.quests!.length} quests` : ''}
+              </span>
+            </span>
+            <a className="btn sm" href={href('isle', s.id)}>
               Sail there
             </a>
-          )}
-        </p>
-      )}
+          </li>
+        ))}
+      </ul>
+      {!list.length && <p>No lessons yet.</p>}
     </section>
   )
 }
@@ -331,13 +306,13 @@ function DeviceTab() {
     <section>
       <Head title="This device" sub="the local copy" />
       <p className="need">
-        A copy of everything is kept in this browser so the island works offline ({items} items, {log} reviews). Clearing it doesn't touch
-        your Google sheet.
+        Your progress is kept in this browser so the island works offline ({items} items, {log} reviews). Clearing it doesn't touch your
+        Google sheet: sign in and sync to get it back.
       </p>
       <div className="actions">
         {confirming ? (
           <>
-            <button className="btn ink" onClick={() => (resetLocalData(), setConfirming(false))}>
+            <button className="btn ink" onClick={() => (resetLocalData(), applyContent(CONTENT), setConfirming(false))}>
               Yes, clear the local copy
             </button>
             <button className="btn ghost" onClick={() => setConfirming(false)}>

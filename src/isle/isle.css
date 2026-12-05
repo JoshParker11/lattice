@@ -81,3 +81,6 @@ body.lowfx .mb::before { filter: none; }
 }
 /* HUD buttons sit on parchment, so the sea button keeps dark ink. */
 #hud .hud-btns .btn.sea { color: var(--sea); font-weight: 600; }
+.speak-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 260px; }
+.agent-outcome { margin-top: 6px; padding: 6px 10px; border-left: 3px solid var(--sea); background: rgba(45, 130, 121, 0.07); }
+.agent-outcome ul { margin: 4px 0 0; padding-left: 18px; }

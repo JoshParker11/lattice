@@ -10,14 +10,11 @@ It adds:
 
 Without one, the island gets the default quest line (below) and no book.
 
-You (or an agent working from your lesson notes) write it as JSON and import it
-in **Ledger › Import**. The file name must contain `island`, for example
-`lesson2.island.json`. It is stored in the `islands` tab of your Lattice sheet,
-one row per island, so an agent can also add or replace a row there directly
-(set `updated` to the current ISO time).
-
-Keep it under about 45,000 characters: that's the sheet's cell limit, with room
-to spare. A full lesson book is usually 10,000–15,000.
+You (or an agent working from your lesson notes) write it as JSON. It lives next to
+the lesson in the repo, at `content/sets/<setId>/island.json`. Add or replace it
+with `npm run content -- island <file.json>`, then run `npm run content -- check`
+(see [CONTENT.md](CONTENT.md)). The repository is public, so keep personal
+details out.
 
 ```json
 {
@@ -78,7 +75,7 @@ can't be ticked off without doing the work.
 | `timber` | `n` timber gathered from shadowing (in total) | `n` |
 | `build` | the dock has been repaired, which spends the timber | `build`: `"dock"`, `cost` |
 | `puzzle` | every round is answered right in one go | `puzzle`: `{ "rounds": [{ "prompt", "options", "answer" (index), "explain" }] }` |
-| `speak` | you mark it done after a real conversation (with your tutor, or the voice agent later) | |
+| `speak` | the conversation agent passes it ([AGENT_PROTOCOL.md](AGENT_PROTOCOL.md)), or you mark it done after a session with your tutor | `pass`: what counts as passing, for the agent |
 
 When every quest is done, the route onward opens at the harbour.
 

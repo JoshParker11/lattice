@@ -186,6 +186,62 @@ export interface NotebookPage {
   conversations: LineSet[]
 }
 
+/**
+ * A speaking task for the conversation agent (sheet tab "agent", docs/AGENT_PROTOCOL.md).
+ * The game writes the request; the agent writes the result and sets status to done.
+ */
+export interface AgentTask {
+  id: string
+  created: string
+  islandId: string
+  questId: string
+  status: 'open' | 'done' | 'cancelled'
+  /** JSON: AgentRequest */
+  request: string
+  /** JSON: AgentResult, written by the agent */
+  result: string
+  updated: string
+}
+
+export interface AgentRequest {
+  version: 1
+  /** What to do in the conversation, in plain words. */
+  task: string
+  island: string
+  /** Words to use: romanized, Telugu, English, and how well they're known. */
+  words: { rom: string; te: string; en: string; status: string }[]
+  /** Sentences from planted trees, as models of the patterns to practise. */
+  sentences: { rom: string; te: string; en: string }[]
+  /** What counts as passing. */
+  pass: string
+}
+
+export interface AgentResult {
+  passed: boolean
+  /** A sentence or two about how it went. */
+  summary: string
+  /** Romanized words and patterns used well, and ones that were missed or wrong. */
+  used?: string[]
+  missed?: string[]
+  mistakes?: { said: string; better: string; note?: string }[]
+  /** When the conversation happened (ISO). */
+  at?: string
+}
+
+// ── Content in the repo (content/sets/<id>/, docs/CONTENT.md) ──────────────
+// Lessons live in the repository, versioned; Google Drive keeps only your progress.
+
+/** The fields of an item that are content (the rest is your progress, derived or kept in Drive). */
+export type ContentItem = Pick<Item, 'id' | 'kind' | 'lang' | 'target' | 'rom' | 'en'> &
+  Partial<Pick<Item, 'pos' | 'gloss' | 'notes' | 'forms' | 'examples' | 'source' | 'tags' | 'hint' | 'pic' | 'group' | 'form' | 'added'>>
+
+/** content/sets/<id>/set.json */
+export interface ContentSet {
+  set: { id: string; title: string; lang: string; /** ISO date of the lesson: orders the islands. */ date: string; file?: string; notes?: string }
+  items: ContentItem[]
+  pages?: NotebookPage[]
+}
+
 // ── Island files (docs/ISLAND_FORMAT.md) ─────────────────────────────────────
 // Optional extras for a study set's island: its lesson book, its quest line, tree species and
 // pictures. Written by you or an agent from the lesson notes; kept in the sheet's islands tab.
@@ -246,6 +302,8 @@ export interface QuestDef {
   build?: 'dock'
   cost?: number
   puzzle?: ChoicePuzzle
+  /** speak: what counts as passing, for the conversation agent (docs/AGENT_PROTOCOL.md). */
+  pass?: string
 }
 
 export interface IslandManifest {

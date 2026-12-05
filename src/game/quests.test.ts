@@ -1,6 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { getState, introduce, markKnown, answerCard, saveIsland } from '../lib/store'
-import { loadLesson, SET_ID } from '../test/fixtures'
+import { answerCard, applyContent, getState, introduce, markKnown } from '../lib/store'
+import type { IslandManifest } from '../lib/types'
+import { lessonBundle, loadLesson, SET_ID } from '../test/fixtures'
+
+/** Swaps the island file, keeping progress (as a new deploy would). */
+const withIsland = (island: Omit<IslandManifest, 'setId'>) => applyContent([lessonBundle(island)])
 import { islandModel } from './islands'
 import { defaultQuests, islandQuests, markFlag, onwardOpen, questsFor, recordQuests } from './quests'
 import { _setSave, addShadowRep, emptySave, getSave, spend, updateSave } from './save'
@@ -17,9 +21,9 @@ describe('quests', () => {
   it('uses the default line without an island file, with the book only when there is one', () => {
     expect(questsFor(SET_ID).map((q) => q.id)).toEqual(defaultQuests(false).map((q) => q.id))
     expect(questsFor(SET_ID)[0].id).toBe('sort')
-    saveIsland({ setId: SET_ID, book: [{ kind: 'text', title: 'Hi', paragraphs: ['…'] }] })
+    withIsland({ book: [{ kind: 'text', title: 'Hi', paragraphs: ['…'] }] })
     expect(questsFor(SET_ID)[0].id).toBe('read-book')
-    saveIsland({ setId: SET_ID, quests: [{ id: 'only', kind: 'raid', title: 'Just one' }] })
+    withIsland({ quests: [{ id: 'only', kind: 'raid', title: 'Just one' }] })
     expect(questsFor(SET_ID).map((q) => q.id)).toEqual(['only'])
   })
 
@@ -44,7 +48,7 @@ describe('quests', () => {
   })
 
   it('opens the route onward only when every quest is done, and logs each quest once', () => {
-    saveIsland({ setId: SET_ID, quests: [{ id: 'raid', kind: 'raid', title: 'Raid' }, { id: 'dock', kind: 'build', title: 'Dock', build: 'dock', cost: 5 }] })
+    withIsland({ quests: [{ id: 'raid', kind: 'raid', title: 'Raid' }, { id: 'dock', kind: 'build', title: 'Dock', build: 'dock', cost: 5 }] })
     const st = () => islandQuests(SET_ID, islandModel(SET_ID))
     expect(onwardOpen(st())).toBe(false)
     recordQuests(SET_ID, st())

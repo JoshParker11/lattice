@@ -80,7 +80,7 @@ const pick = (r: Record<string, string>, ...keys: string[]) => {
 
 // ── Study-set workbook ──────────────────────────────────────────────────────
 
-function fromWorkbook(fileName: string, sheets: Map<string, string[][]>): ImportResult {
+export function fromWorkbook(fileName: string, sheets: Map<string, string[][]>): ImportResult {
   const find = (...names: string[]) => {
     for (const [n, rows] of sheets) if (names.includes(headerKey(n))) return rows
     return undefined
@@ -225,7 +225,7 @@ function treesToPages(json: string): NotebookPage[] {
   }))
 }
 
-function fromExport(fileName: string, texts: Map<string, string>): ImportResult {
+export function fromExport(fileName: string, texts: Map<string, string>): ImportResult {
   const items: Item[] = []
   let pages: NotebookPage[] = []
   const parts: string[] = []

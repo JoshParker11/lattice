@@ -2,14 +2,17 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import { initGameSave } from './game/save'
-import { initStore } from './lib/store'
+import { CONTENT } from './lib/content'
+import { applyContent, initStore } from './lib/store'
 import './styles.css'
 
-// Load the saved study state (IndexedDB, or the old localStorage copy) and the game save before the first render.
-void Promise.all([initStore(), initGameSave()]).finally(() =>
+// Load your saved progress (IndexedDB, or the old localStorage copy) and the game save, then the
+// lessons that ship with the app (content/sets in the repo) on top of it, before the first render.
+void Promise.all([initStore(), initGameSave()]).finally(() => {
+  applyContent(CONTENT)
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <App />
     </StrictMode>,
-  ),
-)
+  )
+})
