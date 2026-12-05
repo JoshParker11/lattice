@@ -8,13 +8,14 @@
 //   cards  newest `last_review` wins
 //   pages  the sheet wins
 //   sets   union (keyed by id)
-//   log, history  union of both (append-only)
+//   log, history, quests  union of both (append-only)
+//   islands  newest `updated` wins
 
 import { ensureLayout } from './drive'
 import { gfetch } from './google'
 import { itemIdFor } from './identity'
 import { applySync, getState, nowIso, updateSettings, withDefaults } from './store'
-import type { Card, CardState, Direction, Grade, HistoryEvent, Item, ItemKind, ItemStatus, NotebookPage, ReviewLog, StudySet } from './types'
+import type { Card, CardState, Direction, Grade, HistoryEvent, IslandManifest, Item, ItemKind, ItemStatus, NotebookPage, QuestEvent, ReviewLog, StudySet } from './types'
 
 const TITLE = 'Lattice — Language Hub'
 const SHEETS = 'https://sheets.googleapis.com/v4/spreadsheets'
@@ -38,8 +39,8 @@ const bool = (v: unknown) => v === true || str(v).toLowerCase() === 'true'
 
 const ITEMS: Tab<Item> = {
   name: 'items',
-  headers: ['id', 'kind', 'lang', 'target', 'romanized', 'english', 'hint', 'part_of_speech', 'group', 'form', 'gloss', 'notes', 'forms', 'examples', 'source', 'tags', 'added', 'first_set', 'sets', 'status', 'suspended', 'updated'],
-  toRow: (i) => [i.id, i.kind, i.lang, i.target, i.rom, i.en, i.hint, i.pos, i.group, i.form, i.gloss, i.notes, i.forms, i.examples, i.source, i.tags, i.added, i.firstSet, i.sets, i.status, i.suspended, i.updated],
+  headers: ['id', 'kind', 'lang', 'target', 'romanized', 'english', 'hint', 'picture', 'part_of_speech', 'group', 'form', 'gloss', 'notes', 'forms', 'examples', 'source', 'tags', 'added', 'first_set', 'sets', 'status', 'suspended', 'updated'],
+  toRow: (i) => [i.id, i.kind, i.lang, i.target, i.rom, i.en, i.hint, i.pic, i.pos, i.group, i.form, i.gloss, i.notes, i.forms, i.examples, i.source, i.tags, i.added, i.firstSet, i.sets, i.status, i.suspended, i.updated],
   fromRow: (r) => {
     if (!str(r.target) && !str(r.romanized)) return null
     const kind = (str(r.kind) === 'word' ? 'word' : 'sentence') as ItemKind
@@ -52,6 +53,7 @@ const ITEMS: Tab<Item> = {
       rom: str(r.romanized),
       en: str(r.english),
       hint: str(r.hint),
+      pic: str(r.picture),
       pos: str(r.part_of_speech),
       group: str(r.group),
       form: str(r.form),
@@ -111,8 +113,8 @@ const PAGES: Tab<NotebookPage> = {
 
 const LOG: Tab<ReviewLog> = {
   name: 'log',
-  headers: ['timestamp', 'card_id', 'item_id', 'direction', 'grade', 'grade_label', 'state_before', 'interval_before', 'interval_after', 'ms'],
-  toRow: (l) => [l.ts, l.cardId, l.itemId, l.direction, l.grade, ['', 'again', 'hard', 'good', 'easy'][l.grade], l.stateBefore, l.intervalBefore, l.intervalAfter, l.ms],
+  headers: ['timestamp', 'card_id', 'item_id', 'direction', 'grade', 'grade_label', 'state_before', 'interval_before', 'interval_after', 'ms', 'mode'],
+  toRow: (l) => [l.ts, l.cardId, l.itemId, l.direction, l.grade, ['', 'again', 'hard', 'good', 'easy'][l.grade], l.stateBefore, l.intervalBefore, l.intervalAfter, l.ms, l.mode ?? 'srs'],
   fromRow: (r) =>
     str(r.timestamp) && str(r.card_id)
       ? {
@@ -125,6 +127,7 @@ const LOG: Tab<ReviewLog> = {
           intervalBefore: num(r.interval_before),
           intervalAfter: num(r.interval_after),
           ms: num(r.ms),
+          mode: str(r.mode) === 'drill' ? 'drill' : 'srs',
         }
       : null,
 }
@@ -166,6 +169,36 @@ const HISTORY: Tab<HistoryEvent> = {
       : null,
 }
 
+const QUESTS: Tab<QuestEvent> = {
+  name: 'quests',
+  headers: ['timestamp', 'island_id', 'quest_id', 'event', 'detail'],
+  toRow: (q) => [q.ts, q.islandId, q.questId, q.event, q.detail],
+  fromRow: (r) =>
+    str(r.timestamp) && str(r.quest_id)
+      ? {
+          ts: str(r.timestamp),
+          islandId: str(r.island_id),
+          questId: str(r.quest_id),
+          event: (str(r.event) === 'started' ? 'started' : 'done') as QuestEvent['event'],
+          detail: str(r.detail),
+        }
+      : null,
+}
+
+const ISLANDS: Tab<IslandManifest> = {
+  name: 'islands',
+  headers: ['set_id', 'title', 'updated', 'json'],
+  toRow: (m) => [m.setId, m.title ?? '', m.updated ?? '', JSON.stringify(m)],
+  fromRow: (r) => {
+    try {
+      const m = JSON.parse(str(r.json)) as IslandManifest
+      return { ...m, setId: str(r.set_id) || m.setId, updated: str(r.updated) || m.updated }
+    } catch {
+      return null
+    }
+  },
+}
+
 const FORMAT_DOC = 'https://github.com/joshparker11/lattice/blob/main/docs/IMPORT_FORMAT.md'
 
 const README_ROWS: Row[] = [
@@ -178,12 +211,14 @@ const README_ROWS: Row[] = [
   ['history', 'The learning path, append-only: added (first time an item appeared), revisited (it came back in a later set), status (e.g. learning → review, review → mature). mature = interval of 21+ days, i.e. known.', 'Read-only.'],
   ['cards', 'SRS state, two cards per item: recognize (target → English) and produce (English → target). due is an ISO time; interval_days, ease, reps, lapses follow an SM-2 scheduler.', 'Read-only for agents. The app creates cards for new items automatically.'],
   ['pages', 'Notebook pages: verb seed trees, pronoun grids, line sets and conversations. json holds the full page.', 'Add or replace whole rows. json must follow the same shape as existing rows.'],
-  ['log', 'Every review, append-only. grade 1–4 = again / hard / good / easy. ms = time to answer.', 'Read-only. Use it to see what is hard (many agains / lapses) and how practice is going.'],
+  ['log', 'Every review, append-only. grade 1–4 = again / hard / good / easy. ms = time to answer. mode = srs (a scheduled review) or drill (free practice that did not change the schedule).', 'Read-only. Use it to see what is hard (many agains / lapses) and how practice is going.'],
+  ['islands', 'Island files: the lesson book, quest line, tree species and pictures for a study set (format: https://github.com/joshparker11/lattice/blob/main/docs/ISLAND_FORMAT.md).', 'Add or replace whole rows; set `updated` to the current ISO time. json must follow the format guide.'],
+  ['quests', 'The game quest log, append-only: when each quest on each island (island_id = study set id, or home) was started and done.', 'Read-only. With history and log it retraces the whole journey.'],
   [''],
   ['Sync happens when the app opens, after review sessions and every minute while there are unsynced changes. Avoid editing while a practice session is running. Do not rename tabs or headers.'],
 ]
 
-const TABS = [ITEMS, CARDS, PAGES, LOG, SETS, HISTORY] as const
+const TABS = [ITEMS, CARDS, PAGES, LOG, SETS, HISTORY, QUESTS, ISLANDS] as const
 
 export const sheetUrl = (id: string) => `https://docs.google.com/spreadsheets/d/${id}/edit`
 
@@ -326,13 +361,15 @@ async function doSync() {
   const res = await gfetch<{ valueRanges: { values?: unknown[][] }[] }>(
     `${SHEETS}/${id}/values:batchGet?${ranges}&valueRenderOption=UNFORMATTED_VALUE`,
   )
-  const [rItems, rCards, rPages, rLog, rSets, rHistory] = [
+  const [rItems, rCards, rPages, rLog, rSets, rHistory, rQuests, rIslands] = [
     parseTab(ITEMS, res.valueRanges[0].values),
     parseTab(CARDS, res.valueRanges[1].values),
     parseTab(PAGES, res.valueRanges[2].values),
     parseTab(LOG, res.valueRanges[3].values),
     parseTab(SETS, res.valueRanges[4].values),
     parseTab(HISTORY, res.valueRanges[5].values),
+    parseTab(QUESTS, res.valueRanges[6].values),
+    parseTab(ISLANDS, res.valueRanges[7].values),
   ]
 
   const local = getState()
@@ -374,7 +411,15 @@ async function doSync() {
   for (const h of local.history) history.set(hKey(h), h)
   const mergedHistory = [...history.values()].sort((a, b) => a.ts.localeCompare(b.ts))
 
-  applySync({ items, cards, pages: [...pages.values()], log: mergedLog, sets, history: mergedHistory })
+  const qKey = (q: QuestEvent) => `${q.ts}|${q.islandId}|${q.questId}|${q.event}`
+  const quests = new Map(rQuests.map((q) => [qKey(q), q]))
+  for (const q of local.quests) quests.set(qKey(q), q)
+  const mergedQuests = [...quests.values()].sort((a, b) => a.ts.localeCompare(b.ts))
+
+  const islands = { ...local.islands }
+  for (const r of rIslands) if (!islands[r.setId] || (r.updated ?? '') > (islands[r.setId].updated ?? '')) islands[r.setId] = r
+
+  applySync({ items, cards, pages: [...pages.values()], log: mergedLog, sets, history: mergedHistory, quests: mergedQuests, islands })
 
   // Write the merged state back (statuses and new cards are now filled in).
   const s = getState()
@@ -390,6 +435,8 @@ async function doSync() {
     log: s.log.map(LOG.toRow),
     sets: Object.values(s.sets).sort((a, b) => a.imported.localeCompare(b.imported)).map(SETS.toRow),
     history: s.history.map(HISTORY.toRow),
+    quests: s.quests.map(QUESTS.toRow),
+    islands: Object.values(s.islands).map(ISLANDS.toRow),
   }
   await writeValues(
     id,

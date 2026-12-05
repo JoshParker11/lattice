@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { useAuth } from './lib/google'
 import { href, useRoute } from './lib/router'
 import { useStore } from './lib/store'
@@ -9,8 +9,16 @@ import Notebook from './views/Notebook'
 import Review from './views/Review'
 import Settings from './views/Settings'
 
+// The island is the app (#/ and #/isle/<island>), with the Ledger (#/ledger) and a 3D-free
+// quick review (#/quick). They load lazily, so the engine stays out of the classic pages.
+const IsleView = lazy(() => import('./isle/IsleView'))
+const Ledger = lazy(() => import('./isle/screens/Ledger'))
+const QuickReview = lazy(() => import('./isle/screens/QuickReview'))
+
+// The classic Lattice pages, kept reachable while the island replaces them.
 const NAV = [
-  ['', 'Today'],
+  ['isle', 'Island'],
+  ['today', 'Today'],
   ['review', 'Review'],
   ['notebook', 'Notebook'],
   ['library', 'Library'],
@@ -46,6 +54,14 @@ export default function App() {
     window.scrollTo(0, 0)
   }, [routeKey])
 
+  if (section === '' || section === 'isle' || section === 'ledger' || section === 'quick') {
+    return (
+      <Suspense fallback={null}>
+        {section === 'ledger' ? <Ledger tab={rest[0]} /> : section === 'quick' ? <QuickReview /> : <IsleView islandId={rest[0]} />}
+      </Suspense>
+    )
+  }
+
   let view
   switch (section) {
     case 'review':
@@ -67,7 +83,7 @@ export default function App() {
   return (
     <>
       <header className="topbar">
-        <a className="brand" href={href()}>
+        <a className="brand" href={href('today')}>
           <span className="brand-mark">
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round">
               <path d="M3 2v10M7 2v10M11 2v10M3 7h8" />

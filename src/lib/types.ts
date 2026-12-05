@@ -31,6 +31,8 @@ export interface Item {
   tags: string
   /** Disambiguating hint shown with the English, e.g. "you – informal". */
   hint: string
+  /** Picture for picture → Telugu cards: an emoji for now, later a Drive image id. Blank for none. */
+  pic: string
   /** Grouping within its set, e.g. "Verb: go · past" or "3 · Go · past". */
   group: string
   /** Sentence form: statement | negative | question | open-question (blank for words). */
@@ -116,6 +118,21 @@ export interface ReviewLog {
   intervalBefore: number
   intervalAfter: number
   ms: number
+  /** srs = a scheduled review that moved the card; drill = free practice that changed nothing. Missing = srs. */
+  mode?: 'srs' | 'drill'
+}
+
+/**
+ * Game quest log, append-only (sheet tab "quests"). With history and log it is
+ * enough to replay the whole journey: which islands, which quests, when.
+ */
+export interface QuestEvent {
+  ts: string
+  /** The island: a study set id, or "home". */
+  islandId: string
+  questId: string
+  event: 'started' | 'done'
+  detail: string
 }
 
 // ── Notebook pages (verb seed trees, grids, sets, conversations) ─────────────
@@ -167,4 +184,79 @@ export interface NotebookPage {
   grids: Grid[]
   sets: LineSet[]
   conversations: LineSet[]
+}
+
+// ── Island files (docs/ISLAND_FORMAT.md) ─────────────────────────────────────
+// Optional extras for a study set's island: its lesson book, its quest line, tree species and
+// pictures. Written by you or an agent from the lesson notes; kept in the sheet's islands tab.
+
+/** Colour role of a piece of a word in the lesson book: what / when / who / not. */
+export type Morph = 'stem' | 'tense' | 'person' | 'neg'
+
+/** Build a word from tiles, in order (the lesson book's "try it" page). */
+export interface BuildPuzzle {
+  tiles: [string, Morph][]
+  answer: string[]
+  /** The finished word, shown when it's right. */
+  result: string
+  /** Telugu script of the result, for audio. */
+  te?: string
+  /** Shown when the order is wrong. */
+  wrong?: string
+}
+
+/** Pick the right form, a few rounds (the signpost quests). */
+export interface ChoicePuzzle {
+  rounds: { prompt: string; options: string[]; answer: number; explain?: string }[]
+}
+
+interface PageBase {
+  kicker?: string
+  title: string
+  /** A tip in the tutor's hand at the bottom of the page. */
+  tip?: string
+}
+
+export type BookPage =
+  | (PageBase & { kind: 'title'; intro: string; learn?: string[] })
+  | (PageBase & { kind: 'text'; paragraphs: string[] })
+  | (PageBase & { kind: 'morpheme'; text?: string; examples: { parts: [string, Morph, string][]; te?: string; en: string }[]; note?: string })
+  | (PageBase & {
+      kind: 'table'
+      text?: string
+      columns: string[]
+      /** A cell is plain text, or [stem, marker, ending] coloured by role. */
+      rows: { label: string; sub?: string; cells: (string | [string, string, string])[] }[]
+      highlight?: number[]
+    })
+  | (PageBase & { kind: 'branches'; text?: string; branches: { rom: string; te?: string; meaning: string; how: string }[] })
+  | (PageBase & { kind: 'try'; text?: string; puzzle: BuildPuzzle })
+
+export type QuestKind = 'book' | 'sort' | 'produce' | 'raid' | 'plant' | 'grow' | 'timber' | 'build' | 'puzzle' | 'speak'
+
+export interface QuestDef {
+  /** Stable id within the island, e.g. "read-book". */
+  id: string
+  kind: QuestKind
+  title: string
+  text?: string
+  /** grow: the tree stage every tree must reach · timber: how much to gather. */
+  n?: number
+  /** build: what is built (dock) and its timber cost. */
+  build?: 'dock'
+  cost?: number
+  puzzle?: ChoicePuzzle
+}
+
+export interface IslandManifest {
+  setId: string
+  title?: string
+  theme?: string
+  /** Tree species by verb (the middle part of the group, lower case), e.g. { "go": "mango" }. */
+  species?: Record<string, string>
+  /** Pictures for picture → Telugu cards, by romanization, e.g. { "gudi": "🛕" }. */
+  pics?: Record<string, string>
+  book?: BookPage[]
+  quests?: QuestDef[]
+  updated?: string
 }

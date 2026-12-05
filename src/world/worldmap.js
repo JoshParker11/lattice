@@ -27,9 +27,12 @@ export const BIOMES = {
   delta:    { name: 'River delta',    ground: [0.44, 0.62, 0.28] },
 };
 
-export function buildWorld(seed = 13) {
+// opts.radius: hex radius of the planning area (one lesson island is much smaller than the
+// prototype's 10k-word map); opts.isles: how many dungeon islets to place offshore.
+export function buildWorld(seed = 13, { radius = MAP_R, isles: isleCount = 3 } = {}) {
   const cells = new Map();
-  const R = MAP_R;
+  const R = radius;
+  const k = R / MAP_R; // coastline noise scales with the island
   // 1. Land mask: a noisy blob, flood-filled from the centre so it is one island.
   const cand = new Map();
   for (let q = -R - 1; q <= R + 1; q++)
@@ -38,7 +41,7 @@ export function buildWorld(seed = 13) {
       if (d > R) continue;
       const [x, z] = hexPos(q, r);
       const ang = Math.atan2(z, x);
-      const edge = 12.9 + fbm(Math.cos(ang) * 1.6 + 5, Math.sin(ang) * 1.6 - 3, 3, seed) * 4.2 + fbm(x * 0.02, z * 0.02, 2, seed + 9) * 1.6;
+      const edge = (12.9 + fbm(Math.cos(ang) * 1.6 + 5, Math.sin(ang) * 1.6 - 3, 3, seed) * 4.2 + fbm(x * 0.02, z * 0.02, 2, seed + 9) * 1.6) * k;
       if (d <= edge) cand.set(key(q, r), { q, r, x, z });
     }
   const stack = [key(0, 0)];
@@ -94,7 +97,7 @@ export function buildWorld(seed = 13) {
     c.prio = Math.hypot(c.x - ax, c.z - az) / (HEX_R * 1.6) + e * 0.35 + hash2(c.q, c.r, seed + 5) * 1.2;
   }
   let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
-  const isles = offshoreSites(cells, starter, 3);
+  const isles = isleCount ? offshoreSites(cells, starter, isleCount) : [];
   const pts = [...cells.values()].map((c) => [c.x, c.z]).concat(isles.flatMap((s) => s.tiles.map((t) => hexPos(t.q, t.r))));
   for (const [x, z] of pts) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z); }
   const pad = HEX_R * 5;

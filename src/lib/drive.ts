@@ -57,3 +57,43 @@ export async function ensureLayout(sheetId: string): Promise<Folders> {
 }
 
 export const folderUrl = (id: string) => `https://drive.google.com/drive/folders/${id}`
+
+// ── JSON files the app keeps in its folders (e.g. Game/save.json) ───────────
+// Found by a hidden tag (appProperties.latticeFile), like the folders.
+
+const UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files'
+const FILE_TAG = 'latticeFile'
+
+/** The id of one of the app's folders, creating the layout if needed. */
+export async function folderId(kind: FolderKind): Promise<string> {
+  const found = await findFolder(kind)
+  if (found) return found
+  const root = (await findFolder('root')) ?? (await createFolder('root'))
+  return kind === 'root' ? root : createFolder(kind, root)
+}
+
+async function findFile(tag: string): Promise<string | undefined> {
+  const q = `trashed=false and appProperties has { key='${FILE_TAG}' and value='${tag}' }`
+  const res = await gfetch<{ files: { id: string }[] }>(`${DRIVE}?q=${encodeURIComponent(q)}&fields=files(id)&orderBy=createdTime`)
+  return res.files[0]?.id
+}
+
+/** Reads a tagged JSON file; undefined when it doesn't exist yet. */
+export async function readJsonFile<T>(tag: string): Promise<T | undefined> {
+  const id = await findFile(tag)
+  return id ? gfetch<T>(`${DRIVE}/${id}?alt=media`) : undefined
+}
+
+/** Creates or replaces a tagged JSON file in one of the app's folders. */
+export async function writeJsonFile(kind: FolderKind, name: string, tag: string, data: unknown): Promise<void> {
+  let id = await findFile(tag)
+  if (!id) {
+    const parent = await folderId(kind)
+    const created = await gfetch<{ id: string }>(`${DRIVE}?fields=id`, {
+      method: 'POST',
+      body: JSON.stringify({ name, mimeType: 'application/json', parents: [parent], appProperties: { [FILE_TAG]: tag } }),
+    })
+    id = created.id
+  }
+  await gfetch(`${UPLOAD}/${id}?uploadType=media&fields=id`, { method: 'PATCH', body: JSON.stringify(data) })
+}

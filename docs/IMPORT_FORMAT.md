@@ -33,6 +33,7 @@ The About sheet has two columns: a key in column A and its value in column B. A 
 | `Group` | recommended | `Verb: go · past` | A grouping inside the set. Suggested values: `Pronoun`, `Ending`, `Question word`, `Other`, `Verb: <verb>`, `Verb: <verb> · past/future/now/negative`, `Phrase with <verb>`. |
 | `Note` | no | `with meeru / vaallu` | Usage notes. Write anything a reviewer must check here as well, e.g. `Check spelling with Sasank`. |
 | `Hint` | no | `informal` | Disambiguation that appears next to the English on the card. |
+| `Picture` | no | `🛕` | A picture for picture → Telugu cards in the island's Market. An emoji for now. |
 | `Part of speech` | no | `verb` | |
 | `Forms` | no | `వెళ్ళాను, వెళ్ళాము` | Inflected forms. |
 | `Examples` | no | `Nenu vellaanu. (I went.) \| …` | Example sentences, separated by ` \| `. |

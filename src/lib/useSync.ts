@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore } from 'react'
+import { syncGameSave } from '../game/save'
 import { AuthExpiredError, useAuth } from './google'
 import { createSpreadsheet, NoSheetError, sync } from './sheets'
 import { useStore } from './store'
@@ -30,6 +31,12 @@ export async function syncNow() {
   setStatus({ state: 'syncing', error: '' })
   try {
     await sync()
+    try {
+      await syncGameSave()
+    } catch (e) {
+      // The study data synced; the game save backup can wait for the next sync.
+      console.warn('Game save backup to Drive failed:', e)
+    }
     setStatus({ state: 'idle', error: '' })
   } catch (e) {
     if (e instanceof NoSheetError) setStatus({ state: 'needs-sheet', error: '' })
