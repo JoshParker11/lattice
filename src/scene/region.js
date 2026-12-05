@@ -147,13 +147,23 @@ export function createRegion(opts) {
   }
   const flyTo = (target, dist) => { cam.fly = { from: cam.target.slice(), to: target, t: 0 }; cam.distGoal = dist; };
 
+  // The page can load with no size at all (a hidden or background tab): render targets are only
+  // made once the window has a real size, and the frame loop re-checks it every frame.
+  let sized = false;
   function resize() {
+    if (innerWidth < 2 || innerHeight < 2) return;
     const q = renderer.q;
     const dpr = Math.min(devicePixelRatio || 1, q.maxDpr) * q.scale;
     canvas.width = Math.floor(innerWidth * dpr);
     canvas.height = Math.floor(innerHeight * dpr);
     renderer.resize(canvas.width, canvas.height);
+    sized = true;
   }
+  const wantSize = () => {
+    const q = renderer.q;
+    const dpr = Math.min(devicePixelRatio || 1, q.maxDpr) * q.scale;
+    return [Math.floor(innerWidth * dpr), Math.floor(innerHeight * dpr)];
+  };
   on(window, 'resize', () => { resize(); frameForPanel(); });
   resize();
 
@@ -325,6 +335,7 @@ export function createRegion(opts) {
     if (disposed) return;
     raf = requestAnimationFrame(frame);
     if (paused || document.hidden) { last = now; return; }
+    if (!sized || canvas.width !== wantSize()[0] || canvas.height !== wantSize()[1]) { resize(); frameForPanel(); if (!sized) { last = now; return; } }
     const raw = (now - last) / 1000;
     const dt = Math.min(0.05, raw);
     last = now;
