@@ -14,6 +14,7 @@ import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { itemIdFor } from '../src/lib/identity'
 import type { ContentItem, QuestLine, QuestStep } from '../src/lib/types'
 
@@ -145,7 +146,7 @@ function video() {
 // ── The song ────────────────────────────────────────────────────────────────
 
 /** Telugu script and Lattice romanization (th = త, t = ట, dh = ద) for the song's words. */
-const SONG_TE: Record<string, [string, string]> = {
+export const SONG_TE: Record<string, [string, string]> = {
   nela: ['నెల', 'nela'],
   raaju: ['రాజు', 'raaju'],
   ila: ['ఇల', 'ila'],
@@ -356,5 +357,8 @@ function song() {
   write(id, 'Nela Raaju (song)', '2026-12-07T00:00:00.000Z', 'Words only: no lyrics are stored. Telugu spellings written by hand from the romanized lyrics; a tutor should check them.', all, line)
 }
 
-song()
-video()
+// Only when run directly (scripts/reader.ts imports SONG_TE).
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  song()
+  video()
+}

@@ -1,0 +1,150 @@
+{
+  "lattice": "story/1",
+  "id": "l1-ravi-at-home",
+  "title": "Ravi intlo",
+  "titleTe": "రవి ఇంట్లో",
+  "titleEn": "Ravi at home",
+  "level": 1,
+  "date": "2026-12-08",
+  "summary": "Ravi stays home from the office to cook. Seetha phones, and they make plans for tomorrow.",
+  "tags": ["home", "phone", "lesson 1"],
+  "sentences": [
+    {
+      "te": "రవి ఇప్పుడు ఇంటికి వెళ్తున్నాడు.",
+      "ro": "Ravi ippudu intiki velthunnaadu.",
+      "en": "Ravi is going home now.",
+      "words": [
+        { "en": "Ravi", "name": true },
+        { "en": "now" },
+        { "en": "(to) home", "base": "illu", "baseTe": "ఇల్లు", "baseEn": "house, home", "g": "to: -ki" },
+        { "en": "he is going", "base": "vellatam", "baseTe": "వెళ్ళటం", "baseEn": "to go", "g": "is doing, he: -thunnaadu" }
+      ]
+    },
+    {
+      "te": "నిన్న రవి ఆఫీసుకి వెళ్ళాడు.",
+      "ro": "Ninna Ravi aafeesuki vellaadu.",
+      "en": "Yesterday Ravi went to the office.",
+      "words": [
+        { "en": "yesterday" },
+        { "en": "Ravi", "name": true },
+        { "en": "to the office", "base": "aafeesu", "baseTe": "ఆఫీసు", "baseEn": "office", "g": "to: -ki" },
+        { "en": "he went", "base": "vellatam", "baseTe": "వెళ్ళటం", "baseEn": "to go", "g": "past, he: -aadu" }
+      ]
+    },
+    {
+      "te": "ఈ రోజు రవి ఆఫీసుకి వెళ్ళలేదు.",
+      "ro": "Ee roju Ravi aafeesuki vellaledu.",
+      "en": "Today Ravi didn't go to the office.",
+      "note": "ee roju (this day) is how you say \"today\".",
+      "words": [
+        { "en": "this" },
+        { "en": "day" },
+        { "en": "Ravi", "name": true },
+        { "en": "to the office", "base": "aafeesu", "baseTe": "ఆఫీసు", "baseEn": "office", "g": "to: -ki" },
+        { "en": "didn't go", "base": "vellatam", "baseTe": "వెళ్ళటం", "baseEn": "to go", "g": "didn't (any person): -aledu" }
+      ]
+    },
+    {
+      "te": "రవి ఇంట్లో వంట చేస్తున్నాడు.",
+      "ro": "Ravi intlo vanta chesthunnaadu.",
+      "en": "Ravi is cooking at home.",
+      "words": [
+        { "en": "Ravi", "name": true },
+        { "en": "at home, in the house", "base": "illu", "baseTe": "ఇల్లు", "baseEn": "house, home", "g": "in: -lo" },
+        { "en": "cooking (vanta cheyatam: to cook)" },
+        { "en": "he is doing", "base": "cheyatam", "baseTe": "చేయటం", "baseEn": "to do", "g": "is doing, he: -thunnaadu" }
+      ]
+    },
+    {
+      "te": "అప్పుడు సీత రవికి ఫోన్ చేసింది.",
+      "ro": "Appudu Seetha Raviki phone chesindi.",
+      "en": "Then Seetha called Ravi.",
+      "words": [
+        { "en": "then, at that time" },
+        { "en": "Seetha", "name": true },
+        { "en": "to Ravi", "name": true, "base": "Ravi", "baseTe": "రవి", "g": "to: -ki" },
+        { "en": "phone (phone cheyatam: to call)" },
+        { "en": "she did", "base": "cheyatam", "baseTe": "చేయటం", "baseEn": "to do", "g": "past, she: -indi" }
+      ]
+    },
+    {
+      "te": "\"నువ్వు ఏమి చేస్తున్నావు?\"",
+      "ro": "\"Nuvvu emi chesthunnaavu?\"",
+      "en": "\"What are you doing?\"",
+      "words": [
+        { "en": "you (informal)" },
+        { "en": "what" },
+        { "en": "you are doing", "base": "cheyatam", "baseTe": "చేయటం", "baseEn": "to do", "g": "is doing, you (informal): -thunnaavu" }
+      ]
+    },
+    {
+      "te": "\"నేను వంట చేస్తున్నాను.\"",
+      "ro": "\"Nenu vanta chesthunnaanu.\"",
+      "en": "\"I'm cooking.\"",
+      "words": [
+        { "en": "I" },
+        { "en": "cooking (vanta cheyatam: to cook)" },
+        { "en": "I am doing", "base": "cheyatam", "baseTe": "చేయటం", "baseEn": "to do", "g": "is doing, I: -thunnaanu" }
+      ]
+    },
+    {
+      "te": "\"రేపు నువ్వు ఎక్కడికి వెళ్తావు?\"",
+      "ro": "\"Repu nuvvu ekkadiki velthaavu?\"",
+      "en": "\"Where will you go tomorrow?\"",
+      "words": [
+        { "en": "tomorrow" },
+        { "en": "you (informal)" },
+        { "en": "where to?" },
+        { "en": "you will go", "base": "vellatam", "baseTe": "వెళ్ళటం", "baseEn": "to go", "g": "will do, you (informal): -thaavu" }
+      ]
+    },
+    {
+      "te": "\"రేపు నేను ఆఫీసుకి వెళ్ళను.\"",
+      "ro": "\"Repu nenu aafeesuki vellanu.\"",
+      "en": "\"Tomorrow I won't go to the office.\"",
+      "words": [
+        { "en": "tomorrow" },
+        { "en": "I" },
+        { "en": "to the office", "base": "aafeesu", "baseTe": "ఆఫీసు", "baseEn": "office", "g": "to: -ki" },
+        { "en": "I won't go", "base": "vellatam", "baseTe": "వెళ్ళటం", "baseEn": "to go", "g": "won't, I: -anu" }
+      ]
+    },
+    {
+      "te": "\"నువ్వు నాకు హెల్ప్ చేస్తావా?\"",
+      "ro": "\"Nuvvu naaku help chesthaavaa?\"",
+      "en": "\"Will you help me?\"",
+      "note": "help cheyatam (to help) takes -ku / -ki on the person you help: naaku = to me.",
+      "words": [
+        { "en": "you (informal)" },
+        { "en": "to me", "base": "nenu", "baseTe": "నేను", "baseEn": "I", "g": "to: -ku" },
+        { "en": "help (help cheyatam: to help)" },
+        { "en": "will you do?", "base": "cheyatam", "baseTe": "చేయటం", "baseEn": "to do", "g": "will do, you (informal): -thaavu, then question: -aa" }
+      ]
+    },
+    {
+      "te": "\"అవును, నేను రేపు నీకు హెల్ప్ చేస్తాను.\"",
+      "ro": "\"Avunu, nenu repu neeku help chesthaanu.\"",
+      "en": "\"Yes, I'll help you tomorrow.\"",
+      "words": [
+        { "en": "yes" },
+        { "en": "I" },
+        { "en": "tomorrow" },
+        { "en": "to you (informal)", "base": "nuvvu", "baseTe": "నువ్వు", "baseEn": "you (informal)", "g": "to: -ku" },
+        { "en": "help (help cheyatam: to help)" },
+        { "en": "I will do", "base": "cheyatam", "baseTe": "చేయటం", "baseEn": "to do", "g": "will do, I: -thaanu" }
+      ]
+    },
+    {
+      "te": "రేపు సీత రవి ఇంటికి వెళ్తుంది.",
+      "ro": "Repu Seetha Ravi intiki velthundi.",
+      "en": "Tomorrow Seetha will go to Ravi's home.",
+      "words": [
+        { "en": "tomorrow" },
+        { "en": "Seetha", "name": true },
+        { "en": "Ravi's", "name": true },
+        { "en": "(to) home", "base": "illu", "baseTe": "ఇల్లు", "baseEn": "house, home", "g": "to: -ki" },
+        { "en": "she will go", "base": "vellatam", "baseTe": "వెళ్ళటం", "baseEn": "to go", "g": "will do, she: -thundi" }
+      ]
+    }
+  ]
+}

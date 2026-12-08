@@ -128,3 +128,30 @@ against the templates.
 
 For the video and the song, `scripts/media-sets.ts` writes the speak steps into `quests.json`.
 Their `speaking.json` files are written by hand.
+
+## Input: stories, transcripts and songs
+
+The Input tab (`#/input`) is the library of things to read and listen to; `#/input/<id>` reads one,
+as a whole text or sentence by sentence, with every word tappable for its meaning, grammar and
+sound. Code: `src/lib/reader.ts` (formats, grammar patterns, coverage), `src/lib/input.ts` (where
+texts live), `src/lib/audio.ts` (audio), `src/views/Input.tsx` and `src/views/Reader.tsx`.
+
+**Graded stories** (`story/1`) are written to `content/input/STORY_RULES.md`, which also says how to
+gloss them. Stories for the repo go in `content/input/<id>.story.json` (public: nothing personal) and
+are checked by `npm run content -- check` and the tests. The Input tab's "Write a new story" builds a
+prompt with those rules and your word lists (known, learning, not started) for an agent to write
+one; paste its JSON under "Add a text" to keep it private instead.
+
+**Transcripts and songs** (`reader/1`) never go in the repo: `npx tsx scripts/reader.ts` builds
+`local-data/readers/<set id>.reader.json` from `local-data/isle-sources`, and you import it under
+"Add a text" (or from the video's Read page). The song needs its lyrics saved as
+`local-data/isle-sources/sources/song-nela-raaju/lyrics.txt` first.
+
+**Private texts** (imported or pasted) are kept in this browser's IndexedDB and, when you're signed
+in, in Drive as `Lattice/Input/<id>.json`; other devices list and load them from there.
+
+**Audio**, first that works: a recording that comes with the text (`audio: { src, sentences:
+[[start, end], …] }`); a clip already saved in this browser; Azure's Telugu neural voice (key and
+region in Settings → Audio, kept on the device only), saved after it's made; the device's own
+Telugu voice. Sentences and words are separate clips, so a word sounds like itself rather than a
+cut from the sentence. "Save audio" in the reader makes every clip of a text ahead of time.

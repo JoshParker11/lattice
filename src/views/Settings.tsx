@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { AudioError, audioMode, playText, setTts, useTts, VOICES } from '../lib/audio'
 import { getClientId, signIn, signOut, useAuth } from '../lib/google'
 import { CONTENT } from '../lib/content'
 import { folderUrl } from '../lib/drive'
@@ -140,6 +141,89 @@ function StudySection() {
   )
 }
 
+function AudioSection() {
+  const tts = useTts()
+  const [key, setKey] = useState(tts.key)
+  const [region, setRegion] = useState(tts.region)
+  const [msg, setMsg] = useState('')
+  const dirty = key.trim() !== tts.key || region.trim() !== tts.region
+  const mode = audioMode()
+
+  async function test() {
+    setMsg('')
+    try {
+      const r = await playText('నమస్తే. ఈ రోజు మనం తెలుగు చదువుదాం.')
+      setMsg(r === 'played' ? (mode === 'azure' ? 'Azure works. Clips are saved in this browser as you play them.' : 'Played.') : r === 'spoken' ? "That was the browser's own voice." : 'No Telugu voice here yet.')
+    } catch (e) {
+      setMsg(e instanceof AudioError ? e.message : (e as Error).message)
+    }
+  }
+
+  return (
+    <section className="card stack">
+      <h2>Audio</h2>
+      <p className="muted small">
+        Stories, sentences and words are read by Azure's Telugu neural voice. It needs a key from an Azure Speech resource (the free F0 tier gives
+        half a million characters a month, far more than reading needs). The key is kept in this browser only: type it here on each device, and
+        never paste it into a chat. Without one, the app uses the device's own Telugu voice if it has one.
+      </p>
+      <div className="grid-2">
+        <label className="field">
+          Azure Speech key
+          <input className="input mono" type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} placeholder="not set" />
+        </label>
+        <label className="field">
+          Region
+          <input className="input" value={region} onChange={(e) => setRegion(e.target.value)} placeholder="eastus" />
+        </label>
+        <label className="field">
+          Voice
+          <select className="input" value={tts.voice} onChange={(e) => setTts({ voice: e.target.value })}>
+            {VOICES.map((v) => (
+              <option key={v.id} value={v.id}>
+                {v.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="field">
+          Speed
+          <select className="input" value={tts.rate} onChange={(e) => setTts({ rate: Number(e.target.value) })}>
+            {[0.6, 0.75, 0.9, 1, 1.15].map((r) => (
+              <option key={r} value={r}>
+                {r}×
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <label className="check">
+        <input type="checkbox" checked={tts.wordTap} onChange={(e) => setTts({ wordTap: e.target.checked })} />
+        Say a word when I tap it in a story
+      </label>
+      <div className="row">
+        {dirty && (
+          <button className="btn primary" onClick={() => (setTts({ key: key.trim(), region: region.trim() || 'eastus' }), setMsg('Saved on this device.'))}>
+            Save
+          </button>
+        )}
+        <button className="btn" onClick={() => void test()} disabled={dirty}>
+          Test the voice
+        </button>
+        {tts.key && (
+          <button className="btn ghost danger" onClick={() => (setTts({ key: '' }), setKey(''), setMsg('Key removed from this device.'))}>
+            Remove the key
+          </button>
+        )}
+        <span className="small muted">
+          Now using: {mode === 'azure' ? `Azure (${VOICES.find((v) => v.id === tts.voice)?.label})` : mode === 'browser' ? "this device's voice" : 'no voice'}
+        </span>
+      </div>
+      {msg && <p className="small">{msg}</p>}
+    </section>
+  )
+}
+
 function DataSection() {
   const counts = {
     items: useStore((s) => Object.keys(s.items).length),
@@ -179,6 +263,7 @@ export default function Settings() {
       <h1>Settings</h1>
       <GoogleSection />
       <StudySection />
+      <AudioSection />
       <DataSection />
     </div>
   )

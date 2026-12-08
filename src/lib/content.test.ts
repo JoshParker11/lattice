@@ -5,7 +5,8 @@ import { islandQuests } from '../game/quests'
 import { _setSave, emptySave } from '../game/save'
 import { LESSON_ITEMS, lessonBundle, loadLesson, SET_ID } from '../test/fixtures'
 import { CONTENT, contentDirs, QUESTLINES, SPEAKING } from './content'
-import { checkContent, checkSpeaking } from './content-check'
+import { checkContent, checkSpeaking, checkStories } from './content-check'
+import type { StoryFile } from './reader'
 import { _setState, addAgentTask, applyContent, applySync, getState, introduce, setSuspended } from './store'
 
 describe('lessons from the repo', () => {
@@ -75,6 +76,12 @@ describe('the repo content itself', () => {
   it('passes the speaking check: every speak step has a sensible template', () => {
     const dirs = CONTENT.map((b) => b.set.set.id)
     expect(checkSpeaking(dirs.map((d) => ({ dir: d, quests: QUESTLINES[d], speaking: { tasks: Object.values(SPEAKING[d] ?? {}) } })))).toEqual([])
+  })
+
+  it('passes the story check: every story in content/input is well formed', () => {
+    const files = import.meta.glob<StoryFile>('/content/input/*.story.json', { eager: true, import: 'default' })
+    expect(Object.keys(files).length).toBeGreaterThan(0)
+    expect(checkStories(Object.entries(files).map(([file, story]) => ({ file, story })))).toEqual([])
   })
 
   it('loads without errors', () => {

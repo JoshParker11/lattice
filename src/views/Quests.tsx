@@ -136,6 +136,8 @@ export function QuestCard({ state, setId, line, folded }: { state: State; setId:
               <>
                 {' · '}
                 <a href={href('source', setId)}>the {line.source.kind}</a>
+                {' · '}
+                <a href={href('input', setId)}>read it</a>
               </>
             )}
           </span>

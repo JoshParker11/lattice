@@ -86,7 +86,7 @@ async function main() {
     write(join(ROOT, m.setId, 'island.json'), m)
     console.log(`content/sets/${m.setId}/island.json: ${m.book?.length ?? 0} book pages, ${m.quests?.length ?? 0} quests`)
   } else if (cmd === 'check') {
-    const { checkContent, checkSpeaking } = await import('../src/lib/content-check')
+    const { checkContent, checkSpeaking, checkStories } = await import('../src/lib/content-check')
     const sets = readdirSync(ROOT).filter((d) => existsSync(join(ROOT, d, 'set.json')))
     const problems = checkContent(
       sets.map((d) => ({
@@ -97,11 +97,14 @@ async function main() {
     )
     const readJson = (d: string, f: string) => (existsSync(join(ROOT, d, f)) ? JSON.parse(readFileSync(join(ROOT, d, f), 'utf8')) : undefined)
     problems.push(...checkSpeaking(sets.map((d) => ({ dir: d, quests: readJson(d, 'quests.json'), speaking: readJson(d, 'speaking.json') }))))
+    const INPUT = join(ROOT, '..', 'input')
+    const stories = existsSync(INPUT) ? readdirSync(INPUT).filter((f) => f.endsWith('.story.json')) : []
+    problems.push(...checkStories(stories.map((f) => ({ file: f, story: JSON.parse(readFileSync(join(INPUT, f), 'utf8')) }))))
     if (problems.length) {
       console.error(problems.join('\n'))
       process.exit(1)
     }
-    console.log(`${sets.length} sets OK`)
+    console.log(`${sets.length} sets and ${stories.length} stories OK`)
   } else {
     console.log('usage: npm run content -- add <file.xlsx|.zip> [--date ISO] [--id id] | island <file.json> | check')
   }

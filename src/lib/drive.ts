@@ -5,6 +5,7 @@
 //     Audio/                   text-to-speech clips
 //     Sets/                    copies of imported study-set files
 //     Game/                    game data (quests, NPCs, player state) as JSON
+//     Input/                   your private reading texts (transcripts, songs, personal stories)
 //     Speaking/                speaking tasks for the conversation agent (docs/SPEAKING.md)
 //       RULES.md
 //       tasks/<date> · <title> · open|done|cancelled/   prompt.md, response.json
@@ -19,8 +20,8 @@ const DRIVE = 'https://www.googleapis.com/drive/v3/files'
 const FOLDER = 'application/vnd.google-apps.folder'
 const TAG = 'latticeFolder'
 
-export type FolderKind = 'root' | 'audio' | 'sets' | 'game' | 'speaking' | 'speakingTasks'
-const NAMES: Record<FolderKind, string> = { root: 'Lattice', audio: 'Audio', sets: 'Sets', game: 'Game', speaking: 'Speaking', speakingTasks: 'tasks' }
+export type FolderKind = 'root' | 'audio' | 'sets' | 'game' | 'input' | 'speaking' | 'speakingTasks'
+const NAMES: Record<FolderKind, string> = { root: 'Lattice', audio: 'Audio', sets: 'Sets', game: 'Game', input: 'Input', speaking: 'Speaking', speakingTasks: 'tasks' }
 /** Folders that live inside another of the app's folders rather than in Lattice/. */
 const PARENT: Partial<Record<FolderKind, FolderKind>> = { speakingTasks: 'speaking' }
 const SUBFOLDERS: FolderKind[] = ['audio', 'sets', 'game']
@@ -141,4 +142,54 @@ export async function upsertText(kind: FolderKind, name: string, tag: string, mi
   if (!id) return createTextFile(await folderId(kind), name, mime, content, tag)
   if ((await readText(id)) !== content) await writeText(id, mime, content)
   return id
+}
+
+// ── Input texts ─────────────────────────────────────────────────────────────
+// Tagged latticeFile=input:<id>, plus latticeInput=1 and a short title so a device can list them.
+
+const INPUT_TAG = 'latticeInput'
+
+export interface DriveInput {
+  fileId: string
+  id: string
+  title: string
+}
+
+/** Every input text the app has saved in Drive. */
+export async function listInputFiles(): Promise<DriveInput[]> {
+  const q = `trashed=false and appProperties has { key='${INPUT_TAG}' and value='1' }`
+  const res = await gfetch<{ files: { id: string; name: string; appProperties?: Record<string, string> }[] }>(
+    `${DRIVE}?q=${encodeURIComponent(q)}&fields=files(id,name,appProperties)&pageSize=200`,
+  )
+  return res.files.map((f) => ({
+    fileId: f.id,
+    id: f.appProperties?.[FILE_TAG]?.replace(/^input:/, '') ?? f.name.replace(/\.json$/, ''),
+    title: f.appProperties?.title ?? f.name,
+  }))
+}
+
+/** Creates or replaces an input text in Lattice/Input. */
+export async function saveInputFile(id: string, title: string, content: string): Promise<void> {
+  const tag = `input:${id}`
+  // appProperties allow 124 bytes per key and value together.
+  let short = title
+  while (new TextEncoder().encode(short).length > 100) short = short.slice(0, -1)
+  const props = { [FILE_TAG]: tag, [INPUT_TAG]: '1', title: short }
+  const existing = await findFile(tag)
+  if (existing) {
+    await gfetch(`${DRIVE}/${existing}?fields=id`, { method: 'PATCH', body: JSON.stringify({ appProperties: props }) })
+    await writeText(existing, 'application/json', content)
+    return
+  }
+  const res = await gfetch<{ id: string }>(`${DRIVE}?fields=id`, {
+    method: 'POST',
+    body: JSON.stringify({ name: `${id}.json`, mimeType: 'application/json', parents: [await folderId('input')], appProperties: props }),
+  })
+  await writeText(res.id, 'application/json', content)
+}
+
+/** Moves an input text to the Drive trash (it can be restored from there). */
+export async function trashInputFile(id: string): Promise<void> {
+  const found = await findFile(`input:${id}`)
+  if (found) await gfetch(`${DRIVE}/${found}?fields=id`, { method: 'PATCH', body: JSON.stringify({ trashed: true }) })
 }

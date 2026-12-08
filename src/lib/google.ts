@@ -7,8 +7,11 @@
 // - There is no client secret in this app — a browser app can't keep one. The
 //   client ID is public by design; Google only issues tokens to the origins
 //   you list on it (localhost and joshparker11.github.io).
-// - The access token is kept in memory only (never localStorage), expires
-//   after ~1 hour, and is revoked when you sign out.
+// - The access token is saved in localStorage so closing and reopening the
+//   app (e.g. from the home screen) doesn't ask you to sign in again. Google
+//   makes it expire after ~1 hour; it is deleted when it expires and revoked
+//   when you sign out. A browser-only app can't hold a longer-lived refresh
+//   token, so after the hour a single tap reconnects (no consent screen).
 
 import { useSyncExternalStore } from 'react'
 import { GOOGLE_CLIENT_ID } from '../config'
@@ -16,6 +19,7 @@ import { GOOGLE_CLIENT_ID } from '../config'
 const SCOPE = 'https://www.googleapis.com/auth/drive.file'
 const GIS_SRC = 'https://accounts.google.com/gsi/client'
 const WAS_CONNECTED = 'lattice:google-connected'
+const TOKEN_KEY = 'lattice:google-token'
 
 interface TokenResponse {
   access_token?: string
@@ -56,17 +60,50 @@ interface AuthState {
   wasConnected: boolean
 }
 
+type Token = { value: string; expires: number }
+
+function loadToken(): Token | null {
+  try {
+    const t = JSON.parse(localStorage.getItem(TOKEN_KEY) || 'null') as Token | null
+    if (t && typeof t.value === 'string' && t.expires > Date.now()) return t
+  } catch {
+    /* fall through */
+  }
+  localStorage.removeItem(TOKEN_KEY)
+  return null
+}
+
+function saveToken(t: Token | null) {
+  token = t
+  if (t) localStorage.setItem(TOKEN_KEY, JSON.stringify(t))
+  else localStorage.removeItem(TOKEN_KEY)
+}
+
+let token: Token | null = loadToken()
 let auth: AuthState = {
-  status: 'signed-out',
+  status: token ? 'signed-in' : 'signed-out',
   error: '',
   wasConnected: localStorage.getItem(WAS_CONNECTED) === '1',
 }
-let token: { value: string; expires: number } | null = null
 const listeners = new Set<() => void>()
 
 function setAuth(patch: Partial<AuthState>) {
   auth = { ...auth, ...patch }
   listeners.forEach((l) => l())
+}
+
+/** Flip to signed-out as soon as the saved token runs out, so the UI offers a reconnect. */
+function checkExpiry() {
+  if (token && token.expires <= Date.now()) {
+    saveToken(null)
+    setAuth({ status: 'signed-out' })
+  }
+}
+if (typeof document !== 'undefined') {
+  setInterval(checkExpiry, 60_000)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') checkExpiry()
+  })
 }
 
 export function useAuth(): AuthState {
@@ -116,7 +153,7 @@ export async function signIn(): Promise<void> {
         scope: SCOPE,
         callback: (r) => {
           if (r.error || !r.access_token) return reject(new Error(r.error_description || r.error || 'Sign-in failed'))
-          token = { value: r.access_token, expires: Date.now() + ((r.expires_in ?? 3600) - 60) * 1000 }
+          saveToken({ value: r.access_token, expires: Date.now() + ((r.expires_in ?? 3600) - 60) * 1000 })
           resolve()
         },
         error_callback: (e) =>
@@ -132,8 +169,17 @@ export async function signIn(): Promise<void> {
 }
 
 export function signOut() {
-  if (token && window.google) window.google.accounts.oauth2.revoke(token.value)
-  token = null
+  if (token) {
+    const value = token.value
+    if (window.google) window.google.accounts.oauth2.revoke(value)
+    else
+      void fetch('https://oauth2.googleapis.com/revoke', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ token: value }),
+      }).catch(() => undefined)
+  }
+  saveToken(null)
   localStorage.removeItem(WAS_CONNECTED)
   setAuth({ status: 'signed-out', error: '', wasConnected: false })
 }
@@ -147,7 +193,7 @@ export class AuthExpiredError extends Error {}
 /** fetch() against a Google API with the current access token; throws on errors. */
 async function request(url: string, init: RequestInit = {}): Promise<Response> {
   if (!isSignedIn()) {
-    token = null
+    saveToken(null)
     setAuth({ status: 'signed-out' })
     throw new AuthExpiredError('Your Google session expired. Reconnect to keep syncing.')
   }
@@ -156,7 +202,7 @@ async function request(url: string, init: RequestInit = {}): Promise<Response> {
     headers: { 'Content-Type': 'application/json', ...init.headers, Authorization: `Bearer ${token!.value}` },
   })
   if (res.status === 401) {
-    token = null
+    saveToken(null)
     setAuth({ status: 'signed-out' })
     throw new AuthExpiredError('Your Google session expired. Reconnect to keep syncing.')
   }

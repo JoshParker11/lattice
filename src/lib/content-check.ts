@@ -3,6 +3,7 @@
 // `npm run content -- check` and by the tests, so a broken lesson never deploys.
 
 import { itemKey } from './identity'
+import { storyProblems, type StoryFile } from './reader'
 import type { ContentSet, IslandManifest, QuestKind, QuestLine, SpeakingFile } from './types'
 
 const QUEST_KINDS: QuestKind[] = ['book', 'sort', 'produce', 'raid', 'plant', 'grow', 'timber', 'build', 'puzzle', 'speak']
@@ -66,6 +67,20 @@ export function checkSpeaking(sets: { dir: string; quests?: QuestLine; speaking?
       for (const part of t.parts ?? []) if (!quests?.source?.parts.some((p) => p.title === part)) out.push(`${at}: part "${part}" is not in quests.json source.parts`)
     }
     for (const st of quests?.steps ?? []) if (st.speak && !ids.has(st.speak)) out.push(`${where}/quests.json: step ${st.id} speaks "${st.speak}", which isn't in speaking.json`)
+  }
+  return out
+}
+
+/** Stories in content/input: each well formed, its id matching its file name, no id used twice. */
+export function checkStories(files: { file: string; story: StoryFile }[]): string[] {
+  const out: string[] = []
+  const seen = new Set<string>()
+  for (const { file, story } of files) {
+    const name = file.split('/').pop()!.replace(/\.story\.json$/, '')
+    for (const p of storyProblems(story)) out.push(`content/input/${name}.story.json: ${p}`)
+    if (story.id !== name) out.push(`content/input/${name}.story.json: id is "${story.id}" but the file is named "${name}"`)
+    if (seen.has(story.id)) out.push(`content/input: two stories with id "${story.id}"`)
+    seen.add(story.id)
   }
   return out
 }

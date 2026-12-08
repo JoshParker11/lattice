@@ -30,9 +30,14 @@ export default function Source({ setId }: { setId?: string }) {
           <h1>{line.title}</h1>
           {(src.by || src.minutes > 0) && <span className="muted small">{[src.by, src.minutes ? `${src.minutes} min` : ''].filter(Boolean).join(' · ')}</span>}
         </div>
-        <a className="btn" href={href('quests', setId)}>
-          Quest line
-        </a>
+        <div className="row" style={{ gap: '0.4rem' }}>
+          <a className="btn" href={href('input', setId)}>
+            Read the {src.kind === 'song' ? 'lyrics' : 'transcript'}
+          </a>
+          <a className="btn" href={href('quests', setId)}>
+            Quest line
+          </a>
+        </div>
       </div>
       {vid ? (
         <div className="embed">

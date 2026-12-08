@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useAuth } from './lib/google'
+import { signIn, useAuth } from './lib/google'
 import { href, useRoute } from './lib/router'
 import { useStore } from './lib/store'
 import { useAutoSync, useSyncStatus } from './lib/useSync'
@@ -8,19 +8,22 @@ import Lesson from './views/Lesson'
 import Library from './views/Library'
 import Notebook from './views/Notebook'
 import Quests from './views/Quests'
+import InputLibrary from './views/Input'
+import ReaderPage from './views/Reader'
 import Review from './views/Review'
 import Settings from './views/Settings'
 import Shadow from './views/Shadow'
 import Source from './views/Source'
 import { SpeakRoute } from './views/Speak'
 
-// Lattice: Today (#/), reviews, shadowing, the quest line and the lessons. The 3D island that
+// Lattice: Today (#/), reviews, shadowing, the quest line, input (stories to read and hear) and the lessons. The 3D island that
 // briefly replaced these pages is retired (its code is in git history; docs/game/).
 const NAV = [
   ['', 'Today'],
   ['review', 'Review'],
   ['shadow', 'Shadow'],
   ['quests', 'Quests'],
+  ['input', 'Input'],
   ['notebook', 'Notebook'],
   ['library', 'Library'],
   ['settings', 'Settings'],
@@ -37,7 +40,15 @@ function SyncPill() {
     else if (sync.state === 'error') [cls, label] = ['err', 'Sync error']
     else if (sync.state === 'needs-sheet') [cls, label] = ['err', 'Create your sheet']
     else [cls, label] = ['ok', dirty ? 'Changes pending' : 'Synced']
-  } else if (auth.wasConnected) [cls, label] = ['err', 'Sign in to sync']
+  } else if (auth.wasConnected) {
+    // One tap reconnects without leaving the page; Google skips the consent screen.
+    return (
+      <button className="sync-pill" onClick={() => void signIn()} title="Reconnect Google Sheets">
+        <span className="dot err" />
+        {auth.status === 'signing-in' ? 'Connecting…' : 'Tap to reconnect'}
+      </button>
+    )
+  }
   return (
     <a className="sync-pill" href={href('settings')} title="Google Sheets sync">
       <span className={`dot ${cls}`} />
@@ -74,6 +85,9 @@ export default function App() {
       break
     case 'source':
       view = <Source setId={rest[0]} />
+      break
+    case 'input':
+      view = rest[0] ? <ReaderPage key={rest[0]} id={rest[0]} at={rest[1]} /> : <InputLibrary />
       break
     case 'lesson':
       view = <Lesson setId={rest[0]} />
