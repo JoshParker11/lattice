@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Island 1 Quest Chart</title>
+<meta name="claude:search" content="A design review of the first island in a language-learning game: six chapters of quests, small word puzzles, conversations with a speaking agent, a difficulty gauge you can try with sliders, and the conditions for sailing on. Drawn as a parchment sea chart with a dotted route around an island, wax seals and handwritten notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Tiro+Telugu&display=swap">
+<style>
+/* VOICE everyday, a game designer's working chart: warm, specific, readable
+   IDEA a captain's sea chart and quest ledger for Island 1, as the game itself would print it
+   PICTURE the island drawn as a chart with the route of six chapters, landfall to departure
+   COLOUR deep sea teal ground, parchment sheets, sea green, rubric red, turmeric, leaf
+   TYPE IM Fell English SC titles, Alegreya text, Caveat for the tutor's hand, Tiro Telugu
+   LAYOUT chart + chapter key across the top; gauge; chapters as ledger pages; puzzles; speaking; departure; pipeline */
+:root{color-scheme:light;--sea:#2d8279;--sea-d:#1c5953;--deep:#0e3340;--deep2:#174a55;--parch:#f2e4c4;--parch-hi:#fbf3df;--parch-lo:#e6d2a8;--ink:#3a2a17;--soft:#6e5a3e;--faint:rgba(110,80,40,.28);--rubric:#9b2f22;--tur:#c98a14;--leaf:#4f7a2a;--violet:#5b4a8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:linear-gradient(180deg,var(--deep2),var(--deep) 40%);background-attachment:fixed;color:var(--ink);font:17px/1.55 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:.01em;margin:0}
+h1{font-size:clamp(34px,5vw,52px);text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);text-wrap:balance}
+h3{font-size:21px}
+p{margin:.5em 0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.sheet{background:radial-gradient(ellipse at 15% 10%,var(--parch-hi),transparent 55%),radial-gradient(ellipse at 90% 95%,rgba(160,110,50,.18),transparent 55%),var(--parch);border-radius:6px;box-shadow:0 14px 30px rgba(0,20,25,.45),0 1px 0 rgba(255,255,255,.5) inset;padding:clamp(18px,3vw,34px);position:relative}
+.sheet+.sheet{margin-top:22px}
+.lede{font:italic 21px/1.4 "IM Fell English",Georgia,serif;color:var(--soft);max-width:64ch}
+.hand{font:500 22px/1.25 Caveat,cursive;color:#5a4114}
+.te{font-family:"Tiro Telugu",serif}
+.ro{font-weight:600}
+.muted{color:var(--soft)}
+.small{font-size:15px}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(14,51,64,.94);backdrop-filter:blur(4px);padding:10px max(16px,4vw)}
+nav.toc .row{max-width:1240px;margin:0 auto;display:flex;gap:6px 18px;flex-wrap:wrap}
+nav.toc a{color:#f2e4c4;text-decoration:none;font:400 16px "IM Fell English SC",serif;padding:4px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:#ffd98a}
+header.top{padding:34px 0 18px;color:#f6ead0}
+header.top .lede{color:#cfe3dc}
+.first{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.chart{background:#d9e8dd;border-radius:6px;overflow:hidden;box-shadow:0 14px 30px rgba(0,20,25,.45);min-height:360px;position:relative}
+.chart svg{display:block;width:100%;height:100%}
+.key ol{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
+.key li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start}
+.seal{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fbe9df;font:400 17px "IM Fell English SC",serif;background:radial-gradient(circle at 35% 30%,#d66a58,#9b2f22 62%,#5e150e);box-shadow:inset 0 -3px 6px rgba(0,0,0,.35),0 3px 0 #4a120c}
+.seal.sea{background:radial-gradient(circle at 35% 30%,#5fb3a8,#2d8279 62%,#103d38);box-shadow:inset 0 -3px 6px rgba(0,0,0,.35),0 3px 0 #0d2b28}
+.seal.gold{background:radial-gradient(circle at 35% 30%,#f6d27a,#c98a14 62%,#7a520c);color:#3d2808;box-shadow:inset 0 -3px 6px rgba(0,0,0,.25),0 3px 0 #5a3c08}
+.key b{font:400 18px "IM Fell English SC",serif}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:16px}
+.fig-n{font:400 clamp(30px,4vw,40px)/1 "IM Fell English SC",serif;color:var(--sea-d)}
+.fig-l{font-size:15px;color:var(--soft)}
+.chip{display:inline-block;padding:0 9px;border-radius:999px;font:400 14px/1.7 "IM Fell English SC",serif;border:1.5px solid currentColor;white-space:nowrap}
+.k-core{color:var(--sea-d)}.k-mini{color:var(--violet)}.k-speak{color:var(--rubric)}.k-build{color:#8a5a12}.k-tutor{color:var(--leaf)}
+section{margin-top:28px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.rule{height:12px;margin:12px 0 16px;background:linear-gradient(var(--faint),var(--faint)) center/100% 1px no-repeat}
+/* gauge */
+.gauge{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.ctl{margin:14px 0}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.ctl output{font:400 20px "IM Fell English SC",serif;color:var(--sea-d);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--sea);cursor:pointer}
+input[type=range]:focus-visible{outline:2px dashed var(--sea);outline-offset:2px}
+.tide{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.tide div{padding:8px 6px;border-radius:4px;text-align:center;font:400 16px "IM Fell English SC",serif;background:rgba(110,80,40,.1);color:var(--soft)}
+.tide div.on{color:#fff8e6}
+.tide .c.on{background:var(--sea)}.tide .b.on{background:var(--leaf)}.tide .r.on{background:var(--tur)}.tide .s.on{background:var(--rubric)}
+.readout{display:grid;gap:8px}
+.readout .line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:8px 0;border-bottom:1px dashed var(--faint)}
+.readout .v{font:400 18px "IM Fell English SC",serif;text-align:right}
+.bar{height:12px;border-radius:6px;background:rgba(110,80,40,.15);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--sea);border-radius:6px}
+/* chapters */
+.chapter{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:24px}
+.chapter .side{border-right:1px dashed var(--faint);padding-right:18px}
+.chapter .num{font:400 56px/1 "IM Fell English SC",serif;color:var(--rubric)}
+.meta{display:grid;gap:6px;margin-top:10px;font-size:15px}
+.meta b{display:block;font:400 14px "IM Fell English SC",serif;color:var(--soft)}
+.quests{display:grid;gap:12px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-bottom:1px dashed var(--faint)}
+.q:last-child{border-bottom:0}
+.q h3{font-size:20px}
+.q .what{grid-column:1/-1}
+.q .scale{grid-column:1/-1;font-size:15px;color:var(--soft)}
+.q .scale b{color:var(--ink);font-weight:600}
+.crate{margin-top:8px;font-size:15px;line-height:1.5}
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{font:400 14px "IM Fell English SC",serif;color:var(--rubric);text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--faint);white-space:nowrap}
+td{padding:8px;border-bottom:1px dashed var(--faint);vertical-align:top}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:14px}
+.card{background:rgba(255,250,235,.55);border:1px solid var(--faint);border-radius:5px;padding:14px 16px}
+.card h3{font-size:19px;margin-bottom:4px}
+.example{margin-top:8px;padding:8px 10px;background:rgba(45,130,121,.08);border-left:3px solid var(--sea);font-size:15px}
+.tip{background:linear-gradient(180deg,#fff8c9,#f5e59a);padding:12px 16px;transform:rotate(-.8deg);box-shadow:0 6px 12px rgba(60,40,10,.25);margin:16px 4px}
+.flow{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:f}
+.flow li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--faint)}
+.flow li::before{counter-increment:f;content:counter(f);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--sea);color:#fff;font:400 18px "IM Fell English SC",serif}
+pre{background:#2b2118;color:#f2e4c4;padding:14px;border-radius:5px;font:14px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto}
+.copy{float:right;font:400 14px "IM Fell English SC",serif;background:var(--parch-hi);border:1.5px solid var(--soft);border-radius:4px;padding:6px 12px;min-height:36px;cursor:pointer;color:var(--ink)}
+footer{color:#bcd3cd;padding:28px 0 40px;font-size:15px}
+@media(max-width:860px){.first,.gauge,.two{grid-template-columns:minmax(0,1fr)}.chapter{grid-template-columns:minmax(0,1fr)}.chapter .side{border-right:0;border-bottom:1px dashed var(--faint);padding:0 0 12px}}
+@media(max-width:600px){body{font-size:16px}.tide div{font-size:14px}table{font-size:14px}.flow li{grid-template-columns:40px minmax(0,1fr)}.flow li .chip{grid-column:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="Sections"><div class="row">
+<a href="#chart">The chart</a><a href="#gauge">Tide gauge</a><a href="#chapters">Chapters</a><a href="#puzzles">Small puzzles</a><a href="#speaking">Speaking quests</a><a href="#departure">Leaving the island</a><a href="#pipeline">Quest pipeline</a>
+</div></nav>
+
+<div class="wrap">
+<header class="top" id="chart">
+<h1>Island 1 · Going and doing</h1>
+<p class="lede">All 93 words and 96 sentences of Lesson 1, taught in five crates across six chapters, about three weeks of play. You can sail on with three quarters of the words anchored; what's left travels with you and makes Island 2's quests a little harder.</p>
+</header>
+
+<div class="first">
+<div class="chart" aria-label="Chart of Island 1 with the route through six chapters">
+<svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid meet" role="img">
+<defs>
+<pattern id="waves" width="40" height="16" patternUnits="userSpaceOnUse"><path d="M0 8 q10 -6 20 0 t20 0" fill="none" stroke="#9cc3bb" stroke-width="1.2"/></pattern>
+<radialGradient id="land" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#e9dcae"/><stop offset="1" stop-color="#c9b67e"/></radialGradient>
+<g id="tree"><path d="M0 0 v-7" stroke="#5a3d1c" stroke-width="2"/><circle cy="-11" r="6.5" fill="#5f8a3a"/><circle cx="-2" cy="-13" r="3" fill="#7fa851"/></g>
+<g id="house"><path d="M-7 0 v-8 h14 v8 z" fill="#f3e9cf" stroke="#7a5a32"/><path d="M-9 -8 L0 -15 L9 -8 z" fill="#a8452f"/></g>
+</defs>
+<rect width="640" height="440" fill="#d3e6df"/>
+<rect width="640" height="440" fill="url(#waves)" opacity=".7"/>
+<path d="M118 238 C92 168 150 92 238 78 C318 62 380 52 452 86 C536 124 566 206 532 276 C502 340 420 382 330 380 C240 380 146 330 118 238 Z" fill="#b8d4c6" opacity=".7" transform="translate(-8 10) scale(1.02)"/>
+<path d="M118 238 C92 168 150 92 238 78 C318 62 380 52 452 86 C536 124 566 206 532 276 C502 340 420 382 330 380 C240 380 146 330 118 238 Z" fill="url(#land)" stroke="#7a5a32" stroke-width="2"/>
+<path d="M300 92 C292 160 312 220 296 300 C290 330 300 356 312 380" fill="none" stroke="#7fb3c4" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+<g id="trees"></g>
+<use href="#house" x="205" y="150"/><use href="#house" x="220" y="160"/><use href="#house" x="390" y="140"/><use href="#house" x="405" y="152"/><use href="#house" x="470" y="250"/>
+<path id="route" d="M196 352 C180 300 190 240 214 188 C240 150 280 140 300 170 C330 210 370 160 410 170 C460 182 484 222 466 266 C450 300 400 300 372 316 C340 332 290 340 250 340 C226 340 206 348 196 352" fill="none" stroke="#9b2f22" stroke-width="2.4" stroke-dasharray="7 6" stroke-linecap="round"/>
+<path d="M188 372 l-30 34 M196 368 l6 40" stroke="#7a5a32" stroke-width="5" stroke-linecap="round"/>
+<g id="stops"></g>
+<g transform="translate(588 64)"><circle r="26" fill="#f2e4c4" stroke="#7a5a32"/><path d="M0 -22 L5 0 L0 22 L-5 0 Z" fill="#9b2f22"/><path d="M-22 0 L0 5 L22 0 L0 -5 Z" fill="#3a2a17"/><text y="-30" text-anchor="middle" font-family="IM Fell English SC" font-size="14" fill="#3a2a17">N</text></g>
+<path d="M60 404 c20 -10 40 -10 60 0 l-30 12 z" fill="#f2e4c4" stroke="#7a5a32"/><path d="M90 404 v-28 l18 22 z" fill="#fbf3df" stroke="#7a5a32"/>
+</svg>
+</div>
+
+<div class="sheet key">
+<h2>Six chapters</h2>
+<ol id="key"></ol>
+<div class="figs">
+<div><div class="fig-n">31</div><div class="fig-l">quests: 12 core, 12 small puzzles, 5 speaking, 1 build, 1 tutor</div></div>
+<div><div class="fig-n">≈ 21 days</div><div class="fig-l">to the departure threshold at a steady pace</div></div>
+</div>
+</div>
+</div>
+
+<section class="sheet" id="gauge">
+<h2>The tide gauge: pace and difficulty</h2>
+<p class="lede">Two separate readings. The tide watches whether you're taking on words faster than they're settling. Grip sets how hard each quest is from the words you've actually anchored, not the words you've been taught.</p>
+<div class="gauge">
+<div>
+<div class="two">
+<div class="card"><h3>Tide (pace)</h3><p class="small">A word is <b>loose</b> when it should have settled by now and hasn't: started 2+ days ago but still in its first learning steps, started 10+ days ago but not yet at a 7-day interval, or lapsed twice recently. Tide = loose ÷ taught. A stormy tide shuts the market's next crate until things calm.</p></div>
+<div class="card"><h3>Grip (difficulty)</h3><p class="small">Each quest has a word pool, such as the go-past forms. Grip = pool words <b>anchored</b> (Worker, 7+ days in both directions, or Known) ÷ pool size. Marked-known words count. Low grip marks a quest harder and offers hints; it never blocks you.</p></div>
+</div>
+<div class="ctl"><label for="taught">Words taught on this island <output id="o-taught"></output></label><input id="taught" type="range" min="0" max="93" value="61"></div>
+<div class="ctl"><label for="anchored">Words anchored (Worker or Known) <output id="o-anch"></output></label><input id="anchored" type="range" min="0" max="93" value="34"></div>
+<div class="ctl"><label for="loose">Loose words <output id="o-loose"></output></label><input id="loose" type="range" min="0" max="93" value="9"></div>
+<p class="muted small">Sample numbers: a learner about ten days in. Move the sliders.</p>
+</div>
+<div>
+<h3>Tide</h3>
+<div class="tide"><div class="c">Calm</div><div class="b">Breezy</div><div class="r">Rough</div><div class="s">Storm</div></div>
+<div class="readout" id="readout"></div>
+</div>
+</div>
+</section>
+
+<section id="chapters">
+<div class="sheet"><h2>The chapters, quest by quest</h2>
+<p class="lede">Each chapter opens one crate of new words at the market and plants the trees those words grow on. Quests come in five kinds:</p>
+<p><span class="chip k-core">core</span> uses a main mechanic &nbsp; <span class="chip k-mini">puzzle</span> a small side mechanic &nbsp; <span class="chip k-speak">speaking</span> with the agent &nbsp; <span class="chip k-build">build</span> spends timber &nbsp; <span class="chip k-tutor">tutor</span> a real session</p>
+<p class="small muted">The five crates hold exactly the 93 words of Lesson 1. Each crate carries its trees' negatives and questions, so a tree's four sentences are never ahead of its words. Chapter V opens no crate on purpose: it's the consolidation week.</p>
+</div>
+<div id="chlist"></div>
+</section>
+
+<section class="sheet" id="puzzles">
+<h2>The small puzzles</h2>
+<p class="lede">Each takes a minute or two and lives somewhere on the island. Almost all are the engine's existing choice and tile puzzles in a new skin, with rounds generated from the island's words, so new islands get them for free.</p>
+<div class="cards" id="minis"></div>
+<div class="tip hand">Puzzles pay in passport stamps rather than timber, so they never compete with shadowing. A full island page of stamps earns a flag for the boat.<br><span class="small">from the designer</span></div>
+</section>
+
+<section class="sheet" id="speaking">
+<h2>Speaking quests with the agent</h2>
+<p class="lede">The agent plays a villager. Each quest sends it a scene, the island words you've started, model sentences, and a pass bar that grows with the words you've anchored. It can make the scene easier or harder; it can't award timber or move cards.</p>
+<div class="cards" id="speak"></div>
+<div class="example"><b>How the bar scales.</b> Sentences needed = 3 + one per 15 anchored island words, from 3 up to 8. The agent also adjusts its own speech: at low grip it speaks slowly, repeats, and allows a word of English; at high grip it talks at normal speed and adds one unscripted question.</div>
+</section>
+
+<section class="sheet" id="departure">
+<h2>Leaving the island</h2>
+<p class="lede">You don't need everything. You need a sound ship: the core quests done and three quarters of the words anchored. What's left sails with you as stowaways.</p>
+<div class="two">
+<div>
+<h3>To sail (Seaworthy)</h3>
+<ul id="must"></ul>
+</div>
+<div>
+<h3>How you leave shapes Island 2</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Grade</th><th>When</th><th>Island 2 begins</th></tr></thead><tbody id="grades"></tbody></table></div>
+</div>
+</div>
+<div class="example"><b>Stowaways.</b> Island 1 words that aren't Worker when you sail. On Island 2 they keep coming up in raids, one quest per chapter ("Find the stowaways") works them into new sentences, and any quest whose pool includes them shows a Rough marker until they settle. Once they're anchored, the marker goes and Island 2 plays as normal.</div>
+</section>
+
+<section class="sheet" id="pipeline">
+<h2>The quest pipeline for every new island</h2>
+<p class="lede">Generated once per lesson, but every number is a formula evaluated during play. So the same island file is gentle for someone arriving with lots of words already anchored, and firmer for someone arriving with stowaways.</p>
+<ol class="flow" id="flow"></ol>
+<h3 style="margin-top:18px">What the island file gains</h3>
+<button class="copy" id="copy" type="button">Copy</button>
+<pre id="json"></pre>
+<p class="small muted">Today the engine already has the book, sort, produce, raid, plant, grow, timber, build, puzzle and speak quests. New for this design: crates, chapters with unlock order, word pools, grip and tide, puzzle skins, stamps, and departure grades.</p>
+</section>
+
+<footer>Island 1 design draft · Lesson 1 content from content/sets/telugu-lesson-1-week-1-study-set · villager names are invented for the game.</footer>
+</div>
+
+<script>
+{
+const CH=[
+{n:'I',name:'Landfall',where:'The harbour and the teacher\'s house',days:'Days 1–2',crate:'Crate 1 · 14 words',words:'The 12 subject pronouns (nenu, memu, manamu, nuvvu, meeru, thanu, athanu, ithanu, aame, eeme, vaallu, veellu), avunu, ledu',trees:'None yet',quests:[
+['core','Step ashore','The teacher\'s house','Read the lesson book\'s first three pages: who, the pronoun table, what-when-who. Opens the market.','Pool: crate 1'],
+['core','Unload crate 1','The market','Sort the 14 words: I know it, or Learn it.','Learn words reach the raid tomorrow morning'],
+['mini','Who\'s who at the dock','The pier','Six villagers wave from the pier. Name each: me, us-not-you, us-with-you, you to a friend, you to an elder, him, her, them.','8 rounds; low grip shows each villager\'s English role card'],
+['mini','Near lantern, far lantern','The harbour wall','Lanterns glow beside you and across the water. Name who stands under each: ithanu or athanu, eeme or aame, veellu or vaallu. i/ee is this, a/aa is that.','6 rounds; rounds mix pairs as grip rises'],
+['core','First tide','The shore','Clear the first raid.','Raid size is whatever is due: no scaling needed']]},
+{n:'II',name:'The yesterday road',where:'The orchard road inland',days:'Days 2–5',crate:'Crate 2 · 13 words',words:'vellatam, vellaanu, vellaamu, vellaavu, vellaaru, vellaadu, vellindi, ninna, intiki, -ku / -ki, vellaledu, -aa, ekkadiki',trees:'Trees 1–4 · Go · past',quests:[
+['core','Plant the yesterday grove','The orchard','Plant trees 1–4: I went to the gym, we went to the park, he went to the office, they went home.','Crate 2 must be open'],
+['mini','Yesterday\'s footprints','The road','Footprints lead to four places. Lay the tiles in Telugu order: who, ninna, place-ki, went.','4 rounds from trees 1–4; low grip places the first tile for you'],
+['mini','Signposts to everywhere','The crossroads','Paint the "to" onto each sign: gym ki, park ki, office ki, and the trap, illu becoming intiki.','5 rounds'],
+['core','Water the yesterday grove','The orchard','Water trees 1–4 until each is a Sprout.','Each tree needs every card answered once'],
+['core','First timber','The lumber camp','Shadow the yesterday sentences for 20 timber.','10 paid reps per sentence a day, as now'],
+['speak','The harbour log','Ravi, the harbourmaster','Ravi keeps a log of everyone\'s comings and goings. Tell him where you and others went yesterday.','Sentences needed: 3 + anchored ÷ 15']]},
+{n:'III',name:'The ferry landing',where:'The river crossing',days:'Days 4–9',crate:'Crate 3 · 22 words',words:'velthaanu … velthundi (6), velthunnaanu … velthondi (6), repu, ippudu, vellanu, vellamu, vellavu, vellaru, velladu, velladhu, vellatledu, eppudu',trees:'Trees 5–12 · Go · future and now',quests:[
+['core','Plant the ferry groves','The riverbank','Plant trees 5–12, the tomorrow and right-now trees.','Plant up to 6 a day (the current daily limit)'],
+['mini','Time bells','The ferry landing','Three bells hang on the landing: ninna, ippudu, repu. A villager calls out a verb; ring the bell its marker belongs to: -aa-, -thunnaa- or -thaa-. Then reversed: a bell rings, and you pick the verb.','9 rounds; at high grip the forms come in as full sentences'],
+['mini','Her signs','The river path','Someone painted "he" endings on the women\'s signs. Fix them: vellindi, velthundi, velthondi.','6 rounds, all-correct in one go'],
+['core','Ferry fare','The lumber camp','Shadow until 40 timber in total.',''],
+['speak','The ferry list','Padma, the ferrywoman','Padma books tomorrow\'s crossings. Tell her who is going where tomorrow. She checks back with yes/no questions, and you answer avunu or ledu, then velthaanu or vellanu.','Must include one future negative']]},
+{n:'IV',name:'The cookhouse',where:'Lakshmi\'s kitchen and the post office',days:'Days 7–12',crate:'Crate 4 · 25 words',words:'cheyatam, chesaanu … chesindi (6), naaku, maaku, manaku, neeku, meeku, thanaki, athaniki, ithaniki, aameki, eemeki, vaallaki, veellaki, vanta / help / phone / message cheyatam, cheyaledu, emi',trees:'Trees 13–16 · Do · past',quests:[
+['core','Plant the kitchen garden','Behind the cookhouse','Plant trees 13–16: you helped me, she cooked for us, he helped us, they called you.',''],
+['mini','The stem forge','The smithy','Words come to the forge as chey-. Stamp the ones that take ches-: chesaanu, chesindi. Leave cheyatam and cheyaledu as chey-.','8 rounds'],
+['mini','The postman\'s round','The post office','Venu the postman hands you letters marked naaku, aameki, vaallaki and so on. Deliver each to the right door.','12 letters; low grip labels the doors in English'],
+['core','Say every word','The market','Say every word you chose to learn, from English, correctly once (Good or Easy).','All Learn words of crates 1–4'],
+['tutor','Speak with your tutor','Your real lesson','Tell your tutor what you did yesterday and who you helped, then mark it done.','Self-reported']]},
+{n:'V',name:'The well of no',where:'The village well, in a week of rain',days:'Days 9–15',crate:'No crate: consolidation',words:'Nothing new. Every negative and question form from crates 2–4 comes back',trees:'No new trees',quests:[
+['mini','Mirror pond','The well','Drop a statement in and pull out its negative. Which kind of no? vellaledu (didn\'t, for everyone), vellanu (won\'t, keeps its ending), vellatledu (isn\'t, for everyone).','9 rounds across past, future and now'],
+['mini','Hard d, soft d','The well\'s echo','He or she? velladu or velladhu, cheyadu or cheyadhu. Uses the script contrast (డ / ద) until the audio voice is in.','6 rounds'],
+['mini','Question ripples','The pond','Each pebble makes two rings: the yes/no question (add -aa) and the open question (ekkadiki, eppudu or emi, with no -aa).','6 statements, 12 rings'],
+['speak','Turn the tables','Guru-garu, the teacher','The teacher answers, and you ask: three yes/no questions and three open questions, across past, future and now.','Questions needed scale like sentences'],
+['build','Repair the dock','The harbour','Spend 60 timber. The second pier appears.','Fixed cost']]},
+{n:'VI',name:'Village day',where:'The square and the whole island',days:'Days 12–21',crate:'Crate 5 · 19 words',words:'chesthaanu … chesthundi (6), chesthunnaanu … chesthondi (6), cheyanu, cheyamu, cheyavu, cheyaru, cheyadu, cheyadhu, cheyatledu',trees:'Trees 17–24 · Do · future and now',quests:[
+['core','Plant the festival grove','The square','Plant trees 17–24, the last eight.',''],
+['speak','Kitchen gossip','Lakshmi, the cook','Lakshmi wants to know who is doing what for whom right now. Tell her: we\'re cooking for these people, she\'s calling them.','Must use 3 different -ku/-ki forms'],
+['core','Grow the grove','The orchards','18 of the 24 trees at Sapling or higher.','Not all 24: one weak tree never strands you'],
+['mini','Echo chain','The lumber camp','Shadow one tree\'s four sentences in order (statement, negative, question, open question) three times running.','Stamps only'],
+['speak','The farewell feast','The whole village','The finale. Tell the village what you did this week, what is happening now, and where you\'ll go tomorrow: to Island 2.','Must cover past, now and future; sets your departure grade']]}];
+const KIND={core:'core',mini:'puzzle',speak:'speaking',build:'build',tutor:'tutor'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('key').innerHTML=CH.map((c,i)=>`<li><span class="seal ${i===5?'gold':i%2?'sea':''}">${c.n}</span><div><b>${esc(c.name)}</b><div class="small muted">${esc(c.days)} · ${esc(c.crate)}</div></div></li>`).join('');
+document.getElementById('chlist').innerHTML=CH.map((c,i)=>`<article class="sheet chapter" id="ch-${i+1}"><div class="side"><div class="num">${c.n}</div><h2>${esc(c.name)}</h2><p class="muted">${esc(c.where)}</p><div class="meta"><div><b>When</b>${esc(c.days)}</div><div><b>Opens</b>${esc(c.crate)}</div><div><b>Trees</b>${esc(c.trees)}</div></div><div class="crate"><b class="muted">New words</b><br>${esc(c.words)}</div></div><div class="quests">${c.quests.map(q=>`<div class="q"><h3>${esc(q[1])}</h3><span class="chip k-${q[0]}">${KIND[q[0]]}</span><div class="what"><span class="muted">${esc(q[2])}.</span> ${esc(q[3])}</div>${q[4]?`<div class="scale"><b>Scaling.</b> ${esc(q[4])}</div>`:''}</div>`).join('')}</div></article>`).join('');
+
+/* chart stops along the route */
+const STOP=[[196,352],[214,188],[300,170],[410,170],[466,266],[300,336]];
+const svgNS='http://www.w3.org/2000/svg';
+document.getElementById('stops').innerHTML=STOP.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><circle r="17" fill="${i===5?'#c98a14':i%2?'#2d8279':'#9b2f22'}" stroke="#3a2a17" stroke-width="1.5"/><text y="6" text-anchor="middle" font-family="IM Fell English SC, serif" font-size="17" fill="${i===5?'#3d2808':'#fbe9df'}">${CH[i].n}</text></g>`).join('');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const T=[];for(let k=0;k<26;k++){const x=150+rnd()*360,y=110+rnd()*240;const dx=(x-330)/210,dy=(y-230)/150;if(dx*dx+dy*dy<.8&&Math.abs(x-300)>14)T.push(`<use href="#tree" x="${x.toFixed(0)}" y="${y.toFixed(0)}"/>`)}
+document.getElementById('trees').innerHTML=T.join('');
+
+const SPEAK=[
+['II','The harbour log','Ravi, the harbourmaster','Past · go','Where did you go yesterday? And Venu? And your friends?','You: nenu ninna park ki vellaanu. Ravi: vaallu? You: vaallu ninna intiki vellaaru.','Covers three different people, including one she-form (vellindi).'],
+['III','The ferry list','Padma, the ferrywoman','Future · go, yes/no','Booking tomorrow\'s crossings, she checks back: velthaavaa? You answer avunu or ledu, and say velthaanu or vellanu.','Padma: athanu repu office ki velthaadaa? You: ledu, athanu repu office ki velladu. Athanu repu intiki velthaadu.','One future negative, said correctly.'],
+['V','Turn the tables','Guru-garu, the teacher','Questions, all tenses','Role reversal: you ask, the teacher answers. Yes/no questions with -aa, open ones with ekkadiki, eppudu, emi.','You: meeru ninna ekkadiki vellaaru? Teacher: avunu, nenu ninna park ki vellaanu.','Half the questions open, half yes/no; at least one per tense.'],
+['VI','Kitchen gossip','Lakshmi, the cook','Now · do, -ku/-ki','Who is doing what for whom, right now? Lakshmi stirs and asks.','You: memu ippudu veellaki vanta chesthunnaamu. Aame ippudu vaallaki phone chesthondi.','Three different -ku/-ki forms.'],
+['VI','The farewell feast','The whole village','Everything','Your week in Telugu: what you did, what\'s happening now, and where you\'ll go tomorrow (Island 2). Villagers chip in with questions.','You: nenu ninna help chesaanu. Ippudu memu vanta chesthunnaamu. Repu nenu velthaanu!','Past, now and future each used; distinct anchored words used = the bar.']];
+document.getElementById('speak').innerHTML=SPEAK.map(s=>`<div class="card"><span class="chip k-speak">Chapter ${s[0]}</span> <span class="chip k-core">${esc(s[3])}</span><h3 style="margin-top:8px">${esc(s[1])}</h3><div class="muted small">${esc(s[2])}</div><p>${esc(s[4])}</p><div class="example"><span class="ro">${esc(s[5])}</span></div><p class="small"><b>Pass also needs:</b> ${esc(s[6])}</p></div>`).join('');
+
+const MINI=[
+['Who\'s who at the dock','Pronouns','Pick the pronoun for each waving villager, from their role card: me, us, you, him, her, them.','choice'],
+['Near lantern, far lantern','This / that','Lanterns near and far: ithanu or athanu, eeme or aame, veellu or vaallu.','choice'],
+['Yesterday\'s footprints','Word order','Lay sentence tiles in Telugu order, with the verb last.','tiles'],
+['Signposts to everywhere','-ki "to"','Add "to" to a place, including illu becoming intiki.','choice'],
+['Time bells','Tense markers','Match -aa- / -thunnaa- / -thaa- to ninna / ippudu / repu, and back.','choice'],
+['Her signs','The she-form','Fix "he" endings on women\'s signs: -indi, -thundi, -thondi.','choice'],
+['The stem forge','chey → ches','Stamp the forms that change stem; leave the others.','sort'],
+['The postman\'s round','-ku / -ki pronouns','Deliver letters to the right door: naaku, aameki, vaallaki…','choice'],
+['Mirror pond','Three kinds of no','Turn a statement into the right negative.','choice'],
+['Hard d, soft d','He / she negative','velladu or velladhu: who won\'t?','choice'],
+['Question ripples','Questions','Make the yes/no (-aa) and the open question from one statement.','tiles'],
+['Echo chain','Shadowing','Shadow a whole tree (S, N, Q, O) three times running.','shadow']];
+document.getElementById('minis').innerHTML=MINI.map(m=>`<div class="card"><span class="chip k-mini">${esc(m[1])}</span><h3 style="margin-top:8px">${esc(m[0])}</h3><p class="small">${esc(m[2])}</p><p class="small muted">Engine: ${esc(m[3]==='choice'?'choice puzzle with a skin':m[3]==='tiles'?'tile builder (as in the lesson book)':m[3]==='sort'?'two-bin sort, a new small puzzle':'shadowing with a sequence goal')}</p></div>`).join('');
+
+document.getElementById('must').innerHTML=[
+'The lesson book read',
+'Every tree planted, and 18 of 24 at Sapling or higher',
+'The dock repaired (60 timber)',
+'At least one speaking quest passed, with the agent or your tutor',
+'70 of 93 words anchored (75%): Worker or Known'].map(x=>`<li>${esc(x)}</li>`).join('');
+const GR=[
+['Fair winds','88+ words anchored and 4+ speaking quests','Calm. No stowaways, plus a bonus crate of revision words woven into Island 2\'s sentences'],
+['Seaworthy','70–87 words anchored','Breezy. Stowaways come along; quests that use them are marked Rough until they settle'],
+['Not yet','Under 70 anchored','The harbour stays open for drills and raids; the route onward waits. Nothing is lost']];
+document.getElementById('grades').innerHTML=GR.map(g=>`<tr><td data-l="Grade"><b>${esc(g[0])}</b></td><td data-l="When">${esc(g[1])}</td><td data-l="Island 2 begins">${esc(g[2])}</td></tr>`).join('');
+
+const FLOW=[
+['Read the learner','Taught, anchored and loose words across every island, from the Drive sheet. Which of the new lesson\'s words are already known from earlier islands.','code'],
+['Sort the new lesson','Words that are new, revisited-and-anchored (old friends, used freely as filler), and revisited-but-weak (worked in early).','code'],
+['Find the patterns','From groups and sentence clusters: verb × tense, pronoun forms, endings, and the contrasts worth a puzzle (she-form, d/dh, chey/ches, this/that).','agent'],
+['Pack the crates','Order the words into 3–6 crates by dependency (who, then the verb forms that need them, then -ku, then negatives and questions). Each crate carries its trees\' words.','agent + check'],
+['Plan the chapters','One chapter per crate, plus a consolidation chapter when the lesson is big. Plant each tree in the chapter that opens its words.','agent'],
+['Pick and fill quests','Core quests per chapter; 1–3 puzzles per contrast from the template library, rounds generated from the island\'s words; speaking scenes written around the island\'s sentences.','agent'],
+['Write formulas, not numbers','Rounds, sentences needed and hints as formulas of grip and anchored words, evaluated during play.','code'],
+['Set the departure line','Usually 75% of the island\'s words anchored plus the core quests. Stowaway rules from the previous island are added on top.','code'],
+['Check and review','The content check validates the file; a review page like this one is generated for you to read before it ships.','code + you']];
+document.getElementById('flow').innerHTML=FLOW.map(f=>`<li><div><b>${esc(f[0])}</b><div class="small">${esc(f[1])}</div></div><span class="chip ${f[2].startsWith('agent')?'k-speak':f[2].includes('you')?'k-tutor':'k-core'}">${esc(f[2])}</span></li>`).join('');
+
+const J={chapters:[{id:'landfall',crate:['group:Pronoun!-ku','Avunu','Ledu'],trees:[]},{id:'yesterday-road',crate:['group:Verb: go · past','Vellatam','Ninna','Intiki','-ku / -ki','Vellaledu','-aa','Ekkadiki'],trees:['1 · Go · past','2 · Go · past','3 · Go · past','4 · Go · past'],opensWhen:'tide != storm'}],quests:[{id:'harbour-log',chapter:'yesterday-road',kind:'speak',pool:['group:Verb: go · past','group:Pronoun'],scale:{sentences:'clamp(3 + anchored/15, 3, 8)'},require:['she-form'],text:'Tell Ravi where you and others went yesterday.'},{id:'time-bells',chapter:'ferry-landing',kind:'puzzle',skin:'bells',pool:['group:Verb: go · past','group:Verb: go · future','group:Verb: go · now'],scale:{rounds:'6 + 3 * (grip > .6)',hints:'grip < .4'},stamp:true}],departure:{anchored:70,trees:{atLeast:18,stage:4},quests:['read-book','dock','any:speak'],grades:{fairWinds:{anchored:88,speak:4}}}};
+document.getElementById('json').textContent=JSON.stringify(J,null,2);
+document.getElementById('copy').addEventListener('click',e=>{navigator.clipboard?.writeText(document.getElementById('json').textContent).then(()=>{e.target.textContent='Copied'},()=>{e.target.textContent='Select and copy'})});
+
+/* gauge */
+const $=id=>document.getElementById(id);
+const tiers=[['c','Calm','Next crate opens as soon as you want it.'],['b','Breezy','Next crate opens; the market suggests a day of watering first.'],['r','Rough','Next crate opens only after today\'s raid and watering are done.'],['s','Storm','The market is shuttered: no new crate until fewer words are loose.']];
+function draw(){
+ let t=+$('taught').value,a=+$('anchored').value,l=+$('loose').value;
+ if(a>t){a=t;$('anchored').value=a}
+ if(l>t-a){l=t-a;$('loose').value=l}
+ $('o-taught').textContent=t;$('o-anch').textContent=a;$('o-loose').textContent=l;
+ const share=t?l/t:0;const ti=share<.1?0:share<.25?1:share<.4?2:3;
+ document.querySelectorAll('.tide div').forEach((d,i)=>d.classList.toggle('on',i===ti));
+ const grip=t?a/t:0;
+ const stars=grip>=.75?'Plain sailing':grip>=.4?'Choppy':'Rough';
+ const sent=Math.max(3,Math.min(8,3+Math.floor(a/15)));
+ const rounds=6+(grip>.6?3:0);
+ const stow=93-a;
+ const grade=a>=88?'Fair winds (with 4 speaking quests)':a>=70?'Seaworthy':'Not yet: '+(70-a)+' more to anchor';
+ $('readout').innerHTML=[
+  ['Loose share',Math.round(share*100)+'% · '+tiers[ti][1],tiers[ti][2]],
+  ['Grip on the island\'s words',Math.round(grip*100)+'% · '+stars,'Quests with grip under 40% show hints and a Rough marker.'],
+  ['Speaking quests ask for',sent+' sentences','3 + one per 15 anchored words, up to 8.'],
+  ['A Time bells round count',rounds+' rounds','More rounds, as full sentences, once your grip passes 60%.'],
+  ['Sailing today',grade,stow?stow+' words would sail as stowaways.':'Every word anchored.']
+ ].map(r=>`<div class="line"><div><b>${esc(r[0])}</b><div class="small muted">${esc(r[2])}</div></div><div class="v">${esc(r[1])}</div></div>`).join('')+`<div class="small muted">Anchored ${a} of 93</div><div class="bar"><i style="width:${(a/93*100).toFixed(1)}%"></i></div>`;
+}
+['taught','anchored','loose'].forEach(id=>$(id).addEventListener('input',draw));
+draw();
+}
+</script>
+</body>
+</html>
