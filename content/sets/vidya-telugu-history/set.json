@@ -1,0 +1,4347 @@
+{
+  "set": {
+    "id": "vidya-telugu-history",
+    "title": "The Chronicle of the Telugu People",
+    "lang": "te",
+    "date": "2026-12-07T00:01:00.000Z",
+    "notes": "Vidya 24/7, about 15 minutes. Words only (no transcript)."
+  },
+  "items": [
+    {
+      "id": "w16yldo50vn07",
+      "kind": "word",
+      "lang": "te",
+      "target": "తెలుగు",
+      "rom": "telugu",
+      "en": "Telugu"
+    },
+    {
+      "id": "w014ip680dfiy",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆ",
+      "rom": "aa",
+      "en": "that, those"
+    },
+    {
+      "id": "w107dlh412gqi",
+      "kind": "word",
+      "lang": "te",
+      "target": "సామాన్య",
+      "rom": "saamaanya",
+      "en": "common (saamaanya shakam: the Common Era)"
+    },
+    {
+      "id": "w0js7xjr1wdb9",
+      "kind": "word",
+      "lang": "te",
+      "target": "శకం",
+      "rom": "shakam",
+      "en": "era (saamaanya shakam: CE)"
+    },
+    {
+      "id": "w07jkfuo1h5qd",
+      "kind": "word",
+      "lang": "te",
+      "target": "మన",
+      "rom": "mana",
+      "en": "our (yours and mine)"
+    },
+    {
+      "id": "w0ycb9at09lj2",
+      "kind": "word",
+      "lang": "te",
+      "target": "నుండి",
+      "rom": "nundi",
+      "en": "from"
+    },
+    {
+      "id": "w0nem7d201klf",
+      "kind": "word",
+      "lang": "te",
+      "target": "సరిగ్గా",
+      "rom": "sariggaa",
+      "en": "exactly, right (there)"
+    },
+    {
+      "id": "w01nv3hh0a3kh",
+      "kind": "word",
+      "lang": "te",
+      "target": "లో",
+      "rom": "lo",
+      "en": "in (written apart)"
+    },
+    {
+      "id": "w1x4t72o1u9a5",
+      "kind": "word",
+      "lang": "te",
+      "target": "వారి",
+      "rom": "vaari",
+      "en": "of (the people); their"
+    },
+    {
+      "id": "w050d4vu0hbde",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఈ",
+      "rom": "ee",
+      "en": "this, these"
+    },
+    {
+      "id": "w1ewxotx0mz4k",
+      "kind": "word",
+      "lang": "te",
+      "target": "కానీ",
+      "rom": "kaanee",
+      "en": "but"
+    },
+    {
+      "id": "w1kszo5j0uwu4",
+      "kind": "word",
+      "lang": "te",
+      "target": "మహా",
+      "rom": "mahaa",
+      "en": "great"
+    },
+    {
+      "id": "w1x9h1ms1v3yo",
+      "kind": "word",
+      "lang": "te",
+      "target": "అందుకే",
+      "rom": "anduke",
+      "en": "that's why, and so"
+    },
+    {
+      "id": "w04125h81yjf2",
+      "kind": "word",
+      "lang": "te",
+      "target": "అనే",
+      "rom": "ane",
+      "en": "called, named"
+    },
+    {
+      "id": "w056enax1toon",
+      "kind": "word",
+      "lang": "te",
+      "target": "చరిత్రలో",
+      "rom": "charitralo",
+      "en": "history"
+    },
+    {
+      "id": "w0ndagze0tp7a",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఉన్న",
+      "rom": "unna",
+      "en": "that is, being (there)"
+    },
+    {
+      "id": "w1rym3pg0jhie",
+      "kind": "word",
+      "lang": "te",
+      "target": "అని",
+      "rom": "ani",
+      "en": "that… (quote marker); saying"
+    },
+    {
+      "id": "w11dlwjy0nvh6",
+      "kind": "word",
+      "lang": "te",
+      "target": "భాష",
+      "rom": "bhaasha",
+      "en": "language"
+    },
+    {
+      "id": "w097jfwt0rm3f",
+      "kind": "word",
+      "lang": "te",
+      "target": "రాతి",
+      "rom": "raati",
+      "en": "of stone, stone"
+    },
+    {
+      "id": "w1dwtzsi0rpr5",
+      "kind": "word",
+      "lang": "te",
+      "target": "బూడిద",
+      "rom": "boodida",
+      "en": "ash"
+    },
+    {
+      "id": "w0oy68d010q59",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఇక్కడే",
+      "rom": "ikkade",
+      "en": "right here"
+    },
+    {
+      "id": "w0g198sp1nmk8",
+      "kind": "word",
+      "lang": "te",
+      "target": "సామ్రాజ్యం",
+      "rom": "saamraajyam",
+      "en": "empire"
+    },
+    {
+      "id": "w00jvheq1j5ji",
+      "kind": "word",
+      "lang": "te",
+      "target": "శతాబ్దంలో",
+      "rom": "shataabdamlo",
+      "en": "century"
+    },
+    {
+      "id": "w1c24lll0vw52",
+      "kind": "word",
+      "lang": "te",
+      "target": "భారత",
+      "rom": "bhaarata",
+      "en": "Indian, of India"
+    },
+    {
+      "id": "w0jf22uw17q1e",
+      "kind": "word",
+      "lang": "te",
+      "target": "దేశపు",
+      "rom": "deshapu",
+      "en": "country, land"
+    },
+    {
+      "id": "w1bjg1rb0that",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఏళ్ల",
+      "rom": "ella",
+      "en": "years' (ella kritam: years ago)"
+    },
+    {
+      "id": "w0f021z610hc3",
+      "kind": "word",
+      "lang": "te",
+      "target": "కింద",
+      "rom": "kinda",
+      "en": "under, below"
+    },
+    {
+      "id": "w0zet99408lph",
+      "kind": "word",
+      "lang": "te",
+      "target": "కోసం",
+      "rom": "kosam",
+      "en": "for, for the sake of"
+    },
+    {
+      "id": "w1f38fem1mqtf",
+      "kind": "word",
+      "lang": "te",
+      "target": "మట్టి",
+      "rom": "matti",
+      "en": "earth, soil, mud"
+    },
+    {
+      "id": "w1spu5br11wsr",
+      "kind": "word",
+      "lang": "te",
+      "target": "తొలి",
+      "rom": "toli",
+      "en": "first, earliest"
+    },
+    {
+      "id": "w0ttnbbc00wl0",
+      "kind": "word",
+      "lang": "te",
+      "target": "అగ్ని",
+      "rom": "agni",
+      "en": "fire"
+    },
+    {
+      "id": "w0i3jr0w13ozw",
+      "kind": "word",
+      "lang": "te",
+      "target": "భాషా",
+      "rom": "bhaashaa",
+      "en": "language (in compounds)"
+    },
+    {
+      "id": "w1psuy7i15ryg",
+      "kind": "word",
+      "lang": "te",
+      "target": "మాట్లాడే",
+      "rom": "maatlaade",
+      "en": "speaking (who speak)"
+    },
+    {
+      "id": "w1r8kf190ve1h",
+      "kind": "word",
+      "lang": "te",
+      "target": "మరియు",
+      "rom": "mariyu",
+      "en": "and"
+    },
+    {
+      "id": "w16354rf0773g",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఒక",
+      "rom": "oka",
+      "en": "one, a"
+    },
+    {
+      "id": "w0iwaix70aqws",
+      "kind": "word",
+      "lang": "te",
+      "target": "పాలనలో",
+      "rom": "paalanalo",
+      "en": "rule, reign"
+    },
+    {
+      "id": "w0cy26ih1wedi",
+      "kind": "word",
+      "lang": "te",
+      "target": "ప్రపంచ",
+      "rom": "prapancha",
+      "en": "world, world's"
+    },
+    {
+      "id": "w0gu4gpn1912o",
+      "kind": "word",
+      "lang": "te",
+      "target": "రాజుల",
+      "rom": "raajula",
+      "en": "kings"
+    },
+    {
+      "id": "w12aqqxe0ng3n",
+      "kind": "word",
+      "lang": "te",
+      "target": "తర్వాత",
+      "rom": "tarvaata",
+      "en": "after"
+    },
+    {
+      "id": "w1xw0mjz1ott2",
+      "kind": "word",
+      "lang": "te",
+      "target": "చక్రవర్తి",
+      "rom": "chakravarti",
+      "en": "emperor"
+    },
+    {
+      "id": "w0qhed9g1tyhf",
+      "kind": "word",
+      "lang": "te",
+      "target": "చేసిన",
+      "rom": "chesina",
+      "en": "that did, done by"
+    },
+    {
+      "id": "w0x8vl0p1hfvv",
+      "kind": "word",
+      "lang": "te",
+      "target": "జాతి",
+      "rom": "jaati",
+      "en": "people, nation"
+    },
+    {
+      "id": "w0oyon2a0rfbh",
+      "kind": "word",
+      "lang": "te",
+      "target": "కవులు",
+      "rom": "kavulu",
+      "en": "poets"
+    },
+    {
+      "id": "w0vzh4az1ii47",
+      "kind": "word",
+      "lang": "te",
+      "target": "కోట",
+      "rom": "kota",
+      "en": "fort"
+    },
+    {
+      "id": "w0ymwdx115swc",
+      "kind": "word",
+      "lang": "te",
+      "target": "మంది",
+      "rom": "mandi",
+      "en": "people (when counting)"
+    },
+    {
+      "id": "w0ptkwwm0uvs4",
+      "kind": "word",
+      "lang": "te",
+      "target": "మొదటి",
+      "rom": "modati",
+      "en": "first"
+    },
+    {
+      "id": "w0dkyxz807cix",
+      "kind": "word",
+      "lang": "te",
+      "target": "మూడు",
+      "rom": "moodu",
+      "en": "three"
+    },
+    {
+      "id": "w1yh09md1n7bz",
+      "kind": "word",
+      "lang": "te",
+      "target": "నేటి",
+      "rom": "neti",
+      "en": "today's, present-day"
+    },
+    {
+      "id": "w0rmgek618n75",
+      "kind": "word",
+      "lang": "te",
+      "target": "పాటు",
+      "rom": "paatu",
+      "en": "for (a time), throughout"
+    },
+    {
+      "id": "w11dtmma1siip",
+      "kind": "word",
+      "lang": "te",
+      "target": "పర్వత",
+      "rom": "parvata",
+      "en": "mountain (agni parvata: volcano)"
+    },
+    {
+      "id": "w1ofco8n1vag7",
+      "kind": "word",
+      "lang": "te",
+      "target": "ప్రపంచాన్ని",
+      "rom": "prapanchaanni",
+      "en": "the world"
+    },
+    {
+      "id": "w1otau3k05mwx",
+      "kind": "word",
+      "lang": "te",
+      "target": "రెండు",
+      "rom": "rendu",
+      "en": "two"
+    },
+    {
+      "id": "w1faoitw0g5za",
+      "kind": "word",
+      "lang": "te",
+      "target": "సంవత్సరాల",
+      "rom": "samvatsaraala",
+      "en": "years"
+    },
+    {
+      "id": "w0t2rz6n0130b",
+      "kind": "word",
+      "lang": "te",
+      "target": "స్వతంత్ర",
+      "rom": "svatantra",
+      "en": "independent, free"
+    },
+    {
+      "id": "w06fd7wq0zqhv",
+      "kind": "word",
+      "lang": "te",
+      "target": "వారు",
+      "rom": "vaaru",
+      "en": "they, people (respectful)"
+    },
+    {
+      "id": "w0vsrycf0rqp9",
+      "kind": "word",
+      "lang": "te",
+      "target": "వంటి",
+      "rom": "vanti",
+      "en": "like, such as"
+    },
+    {
+      "id": "w1q0ihw81qsqw",
+      "kind": "word",
+      "lang": "te",
+      "target": "వేల",
+      "rom": "vela",
+      "en": "thousands (of)"
+    },
+    {
+      "id": "w0bgnpj91ion3",
+      "kind": "word",
+      "lang": "te",
+      "target": "అత్యంత",
+      "rom": "atyanta",
+      "en": "most, extremely"
+    },
+    {
+      "id": "w06srhgt15ble",
+      "kind": "word",
+      "lang": "te",
+      "target": "భారతదేశంలో",
+      "rom": "bhaaratadeshamlo",
+      "en": "India"
+    },
+    {
+      "id": "w0apcdgr1yfun",
+      "kind": "word",
+      "lang": "te",
+      "target": "చారిత్రక",
+      "rom": "chaaritraka",
+      "en": "historical"
+    },
+    {
+      "id": "w1rqo6230ktl7",
+      "kind": "word",
+      "lang": "te",
+      "target": "చేశాడు",
+      "rom": "cheshaadu",
+      "en": "he did"
+    },
+    {
+      "id": "w0bkcr8e020rc",
+      "kind": "word",
+      "lang": "te",
+      "target": "చేశారు",
+      "rom": "cheshaaru",
+      "en": "they did"
+    },
+    {
+      "id": "w1i7892j0q6us",
+      "kind": "word",
+      "lang": "te",
+      "target": "దక్షిణాన",
+      "rom": "dakshinaana",
+      "en": "in the south"
+    },
+    {
+      "id": "w12s1maq1izp1",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఇక",
+      "rom": "ika",
+      "en": "and now, from then on"
+    },
+    {
+      "id": "w1bxxyos0r2ox",
+      "kind": "word",
+      "lang": "te",
+      "target": "కోటి",
+      "rom": "koti",
+      "en": "crore (ten million)"
+    },
+    {
+      "id": "w0jwt8dt1hsdd",
+      "kind": "word",
+      "lang": "te",
+      "target": "మాతృభాష",
+      "rom": "maatrubhaasha",
+      "en": "mother tongue"
+    },
+    {
+      "id": "w0ra79iy0p4s5",
+      "kind": "word",
+      "lang": "te",
+      "target": "మీద",
+      "rom": "meeda",
+      "en": "on, upon"
+    },
+    {
+      "id": "w0tb86fj0r8zu",
+      "kind": "word",
+      "lang": "te",
+      "target": "నేల",
+      "rom": "nela",
+      "en": "land, soil"
+    },
+    {
+      "id": "w0w99ubr0zu3v",
+      "kind": "word",
+      "lang": "te",
+      "target": "ప్రాంతాల",
+      "rom": "praantaala",
+      "en": "regions"
+    },
+    {
+      "id": "w0gvqi730nson",
+      "kind": "word",
+      "lang": "te",
+      "target": "ప్రజల",
+      "rom": "prajala",
+      "en": "of the people"
+    },
+    {
+      "id": "w047m4700k2c9",
+      "kind": "word",
+      "lang": "te",
+      "target": "రెండవ",
+      "rom": "rendava",
+      "en": "second"
+    },
+    {
+      "id": "w1mf76yu0z7ex",
+      "kind": "word",
+      "lang": "te",
+      "target": "సొంత",
+      "rom": "sonta",
+      "en": "own"
+    },
+    {
+      "id": "w0i1ktxk099yu",
+      "kind": "word",
+      "lang": "te",
+      "target": "తమ",
+      "rom": "tama",
+      "en": "their own"
+    },
+    {
+      "id": "w1h76qwa03l81",
+      "kind": "word",
+      "lang": "te",
+      "target": "తిరుగుబాటు",
+      "rom": "tirugubaatu",
+      "en": "revolt, rebellion"
+    },
+    {
+      "id": "w04camee1w4ev",
+      "kind": "word",
+      "lang": "te",
+      "target": "వెళ్లే",
+      "rom": "velle",
+      "en": "going (that goes)"
+    },
+    {
+      "id": "w15vp03d1cgpi",
+      "kind": "word",
+      "lang": "te",
+      "target": "శాసనాలలో",
+      "rom": "shaasanaalalo",
+      "en": "inscriptions, edicts"
+    },
+    {
+      "id": "w05g9gts18hvj",
+      "kind": "word",
+      "lang": "te",
+      "target": "ప్రశ్న",
+      "rom": "prashna",
+      "en": "question"
+    },
+    {
+      "id": "w1bq0z6v1pb9x",
+      "kind": "word",
+      "lang": "te",
+      "target": "క్రితం",
+      "rom": "kritam",
+      "en": "ago"
+    },
+    {
+      "id": "w1pb0doo1j2kd",
+      "kind": "word",
+      "lang": "te",
+      "target": "మూడవ",
+      "rom": "moodava",
+      "en": "third"
+    },
+    {
+      "id": "w0zsgzcc0qlqi",
+      "kind": "word",
+      "lang": "te",
+      "target": "పండితులతో",
+      "rom": "panditulato",
+      "en": "scholars"
+    },
+    {
+      "id": "w0etnu1t05bko",
+      "kind": "word",
+      "lang": "te",
+      "target": "వరకు",
+      "rom": "varaku",
+      "en": "until, up to"
+    },
+    {
+      "id": "w0bjwkre1sbvw",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆలోచించండి",
+      "rom": "aalochinchandi",
+      "en": "think (please)"
+    },
+    {
+      "id": "w1cf17800742v",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఎలా",
+      "rom": "elaa",
+      "en": "how"
+    },
+    {
+      "id": "w1x9tanu1klkz",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఒక్కసారి",
+      "rom": "okkasaari",
+      "en": "once, for a moment"
+    },
+    {
+      "id": "w17t21ai194ig",
+      "kind": "word",
+      "lang": "te",
+      "target": "వీడియోను",
+      "rom": "veediyonu",
+      "en": "video"
+    },
+    {
+      "id": "w1j35qj81y4ax",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఛానల్",
+      "rom": "chhaanal",
+      "en": "channel"
+    },
+    {
+      "id": "w1wwlmbd06gx5",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఓడరేవుల",
+      "rom": "odarevula",
+      "en": "ports, harbours"
+    },
+    {
+      "id": "w1o8x2xt0eqzv",
+      "kind": "word",
+      "lang": "te",
+      "target": "సంస్కృత",
+      "rom": "samskruta",
+      "en": "Sanskrit"
+    },
+    {
+      "id": "w0v6s2ue0aa0f",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆదిమానవులు",
+      "rom": "aadimaanavulu",
+      "en": "early humans"
+    },
+    {
+      "id": "w160h5uf0de5s",
+      "kind": "word",
+      "lang": "te",
+      "target": "బతికి",
+      "rom": "batiki",
+      "en": "survive (batiki: having survived)"
+    },
+    {
+      "id": "w1ijhcbg07y96",
+      "kind": "word",
+      "lang": "te",
+      "target": "భారతీయ",
+      "rom": "bhaarateeya",
+      "en": "Indian"
+    },
+    {
+      "id": "w02ittjs0ang3",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఈరోజు",
+      "rom": "eeroju",
+      "en": "today"
+    },
+    {
+      "id": "w0p8gzq70x7hi",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఎక్కింది",
+      "rom": "ekkindi",
+      "en": "it climbed onto"
+    },
+    {
+      "id": "w0tl3cs0110dk",
+      "kind": "word",
+      "lang": "te",
+      "target": "గొలుసుకట్టు",
+      "rom": "golusukattu",
+      "en": "chain-linked"
+    },
+    {
+      "id": "w10t5glg1tps1",
+      "kind": "word",
+      "lang": "te",
+      "target": "గ్రంథాలలో",
+      "rom": "granthaalalo",
+      "en": "books, texts"
+    },
+    {
+      "id": "w17eugnl18l5c",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఖాళీ",
+      "rom": "khaalee",
+      "en": "empty"
+    },
+    {
+      "id": "w06qlbt61f890",
+      "kind": "word",
+      "lang": "te",
+      "target": "లేచి",
+      "rom": "lechi",
+      "en": "rising, getting up"
+    },
+    {
+      "id": "w0qfwobw15gq4",
+      "kind": "word",
+      "lang": "te",
+      "target": "లేక",
+      "rom": "leka",
+      "en": "or; not having"
+    },
+    {
+      "id": "w040hrza01i7f",
+      "kind": "word",
+      "lang": "te",
+      "target": "మనం",
+      "rom": "manam",
+      "en": "we (you and I)"
+    },
+    {
+      "id": "w16s14w20jdkn",
+      "kind": "word",
+      "lang": "te",
+      "target": "ముందు",
+      "rom": "mundu",
+      "en": "before, in front of"
+    },
+    {
+      "id": "w0advzem0u5zn",
+      "kind": "word",
+      "lang": "te",
+      "target": "నాలుకపై",
+      "rom": "naalukapai",
+      "en": "tongue"
+    },
+    {
+      "id": "w0dtp4oy1xmhg",
+      "kind": "word",
+      "lang": "te",
+      "target": "నాటి",
+      "rom": "naati",
+      "en": "dating from, of the time of"
+    },
+    {
+      "id": "w1rm1v6c13i3j",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఒకే",
+      "rom": "oke",
+      "en": "one single, the same"
+    },
+    {
+      "id": "w1cx5t2r1p14g",
+      "kind": "word",
+      "lang": "te",
+      "target": "పెద్ద",
+      "rom": "pedda",
+      "en": "big"
+    },
+    {
+      "id": "w1y68eyp0hxs7",
+      "kind": "word",
+      "lang": "te",
+      "target": "ప్రజలందరూ",
+      "rom": "prajalandaroo",
+      "en": "all the people"
+    },
+    {
+      "id": "w026ccr203pdu",
+      "kind": "word",
+      "lang": "te",
+      "target": "ప్రయాణంలోకి",
+      "rom": "prayaanamloki",
+      "en": "journey"
+    },
+    {
+      "id": "w0uivqs61bg1b",
+      "kind": "word",
+      "lang": "te",
+      "target": "రాజ్యం",
+      "rom": "raajyam",
+      "en": "kingdom"
+    },
+    {
+      "id": "w0l0tqys1fgug",
+      "kind": "word",
+      "lang": "te",
+      "target": "రాష్ట్రాల",
+      "rom": "raashtraala",
+      "en": "states"
+    },
+    {
+      "id": "w0ghvy4s1tkpq",
+      "kind": "word",
+      "lang": "te",
+      "target": "రోజు",
+      "rom": "roju",
+      "en": "day"
+    },
+    {
+      "id": "w0n49bsg19c66",
+      "kind": "word",
+      "lang": "te",
+      "target": "సమాధానాలు",
+      "rom": "samaadhaanaalu",
+      "en": "answers"
+    },
+    {
+      "id": "w090a56103mr9",
+      "kind": "word",
+      "lang": "te",
+      "target": "శిలా",
+      "rom": "shilaa",
+      "en": "stone, rock"
+    },
+    {
+      "id": "w079b7fa0j2ea",
+      "kind": "word",
+      "lang": "te",
+      "target": "తూర్పు",
+      "rom": "toorpu",
+      "en": "east"
+    },
+    {
+      "id": "w1yz61ma02841",
+      "kind": "word",
+      "lang": "te",
+      "target": "వల్ల",
+      "rom": "valla",
+      "en": "because of"
+    },
+    {
+      "id": "w1uo85ee15ggo",
+      "kind": "word",
+      "lang": "te",
+      "target": "విస్ఫోటనం",
+      "rom": "visphotanam",
+      "en": "explosion, eruption"
+    },
+    {
+      "id": "w0ydq69p0t2qn",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆశ్చర్యపరిచే",
+      "rom": "aashcharyapariche",
+      "en": "astonishing"
+    },
+    {
+      "id": "w045c9n41nwg1",
+      "kind": "word",
+      "lang": "te",
+      "target": "అధ్యాయాలు",
+      "rom": "adhyaayaalu",
+      "en": "chapters"
+    },
+    {
+      "id": "w0cr61db0zuwy",
+      "kind": "word",
+      "lang": "te",
+      "target": "అందుకున్న",
+      "rom": "andukunna",
+      "en": "that received"
+    },
+    {
+      "id": "w0mm05430fbzq",
+      "kind": "word",
+      "lang": "te",
+      "target": "అపై",
+      "rom": "apai",
+      "en": "after that"
+    },
+    {
+      "id": "w023cu120g1oz",
+      "kind": "word",
+      "lang": "te",
+      "target": "అసలు",
+      "rom": "asalu",
+      "en": "actually, really"
+    },
+    {
+      "id": "w0z542ys1ib9p",
+      "kind": "word",
+      "lang": "te",
+      "target": "అత్యధిక",
+      "rom": "atyadhika",
+      "en": "the most"
+    },
+    {
+      "id": "w0y7ghem1sdex",
+      "kind": "word",
+      "lang": "te",
+      "target": "అయిపోతుందని",
+      "rom": "ayipotundani",
+      "en": "will become"
+    },
+    {
+      "id": "w1h8b6yv1ek7p",
+      "kind": "word",
+      "lang": "te",
+      "target": "బంగారం",
+      "rom": "bangaaram",
+      "en": "gold"
+    },
+    {
+      "id": "w0poll6505upo",
+      "kind": "word",
+      "lang": "te",
+      "target": "బతికిన",
+      "rom": "batikina",
+      "en": "that lived, survived"
+    },
+    {
+      "id": "w1bxe9js19wyc",
+      "kind": "word",
+      "lang": "te",
+      "target": "బయటపడ్డారు",
+      "rom": "bayatapaddaaru",
+      "en": "escaped, came out (they)"
+    },
+    {
+      "id": "w1eam5560px40",
+      "kind": "word",
+      "lang": "te",
+      "target": "భూమండలాన్ని",
+      "rom": "bhoomandalaanni",
+      "en": "the globe"
+    },
+    {
+      "id": "w0cigkco0z57r",
+      "kind": "word",
+      "lang": "te",
+      "target": "చీకట్లోకి",
+      "rom": "cheekatloki",
+      "en": "darkness"
+    },
+    {
+      "id": "w081etil1s7ox",
+      "kind": "word",
+      "lang": "te",
+      "target": "చేయకుండా",
+      "rom": "cheyakundaa",
+      "en": "without doing"
+    },
+    {
+      "id": "w0arpild1lkd9",
+      "kind": "word",
+      "lang": "te",
+      "target": "చివరి",
+      "rom": "chivari",
+      "en": "last, end"
+    },
+    {
+      "id": "w0osz2il0bcfp",
+      "kind": "word",
+      "lang": "te",
+      "target": "చూడండి",
+      "rom": "choodandi",
+      "en": "watch, see (please)"
+    },
+    {
+      "id": "w1usisr90wz47",
+      "kind": "word",
+      "lang": "te",
+      "target": "దేశాల",
+      "rom": "deshaala",
+      "en": "countries"
+    },
+    {
+      "id": "w133qo161yvo3",
+      "kind": "word",
+      "lang": "te",
+      "target": "దేశీయులు",
+      "rom": "desheeyulu",
+      "en": "people of the land"
+    },
+    {
+      "id": "w03mf4ez0fdg6",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఏ",
+      "rom": "e",
+      "en": "which"
+    },
+    {
+      "id": "w1lxyy6k03trj",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఏకమైన",
+      "rom": "ekamaina",
+      "en": "that became one"
+    },
+    {
+      "id": "w1hfsykw0n8fp",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఎక్కడ",
+      "rom": "ekkada",
+      "en": "where; anywhere"
+    },
+    {
+      "id": "w0qma77h0lsct",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఎక్కడి",
+      "rom": "ekkadi",
+      "en": "where (ekkadi nundi: from where)"
+    },
+    {
+      "id": "w1biemf0043tz",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఎలాంటి",
+      "rom": "elaanti",
+      "en": "what kind of"
+    },
+    {
+      "id": "w085zycc1uudz",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఏలిన",
+      "rom": "elina",
+      "en": "that ruled"
+    },
+    {
+      "id": "w0x4e5ze0lms8",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఏలుతున్న",
+      "rom": "elutunna",
+      "en": "ruling"
+    },
+    {
+      "id": "w00vxg7516c8j",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఎందుకు",
+      "rom": "enduku",
+      "en": "why (enduku)"
+    },
+    {
+      "id": "w1uwq42q0yyt7",
+      "kind": "word",
+      "lang": "te",
+      "target": "గడ్డపై",
+      "rom": "gaddapai",
+      "en": "soil, ground"
+    },
+    {
+      "id": "w0y6ddks1k7xa",
+      "kind": "word",
+      "lang": "te",
+      "target": "గగ్గోలు",
+      "rom": "gaggolu",
+      "en": "uproar"
+    },
+    {
+      "id": "w06zceq90ah3x",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఇటాలియన్",
+      "rom": "itaaliyan",
+      "en": "Italian"
+    },
+    {
+      "id": "w0wyvzbq1hpvh",
+      "kind": "word",
+      "lang": "te",
+      "target": "జాతా",
+      "rom": "jaataa",
+      "en": "a nation (jaataa?: a nation?)"
+    },
+    {
+      "id": "w1qj7n3t0gzuv",
+      "kind": "word",
+      "lang": "te",
+      "target": "జరిగినప్పుడు",
+      "rom": "jariginappudu",
+      "en": "when (it) happened"
+    },
+    {
+      "id": "w0zemjoc0lhf4",
+      "kind": "word",
+      "lang": "te",
+      "target": "జీవనది",
+      "rom": "jeevanadi",
+      "en": "living river"
+    },
+    {
+      "id": "w0wrsoxw1997f",
+      "kind": "word",
+      "lang": "te",
+      "target": "కథలా",
+      "rom": "kathalaa",
+      "en": "story"
+    },
+    {
+      "id": "w0dso7ci1ctlu",
+      "kind": "word",
+      "lang": "te",
+      "target": "కి",
+      "rom": "ki",
+      "en": "to (written apart)"
+    },
+    {
+      "id": "w18zwmz10b8sa",
+      "kind": "word",
+      "lang": "te",
+      "target": "కూలిపోయిన",
+      "rom": "koolipoyina",
+      "en": "that collapsed"
+    },
+    {
+      "id": "w0ohkjk0013e3",
+      "kind": "word",
+      "lang": "te",
+      "target": "కోట్ల",
+      "rom": "kotla",
+      "en": "crores (tens of millions)"
+    },
+    {
+      "id": "w0905jgc1gvye",
+      "kind": "word",
+      "lang": "te",
+      "target": "లేకుండా",
+      "rom": "lekundaa",
+      "en": "without"
+    },
+    {
+      "id": "w0pjmgpy0i4xe",
+      "kind": "word",
+      "lang": "te",
+      "target": "మధురమైన",
+      "rom": "madhuramaina",
+      "en": "sweet"
+    },
+    {
+      "id": "w02c8duf1ujbn",
+      "kind": "word",
+      "lang": "te",
+      "target": "మొత్తం",
+      "rom": "mottam",
+      "en": "whole, all"
+    },
+    {
+      "id": "w1niq1ek1x6kg",
+      "kind": "word",
+      "lang": "te",
+      "target": "నదీ",
+      "rom": "nadee",
+      "en": "river's, of the river"
+    },
+    {
+      "id": "w0b029a11hc1r",
+      "kind": "word",
+      "lang": "te",
+      "target": "పనిముట్లు",
+      "rom": "panimutlu",
+      "en": "tools"
+    },
+    {
+      "id": "w1ph899a1y2kv",
+      "kind": "word",
+      "lang": "te",
+      "target": "పొర",
+      "rom": "pora",
+      "en": "layer"
+    },
+    {
+      "id": "w0yav60n0uno4",
+      "kind": "word",
+      "lang": "te",
+      "target": "తెల్లటి",
+      "rom": "tellati",
+      "en": "white"
+    },
+    {
+      "id": "w0rb35gw0adag",
+      "kind": "word",
+      "lang": "te",
+      "target": "పీఠభూమి",
+      "rom": "peethabhoomi",
+      "en": "plateau"
+    },
+    {
+      "id": "w0go9mx81h19b",
+      "kind": "word",
+      "lang": "te",
+      "target": "పూర్వీకుల",
+      "rom": "poorveekula",
+      "en": "ancestors"
+    },
+    {
+      "id": "w1s0y1l20jgni",
+      "kind": "word",
+      "lang": "te",
+      "target": "అది",
+      "rom": "adi",
+      "en": "that, it"
+    },
+    {
+      "id": "w008hkuv0b9xs",
+      "kind": "word",
+      "lang": "te",
+      "target": "అంటే",
+      "rom": "ante",
+      "en": "that is, meaning"
+    },
+    {
+      "id": "w15qklyf1di4x",
+      "kind": "word",
+      "lang": "te",
+      "target": "జరిగిన",
+      "rom": "jarigina",
+      "en": "that happened"
+    },
+    {
+      "id": "w02xloy40ssxl",
+      "kind": "word",
+      "lang": "te",
+      "target": "జిల్లాలోని",
+      "rom": "jillaaloni",
+      "en": "district"
+    },
+    {
+      "id": "w1fvix1a1ur2m",
+      "kind": "word",
+      "lang": "te",
+      "target": "కొత్త",
+      "rom": "kotta",
+      "en": "new"
+    },
+    {
+      "id": "w0qgon4n1avrj",
+      "kind": "word",
+      "lang": "te",
+      "target": "మనుగడ",
+      "rom": "manugada",
+      "en": "survival, existence"
+    },
+    {
+      "id": "w1djlczz1gssr",
+      "kind": "word",
+      "lang": "te",
+      "target": "పదేళ్ల",
+      "rom": "padella",
+      "en": "ten years'"
+    },
+    {
+      "id": "w0hmj9jj0o3zy",
+      "kind": "word",
+      "lang": "te",
+      "target": "పదునైన",
+      "rom": "padunaina",
+      "en": "sharp"
+    },
+    {
+      "id": "w040gvm415qq4",
+      "kind": "word",
+      "lang": "te",
+      "target": "సైతం",
+      "rom": "saitam",
+      "en": "even"
+    },
+    {
+      "id": "w15jxn4919o55",
+      "kind": "word",
+      "lang": "te",
+      "target": "తవ్వకాలలో",
+      "rom": "tavvakaalalo",
+      "en": "excavations"
+    },
+    {
+      "id": "w13gdvlz0d478",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆకాశం",
+      "rom": "aakaasham",
+      "en": "sky"
+    },
+    {
+      "id": "w0fuepkn0xr1l",
+      "kind": "word",
+      "lang": "te",
+      "target": "అడుగుల",
+      "rom": "adugula",
+      "en": "feet (measure)"
+    },
+    {
+      "id": "w0imaqid13usu",
+      "kind": "word",
+      "lang": "te",
+      "target": "అడుగున",
+      "rom": "aduguna",
+      "en": "at the bottom"
+    },
+    {
+      "id": "w1sbm7n10j5zc",
+      "kind": "word",
+      "lang": "te",
+      "target": "అలా",
+      "rom": "alaa",
+      "en": "like that, thus"
+    },
+    {
+      "id": "w0sgpja00jgtt",
+      "kind": "word",
+      "lang": "te",
+      "target": "అతి",
+      "rom": "ati",
+      "en": "very, most"
+    },
+    {
+      "id": "w0445t7t1yia5",
+      "kind": "word",
+      "lang": "te",
+      "target": "అవే",
+      "rom": "ave",
+      "en": "those same"
+    },
+    {
+      "id": "w0o6tmta13cnz",
+      "kind": "word",
+      "lang": "te",
+      "target": "బద్దలైంది",
+      "rom": "baddalaindi",
+      "en": "burst, exploded"
+    },
+    {
+      "id": "w16wfg4h08pq3",
+      "kind": "word",
+      "lang": "te",
+      "target": "బయటపడ్డాయి",
+      "rom": "bayatapaddaayi",
+      "en": "came to light (things)"
+    },
+    {
+      "id": "w1wgppba1mf3s",
+      "kind": "word",
+      "lang": "te",
+      "target": "బయటపడిన",
+      "rom": "bayatapadina",
+      "en": "that escaped"
+    },
+    {
+      "id": "w1r1pzhb1o5d4",
+      "kind": "word",
+      "lang": "te",
+      "target": "బయటపడింది",
+      "rom": "bayatapadindi",
+      "en": "came out, came to light"
+    },
+    {
+      "id": "w05kekio0m5p4",
+      "kind": "word",
+      "lang": "te",
+      "target": "భూగోళ",
+      "rom": "bhoogola",
+      "en": "of the earth"
+    },
+    {
+      "id": "w0qtm4wm0jpnf",
+      "kind": "word",
+      "lang": "te",
+      "target": "చీకట్లు",
+      "rom": "cheekatlu",
+      "en": "darkness"
+    },
+    {
+      "id": "w119n9f20xg5z",
+      "kind": "word",
+      "lang": "te",
+      "target": "చిన్న",
+      "rom": "chinna",
+      "en": "small"
+    },
+    {
+      "id": "w0ep1bbt0j181",
+      "kind": "word",
+      "lang": "te",
+      "target": "చిత్రాలు",
+      "rom": "chitraalu",
+      "en": "pictures, paintings"
+    },
+    {
+      "id": "w0315n9j0y17e",
+      "kind": "word",
+      "lang": "te",
+      "target": "దశాబ్దాల",
+      "rom": "dashaabdaala",
+      "en": "decades"
+    },
+    {
+      "id": "w1cg7nt91ubm9",
+      "kind": "word",
+      "lang": "te",
+      "target": "ధాటికి",
+      "rom": "dhaatiki",
+      "en": "force, impact"
+    },
+    {
+      "id": "w0sc79qv08a9a",
+      "kind": "word",
+      "lang": "te",
+      "target": "దూరంలో",
+      "rom": "dooramlo",
+      "en": "distance"
+    },
+    {
+      "id": "w0lycskr033w6",
+      "kind": "word",
+      "lang": "te",
+      "target": "దొరకడమే",
+      "rom": "dorakadame",
+      "en": "being found"
+    },
+    {
+      "id": "w0gudiz915bqa",
+      "kind": "word",
+      "lang": "te",
+      "target": "గత",
+      "rom": "gata",
+      "en": "past, last"
+    },
+    {
+      "id": "w1gfghck1p7jy",
+      "kind": "word",
+      "lang": "te",
+      "target": "గీసిన",
+      "rom": "geesina",
+      "en": "drawn, painted"
+    },
+    {
+      "id": "w1oso3nm0zj5t",
+      "kind": "word",
+      "lang": "te",
+      "target": "గుహలలో",
+      "rom": "guhalalo",
+      "en": "caves"
+    },
+    {
+      "id": "w08wjv2m0ii95",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఇనుప",
+      "rom": "inupa",
+      "en": "iron"
+    },
+    {
+      "id": "w1fpwjpk0st9e",
+      "kind": "word",
+      "lang": "te",
+      "target": "కాదు",
+      "rom": "kaadu",
+      "en": "is not"
+    },
+    {
+      "id": "w03g8bco1mz8i",
+      "kind": "word",
+      "lang": "te",
+      "target": "కాకుండా",
+      "rom": "kaakundaa",
+      "en": "not only"
+    },
+    {
+      "id": "w1rzo4ve0rq8q",
+      "kind": "word",
+      "lang": "te",
+      "target": "కారు",
+      "rom": "kaaru",
+      "en": "pitch (kaaru cheekatlu: pitch darkness)"
+    },
+    {
+      "id": "w0r91c97015xe",
+      "kind": "word",
+      "lang": "te",
+      "target": "కమ్ముకొని",
+      "rom": "kammukoni",
+      "en": "covering (kammukoni)"
+    },
+    {
+      "id": "w0cpscuz0y0fq",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఖనిజం",
+      "rom": "khanijam",
+      "en": "ore, mineral"
+    },
+    {
+      "id": "w0smmn6v0zvem",
+      "kind": "word",
+      "lang": "te",
+      "target": "కిలోమీటర్ల",
+      "rom": "kilomeetarla",
+      "en": "of kilometres"
+    },
+    {
+      "id": "w1do7pof0xd18",
+      "kind": "word",
+      "lang": "te",
+      "target": "కొండల్లోని",
+      "rom": "kondalloni",
+      "en": "hills (kondallo: in the hills)"
+    },
+    {
+      "id": "w1yy6kwq13ii2",
+      "kind": "word",
+      "lang": "te",
+      "target": "కూడా",
+      "rom": "koodaa",
+      "en": "also, too"
+    },
+    {
+      "id": "w01twiow1wajr",
+      "kind": "word",
+      "lang": "te",
+      "target": "కోటలలో",
+      "rom": "kotalalo",
+      "en": "forts"
+    },
+    {
+      "id": "w0mssyx102hb5",
+      "kind": "word",
+      "lang": "te",
+      "target": "కురిసింది",
+      "rom": "kurisindi",
+      "en": "fell (like rain)"
+    },
+    {
+      "id": "w0ogqiqv1koyg",
+      "kind": "word",
+      "lang": "te",
+      "target": "లక్షల",
+      "rom": "lakshala",
+      "en": "lakhs of"
+    },
+    {
+      "id": "w0ufrayl11z1v",
+      "kind": "word",
+      "lang": "te",
+      "target": "లోయలో",
+      "rom": "loyalo",
+      "en": "valley"
+    },
+    {
+      "id": "w0176bv51u5il",
+      "kind": "word",
+      "lang": "te",
+      "target": "మానవ",
+      "rom": "maanava",
+      "en": "human"
+    },
+    {
+      "id": "w1hmn3lp12izq",
+      "kind": "word",
+      "lang": "te",
+      "target": "మహాగాథ",
+      "rom": "mahaagaatha",
+      "en": "great saga"
+    },
+    {
+      "id": "w0j42xlr1lhl7",
+      "kind": "word",
+      "lang": "te",
+      "target": "మందంతో",
+      "rom": "mandanto",
+      "en": "thickness"
+    },
+    {
+      "id": "w0b7nh471htkv",
+      "kind": "word",
+      "lang": "te",
+      "target": "మొదలయ్యేది",
+      "rom": "modalayyedi",
+      "en": "the one that begins"
+    },
+    {
+      "id": "w0orfi3h1ytgk",
+      "kind": "word",
+      "lang": "te",
+      "target": "మోసుకొచ్చిన",
+      "rom": "mosukochchina",
+      "en": "carried along"
+    },
+    {
+      "id": "w0xur9ne0ip35",
+      "kind": "word",
+      "lang": "te",
+      "target": "పూర్వం",
+      "rom": "poorvam",
+      "en": "before (shakaaniki poorvam: BCE)"
+    },
+    {
+      "id": "w0d9gfaq06xzn",
+      "kind": "word",
+      "lang": "te",
+      "target": "లిపి",
+      "rom": "lipi",
+      "en": "script, writing"
+    },
+    {
+      "id": "w08j7qge1u2qj",
+      "kind": "word",
+      "lang": "te",
+      "target": "అదే",
+      "rom": "ade",
+      "en": "that very, the same"
+    },
+    {
+      "id": "w1kdhfnu05xw8",
+      "kind": "word",
+      "lang": "te",
+      "target": "కాలంలో",
+      "rom": "kaalamlo",
+      "en": "time, period, age"
+    },
+    {
+      "id": "w1ixsddt06unp",
+      "kind": "word",
+      "lang": "te",
+      "target": "దళం",
+      "rom": "dalam",
+      "en": "force, troop"
+    },
+    {
+      "id": "w0ozvkmm0k0nz",
+      "kind": "word",
+      "lang": "te",
+      "target": "సమీపంలోని",
+      "rom": "sameepamloni",
+      "en": "near, vicinity"
+    },
+    {
+      "id": "w0roodsv003px",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఉత్తరాది",
+      "rom": "uttaraadi",
+      "en": "northern"
+    },
+    {
+      "id": "w0qnf9lo0ec7v",
+      "kind": "word",
+      "lang": "te",
+      "target": "తీరం",
+      "rom": "teeram",
+      "en": "coast, shore, bank"
+    },
+    {
+      "id": "w0j20l7u0e671",
+      "kind": "word",
+      "lang": "te",
+      "target": "అయితే",
+      "rom": "ayite",
+      "en": "but, however"
+    },
+    {
+      "id": "w1o6qtps1wqc4",
+      "kind": "word",
+      "lang": "te",
+      "target": "బౌద్ధ",
+      "rom": "bauddha",
+      "en": "Buddhist"
+    },
+    {
+      "id": "w0mj55s51lf4i",
+      "kind": "word",
+      "lang": "te",
+      "target": "భారీ",
+      "rom": "bhaaree",
+      "en": "huge, heavy"
+    },
+    {
+      "id": "w0bv4w941cfm8",
+      "kind": "word",
+      "lang": "te",
+      "target": "చక్రవర్తులు",
+      "rom": "chakravartulu",
+      "en": "emperors"
+    },
+    {
+      "id": "w0n293cx02smc",
+      "kind": "word",
+      "lang": "te",
+      "target": "చేయడం",
+      "rom": "cheyadam",
+      "en": "doing, to do"
+    },
+    {
+      "id": "w0q2n02w0p7zv",
+      "kind": "word",
+      "lang": "te",
+      "target": "గ్రంథంలో",
+      "rom": "granthamlo",
+      "en": "book, text"
+    },
+    {
+      "id": "w1ka0kst0h4vu",
+      "kind": "word",
+      "lang": "te",
+      "target": "మధ్య",
+      "rom": "madhya",
+      "en": "between, middle"
+    },
+    {
+      "id": "w06n60sz03v7n",
+      "kind": "word",
+      "lang": "te",
+      "target": "మొట్టమొదటిసారిగా",
+      "rom": "mottamodatisaarigaa",
+      "en": "for the very first time"
+    },
+    {
+      "id": "w18lqq0g09tu5",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఊరూరా",
+      "rom": "oorooraa",
+      "en": "in every village"
+    },
+    {
+      "id": "w1wlzzpq0x7u9",
+      "kind": "word",
+      "lang": "te",
+      "target": "పేరు",
+      "rom": "peru",
+      "en": "name"
+    },
+    {
+      "id": "w1fje7sr084nf",
+      "kind": "word",
+      "lang": "te",
+      "target": "రాసిన",
+      "rom": "raasina",
+      "en": "that wrote, written"
+    },
+    {
+      "id": "w1nyr5nq02xdc",
+      "kind": "word",
+      "lang": "te",
+      "target": "సమయంలో",
+      "rom": "samayamlo",
+      "en": "time"
+    },
+    {
+      "id": "w0870cz41v4de",
+      "kind": "word",
+      "lang": "te",
+      "target": "స్తూపంలో",
+      "rom": "stoopamlo",
+      "en": "stupa"
+    },
+    {
+      "id": "w1j1uoup1n2st",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఉండేవి",
+      "rom": "undevi",
+      "en": "there were, used to be"
+    },
+    {
+      "id": "w0njar4m14w9t",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఉత్తర",
+      "rom": "uttara",
+      "en": "north"
+    },
+    {
+      "id": "w1f6wyjq129io",
+      "kind": "word",
+      "lang": "te",
+      "target": "వెంట",
+      "rom": "venta",
+      "en": "along"
+    },
+    {
+      "id": "w1tv0u67121k6",
+      "kind": "word",
+      "lang": "te",
+      "target": "అడుగు",
+      "rom": "adugu",
+      "en": "step, foot"
+    },
+    {
+      "id": "w11a0cou09b5s",
+      "kind": "word",
+      "lang": "te",
+      "target": "అక్షరాలకు",
+      "rom": "aksharaalaku",
+      "en": "letters"
+    },
+    {
+      "id": "w0fjetpc0r2jg",
+      "kind": "word",
+      "lang": "te",
+      "target": "అప్పటికే",
+      "rom": "appatike",
+      "en": "already by then"
+    },
+    {
+      "id": "w164xmkf1tx4a",
+      "kind": "word",
+      "lang": "te",
+      "target": "అశ్విక",
+      "rom": "ashvika",
+      "en": "cavalry"
+    },
+    {
+      "id": "w102o85u10dy7",
+      "kind": "word",
+      "lang": "te",
+      "target": "బలహీనంగా",
+      "rom": "balaheenangaa",
+      "en": "weak"
+    },
+    {
+      "id": "w0bc39zb1lm1g",
+      "kind": "word",
+      "lang": "te",
+      "target": "భిన్నమైన",
+      "rom": "bhinnamaina",
+      "en": "different"
+    },
+    {
+      "id": "w0adwzob1xn3z",
+      "kind": "word",
+      "lang": "te",
+      "target": "బ్రాహ్మణంలో",
+      "rom": "braahmanamlo",
+      "en": "Brahmana (a Vedic text)"
+    },
+    {
+      "id": "w0mrwe2o1a5nv",
+      "kind": "word",
+      "lang": "te",
+      "target": "చుట్టబడిన",
+      "rom": "chuttabadina",
+      "en": "surrounded"
+    },
+    {
+      "id": "w0o7v7gu1m01f",
+      "kind": "word",
+      "lang": "te",
+      "target": "దక్షిణాది",
+      "rom": "dakshinaadi",
+      "en": "southern"
+    },
+    {
+      "id": "w1mzuvdt1rnxe",
+      "kind": "word",
+      "lang": "te",
+      "target": "దొరికిన",
+      "rom": "dorikina",
+      "en": "found"
+    },
+    {
+      "id": "w11fgpzs141jk",
+      "kind": "word",
+      "lang": "te",
+      "target": "ద్రావిడ",
+      "rom": "draavida",
+      "en": "Dravidian"
+    },
+    {
+      "id": "w0ingvno1xj24",
+      "kind": "word",
+      "lang": "te",
+      "target": "దుర్భేద్యమైన",
+      "rom": "durbhedyamaina",
+      "en": "impregnable"
+    },
+    {
+      "id": "w1lvxt210ew7p",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఎవ్వరికీ",
+      "rom": "evvarikee",
+      "en": "to anyone"
+    },
+    {
+      "id": "w1ew1nv40dbk6",
+      "kind": "word",
+      "lang": "te",
+      "target": "గజాలు",
+      "rom": "gajaalu",
+      "en": "elephants"
+    },
+    {
+      "id": "w1rw7faq0dvtx",
+      "kind": "word",
+      "lang": "te",
+      "target": "గోడలతో",
+      "rom": "godalato",
+      "en": "walls"
+    },
+    {
+      "id": "w0okj05w18kpf",
+      "kind": "word",
+      "lang": "te",
+      "target": "గ్రీకు",
+      "rom": "greeku",
+      "en": "Greek (greeku)"
+    },
+    {
+      "id": "w1npvils0sq6l",
+      "kind": "word",
+      "lang": "te",
+      "target": "గుండ్రటి",
+      "rom": "gundrati",
+      "en": "round"
+    },
+    {
+      "id": "w1uowjzp1vbeu",
+      "kind": "word",
+      "lang": "te",
+      "target": "కనిపించింది",
+      "rom": "kanipinchindi",
+      "en": "appeared"
+    },
+    {
+      "id": "w0r7dp330qoby",
+      "kind": "word",
+      "lang": "te",
+      "target": "కన్నేసింది",
+      "rom": "kannesindi",
+      "en": "cast an eye on"
+    },
+    {
+      "id": "w1pyiw6f0dg90",
+      "kind": "word",
+      "lang": "te",
+      "target": "కంటే",
+      "rom": "kante",
+      "en": "than"
+    },
+    {
+      "id": "w0cbaidm04809",
+      "kind": "word",
+      "lang": "te",
+      "target": "కత్తులను",
+      "rom": "kattulanu",
+      "en": "swords"
+    },
+    {
+      "id": "w0e9dx4w05x2q",
+      "kind": "word",
+      "lang": "te",
+      "target": "కుటుంబం",
+      "rom": "kutumbam",
+      "en": "family"
+    },
+    {
+      "id": "w09mpk42093xk",
+      "kind": "word",
+      "lang": "te",
+      "target": "లాంటి",
+      "rom": "laanti",
+      "en": "like"
+    },
+    {
+      "id": "w065ynov1t9ev",
+      "kind": "word",
+      "lang": "te",
+      "target": "లక్ష",
+      "rom": "laksha",
+      "en": "a lakh (100,000)"
+    },
+    {
+      "id": "w103hijg0lqxy",
+      "kind": "word",
+      "lang": "te",
+      "target": "లేదు",
+      "rom": "ledu",
+      "en": "is not, was not"
+    },
+    {
+      "id": "w0jd3mir0zp4w",
+      "kind": "word",
+      "lang": "te",
+      "target": "మంజూషలపై",
+      "rom": "manjooshalapai",
+      "en": "of caskets"
+    },
+    {
+      "id": "w0bx1bte04kmw",
+      "kind": "word",
+      "lang": "te",
+      "target": "మూడో",
+      "rom": "moodo",
+      "en": "third"
+    },
+    {
+      "id": "w1ngls5g1wdcl",
+      "kind": "word",
+      "lang": "te",
+      "target": "మూల",
+      "rom": "moola",
+      "en": "original, root"
+    },
+    {
+      "id": "w1rvylgw040ma",
+      "kind": "word",
+      "lang": "te",
+      "target": "ముద్రించారు",
+      "rom": "mudrinchaaru",
+      "en": "minted, printed"
+    },
+    {
+      "id": "w1jrd7lt12n9o",
+      "kind": "word",
+      "lang": "te",
+      "target": "ముత్యాల",
+      "rom": "mutyaala",
+      "en": "pearls"
+    },
+    {
+      "id": "w0qhlqjv13w69",
+      "kind": "word",
+      "lang": "te",
+      "target": "నాలుగో",
+      "rom": "naalugo",
+      "en": "fourth"
+    },
+    {
+      "id": "w008hb2y0wixj",
+      "kind": "word",
+      "lang": "te",
+      "target": "బంగారు",
+      "rom": "bangaaru",
+      "en": "golden, gold"
+    },
+    {
+      "id": "w14jp4wg00qpv",
+      "kind": "word",
+      "lang": "te",
+      "target": "నాణాలు",
+      "rom": "naanaalu",
+      "en": "coins"
+    },
+    {
+      "id": "w1msdyx20rowc",
+      "kind": "word",
+      "lang": "te",
+      "target": "సముద్రాల",
+      "rom": "samudraala",
+      "en": "seas"
+    },
+    {
+      "id": "w06baz6e049i8",
+      "kind": "word",
+      "lang": "te",
+      "target": "వస్త్రాలు",
+      "rom": "vastraalu",
+      "en": "cloths, fabrics"
+    },
+    {
+      "id": "w0minoai0qfy9",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆర్థిక",
+      "rom": "aarthika",
+      "en": "economic"
+    },
+    {
+      "id": "w118gtsy1s6s0",
+      "kind": "word",
+      "lang": "te",
+      "target": "అచ్చ",
+      "rom": "achcha",
+      "en": "pure, true"
+    },
+    {
+      "id": "w15a35t9033ah",
+      "kind": "word",
+      "lang": "te",
+      "target": "గొడుగు",
+      "rom": "godugu",
+      "en": "umbrella"
+    },
+    {
+      "id": "w1dbavqs1ercr",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఖజానా",
+      "rom": "khajaanaa",
+      "en": "treasury"
+    },
+    {
+      "id": "w0udvrkh0nyff",
+      "kind": "word",
+      "lang": "te",
+      "target": "నది",
+      "rom": "nadi",
+      "en": "river"
+    },
+    {
+      "id": "w1uznn4x03wyq",
+      "kind": "word",
+      "lang": "te",
+      "target": "నీరు",
+      "rom": "neeru",
+      "en": "water"
+    },
+    {
+      "id": "w11as6hs1nm1i",
+      "kind": "word",
+      "lang": "te",
+      "target": "నేటికీ",
+      "rom": "netikee",
+      "en": "even today"
+    },
+    {
+      "id": "w17zjt5r1u91o",
+      "kind": "word",
+      "lang": "te",
+      "target": "ప్రాకృత",
+      "rom": "praakruta",
+      "en": "Prakrit"
+    },
+    {
+      "id": "w1u93g4f1mu27",
+      "kind": "word",
+      "lang": "te",
+      "target": "రహస్యం",
+      "rom": "rahasyam",
+      "en": "secret, mystery"
+    },
+    {
+      "id": "w0cqxa4a0jh7e",
+      "kind": "word",
+      "lang": "te",
+      "target": "సభలో",
+      "rom": "sabhalo",
+      "en": "assembly, court"
+    },
+    {
+      "id": "w0coj9ce1eq8r",
+      "kind": "word",
+      "lang": "te",
+      "target": "సముద్ర",
+      "rom": "samudra",
+      "en": "sea, of the sea"
+    },
+    {
+      "id": "w0i9uema0c5p9",
+      "kind": "word",
+      "lang": "te",
+      "target": "వజ్రాల",
+      "rom": "vajraala",
+      "en": "diamonds"
+    },
+    {
+      "id": "w0n5o4zc19ulv",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆచార్య",
+      "rom": "aachaarya",
+      "en": "teacher, master"
+    },
+    {
+      "id": "w1657ih41mvkn",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆనాటి",
+      "rom": "aanaati",
+      "en": "of those days"
+    },
+    {
+      "id": "w1fl6b8m0dr7p",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆవేదన",
+      "rom": "aavedana",
+      "en": "anguish"
+    },
+    {
+      "id": "w14kq4dc14hpc",
+      "kind": "word",
+      "lang": "te",
+      "target": "అద్దం",
+      "rom": "addam",
+      "en": "mirror"
+    },
+    {
+      "id": "w1i2ssp50dzt7",
+      "kind": "word",
+      "lang": "te",
+      "target": "అగ్గిపెట్టెలో",
+      "rom": "aggipettelo",
+      "en": "matchbox"
+    },
+    {
+      "id": "w029v98o1n1pl",
+      "kind": "word",
+      "lang": "te",
+      "target": "అజేయంగా",
+      "rom": "ajeyangaa",
+      "en": "unbeaten"
+    },
+    {
+      "id": "w1g7ty76001ac",
+      "kind": "word",
+      "lang": "te",
+      "target": "అక్కడే",
+      "rom": "akkade",
+      "en": "right there"
+    },
+    {
+      "id": "w1fubpf11dfdg",
+      "kind": "word",
+      "lang": "te",
+      "target": "అంతకుముందే",
+      "rom": "antakumunde",
+      "en": "even before that"
+    },
+    {
+      "id": "w188ouwf05x7d",
+      "kind": "word",
+      "lang": "te",
+      "target": "అపార",
+      "rom": "apaara",
+      "en": "boundless"
+    },
+    {
+      "id": "w0q5zbdq0ctnp",
+      "kind": "word",
+      "lang": "te",
+      "target": "అత్త",
+      "rom": "atta",
+      "en": "mother-in-law, aunt"
+    },
+    {
+      "id": "w0l2sasi1n70v",
+      "kind": "word",
+      "lang": "te",
+      "target": "బలహీనపడగానే",
+      "rom": "balaheenapadagaane",
+      "en": "as soon as it weakened"
+    },
+    {
+      "id": "w1sbjban03p4h",
+      "kind": "word",
+      "lang": "te",
+      "target": "బయటపడడానికి",
+      "rom": "bayatapadadaaniki",
+      "en": "coming to light"
+    },
+    {
+      "id": "w0ns7qc41ku2s",
+      "kind": "word",
+      "lang": "te",
+      "target": "చరిత్రకారుడు",
+      "rom": "charitrakaarudu",
+      "en": "historian"
+    },
+    {
+      "id": "w1pru9ne10827",
+      "kind": "word",
+      "lang": "te",
+      "target": "చరిత్రకెక్కాడు",
+      "rom": "charitrakekkaadu",
+      "en": "went down in history"
+    },
+    {
+      "id": "w1oae55k11zf6",
+      "kind": "word",
+      "lang": "te",
+      "target": "చేనేత",
+      "rom": "cheneta",
+      "en": "handloom"
+    },
+    {
+      "id": "w1xbkw3j10xr7",
+      "kind": "word",
+      "lang": "te",
+      "target": "చేరుకున్నాయి",
+      "rom": "cherukunnaayi",
+      "en": "reached (things)"
+    },
+    {
+      "id": "w0we7ouk1376h",
+      "kind": "word",
+      "lang": "te",
+      "target": "చూశాయి",
+      "rom": "chooshaayi",
+      "en": "looked, peeped (things)"
+    },
+    {
+      "id": "w0qas2k01p6r9",
+      "kind": "word",
+      "lang": "te",
+      "target": "దాటి",
+      "rom": "daati",
+      "en": "crossing"
+    },
+    {
+      "id": "w1ah1mbn0fkoj",
+      "kind": "word",
+      "lang": "te",
+      "target": "ద్రవ్యాలు",
+      "rom": "dravyaalu",
+      "en": "substances (sugandha dravyaalu: spices)"
+    },
+    {
+      "id": "w07fmnhy1bygv",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఏటా",
+      "rom": "etaa",
+      "en": "every year"
+    },
+    {
+      "id": "w0tsf4ny149w7",
+      "kind": "word",
+      "lang": "te",
+      "target": "గుర్రాలు",
+      "rom": "gurraalu",
+      "en": "horses"
+    },
+    {
+      "id": "w1k3l4s20e4lu",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఇమిడేంత",
+      "rom": "imidenta",
+      "en": "small enough to fit"
+    },
+    {
+      "id": "w1est1sh07703",
+      "kind": "word",
+      "lang": "te",
+      "target": "జరిపితే",
+      "rom": "jaripite",
+      "en": "if (one) carries out"
+    },
+    {
+      "id": "w0cq71jm1thb9",
+      "kind": "word",
+      "lang": "te",
+      "target": "కారణం",
+      "rom": "kaaranam",
+      "en": "reason"
+    },
+    {
+      "id": "w0trdd5y1y3t4",
+      "kind": "word",
+      "lang": "te",
+      "target": "కార్మికులు",
+      "rom": "kaarmikulu",
+      "en": "workers"
+    },
+    {
+      "id": "w0vnqgjz0mbjj",
+      "kind": "word",
+      "lang": "te",
+      "target": "కలవాడిగా",
+      "rom": "kalavaadigaa",
+      "en": "one who had"
+    },
+    {
+      "id": "w09fuuka0bt5r",
+      "kind": "word",
+      "lang": "te",
+      "target": "కేంద్రంగా",
+      "rom": "kendrangaa",
+      "en": "centre"
+    },
+    {
+      "id": "w1efop751xe33",
+      "kind": "word",
+      "lang": "te",
+      "target": "కోట్లాది",
+      "rom": "kotlaadi",
+      "en": "crores of"
+    },
+    {
+      "id": "w1u5ux3w1whmx",
+      "kind": "word",
+      "lang": "te",
+      "target": "మలుపు",
+      "rom": "malupu",
+      "en": "turn, twist"
+    },
+    {
+      "id": "w1e87phl1o3p5",
+      "kind": "word",
+      "lang": "te",
+      "target": "మరణం",
+      "rom": "maranam",
+      "en": "death"
+    },
+    {
+      "id": "w108ekyn0v3m5",
+      "kind": "word",
+      "lang": "te",
+      "target": "మస్లిన్",
+      "rom": "maslin",
+      "en": "muslin"
+    },
+    {
+      "id": "w0d60nc91i2pf",
+      "kind": "word",
+      "lang": "te",
+      "target": "మోజులో",
+      "rom": "mojulo",
+      "en": "craze"
+    },
+    {
+      "id": "w1xzdrxo1p2lf",
+      "kind": "word",
+      "lang": "te",
+      "target": "నౌకలు",
+      "rom": "naukalu",
+      "en": "ships"
+    },
+    {
+      "id": "w0xp9pfe1kz46",
+      "kind": "word",
+      "lang": "te",
+      "target": "నేసిన",
+      "rom": "nesina",
+      "en": "woven"
+    },
+    {
+      "id": "w12rjij11m9o4",
+      "kind": "word",
+      "lang": "te",
+      "target": "నిలబడి",
+      "rom": "nilabadi",
+      "en": "standing"
+    },
+    {
+      "id": "w1ub59kf0mkex",
+      "kind": "word",
+      "lang": "te",
+      "target": "మొదలైంది",
+      "rom": "modalaindi",
+      "en": "it began"
+    },
+    {
+      "id": "w06eb5cp0i5c7",
+      "kind": "word",
+      "lang": "te",
+      "target": "వ",
+      "rom": "va",
+      "en": "-th (16 va: 16th)"
+    },
+    {
+      "id": "w1w4uvwf1r9ud",
+      "kind": "word",
+      "lang": "te",
+      "target": "మాత్రం",
+      "rom": "maatram",
+      "en": "only; though"
+    },
+    {
+      "id": "w1ksfj9f1jlym",
+      "kind": "word",
+      "lang": "te",
+      "target": "మరింత",
+      "rom": "marinta",
+      "en": "even more"
+    },
+    {
+      "id": "w1u0gakn0lpg0",
+      "kind": "word",
+      "lang": "te",
+      "target": "మొట్ట",
+      "rom": "motta",
+      "en": "very (motta modati: the very first)"
+    },
+    {
+      "id": "w1mwv3950h367",
+      "kind": "word",
+      "lang": "te",
+      "target": "పదంతో",
+      "rom": "padanto",
+      "en": "word"
+    },
+    {
+      "id": "w0uatvrc05gzd",
+      "kind": "word",
+      "lang": "te",
+      "target": "రాజ",
+      "rom": "raaja",
+      "en": "royal, king's"
+    },
+    {
+      "id": "w0xqr75s03an5",
+      "kind": "word",
+      "lang": "te",
+      "target": "రాజముద్ర",
+      "rom": "raajamudra",
+      "en": "royal seal"
+    },
+    {
+      "id": "w1njsw0a1cp2a",
+      "kind": "word",
+      "lang": "te",
+      "target": "శాసనాన్ని",
+      "rom": "shaasanaanni",
+      "en": "inscription, edict"
+    },
+    {
+      "id": "w08vmis00nh3s",
+      "kind": "word",
+      "lang": "te",
+      "target": "తీరాన",
+      "rom": "teeraana",
+      "en": "on the bank/coast of"
+    },
+    {
+      "id": "w1dms6uq09lr0",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆదికవి",
+      "rom": "aadikavi",
+      "en": "the first poet"
+    },
+    {
+      "id": "w0t4furx04va5",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆస్థానంలో",
+      "rom": "aasthaanamlo",
+      "en": "royal court"
+    },
+    {
+      "id": "w1ez9pag1a6tg",
+      "kind": "word",
+      "lang": "te",
+      "target": "అధికారిక",
+      "rom": "adhikaarika",
+      "en": "official"
+    },
+    {
+      "id": "w1eycfty07482",
+      "kind": "word",
+      "lang": "te",
+      "target": "అడుగుపెట్టింది",
+      "rom": "adugupettindi",
+      "en": "set foot in"
+    },
+    {
+      "id": "w1x0giy30dwvn",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఐదవ",
+      "rom": "aidava",
+      "en": "fifth"
+    },
+    {
+      "id": "w151vtm4029rk",
+      "kind": "word",
+      "lang": "te",
+      "target": "చెక్కిన",
+      "rom": "chekkina",
+      "en": "carved"
+    },
+    {
+      "id": "w0e5ta6o0ws06",
+      "kind": "word",
+      "lang": "te",
+      "target": "చెక్కించాడు",
+      "rom": "chekkinchaadu",
+      "en": "had (it) carved"
+    },
+    {
+      "id": "w1tb8lwy1x3qd",
+      "kind": "word",
+      "lang": "te",
+      "target": "చుట్టడంతో",
+      "rom": "chuttadanto",
+      "en": "wrapping (shreekaaram chuttadam: to begin)"
+    },
+    {
+      "id": "w0h8diqu1tp0y",
+      "kind": "word",
+      "lang": "te",
+      "target": "దాన",
+      "rom": "daana",
+      "en": "donation, grant"
+    },
+    {
+      "id": "w1gusjnt01qui",
+      "kind": "word",
+      "lang": "te",
+      "target": "దర్బారులోకి",
+      "rom": "darbaaruloki",
+      "en": "royal court"
+    },
+    {
+      "id": "w0nwasrk1eut0",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఎదురుచూసింది",
+      "rom": "eduruchoosindi",
+      "en": "waited"
+    },
+    {
+      "id": "w0nd66s6158f3",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఎప్పుడు",
+      "rom": "eppudu",
+      "en": "when"
+    },
+    {
+      "id": "w1h4j9nz1ydii",
+      "kind": "word",
+      "lang": "te",
+      "target": "గ్రామంలో",
+      "rom": "graamamlo",
+      "en": "village"
+    },
+    {
+      "id": "w0xgp0ar1rzyk",
+      "kind": "word",
+      "lang": "te",
+      "target": "కమ్మని",
+      "rom": "kammani",
+      "en": "sweet (kammani)"
+    },
+    {
+      "id": "w0t4jmu118dx2",
+      "kind": "word",
+      "lang": "te",
+      "target": "మాట్లాడుతుంటే",
+      "rom": "maatlaadutunte",
+      "en": "while (they) were speaking"
+    },
+    {
+      "id": "w0183jjx0tlfh",
+      "kind": "word",
+      "lang": "te",
+      "target": "నేరుగా",
+      "rom": "nerugaa",
+      "en": "direct (nerugaa: directly)"
+    },
+    {
+      "id": "w0c5rkt70hby1",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఇక్కడ",
+      "rom": "ikkada",
+      "en": "here"
+    },
+    {
+      "id": "w0sgj60v04c1h",
+      "kind": "word",
+      "lang": "te",
+      "target": "చెరువు",
+      "rom": "cheruvu",
+      "en": "lake, tank (reservoir)"
+    },
+    {
+      "id": "w0978cby0rkcw",
+      "kind": "word",
+      "lang": "te",
+      "target": "రాణి",
+      "rom": "raani",
+      "en": "queen"
+    },
+    {
+      "id": "w0yo0dt911zvk",
+      "kind": "word",
+      "lang": "te",
+      "target": "వేరు",
+      "rom": "veru",
+      "en": "separate (veru veru: different)"
+    },
+    {
+      "id": "w108culg0dc17",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆధునిక",
+      "rom": "aadhunika",
+      "en": "modern"
+    },
+    {
+      "id": "w07y413m0ygf7",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆపై",
+      "rom": "aapai",
+      "en": "after that, then"
+    },
+    {
+      "id": "w00ej1t01qjae",
+      "kind": "word",
+      "lang": "te",
+      "target": "అద్భుతమైన",
+      "rom": "adbhutamaina",
+      "en": "wonderful, amazing"
+    },
+    {
+      "id": "w166xdyk1f2y7",
+      "kind": "word",
+      "lang": "te",
+      "target": "లేని",
+      "rom": "leni",
+      "en": "without, lacking"
+    },
+    {
+      "id": "w1nw19q117f6u",
+      "kind": "word",
+      "lang": "te",
+      "target": "మరో",
+      "rom": "maro",
+      "en": "another"
+    },
+    {
+      "id": "w1w2ja451l9b3",
+      "kind": "word",
+      "lang": "te",
+      "target": "ప్రాచీన",
+      "rom": "praacheena",
+      "en": "ancient, classical"
+    },
+    {
+      "id": "w1ip3cfa1rfka",
+      "kind": "word",
+      "lang": "te",
+      "target": "సరిహద్దులకు",
+      "rom": "sarihaddulaku",
+      "en": "borders"
+    },
+    {
+      "id": "w100ilo00awtj",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఉత్తరాన",
+      "rom": "uttaraana",
+      "en": "in the north"
+    },
+    {
+      "id": "w0sr4t250mn5d",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆలయాన్ని",
+      "rom": "aalayaanni",
+      "en": "temple"
+    },
+    {
+      "id": "w1h0w0a91w19f",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆశ్చర్యపోతారు",
+      "rom": "aashcharyapotaaru",
+      "en": "are amazed"
+    },
+    {
+      "id": "w1cy2n2a1p62z",
+      "kind": "word",
+      "lang": "te",
+      "target": "అద్భుతాన్ని",
+      "rom": "adbhutaanni",
+      "en": "wonder, marvel"
+    },
+    {
+      "id": "w1uzpjvg0feb2",
+      "kind": "word",
+      "lang": "te",
+      "target": "అలుగు",
+      "rom": "alugu",
+      "en": "overflow channel"
+    },
+    {
+      "id": "w1al45041m363",
+      "kind": "word",
+      "lang": "te",
+      "target": "అణచివేసిన",
+      "rom": "anachivesina",
+      "en": "that crushed"
+    },
+    {
+      "id": "w0taycmi0xak3",
+      "kind": "word",
+      "lang": "te",
+      "target": "భౌగోళిక",
+      "rom": "bhaugolika",
+      "en": "geographical"
+    },
+    {
+      "id": "w0z9969h1if5b",
+      "kind": "word",
+      "lang": "te",
+      "target": "భూభాగాన్ని",
+      "rom": "bhoobhaagaanni",
+      "en": "territory"
+    },
+    {
+      "id": "w1cwypmx1qqlo",
+      "kind": "word",
+      "lang": "te",
+      "target": "చాటింది",
+      "rom": "chaatindi",
+      "en": "proclaimed, showed"
+    },
+    {
+      "id": "w1rsopqx0l461",
+      "kind": "word",
+      "lang": "te",
+      "target": "చీలికను",
+      "rom": "cheelikanu",
+      "en": "split, rift"
+    },
+    {
+      "id": "w1p8qvaq0qnbm",
+      "kind": "word",
+      "lang": "te",
+      "target": "చీలిపోయి",
+      "rom": "cheelipoyi",
+      "en": "split apart"
+    },
+    {
+      "id": "w0rolegk0qo0f",
+      "kind": "word",
+      "lang": "te",
+      "target": "చెక్కారు",
+      "rom": "chekkaaru",
+      "en": "carved (they)"
+    },
+    {
+      "id": "w0fytbt503q5a",
+      "kind": "word",
+      "lang": "te",
+      "target": "చెరిపేస్తూ",
+      "rom": "cheripestoo",
+      "en": "erasing"
+    },
+    {
+      "id": "w0yjqnem1tbu1",
+      "kind": "word",
+      "lang": "te",
+      "target": "చెరువులనే",
+      "rom": "cheruvulane",
+      "en": "lakes, tanks"
+    },
+    {
+      "id": "w1akqdir0run6",
+      "kind": "word",
+      "lang": "te",
+      "target": "చూసి",
+      "rom": "choosi",
+      "en": "seeing, having seen"
+    },
+    {
+      "id": "w1pumbs81p7gv",
+      "kind": "word",
+      "lang": "te",
+      "target": "దాగి",
+      "rom": "daagi",
+      "en": "hidden"
+    },
+    {
+      "id": "w0ue51381356r",
+      "kind": "word",
+      "lang": "te",
+      "target": "దిగువనున్న",
+      "rom": "diguvanunna",
+      "en": "lying downstream"
+    },
+    {
+      "id": "w1mfw47m1duo9",
+      "kind": "word",
+      "lang": "te",
+      "target": "ద్వారా",
+      "rom": "dvaaraa",
+      "en": "through, by way of"
+    },
+    {
+      "id": "w12zy3e903yt1",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఎగతాళి",
+      "rom": "egataali",
+      "en": "mockery"
+    },
+    {
+      "id": "w0urn0d41f9xu",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఏకం",
+      "rom": "ekam",
+      "en": "one, united"
+    },
+    {
+      "id": "w191tf390e3oz",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఎత్తైన",
+      "rom": "ettaina",
+      "en": "high"
+    },
+    {
+      "id": "w0xbh0ba16sk1",
+      "kind": "word",
+      "lang": "te",
+      "target": "గనుల",
+      "rom": "ganula",
+      "en": "mines"
+    },
+    {
+      "id": "w0c8kn420ky0p",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఇంజనీరింగ్",
+      "rom": "injaneering",
+      "en": "engineering"
+    },
+    {
+      "id": "w0ok9tfl1wiqm",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఇటుకలతో",
+      "rom": "itukalato",
+      "en": "bricks"
+    },
+    {
+      "id": "w0gtr1k40aa1w",
+      "kind": "word",
+      "lang": "te",
+      "target": "జల",
+      "rom": "jala",
+      "en": "water"
+    },
+    {
+      "id": "w0w268cf0gjl8",
+      "kind": "word",
+      "lang": "te",
+      "target": "జీవనదులు",
+      "rom": "jeevanadulu",
+      "en": "perennial rivers"
+    },
+    {
+      "id": "w1r3gf8b0adf1",
+      "kind": "word",
+      "lang": "te",
+      "target": "కాలువల",
+      "rom": "kaaluvala",
+      "en": "of canals"
+    },
+    {
+      "id": "w17oa6zn128iu",
+      "kind": "word",
+      "lang": "te",
+      "target": "కత్తి",
+      "rom": "katti",
+      "en": "sword"
+    },
+    {
+      "id": "w0mpl2iu10by0",
+      "kind": "word",
+      "lang": "te",
+      "target": "కొండల",
+      "rom": "kondala",
+      "en": "of hills"
+    },
+    {
+      "id": "w0rc004m1gzu7",
+      "kind": "word",
+      "lang": "te",
+      "target": "లోపలి",
+      "rom": "lopali",
+      "en": "inner"
+    },
+    {
+      "id": "w0w9eow302ydu",
+      "kind": "word",
+      "lang": "te",
+      "target": "మహారాజుగా",
+      "rom": "mahaaraajugaa",
+      "en": "great king"
+    },
+    {
+      "id": "w1pju5yp135yk",
+      "kind": "word",
+      "lang": "te",
+      "target": "మండలాలుగా",
+      "rom": "mandalaalugaa",
+      "en": "regions"
+    },
+    {
+      "id": "w01js0d21o1xy",
+      "kind": "word",
+      "lang": "te",
+      "target": "నీటిపై",
+      "rom": "neetipai",
+      "en": "of water"
+    },
+    {
+      "id": "w1tm503u1lzg8",
+      "kind": "word",
+      "lang": "te",
+      "target": "నిండితే",
+      "rom": "nindite",
+      "en": "if (it) fills"
+    },
+    {
+      "id": "w11t0li417srw",
+      "kind": "word",
+      "lang": "te",
+      "target": "పాలకుల",
+      "rom": "paalakula",
+      "en": "rulers"
+    },
+    {
+      "id": "w1kv92bg01x41",
+      "kind": "word",
+      "lang": "te",
+      "target": "పరిపాలించలేదని",
+      "rom": "paripaalinchaledani",
+      "en": "could not rule"
+    },
+    {
+      "id": "w0fc6sqy018k8",
+      "kind": "word",
+      "lang": "te",
+      "target": "పట్టి",
+      "rom": "patti",
+      "en": "holding"
+    },
+    {
+      "id": "w1nj4hwj09o9a",
+      "kind": "word",
+      "lang": "te",
+      "target": "నగరాన్ని",
+      "rom": "nagaraanni",
+      "en": "city"
+    },
+    {
+      "id": "w1tuix4x0v6th",
+      "kind": "word",
+      "lang": "te",
+      "target": "నాయకుడు",
+      "rom": "naayakudu",
+      "en": "leader, chief"
+    },
+    {
+      "id": "w05hgl5p0y0k3",
+      "kind": "word",
+      "lang": "te",
+      "target": "నుండే",
+      "rom": "nunde",
+      "en": "right from"
+    },
+    {
+      "id": "w0k3p2cp1ktb5",
+      "kind": "word",
+      "lang": "te",
+      "target": "త్యాగం",
+      "rom": "tyaagam",
+      "en": "sacrifice"
+    },
+    {
+      "id": "w0mmr91i0a1t2",
+      "kind": "word",
+      "lang": "te",
+      "target": "మళ్లీ",
+      "rom": "mallee",
+      "en": "again"
+    },
+    {
+      "id": "w0pjp20q1yrox",
+      "kind": "word",
+      "lang": "te",
+      "target": "ప్రాణ",
+      "rom": "praana",
+      "en": "life"
+    },
+    {
+      "id": "w129yao20qm5k",
+      "kind": "word",
+      "lang": "te",
+      "target": "పుట్టింది",
+      "rom": "puttindi",
+      "en": "was born"
+    },
+    {
+      "id": "w08m235y01xte",
+      "kind": "word",
+      "lang": "te",
+      "target": "వీరుల",
+      "rom": "veerula",
+      "en": "heroes, warriors"
+    },
+    {
+      "id": "w1b29ujy085kh",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆవిర్భవించాయి",
+      "rom": "aavirbhavinchaayi",
+      "en": "arose, came into being"
+    },
+    {
+      "id": "w0jlu4h31jrz1",
+      "kind": "word",
+      "lang": "te",
+      "target": "అందరూ",
+      "rom": "andaroo",
+      "en": "everyone"
+    },
+    {
+      "id": "w1myti6m0m0i2",
+      "kind": "word",
+      "lang": "te",
+      "target": "అనుకున్నారు",
+      "rom": "anukunnaaru",
+      "en": "thought (they)"
+    },
+    {
+      "id": "w0twnpca05mws",
+      "kind": "word",
+      "lang": "te",
+      "target": "అష్టదిగ్గజ",
+      "rom": "ashtadiggaja",
+      "en": "the eight great poets"
+    },
+    {
+      "id": "w0kur10l0qg44",
+      "kind": "word",
+      "lang": "te",
+      "target": "అవమానపు",
+      "rom": "avamaanapu",
+      "en": "humiliation"
+    },
+    {
+      "id": "w1rs57bq08pt1",
+      "kind": "word",
+      "lang": "te",
+      "target": "బద్దలుకొట్టాయి",
+      "rom": "baddalukottaayi",
+      "en": "smashed"
+    },
+    {
+      "id": "w1vq6acz1b8l6",
+      "kind": "word",
+      "lang": "te",
+      "target": "బందీగా",
+      "rom": "bandeegaa",
+      "en": "captive"
+    },
+    {
+      "id": "w0tu51kk0cj4x",
+      "kind": "word",
+      "lang": "te",
+      "target": "భోగాలను",
+      "rom": "bhogaalanu",
+      "en": "luxuries"
+    },
+    {
+      "id": "w0kbzga10kw6j",
+      "kind": "word",
+      "lang": "te",
+      "target": "చీకటి",
+      "rom": "cheekati",
+      "en": "dark"
+    },
+    {
+      "id": "w0wjx059138j2",
+      "kind": "word",
+      "lang": "te",
+      "target": "చిక్కిన",
+      "rom": "chikkina",
+      "en": "caught"
+    },
+    {
+      "id": "w1ypyaig17xc9",
+      "kind": "word",
+      "lang": "te",
+      "target": "దారిలో",
+      "rom": "daarilo",
+      "en": "road, way"
+    },
+    {
+      "id": "w0il2ft60gnv9",
+      "kind": "word",
+      "lang": "te",
+      "target": "దేశభాషలందు",
+      "rom": "deshabhaashalandu",
+      "en": "among the languages of the land"
+    },
+    {
+      "id": "w1js5p6e1vgl8",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఎదురైంది",
+      "rom": "eduraindi",
+      "en": "came, was faced"
+    },
+    {
+      "id": "w0stel3l0nh4i",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఎరుగని",
+      "rom": "erugani",
+      "en": "know (erugani: unheard of)"
+    },
+    {
+      "id": "w1ia6hjl1arnc",
+      "kind": "word",
+      "lang": "te",
+      "target": "హాలికుడిగా",
+      "rom": "haalikudigaa",
+      "en": "ploughman"
+    },
+    {
+      "id": "w1dxrh1v0oqx3",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఇద్దరు",
+      "rom": "iddaru",
+      "en": "two (people)"
+    },
+    {
+      "id": "w1v4t3z61whdf",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఇష్టం",
+      "rom": "ishtam",
+      "en": "liking"
+    },
+    {
+      "id": "w0gfj0pu0wkku",
+      "kind": "word",
+      "lang": "te",
+      "target": "జ్వాలల",
+      "rom": "jvaalala",
+      "en": "of flames"
+    },
+    {
+      "id": "w1rh9hp81xbmd",
+      "kind": "word",
+      "lang": "te",
+      "target": "కనీవిని",
+      "rom": "kaneevini",
+      "en": "seen or heard (kaneevini)"
+    },
+    {
+      "id": "w1umksct1chah",
+      "kind": "word",
+      "lang": "te",
+      "target": "కేవలం",
+      "rom": "kevalam",
+      "en": "only, merely"
+    },
+    {
+      "id": "w179u2zp0pej1",
+      "kind": "word",
+      "lang": "te",
+      "target": "కొలువుదీరగా",
+      "rom": "koluvudeeragaa",
+      "en": "seated in court"
+    },
+    {
+      "id": "w1jj4bb006u17",
+      "kind": "word",
+      "lang": "te",
+      "target": "కూలిపోయింది",
+      "rom": "koolipoyindi",
+      "en": "collapsed, fell"
+    },
+    {
+      "id": "w09vnz45027yi",
+      "kind": "word",
+      "lang": "te",
+      "target": "కుప్పకూలి",
+      "rom": "kuppakooli",
+      "en": "collapsing in a heap"
+    },
+    {
+      "id": "w0880wmg09lml",
+      "kind": "word",
+      "lang": "te",
+      "target": "కుట్ర",
+      "rom": "kutra",
+      "en": "conspiracy"
+    },
+    {
+      "id": "w0m3614f0zqrq",
+      "kind": "word",
+      "lang": "te",
+      "target": "లెస్స",
+      "rom": "lessa",
+      "en": "finest, best"
+    },
+    {
+      "id": "w1htxc2e1pb1r",
+      "kind": "word",
+      "lang": "te",
+      "target": "మధ్యయుగ",
+      "rom": "madhyayuga",
+      "en": "medieval"
+    },
+    {
+      "id": "w1amvuco0cs4a",
+      "kind": "word",
+      "lang": "te",
+      "target": "మహాసా్రాజ్యం",
+      "rom": "mahaasaaraajyam",
+      "en": "great empire"
+    },
+    {
+      "id": "w1bdrtpm15tvu",
+      "kind": "word",
+      "lang": "te",
+      "target": "మించిన",
+      "rom": "minchina",
+      "en": "surpassing"
+    },
+    {
+      "id": "w16u0zk81933x",
+      "kind": "word",
+      "lang": "te",
+      "target": "ముగిసిపోయిందని",
+      "rom": "mugisipoyindani",
+      "en": "ended (mugisipoyindani: that it ended)"
+    },
+    {
+      "id": "w0sqatkz03pcd",
+      "kind": "word",
+      "lang": "te",
+      "target": "పాయ",
+      "rom": "paaya",
+      "en": "stream, branch"
+    },
+    {
+      "id": "w0dtxmjy0yvpx",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆదరించాడంటే",
+      "rom": "aadarinchaadante",
+      "en": "supported so much that"
+    },
+    {
+      "id": "w1qlsapv0k52o",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆగిపోలేదు",
+      "rom": "aagipoledu",
+      "en": "did not stop"
+    },
+    {
+      "id": "w1eoiqvw1131x",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆయనను",
+      "rom": "aayananu",
+      "en": "he, him (respectful)"
+    },
+    {
+      "id": "w1nhri5h00ygd",
+      "kind": "word",
+      "lang": "te",
+      "target": "భక్త",
+      "rom": "bhakta",
+      "en": "devotee"
+    },
+    {
+      "id": "w1boq6cu0in6a",
+      "kind": "word",
+      "lang": "te",
+      "target": "చుట్టూ",
+      "rom": "chuttoo",
+      "en": "around"
+    },
+    {
+      "id": "w0m777pw05s5p",
+      "kind": "word",
+      "lang": "te",
+      "target": "దండయాత్రతో",
+      "rom": "dandayaatrato",
+      "en": "invasion"
+    },
+    {
+      "id": "w1c5dzwi1l8mo",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఏడులో",
+      "rom": "edulo",
+      "en": "in the year"
+    },
+    {
+      "id": "w0he6d5r0dggi",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఎంతగా",
+      "rom": "entagaa",
+      "en": "how much"
+    },
+    {
+      "id": "w1h3rvar16dnm",
+      "kind": "word",
+      "lang": "te",
+      "target": "కతులు",
+      "rom": "katulu",
+      "en": "compositions (kritis)"
+    },
+    {
+      "id": "w0eu1chp16o5c",
+      "kind": "word",
+      "lang": "te",
+      "target": "కీర్తనలు",
+      "rom": "keertanalu",
+      "en": "devotional songs"
+    },
+    {
+      "id": "w1gym9zd0pbnm",
+      "kind": "word",
+      "lang": "te",
+      "target": "కూలిపోయినా",
+      "rom": "koolipoyinaa",
+      "en": "even though (it) fell"
+    },
+    {
+      "id": "w188zglr0q08w",
+      "kind": "word",
+      "lang": "te",
+      "target": "మార్చింది",
+      "rom": "maarchindi",
+      "en": "changed"
+    },
+    {
+      "id": "w0drlfgh0mudg",
+      "kind": "word",
+      "lang": "te",
+      "target": "మార్మోగాయి",
+      "rom": "maarmogaayi",
+      "en": "rang out"
+    },
+    {
+      "id": "w0wejfz205cs4",
+      "kind": "word",
+      "lang": "te",
+      "target": "మారుమోగుతుంటాయి",
+      "rom": "maarumogutuntaayi",
+      "en": "keep ringing out"
+    },
+    {
+      "id": "w0sodr190sd1m",
+      "kind": "word",
+      "lang": "te",
+      "target": "నాయకరాజుల",
+      "rom": "naayakaraajula",
+      "en": "Nayaka kings"
+    },
+    {
+      "id": "w03u1kn11q4i9",
+      "kind": "word",
+      "lang": "te",
+      "target": "నిర్మించాడు",
+      "rom": "nirminchaadu",
+      "en": "built (he)"
+    },
+    {
+      "id": "w1sh4xmv1ihno",
+      "kind": "word",
+      "lang": "te",
+      "target": "పాయలుగా",
+      "rom": "paayalugaa",
+      "en": "streams, branches"
+    },
+    {
+      "id": "w062r7mh1irmw",
+      "kind": "word",
+      "lang": "te",
+      "target": "పంచరత్న",
+      "rom": "pancharatna",
+      "en": "five gems"
+    },
+    {
+      "id": "w0cw2z361xsp8",
+      "kind": "word",
+      "lang": "te",
+      "target": "రాష్ట్రం",
+      "rom": "raashtram",
+      "en": "state"
+    },
+    {
+      "id": "w0314yrf1yud4",
+      "kind": "word",
+      "lang": "te",
+      "target": "దేశమంటే",
+      "rom": "deshamante",
+      "en": "a country means"
+    },
+    {
+      "id": "w05pyhpt0dd9s",
+      "kind": "word",
+      "lang": "te",
+      "target": "మరోవైపు",
+      "rom": "marovaipu",
+      "en": "on the other side, meanwhile"
+    },
+    {
+      "id": "w0wqrlc50u8gv",
+      "kind": "word",
+      "lang": "te",
+      "target": "సంస్థానంలో",
+      "rom": "samsthaanamlo",
+      "en": "princely state"
+    },
+    {
+      "id": "w0e5x7pl06iui",
+      "kind": "word",
+      "lang": "te",
+      "target": "స్వాతంత్రం",
+      "rom": "svaatantram",
+      "en": "independence"
+    },
+    {
+      "id": "w1jv55e51xa0a",
+      "kind": "word",
+      "lang": "te",
+      "target": "వచ్చిన",
+      "rom": "vachchina",
+      "en": "that came"
+    },
+    {
+      "id": "w1sgx6700359o",
+      "kind": "word",
+      "lang": "te",
+      "target": "గౌరవం",
+      "rom": "gauravam",
+      "en": "honour, pride"
+    },
+    {
+      "id": "w0g85m211mb7q",
+      "kind": "word",
+      "lang": "te",
+      "target": "జెండా",
+      "rom": "jendaa",
+      "en": "flag"
+    },
+    {
+      "id": "w0eqmgz210etk",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆగడాలకు",
+      "rom": "aagadaalaku",
+      "en": "atrocities"
+    },
+    {
+      "id": "w0b375bt1a472",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆక్రమించుకోవడంతో",
+      "rom": "aakraminchukovadanto",
+      "en": "occupying, seizing"
+    },
+    {
+      "id": "w16lu2gc1klbm",
+      "kind": "word",
+      "lang": "te",
+      "target": "అడవుల్లో",
+      "rom": "adavullo",
+      "en": "forests"
+    },
+    {
+      "id": "w0k8lflx19lo8",
+      "kind": "word",
+      "lang": "te",
+      "target": "అణచివేతకు",
+      "rom": "anachivetaku",
+      "en": "oppression"
+    },
+    {
+      "id": "w1xvnmd40afyz",
+      "kind": "word",
+      "lang": "te",
+      "target": "అంటూ",
+      "rom": "antoo",
+      "en": "saying"
+    },
+    {
+      "id": "w0muxm8i1i91v",
+      "kind": "word",
+      "lang": "te",
+      "target": "అన్యాయం",
+      "rom": "anyaayam",
+      "en": "injustice"
+    },
+    {
+      "id": "w0802a8t0504l",
+      "kind": "word",
+      "lang": "te",
+      "target": "అప్పుడే",
+      "rom": "appude",
+      "en": "right then"
+    },
+    {
+      "id": "w16hl5a21ah3s",
+      "kind": "word",
+      "lang": "te",
+      "target": "భావజాలం",
+      "rom": "bhaavajaalam",
+      "en": "set of ideas"
+    },
+    {
+      "id": "w14egq8w19m9v",
+      "kind": "word",
+      "lang": "te",
+      "target": "భూమికోసం",
+      "rom": "bhoomikosam",
+      "en": "land"
+    },
+    {
+      "id": "w137umuz1kpt0",
+      "kind": "word",
+      "lang": "te",
+      "target": "భుక్తి",
+      "rom": "bhukti",
+      "en": "livelihood, food"
+    },
+    {
+      "id": "w1mfj2di19dx4",
+      "kind": "word",
+      "lang": "te",
+      "target": "చైతన్యం",
+      "rom": "chaitanyam",
+      "en": "awakening, energy"
+    },
+    {
+      "id": "w05q1xon13gvm",
+      "kind": "word",
+      "lang": "te",
+      "target": "చీలిపోయింది",
+      "rom": "cheelipoyindi",
+      "en": "split apart"
+    },
+    {
+      "id": "w1smjyjp1un5w",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఎగరవేశాడు",
+      "rom": "egaraveshaadu",
+      "en": "hoisted (a flag)"
+    },
+    {
+      "id": "w0s12k4z1bjvc",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఏళ్లుగా",
+      "rom": "ellugaa",
+      "en": "years"
+    },
+    {
+      "id": "w1r191zn1f388",
+      "kind": "word",
+      "lang": "te",
+      "target": "గర్జించాడు",
+      "rom": "garjinchaadu",
+      "en": "roared"
+    },
+    {
+      "id": "w0gnb1mj1de38",
+      "kind": "word",
+      "lang": "te",
+      "target": "గురైతే",
+      "rom": "guraite",
+      "en": "when subjected to"
+    },
+    {
+      "id": "w19m426a0i47c",
+      "kind": "word",
+      "lang": "te",
+      "target": "కాదోయ్",
+      "rom": "kaadoy",
+      "en": "is not (hey)"
+    },
+    {
+      "id": "w0fpjlyh17zfv",
+      "kind": "word",
+      "lang": "te",
+      "target": "కలం",
+      "rom": "kalam",
+      "en": "pen"
+    },
+    {
+      "id": "w1vew7j91w1qp",
+      "kind": "word",
+      "lang": "te",
+      "target": "కంపెనీ",
+      "rom": "kampenee",
+      "en": "company"
+    },
+    {
+      "id": "w0md3ej01arjp",
+      "kind": "word",
+      "lang": "te",
+      "target": "మనుషులోయ్",
+      "rom": "manushuloy",
+      "en": "people (hey)"
+    },
+    {
+      "id": "w1f2oddq1bzgc",
+      "kind": "word",
+      "lang": "te",
+      "target": "మిగిలిపోయింది",
+      "rom": "migilipoyindi",
+      "en": "remained"
+    },
+    {
+      "id": "w12654940nqic",
+      "kind": "word",
+      "lang": "te",
+      "target": "ముక్కలుగా",
+      "rom": "mukkalugaa",
+      "en": "pieces"
+    },
+    {
+      "id": "w0doeijw1d9ho",
+      "kind": "word",
+      "lang": "te",
+      "target": "నా",
+      "rom": "naa",
+      "en": "my"
+    },
+    {
+      "id": "w0v08z061l7ba",
+      "kind": "word",
+      "lang": "te",
+      "target": "నడిపించారు",
+      "rom": "nadipinchaaru",
+      "en": "led (they)"
+    },
+    {
+      "id": "w0p9ioo91rb8d",
+      "kind": "word",
+      "lang": "te",
+      "target": "నింపాయి",
+      "rom": "nimpaayi",
+      "en": "filled"
+    },
+    {
+      "id": "w0ecbw5w0fwr2",
+      "kind": "word",
+      "lang": "te",
+      "target": "నిరంకుష",
+      "rom": "nirankusha",
+      "en": "tyrannical"
+    },
+    {
+      "id": "w00vtz7c0azgz",
+      "kind": "word",
+      "lang": "te",
+      "target": "మీ",
+      "rom": "mee",
+      "en": "your (polite)"
+    },
+    {
+      "id": "w153rfw71l3pu",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆత్మ",
+      "rom": "aatma",
+      "en": "soul, spirit"
+    },
+    {
+      "id": "w00kmgin1ih8i",
+      "kind": "word",
+      "lang": "te",
+      "target": "అమరజీవి",
+      "rom": "amarajeevi",
+      "en": "the immortal one (a title)"
+    },
+    {
+      "id": "w1q4ajmx1ox5w",
+      "kind": "word",
+      "lang": "te",
+      "target": "దాకా",
+      "rom": "daakaa",
+      "en": "up to, as far as"
+    },
+    {
+      "id": "w0dw0f2y0q70o",
+      "kind": "word",
+      "lang": "te",
+      "target": "న",
+      "rom": "na",
+      "en": "on (a date: 15 na)"
+    },
+    {
+      "id": "w0htkovk1qyfj",
+      "kind": "word",
+      "lang": "te",
+      "target": "ప్రతి",
+      "rom": "prati",
+      "en": "every"
+    },
+    {
+      "id": "w1k5rubz02dyb",
+      "kind": "word",
+      "lang": "te",
+      "target": "శక్తికి",
+      "rom": "shaktiki",
+      "en": "power, strength"
+    },
+    {
+      "id": "w05gc8h01azao",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆకాంక్షల",
+      "rom": "aakaankshala",
+      "en": "of aspirations"
+    },
+    {
+      "id": "w1yrwr5313zj7",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆమరణ",
+      "rom": "aamarana",
+      "en": "until death"
+    },
+    {
+      "id": "w079xhi313msb",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆవిర్భవించి",
+      "rom": "aavirbhavinchi",
+      "en": "arising"
+    },
+    {
+      "id": "w0u6obhh02i7k",
+      "kind": "word",
+      "lang": "te",
+      "target": "అభిప్రాయాన్ని",
+      "rom": "abhipraayaanni",
+      "en": "opinion"
+    },
+    {
+      "id": "w1mqy4581mrjq",
+      "kind": "word",
+      "lang": "te",
+      "target": "అధినేతల",
+      "rom": "adhinetala",
+      "en": "of the heads"
+    },
+    {
+      "id": "w05jqiux04hgh",
+      "kind": "word",
+      "lang": "te",
+      "target": "అడిగిన",
+      "rom": "adigina",
+      "en": "that (we) asked"
+    },
+    {
+      "id": "w1k1ji2h106c8",
+      "kind": "word",
+      "lang": "te",
+      "target": "అజేయమైన",
+      "rom": "ajeyamaina",
+      "en": "invincible"
+    },
+    {
+      "id": "w1gihosf1x4v1",
+      "kind": "word",
+      "lang": "te",
+      "target": "అప్డేట్స్",
+      "rom": "apdets",
+      "en": "updates"
+    },
+    {
+      "id": "w1fftquy1pmex",
+      "kind": "word",
+      "lang": "te",
+      "target": "అవసరం",
+      "rom": "avasaram",
+      "en": "need"
+    },
+    {
+      "id": "w1ujb59o0vkzv",
+      "kind": "word",
+      "lang": "te",
+      "target": "అవ్వండి",
+      "rom": "avvandi",
+      "en": "become, join (please)"
+    },
+    {
+      "id": "w0a7ayp11g2qd",
+      "kind": "word",
+      "lang": "te",
+      "target": "బాక్స్",
+      "rom": "baaks",
+      "en": "box"
+    },
+    {
+      "id": "w0rqdk4h1sm69",
+      "kind": "word",
+      "lang": "te",
+      "target": "బంధం",
+      "rom": "bandham",
+      "en": "bond"
+    },
+    {
+      "id": "w0z58cxk12spt",
+      "kind": "word",
+      "lang": "te",
+      "target": "భారతదేశ",
+      "rom": "bhaaratadesha",
+      "en": "of India"
+    },
+    {
+      "id": "w1a81bi60no01",
+      "kind": "word",
+      "lang": "te",
+      "target": "భావిస్తున్నారా",
+      "rom": "bhaavistunnaaraa",
+      "en": "do you feel?"
+    },
+    {
+      "id": "w1tion8q0f1sd",
+      "kind": "word",
+      "lang": "te",
+      "target": "చాటుతున్నాయి",
+      "rom": "chaatutunnaayi",
+      "en": "are proclaiming"
+    },
+    {
+      "id": "w1lxyrf9147sp",
+      "kind": "word",
+      "lang": "te",
+      "target": "చెదరని",
+      "rom": "chedarani",
+      "en": "be disturbed (chekku chedarani: unshaken)"
+    },
+    {
+      "id": "w1n61npq0oj6j",
+      "kind": "word",
+      "lang": "te",
+      "target": "చెక్కు",
+      "rom": "chekku",
+      "en": "a scratch (chekku chedarani: unshaken)"
+    },
+    {
+      "id": "w06yfivo093y6",
+      "kind": "word",
+      "lang": "te",
+      "target": "చేరేలా",
+      "rom": "cherelaa",
+      "en": "reach"
+    },
+    {
+      "id": "w0aeukbo07xjs",
+      "kind": "word",
+      "lang": "te",
+      "target": "చేసి",
+      "rom": "chesi",
+      "en": "having done"
+    },
+    {
+      "id": "w0vn9mq510nh7",
+      "kind": "word",
+      "lang": "te",
+      "target": "చేసుకుని",
+      "rom": "chesukuni",
+      "en": "doing for oneself"
+    },
+    {
+      "id": "w1km4jfo1ig1o",
+      "kind": "word",
+      "lang": "te",
+      "target": "చేయండి",
+      "rom": "cheyandi",
+      "en": "do (please)"
+    },
+    {
+      "id": "w007aa5q0nh0e",
+      "kind": "word",
+      "lang": "te",
+      "target": "డాక్యుమెంటరీల",
+      "rom": "daakyumentareela",
+      "en": "of documentaries"
+    },
+    {
+      "id": "w1poeq1n1p2sp",
+      "kind": "word",
+      "lang": "te",
+      "target": "దాని",
+      "rom": "daani",
+      "en": "its, of that"
+    },
+    {
+      "id": "w0ya5zrn15a0l",
+      "kind": "word",
+      "lang": "te",
+      "target": "దీక్ష",
+      "rom": "deeksha",
+      "en": "vow, fast"
+    },
+    {
+      "id": "w1kw0by31lgy7",
+      "kind": "word",
+      "lang": "te",
+      "target": "ధన్యవాదాలు",
+      "rom": "dhanyavaadaalu",
+      "en": "thank you"
+    },
+    {
+      "id": "w0jguqht162c2",
+      "kind": "word",
+      "lang": "te",
+      "target": "డిసెంబర్",
+      "rom": "disembar",
+      "en": "December"
+    },
+    {
+      "id": "w0cx9za30gbuh",
+      "kind": "word",
+      "lang": "te",
+      "target": "డిస్క్రిప్షన్",
+      "rom": "diskripshan",
+      "en": "description"
+    },
+    {
+      "id": "w17cpelk0c7ns",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఏది",
+      "rom": "edi",
+      "en": "which one?"
+    },
+    {
+      "id": "w0q1fzqq1u4d8",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఎగురుతోందంటే",
+      "rom": "egurutondante",
+      "en": "if it is flying"
+    },
+    {
+      "id": "w1c9j22e1oobh",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఏర్పడిన",
+      "rom": "erpadina",
+      "en": "formed"
+    },
+    {
+      "id": "w0sb26mn0xlc0",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఏర్పడింది",
+      "rom": "erpadindi",
+      "en": "was formed"
+    },
+    {
+      "id": "w1ujm5aa0icty",
+      "kind": "word",
+      "lang": "te",
+      "target": "గర్వంతో",
+      "rom": "garvanto",
+      "en": "pride"
+    },
+    {
+      "id": "w1478sor0dn8h",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఘట్టం",
+      "rom": "ghattam",
+      "en": "episode, moment"
+    },
+    {
+      "id": "w15iqwxq18uke",
+      "kind": "word",
+      "lang": "te",
+      "target": "గ్రూపులలో",
+      "rom": "groopulalo",
+      "en": "groups"
+    },
+    {
+      "id": "w0eprl8g1varu",
+      "kind": "word",
+      "lang": "te",
+      "target": "గుండెను",
+      "rom": "gundenu",
+      "en": "heart"
+    },
+    {
+      "id": "w0jqibcv13kny",
+      "kind": "word",
+      "lang": "te",
+      "target": "గుర్తించిన",
+      "rom": "gurtinchina",
+      "en": "that recognised"
+    },
+    {
+      "id": "w105izsx08w2o",
+      "kind": "word",
+      "lang": "te",
+      "target": "హోదాను",
+      "rom": "hodaanu",
+      "en": "status"
+    },
+    {
+      "id": "w16sue8d0ixvj",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఇలాంటి",
+      "rom": "ilaanti",
+      "en": "like this"
+    },
+    {
+      "id": "w00wev5l0o4ou",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఇంటికి",
+      "rom": "intiki",
+      "en": "of the house (intiki: to home)"
+    },
+    {
+      "id": "w07x73wb12o2o",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఇప్పుడే",
+      "rom": "ippude",
+      "en": "right now"
+    },
+    {
+      "id": "w09l4q251243h",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఇప్పుడు",
+      "rom": "ippudu",
+      "en": "now"
+    },
+    {
+      "id": "w1k5upba095be",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఇవ్వండి",
+      "rom": "ivvandi",
+      "en": "give (please)"
+    },
+    {
+      "id": "w1gon2yt0dk9v",
+      "kind": "word",
+      "lang": "te",
+      "target": "జాయిన్",
+      "rom": "jaayin",
+      "en": "join (jaayin)"
+    },
+    {
+      "id": "w00jnmse0763r",
+      "kind": "word",
+      "lang": "te",
+      "target": "కాలక్రమంలో",
+      "rom": "kaalakramamlo",
+      "en": "course of time"
+    },
+    {
+      "id": "w0ni75ih0ytfv",
+      "kind": "word",
+      "lang": "te",
+      "target": "కామెంట్",
+      "rom": "kaament",
+      "en": "comment"
+    },
+    {
+      "id": "w0nj666h1qsr6",
+      "kind": "word",
+      "lang": "te",
+      "target": "కదా",
+      "rom": "kadaa",
+      "en": "isn't it?"
+    },
+    {
+      "id": "w1eev4nz1w74o",
+      "kind": "word",
+      "lang": "te",
+      "target": "కలయికతో",
+      "rom": "kalayikato",
+      "en": "union, joining"
+    },
+    {
+      "id": "w1dkqvyt0p8w6",
+      "kind": "word",
+      "lang": "te",
+      "target": "కల్పించింది",
+      "rom": "kalpinchindi",
+      "en": "granted"
+    },
+    {
+      "id": "w0erp35p07um8",
+      "kind": "word",
+      "lang": "te",
+      "target": "కలుద్దాం",
+      "rom": "kaluddaam",
+      "en": "let's meet"
+    },
+    {
+      "id": "w14b12yd0xvyj",
+      "kind": "word",
+      "lang": "te",
+      "target": "కంపెనీల",
+      "rom": "kampeneela",
+      "en": "of companies"
+    },
+    {
+      "id": "w19e0pj41o1gq",
+      "kind": "word",
+      "lang": "te",
+      "target": "కనిపిస్తున్నాయి",
+      "rom": "kanipistunnaayi",
+      "en": "are visible"
+    },
+    {
+      "id": "w1806ru90zkhz",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఖచ్చితంగా",
+      "rom": "khachchitangaa",
+      "en": "definitely"
+    },
+    {
+      "id": "w0d2tdz615uar",
+      "kind": "word",
+      "lang": "te",
+      "target": "కుటుంబ",
+      "rom": "kutumba",
+      "en": "family"
+    },
+    {
+      "id": "w0yihcjm1obdh",
+      "kind": "word",
+      "lang": "te",
+      "target": "లైక్",
+      "rom": "laik",
+      "en": "like (button)"
+    },
+    {
+      "id": "w07yq2a30ujyu",
+      "kind": "word",
+      "lang": "te",
+      "target": "లోతైన",
+      "rom": "lotaina",
+      "en": "deep"
+    },
+    {
+      "id": "w0x4hs9j0h59w",
+      "kind": "word",
+      "lang": "te",
+      "target": "లోతప్పకుండా",
+      "rom": "lotappakundaa",
+      "en": "without fail"
+    },
+    {
+      "id": "w0dnbp421d9vx",
+      "kind": "word",
+      "lang": "te",
+      "target": "మా",
+      "rom": "maa",
+      "en": "our (not yours)"
+    },
+    {
+      "id": "w0ehqmtc0s88c",
+      "kind": "word",
+      "lang": "te",
+      "target": "మార్చేసింది",
+      "rom": "maarchesindi",
+      "en": "changed (completely)"
+    }
+  ]
+}

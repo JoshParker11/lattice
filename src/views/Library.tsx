@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { formatInterval } from '../lib/srs'
-import { cardsFor, setSuspended, useStore } from '../lib/store'
+import { cardsFor, markKnown, setSuspended, useStore } from '../lib/store'
 import type { Item, ItemStatus } from '../lib/types'
 
 const STATUSES: ('all' | ItemStatus)[] = ['all', 'new', 'learning', 'review', 'mature', 'suspended']
@@ -46,7 +46,12 @@ function Detail({ item }: { item: Item }) {
           />
         ))}
       </dl>
-      <div>
+      <div className="row">
+        {item.status !== 'mature' && !item.suspended && (
+          <button className="btn small" onClick={() => markKnown([item.id])} title="Both directions jump to about a month out; it comes back for a normal review then">
+            Mark known
+          </button>
+        )}
         <button className="btn ghost small" onClick={() => setSuspended(item.id, !item.suspended)}>
           {item.suspended ? 'Unsuspend' : 'Suspend from reviews'}
         </button>
@@ -129,7 +134,7 @@ export default function Library() {
                 <div className="muted small">{i.rom}</div>
               </div>
               <div className="en small">{i.en}</div>
-              <span className={`pill ${i.status}`}>{i.status}</span>
+              <span className={`pill ${i.status}`}>{i.status === 'mature' ? 'known' : i.status}</span>
             </div>
             {open === i.id && <Detail item={i} />}
           </div>

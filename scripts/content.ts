@@ -86,7 +86,7 @@ async function main() {
     write(join(ROOT, m.setId, 'island.json'), m)
     console.log(`content/sets/${m.setId}/island.json: ${m.book?.length ?? 0} book pages, ${m.quests?.length ?? 0} quests`)
   } else if (cmd === 'check') {
-    const { checkContent } = await import('../src/lib/content-check')
+    const { checkContent, checkSpeaking } = await import('../src/lib/content-check')
     const sets = readdirSync(ROOT).filter((d) => existsSync(join(ROOT, d, 'set.json')))
     const problems = checkContent(
       sets.map((d) => ({
@@ -95,6 +95,8 @@ async function main() {
         island: existsSync(join(ROOT, d, 'island.json')) ? JSON.parse(readFileSync(join(ROOT, d, 'island.json'), 'utf8')) : undefined,
       })),
     )
+    const readJson = (d: string, f: string) => (existsSync(join(ROOT, d, f)) ? JSON.parse(readFileSync(join(ROOT, d, f), 'utf8')) : undefined)
+    problems.push(...checkSpeaking(sets.map((d) => ({ dir: d, quests: readJson(d, 'quests.json'), speaking: readJson(d, 'speaking.json') }))))
     if (problems.length) {
       console.error(problems.join('\n'))
       process.exit(1)

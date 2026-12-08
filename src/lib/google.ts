@@ -144,8 +144,8 @@ export function isSignedIn() {
 
 export class AuthExpiredError extends Error {}
 
-/** fetch() against a Google API with the current access token. */
-export async function gfetch<T = unknown>(url: string, init: RequestInit = {}): Promise<T> {
+/** fetch() against a Google API with the current access token; throws on errors. */
+async function request(url: string, init: RequestInit = {}): Promise<Response> {
   if (!isSignedIn()) {
     token = null
     setAuth({ status: 'signed-out' })
@@ -153,7 +153,7 @@ export async function gfetch<T = unknown>(url: string, init: RequestInit = {}): 
   }
   const res = await fetch(url, {
     ...init,
-    headers: { ...init.headers, Authorization: `Bearer ${token!.value}`, 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...init.headers, Authorization: `Bearer ${token!.value}` },
   })
   if (res.status === 401) {
     token = null
@@ -169,5 +169,16 @@ export async function gfetch<T = unknown>(url: string, init: RequestInit = {}): 
     }
     throw new Error(`Google API: ${msg}`)
   }
+  return res
+}
+
+/** A Google API call whose answer is JSON (or nothing). */
+export async function gfetch<T = unknown>(url: string, init: RequestInit = {}): Promise<T> {
+  const res = await request(url, init)
   return res.status === 204 ? (undefined as T) : ((await res.json()) as T)
+}
+
+/** A Google API call whose answer is plain text (e.g. a file's contents). */
+export async function gtext(url: string, init: RequestInit = {}): Promise<string> {
+  return (await request(url, init)).text()
 }

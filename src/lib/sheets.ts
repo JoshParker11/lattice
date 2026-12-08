@@ -12,7 +12,7 @@
 //           set and "done" are merged per day (highest shadow count, done if either says so)
 // Tabs from earlier versions (pages, sets, islands) are no longer read or written.
 
-import { ensureLayout } from './drive'
+import { ensureLayout, fileUrl, folderUrl, idFromUrl } from './drive'
 import { gfetch } from './google'
 import { daySummaries, streakOf } from './daily'
 import { applySync, getState, updateSettings } from './store'
@@ -128,8 +128,20 @@ const QUESTS: Tab<QuestEvent> = {
 
 const AGENT: Tab<AgentTask> = {
   name: 'agent',
-  headers: ['id', 'created', 'island_id', 'quest_id', 'status', 'request', 'result', 'updated'],
-  toRow: (t) => [t.id, t.created, t.islandId, t.questId, t.status, t.request, t.result, t.updated],
+  headers: ['id', 'created', 'island_id', 'quest_id', 'status', 'request', 'result', 'updated', 'folder', 'prompt_file', 'response_file'],
+  toRow: (t) => [
+    t.id,
+    t.created,
+    t.islandId,
+    t.questId,
+    t.status,
+    t.request,
+    t.result,
+    t.updated,
+    t.folder ? folderUrl(t.folder) : '',
+    t.promptFile ? fileUrl(t.promptFile) : '',
+    t.responseFile ? fileUrl(t.responseFile) : '',
+  ],
   fromRow: (r) =>
     str(r.id)
       ? {
@@ -141,6 +153,9 @@ const AGENT: Tab<AgentTask> = {
           request: str(r.request),
           result: str(r.result),
           updated: str(r.updated),
+          ...(str(r.folder) && { folder: idFromUrl(str(r.folder)) }),
+          ...(str(r.prompt_file) && { promptFile: idFromUrl(str(r.prompt_file)) }),
+          ...(str(r.response_file) && { responseFile: idFromUrl(str(r.response_file)) }),
         }
       : null,
 }
@@ -189,6 +204,7 @@ export function mergeDay(a: DayRecord | undefined, b: DayRecord): DayRecord {
 }
 
 const PROTOCOL_DOC = 'https://github.com/joshparker11/lattice/blob/main/docs/AGENT_PROTOCOL.md'
+const RULES_DOC = 'Lattice/Speaking/RULES.md in Drive'
 
 const README_ROWS: Row[] = [
   ['Lattice — Language Hub'],
@@ -201,7 +217,7 @@ const README_ROWS: Row[] = [
   ['history', 'The learning path, append-only: added (first time an item appeared, by lesson), revisited (it came back in a later lesson), status changes (e.g. learning → review, new → mature (marked known)).', 'Read-only.'],
   ['quests', 'The game quest log, append-only: when each quest on each island (island_id = lesson id, or home) was started and done.', 'Read-only.'],
   ['days', 'The study log, one row a day: done (all required work finished), scheduled reviews (split into words and sentences), new cards, again (lapses), accuracy %, drills (extra practice), shadowing reps, minutes, known words at the end of the day, and the streak.', 'Read-only, rewritten by the app each sync.'],
-  ['agent', 'Speaking tasks for the conversation agent: the game writes a request (JSON), the agent writes a result (JSON) and sets status = done.', 'Follow ' + PROTOCOL_DOC + '. Only edit status, result and updated, on rows with status = open.'],
+  ['agent', 'Speaking tasks for the conversation agent, one row per attempt. folder, prompt_file and response_file link to the attempt in Lattice/Speaking/tasks. result is the app\'s copy of response.json once read.', 'Follow ' + RULES_DOC + ' (see ' + PROTOCOL_DOC + '). Read prompt_file, fill in response_file. You may set status = done and updated = now on rows with status = open; edit nothing else.'],
   [''],
   ['Sync happens when the app opens, after study sessions and every minute while there are unsynced changes. Do not rename tabs or headers. The pages, sets and islands tabs (if present) are from an earlier version and are no longer used.'],
 ]

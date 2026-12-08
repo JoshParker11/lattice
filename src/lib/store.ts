@@ -29,6 +29,8 @@ export interface Settings {
   /** The daily shadow set: how many sentences, and reps of each. */
   shadowSentences: number
   shadowReps: number
+  /** Quest lines shown on Today (unfinished ones, in lesson order). */
+  questsOnToday: number
   /** Sentence trees you can plant per day on the island. Each tree is its sentences' cards in both directions. */
   treesPerDay: number
   /** Show romanization on the front of Telugu → English cards. */
@@ -78,6 +80,7 @@ const DEFAULT_SETTINGS: Settings = {
   newSentencesPerDay: 8,
   shadowSentences: 4,
   shadowReps: 3,
+  questsOnToday: 2,
   treesPerDay: 6,
   showRomanOnFront: true,
   showScript: false,
@@ -487,6 +490,12 @@ export function addAgentTask(islandId: string, questId: string, request: unknown
   const task: AgentTask = { id: `t${Date.now().toString(36)}`, created: ts, islandId, questId, status: 'open', request: JSON.stringify(request), result: '', updated: ts }
   set_({ ...state, agent: [...state.agent, task], dirty: true })
   return task
+}
+
+/** Adds or replaces a speaking task by id (v2, src/lib/speaking.ts). */
+export function putAgentTask(task: AgentTask) {
+  const has = state.agent.some((t) => t.id === task.id)
+  set_({ ...state, agent: has ? state.agent.map((t) => (t.id === task.id ? task : t)) : [...state.agent, task], dirty: true })
 }
 
 export function cancelAgentTask(id: string) {

@@ -121,12 +121,13 @@ function StudySection() {
     <section className="card stack">
       <h2>Study</h2>
       <div className="grid-2">
-        <NumberField label="New word cards a day" value={settings.newPerDay} max={200} onChange={(v) => updateSettings({ newPerDay: v })} />
-        <NumberField label="New sentence cards a day" value={settings.newSentencesPerDay} max={100} onChange={(v) => updateSettings({ newSentencesPerDay: v })} />
+        <NumberField label="New words a day" value={settings.newPerDay} max={200} onChange={(v) => updateSettings({ newPerDay: v })} />
+        <NumberField label="New sentences a day" value={settings.newSentencesPerDay} max={100} onChange={(v) => updateSettings({ newSentencesPerDay: v })} />
         <NumberField label="Sentences to shadow a day" value={settings.shadowSentences} max={20} onChange={(v) => updateSettings({ shadowSentences: v })} />
         <NumberField label="Times to say each one" value={settings.shadowReps} max={10} onChange={(v) => updateSettings({ shadowReps: v })} />
+        <NumberField label="Quest lines on Today" value={settings.questsOnToday} max={20} onChange={(v) => updateSettings({ questsOnToday: v })} />
       </div>
-      <p className="muted small">Each new word or sentence makes two cards (Telugu → English and English → Telugu). Changes to the shadowing set take effect tomorrow.</p>
+      <p className="muted small">Reviews are never capped. A new word is learned Telugu → English first; its English → Telugu card follows the next day and doesn't count against the allowance. Changes to the shadowing set take effect tomorrow. Today shows only unfinished quest lines, in lesson order; the rest are on the Quests tab.</p>
       <label className="check">
         <input
           type="checkbox"

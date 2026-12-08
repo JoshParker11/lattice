@@ -11,6 +11,8 @@ import Quests from './views/Quests'
 import Review from './views/Review'
 import Settings from './views/Settings'
 import Shadow from './views/Shadow'
+import Source from './views/Source'
+import { SpeakRoute } from './views/Speak'
 
 // Lattice: Today (#/), reviews, shadowing, the quest line and the lessons. The 3D island that
 // briefly replaced these pages is retired (its code is in git history; docs/game/).
@@ -58,11 +60,20 @@ export default function App() {
     case 'review':
       view = <Review key={routeKey} mode={rest[0]} />
       break
+    case 'study':
+      view = <Review key={routeKey} mode="step" setId={rest[0]} stepId={rest[1]} />
+      break
     case 'shadow':
       view = <Shadow key={routeKey} more={rest[0] === 'more'} />
       break
     case 'quests':
       view = <Quests setId={rest[0]} />
+      break
+    case 'speak':
+      view = <SpeakRoute key={routeKey} rest={rest} />
+      break
+    case 'source':
+      view = <Source setId={rest[0]} />
       break
     case 'lesson':
       view = <Lesson setId={rest[0]} />

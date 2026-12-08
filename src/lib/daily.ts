@@ -2,8 +2,8 @@
 // log by date, the streak, and the Known-word count over time. Everything here is worked out
 // from the store; the only things stored are in `days` (shadowing, the shadow set, done).
 
-import { buildQueue, newAllowance } from './queue'
-import { dateKey, getState, updateDay, type State } from './store'
+import { buildQueue, newAllowance, nextNewItems } from './queue'
+import { dateKey, getState, introduce, updateDay, type State } from './store'
 import type { DayRecord, Item } from './types'
 
 const DAY = 86_400_000
@@ -72,6 +72,18 @@ export function todayWork(s: State, now = Date.now()): TodayWork {
   const sentences = { due: se.dueCount, fresh: se.newCount }
   const complete = words.due + words.fresh + sentences.due + sentences.fresh === 0 && done >= target
   return { words, sentences, shadow: { ids, target, done, repsEach }, complete, wordsLeft: newAllowance(s, now).word }
+}
+
+/**
+ * "+5 words": starts the next `n` new words now, on top of the daily allowance. Their cards go
+ * straight into today's reviews. As many times a day as you like; the day's record counts them.
+ */
+export function addNewWords(n = 5, now = Date.now()): string[] {
+  const ids = nextNewItems(getState(), 'word', n)
+  if (!ids.length) return ids
+  introduce(ids, 'added from Today', now)
+  updateDay(dateKey(now), (d) => ({ extraNew: d.extraNew + ids.length }))
+  return ids
 }
 
 // ── The study log, one row a day ────────────────────────────────────────────

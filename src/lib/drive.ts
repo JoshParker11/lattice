@@ -5,19 +5,24 @@
 //     Audio/                   text-to-speech clips
 //     Sets/                    copies of imported study-set files
 //     Game/                    game data (quests, NPCs, player state) as JSON
+//     Speaking/                speaking tasks for the conversation agent (docs/SPEAKING.md)
+//       RULES.md
+//       tasks/<date> · <title> · open|done|cancelled/   prompt.md, response.json
 //
 // Folders are found by a hidden Drive tag (appProperties.latticeFolder), not by
 // name, so renaming or moving them doesn't break anything. With the drive.file
 // scope the app only ever sees files and folders it created itself.
 
-import { gfetch } from './google'
+import { gfetch, gtext } from './google'
 
 const DRIVE = 'https://www.googleapis.com/drive/v3/files'
 const FOLDER = 'application/vnd.google-apps.folder'
 const TAG = 'latticeFolder'
 
-export type FolderKind = 'root' | 'audio' | 'sets' | 'game'
-const NAMES: Record<FolderKind, string> = { root: 'Lattice', audio: 'Audio', sets: 'Sets', game: 'Game' }
+export type FolderKind = 'root' | 'audio' | 'sets' | 'game' | 'speaking' | 'speakingTasks'
+const NAMES: Record<FolderKind, string> = { root: 'Lattice', audio: 'Audio', sets: 'Sets', game: 'Game', speaking: 'Speaking', speakingTasks: 'tasks' }
+/** Folders that live inside another of the app's folders rather than in Lattice/. */
+const PARENT: Partial<Record<FolderKind, FolderKind>> = { speakingTasks: 'speaking' }
 const SUBFOLDERS: FolderKind[] = ['audio', 'sets', 'game']
 
 export type Folders = Record<FolderKind, string>
@@ -68,8 +73,8 @@ const FILE_TAG = 'latticeFile'
 export async function folderId(kind: FolderKind): Promise<string> {
   const found = await findFolder(kind)
   if (found) return found
-  const root = (await findFolder('root')) ?? (await createFolder('root'))
-  return kind === 'root' ? root : createFolder(kind, root)
+  if (kind === 'root') return createFolder('root')
+  return createFolder(kind, await folderId(PARENT[kind] ?? 'root'))
 }
 
 async function findFile(tag: string): Promise<string | undefined> {
@@ -96,4 +101,44 @@ export async function writeJsonFile(kind: FolderKind, name: string, tag: string,
     id = created.id
   }
   await gfetch(`${UPLOAD}/${id}?uploadType=media&fields=id`, { method: 'PATCH', body: JSON.stringify(data) })
+}
+
+// ── Text files (speaking tasks) ─────────────────────────────────────────────
+
+export const fileUrl = (id: string) => `https://drive.google.com/file/d/${id}/view`
+/** The id in a Drive file or folder link (or the id itself). */
+export const idFromUrl = (url: string) => url.match(/\/(?:d|folders)\/([\w-]+)/)?.[1] ?? url
+
+/** Creates a folder inside `parent` (not one of the tagged app folders). */
+export async function createSubfolder(parent: string, name: string): Promise<string> {
+  const res = await gfetch<{ id: string }>(`${DRIVE}?fields=id`, { method: 'POST', body: JSON.stringify({ name, mimeType: FOLDER, parents: [parent] }) })
+  return res.id
+}
+
+/** Creates a text file (markdown, JSON…) in `parent`; `tag` lets the app find it again. */
+export async function createTextFile(parent: string, name: string, mime: string, content: string, tag?: string): Promise<string> {
+  const res = await gfetch<{ id: string }>(`${DRIVE}?fields=id`, {
+    method: 'POST',
+    body: JSON.stringify({ name, mimeType: mime, parents: [parent], ...(tag && { appProperties: { [FILE_TAG]: tag } }) }),
+  })
+  await writeText(res.id, mime, content)
+  return res.id
+}
+
+export async function writeText(id: string, mime: string, content: string) {
+  await gfetch(`${UPLOAD}/${id}?uploadType=media&fields=id`, { method: 'PATCH', body: content, headers: { 'Content-Type': mime } })
+}
+
+export const readText = (id: string) => gtext(`${DRIVE}/${id}?alt=media`)
+
+export async function renameFile(id: string, name: string) {
+  await gfetch(`${DRIVE}/${id}?fields=id`, { method: 'PATCH', body: JSON.stringify({ name }) })
+}
+
+/** Creates or updates a tagged text file in one of the app's folders; returns its id. */
+export async function upsertText(kind: FolderKind, name: string, tag: string, mime: string, content: string): Promise<string> {
+  const id = await findFile(tag)
+  if (!id) return createTextFile(await folderId(kind), name, mime, content, tag)
+  if ((await readText(id)) !== content) await writeText(id, mime, content)
+  return id
 }

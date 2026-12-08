@@ -1,0 +1,276 @@
+{
+  "tasks": [
+    {
+      "id": "retell-1",
+      "title": "Retell chapters 1–3",
+      "kind": "retell",
+      "minutes": 8,
+      "goal": "Retell chapters 1–3 of the chronicle in your own Telugu: what happened, who, where and roughly when.",
+      "scenario": "You're a curious friend who hasn't seen the video. Ask the learner to tell you what happens in these chapters, one chapter at a time. You know the story from the summaries below, so you can follow and nudge, but let them tell it.",
+      "flow": [
+        "Ask what the chapter is about, in one sentence",
+        "Ask who or what it's about, and where",
+        "Ask roughly when it happened (how long ago, which century)",
+        "Ask one 'why' or 'what happened next' question per chapter",
+        "Move on to the next chapter; at the end, ask which part they found most interesting and why"
+      ],
+      "targets": {
+        "words": {
+          "steps": [
+            "core",
+            "ch1",
+            "ch2",
+            "ch3"
+          ]
+        },
+        "forms": [
+          "past tense narration (…aaru, …indi, …aadu): what people did",
+          "names, places and dates said in Telugu word order (place-lo, year-lo)",
+          "linking events: tarvaata (after that), kaabatti (so), kaani (but)"
+        ]
+      },
+      "parts": [
+        "The three riddles",
+        "The ash of Toba",
+        "The first Andhras"
+      ],
+      "rubric": {
+        "criteria": [
+          "task",
+          "targets",
+          "accuracy",
+          "independence"
+        ],
+        "extra": [
+          {
+            "id": "order",
+            "name": "Tells it in order",
+            "levels": [
+              "Scattered fragments",
+              "Some events, order unclear",
+              "Most events, mostly in order",
+              "The chapters' events in order, with links (then, so, after that)"
+            ]
+          }
+        ],
+        "pass": {
+          "total": 9,
+          "min": {
+            "task": 2
+          }
+        },
+        "fairWinds": {
+          "total": 12
+        }
+      },
+      "agentNotes": [
+        "Names, dynasties and numbers can be said in English or Sanskrit forms; don't count them as gaps.",
+        "If the learner is stuck on a chapter, give its first event as a choice of two and let them carry on.",
+        "Don't quote the video's narration; use your own simple Telugu."
+      ]
+    },
+    {
+      "id": "retell-2",
+      "title": "Retell chapters 4–6",
+      "kind": "retell",
+      "minutes": 8,
+      "goal": "Retell chapters 4–6 of the chronicle in your own Telugu: what happened, who, where and roughly when.",
+      "scenario": "You're a curious friend who hasn't seen the video. Ask the learner to tell you what happens in these chapters, one chapter at a time. You know the story from the summaries below, so you can follow and nudge, but let them tell it.",
+      "flow": [
+        "Ask what the chapter is about, in one sentence",
+        "Ask who or what it's about, and where",
+        "Ask roughly when it happened (how long ago, which century)",
+        "Ask one 'why' or 'what happened next' question per chapter",
+        "Move on to the next chapter; at the end, ask which part they found most interesting and why"
+      ],
+      "targets": {
+        "words": {
+          "steps": [
+            "core",
+            "ch4",
+            "ch5",
+            "ch6"
+          ]
+        },
+        "forms": [
+          "past tense narration (…aaru, …indi, …aadu): what people did",
+          "names, places and dates said in Telugu word order (place-lo, year-lo)",
+          "linking events: tarvaata (after that), kaabatti (so), kaani (but)"
+        ]
+      },
+      "parts": [
+        "Satavahana gold",
+        "The first Telugu inscription",
+        "The Kakatiya realm"
+      ],
+      "rubric": {
+        "criteria": [
+          "task",
+          "targets",
+          "accuracy",
+          "independence"
+        ],
+        "extra": [
+          {
+            "id": "order",
+            "name": "Tells it in order",
+            "levels": [
+              "Scattered fragments",
+              "Some events, order unclear",
+              "Most events, mostly in order",
+              "The chapters' events in order, with links (then, so, after that)"
+            ]
+          }
+        ],
+        "pass": {
+          "total": 9,
+          "min": {
+            "task": 2
+          }
+        },
+        "fairWinds": {
+          "total": 12
+        }
+      },
+      "agentNotes": [
+        "Names, dynasties and numbers can be said in English or Sanskrit forms; don't count them as gaps.",
+        "If the learner is stuck on a chapter, give its first event as a choice of two and let them carry on.",
+        "Don't quote the video's narration; use your own simple Telugu."
+      ]
+    },
+    {
+      "id": "retell-3",
+      "title": "Retell chapters 7–8",
+      "kind": "retell",
+      "minutes": 8,
+      "goal": "Retell chapters 7–8 of the chronicle in your own Telugu: what happened, who, where and roughly when.",
+      "scenario": "You're a curious friend who hasn't seen the video. Ask the learner to tell you what happens in these chapters, one chapter at a time. You know the story from the summaries below, so you can follow and nudge, but let them tell it.",
+      "flow": [
+        "Ask what the chapter is about, in one sentence",
+        "Ask who or what it's about, and where",
+        "Ask roughly when it happened (how long ago, which century)",
+        "Ask one 'why' or 'what happened next' question per chapter",
+        "Move on to the next chapter; at the end, ask which part they found most interesting and why"
+      ],
+      "targets": {
+        "words": {
+          "steps": [
+            "core",
+            "ch7",
+            "ch8"
+          ]
+        },
+        "forms": [
+          "past tense narration (…aaru, …indi, …aadu): what people did",
+          "names, places and dates said in Telugu word order (place-lo, year-lo)",
+          "linking events: tarvaata (after that), kaabatti (so), kaani (but)"
+        ]
+      },
+      "parts": [
+        "Orugallu falls",
+        "Two streams"
+      ],
+      "rubric": {
+        "criteria": [
+          "task",
+          "targets",
+          "accuracy",
+          "independence"
+        ],
+        "extra": [
+          {
+            "id": "order",
+            "name": "Tells it in order",
+            "levels": [
+              "Scattered fragments",
+              "Some events, order unclear",
+              "Most events, mostly in order",
+              "The chapters' events in order, with links (then, so, after that)"
+            ]
+          }
+        ],
+        "pass": {
+          "total": 9,
+          "min": {
+            "task": 2
+          }
+        },
+        "fairWinds": {
+          "total": 12
+        }
+      },
+      "agentNotes": [
+        "Names, dynasties and numbers can be said in English or Sanskrit forms; don't count them as gaps.",
+        "If the learner is stuck on a chapter, give its first event as a choice of two and let them carry on.",
+        "Don't quote the video's narration; use your own simple Telugu."
+      ]
+    },
+    {
+      "id": "retell-4",
+      "title": "Retell chapters 9–10",
+      "kind": "retell",
+      "minutes": 8,
+      "goal": "Retell chapters 9–10 of the chronicle in your own Telugu: what happened, who, where and roughly when.",
+      "scenario": "You're a curious friend who hasn't seen the video. Ask the learner to tell you what happens in these chapters, one chapter at a time. You know the story from the summaries below, so you can follow and nudge, but let them tell it.",
+      "flow": [
+        "Ask what the chapter is about, in one sentence",
+        "Ask who or what it's about, and where",
+        "Ask roughly when it happened (how long ago, which century)",
+        "Ask one 'why' or 'what happened next' question per chapter",
+        "Move on to the next chapter; at the end, ask which part they found most interesting and why"
+      ],
+      "targets": {
+        "words": {
+          "steps": [
+            "core",
+            "ch9",
+            "ch10"
+          ]
+        },
+        "forms": [
+          "past tense narration (…aaru, …indi, …aadu): what people did",
+          "names, places and dates said in Telugu word order (place-lo, year-lo)",
+          "linking events: tarvaata (after that), kaabatti (so), kaani (but)"
+        ]
+      },
+      "parts": [
+        "Against the empire",
+        "Two states, one tongue"
+      ],
+      "rubric": {
+        "criteria": [
+          "task",
+          "targets",
+          "accuracy",
+          "independence"
+        ],
+        "extra": [
+          {
+            "id": "order",
+            "name": "Tells it in order",
+            "levels": [
+              "Scattered fragments",
+              "Some events, order unclear",
+              "Most events, mostly in order",
+              "The chapters' events in order, with links (then, so, after that)"
+            ]
+          }
+        ],
+        "pass": {
+          "total": 9,
+          "min": {
+            "task": 2
+          }
+        },
+        "fairWinds": {
+          "total": 12
+        }
+      },
+      "agentNotes": [
+        "Names, dynasties and numbers can be said in English or Sanskrit forms; don't count them as gaps.",
+        "If the learner is stuck on a chapter, give its first event as a choice of two and let them carry on.",
+        "Don't quote the video's narration; use your own simple Telugu."
+      ]
+    }
+  ]
+}

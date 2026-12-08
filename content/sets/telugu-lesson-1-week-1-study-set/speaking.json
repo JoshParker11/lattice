@@ -1,0 +1,143 @@
+{
+  "tasks": [
+    {
+      "id": "l1-yesterday",
+      "title": "Where did you go?",
+      "kind": "interview",
+      "minutes": 6,
+      "goal": "Tell the agent where you and the people around you went yesterday, in the past tense.",
+      "scenario": "You're a friendly neighbour catching up over chai. You ask the learner where they went yesterday, then about a few people they know (a friend, a sister, their parents), and react briefly to each answer.",
+      "flow": [
+        "Ask where they went yesterday (Nuvvu ninna ekkadiki vellaavu?)",
+        "Ask about one man they know, so they need vellaadu",
+        "Ask about one woman they know, so they need vellindi",
+        "Ask about 'you and your friends', so they need vellaamu",
+        "Ask a yes/no question they should answer with a negative (…vellaavaa? → Ledu, … vellaledu)",
+        "Finish by asking them to ask you where you went"
+      ],
+      "targets": {
+        "words": { "groups": "^(Pronoun$|Verb: go( · (past|negative))?$|Question word$|Other$|Ending$)" },
+        "sentences": { "groups": "^[1-4] · ", "max": 16 },
+        "forms": [
+          "past tense of go for I, we, you, he, she, they (vellaanu, vellaamu, vellaavu, vellaadu, vellindi, vellaaru)",
+          "the past negative vellaledu (one form for everyone)",
+          "-ku / -ki for 'to' (gym ki, intiki)",
+          "a yes/no question with -aa (vellaavaa?)"
+        ]
+      },
+      "rubric": {
+        "criteria": ["task", "targets", "accuracy", "independence"],
+        "pass": { "total": 7, "min": { "task": 2 } },
+        "fairWinds": { "total": 10 }
+      },
+      "agentNotes": [
+        "'She went' is vellindi, not vellaadu. If they mix them up, recast once and put it in the wrap-up.",
+        "Place names can stay in English (gym ki, office ki): that's how people talk. Don't count them as gaps.",
+        "Don't move on to the future or present tense; that's the next task."
+      ]
+    },
+    {
+      "id": "l1-plans",
+      "title": "Where are you going?",
+      "kind": "interview",
+      "minutes": 6,
+      "goal": "Say where people are going right now and where they'll go tomorrow, and switch between the two.",
+      "scenario": "You're a friend on the phone, planning tomorrow. You ask where the learner is going now, where they'll go tomorrow, and the same about a few other people.",
+      "flow": [
+        "Ask where they're going right now (Ippudu ekkadiki velthunnaavu?)",
+        "Ask where they'll go tomorrow (Repu ekkadiki velthaavu?)",
+        "Ask about a man and a woman they know, now and tomorrow",
+        "Suggest a place for tomorrow; they turn it down with a negative (velthaanu → vellanu)",
+        "Ask when (eppudu?) they'll go somewhere"
+      ],
+      "targets": {
+        "words": { "groups": "^(Pronoun$|Verb: go( · (now|future|negative))?$|Question word$|Other$|Ending$)" },
+        "sentences": { "groups": "^([5-9]|1[0-2]) · ", "max": 16 },
+        "forms": [
+          "now: velthunnaanu, velthunnaadu, velthondi (am / is going)",
+          "future: velthaanu, velthaadu, velthundi (will go)",
+          "the negatives: vellatledu (isn't going), vellanu / velladu (won't go)",
+          "ippudu (now), repu (tomorrow), eppudu (when?)"
+        ]
+      },
+      "rubric": {
+        "criteria": ["task", "targets", "accuracy", "independence"],
+        "pass": { "total": 7, "min": { "task": 2 } },
+        "fairWinds": { "total": 10 }
+      },
+      "agentNotes": [
+        "The future form also means a habit ('I go'); accept either sense.",
+        "The most common slip is using the future form for 'right now'. Recast it with the -unna- form."
+      ]
+    },
+    {
+      "id": "l1-cookhouse",
+      "title": "Who did what?",
+      "kind": "roleplay",
+      "minutes": 8,
+      "goal": "Talk about cooking, helping, calling and messaging people: who did it, who will, and who's doing it now.",
+      "scenario": "The two of you are getting a family dinner ready. You play a busy relative checking who's done what: who cooked, who helped whom, who phoned or messaged the guests, and who will do what next.",
+      "flow": [
+        "Ask whether they cooked today (Nuvvu vanta chesaavaa?)",
+        "Ask who they helped, so they need -ku/-ki (evariki help chesaavu?)",
+        "Ask who will phone or message the guests, and when",
+        "Ask what someone is doing right now",
+        "Have them give you two jobs to do, with the future form (Nuvvu … chesthaavu)"
+      ],
+      "targets": {
+        "words": { "groups": "^(Pronoun$|Verb: do|Phrase with do$|Question word$|Other$|Ending$)" },
+        "sentences": { "groups": "^(1[3-9]|2[0-4]) · ", "max": 16 },
+        "forms": [
+          "do in three tenses: chesaanu (did), chesthaanu (will do), chesthunnaanu (am doing), with the he/she forms",
+          "the 'to' forms for the person you help, phone or message: naaku, neeku, athaniki, aameki, vaallaki",
+          "the negatives cheyaledu, cheyatledu, cheyanu"
+        ]
+      },
+      "rubric": {
+        "criteria": ["task", "targets", "accuracy", "independence"],
+        "pass": { "total": 7, "min": { "task": 2 } },
+        "fairWinds": { "total": 10 }
+      },
+      "agentNotes": [
+        "Help, phone and message take the person with -ku/-ki: naaku help chesaavu ('you helped me'), not nannu.",
+        "English verbs before cheyatam (help, phone, message) are normal Telugu; don't push for other words."
+      ]
+    },
+    {
+      "id": "l1-turn-tables",
+      "title": "Turn the tables",
+      "kind": "drill-talk",
+      "minutes": 5,
+      "goal": "Quick turns: the agent makes a statement and you flip it into a negative, a yes/no question or an open question.",
+      "scenario": "A quick game. You say a short sentence and name a flip (negative, question or which question word); the learner says the flipped sentence. Keep it brisk, mixing go and do and all three tenses.",
+      "flow": [
+        "Explain the game in one line, then do two examples together",
+        "10 turns of negatives (past, now and future)",
+        "8 turns of yes/no questions with -aa",
+        "6 turns of open questions with ekkadiki, eppudu, emi",
+        "End with the learner flipping one of your sentences any way they like and you answering it"
+      ],
+      "targets": {
+        "words": { "groups": "^(Pronoun$|Verb: (go|do)( · (past|now|future|negative))?$|Question word$|Other$|Ending$)" },
+        "forms": [
+          "past negative: vellaledu, cheyaledu (one form for everyone)",
+          "present negative: vellatledu, cheyatledu",
+          "future negative: vellanu, velladu, velladhu / cheyanu, cheyadu, cheyadhu",
+          "yes/no question: add -aa (vellaavaa? chesaavaa?)",
+          "open questions: ekkadiki, eppudu, emi"
+        ]
+      },
+      "mix": 1,
+      "rubric": {
+        "criteria": ["targets", "accuracy", "independence"],
+        "pass": { "total": 6, "min": { "accuracy": 2 } },
+        "fairWinds": { "total": 8 }
+      },
+      "agentNotes": [
+        "This is a drill: correct each turn straight away (say the right flip once, then move on) rather than recasting.",
+        "Count a turn as right only if the whole verb form is right.",
+        "Score targets on how many of the five flip types they managed."
+      ]
+    }
+  ]
+}

@@ -29,8 +29,13 @@ export const lessonItems = (s: State, setId: string) =>
 
 export function poolOf(s: State, setId: string, step: QuestStep): Item[] {
   if (!step.pool) return []
-  const re = new RegExp(step.pool.groups)
-  return lessonItems(s, setId).filter((i) => i.kind === step.pool!.kind && re.test(i.group))
+  const items = lessonItems(s, setId).filter((i) => i.kind === step.pool!.kind)
+  if (step.pool.ids) {
+    const ids = new Set(step.pool.ids)
+    return items.filter((i) => ids.has(i.id))
+  }
+  const re = new RegExp(step.pool.groups ?? '')
+  return items.filter((i) => re.test(i.group))
 }
 
 export interface StepState {
@@ -77,25 +82,50 @@ export function questState(s: State, setId: string, line: QuestLine): StepState[
 export interface LessonGrade {
   words: number
   anchored: number
+  /** The graded share: words anchored, or for a source, the share of its running words they cover. */
   share: number
   grade: string
   /** Not yet · Seaworthy (enough to move on) · Fair winds. */
   finish: 'Not yet' | 'Seaworthy' | 'Fair winds'
-  toFinish: number
+  /** Progress line, e.g. "6 of 93 words anchored · move on at 70". */
+  summary: string
+  /** What's left to move on, e.g. "64 to go" or "12% to go" (empty once there). */
+  toGo: string
 }
+
+const pct = (x: number) => `${Math.round(100 * x)}%`
 
 export function lessonGrade(s: State, setId: string, line?: QuestLine): LessonGrade {
   const words = lessonItems(s, setId).filter((i) => i.kind === 'word')
-  const anchored = words.filter((i) => reached(levelOf(s, i), 'anchored')).length
+  const anchoredItems = words.filter((i) => reached(levelOf(s, i), 'anchored'))
+  const anchored = anchoredItems.length
+  if (line?.coverage && line.finish.by === 'coverage') {
+    const { total, weights } = line.coverage
+    const share = total ? anchoredItems.reduce((a, i) => a + (weights[i.id] ?? 0), 0) / total : 0
+    const f = line.finish
+    const finish = share >= f.fairWinds ? 'Fair winds' : share >= f.anchored ? 'Seaworthy' : 'Not yet'
+    const what = line.source?.kind ?? 'source'
+    return {
+      words: words.length,
+      anchored,
+      share,
+      grade: gradeOf(share),
+      finish,
+      summary: `anchored words cover ${pct(share)} of the ${what} · move on at ${pct(f.anchored)} (${gradeOf(f.anchored)})`,
+      toGo: finish === 'Not yet' ? `${Math.ceil(100 * (f.anchored - share))}% to go` : '',
+    }
+  }
   const share = words.length ? anchored / words.length : 0
   const f = line?.finish ?? { anchored: Math.ceil(words.length * 0.75), fairWinds: Math.ceil(words.length * 0.95) }
+  const finish = anchored >= f.fairWinds ? 'Fair winds' : anchored >= f.anchored ? 'Seaworthy' : 'Not yet'
   return {
     words: words.length,
     anchored,
     share,
     grade: gradeOf(share),
-    finish: anchored >= f.fairWinds ? 'Fair winds' : anchored >= f.anchored ? 'Seaworthy' : 'Not yet',
-    toFinish: Math.max(0, f.anchored - anchored),
+    finish,
+    summary: `${anchored} of ${words.length} words anchored · move on at ${f.anchored}`,
+    toGo: finish === 'Not yet' ? `${Math.max(0, f.anchored - anchored)} to go` : '',
   }
 }
 
@@ -105,3 +135,13 @@ export function logMetSteps(setId: string, line: QuestLine) {
 }
 
 export const tickStep = (setId: string, stepId: string) => logQuest(setId, stepId, 'done', 'ticked')
+
+/**
+ * The quest lines Today shows: unfinished lines (not yet at Fair winds) in lesson order,
+ * at most `limit`. If every line is finished, the latest one, so Today is never empty.
+ */
+export function todayLines(s: State, lines: [string, QuestLine][], limit: number): [string, QuestLine][] {
+  const open = lines.filter(([id, line]) => lessonGrade(s, id, line).finish !== 'Fair winds')
+  if (open.length === 0) return lines.slice(-1)
+  return open.slice(0, Math.max(0, limit))
+}

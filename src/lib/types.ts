@@ -156,8 +156,16 @@ export interface DayRecord {
 /** A lesson's quest line (content/sets/<id>/quests.json): a short list of steps, done in order. */
 export interface QuestLine {
   title: string
-  /** Finish line: words anchored (7+ days both ways) to move on, and to move on in style. */
-  finish: { anchored: number; fairWinds: number }
+  /**
+   * Finish line, to move on and to move on in style. by "words" (the default): counts of words
+   * anchored (7+ days both ways). by "coverage": shares (0–1) of the source's running words that
+   * anchored words make up, the same measure as the letter grade.
+   */
+  finish: { anchored: number; fairWinds: number; by?: 'words' | 'coverage' }
+  /** For a real-world source: how often each word occurs, and the source's running words in all. */
+  coverage?: { total: number; weights: Record<string, number> }
+  /** The video or song itself: a page with the player (url: a YouTube link) and its parts. */
+  source?: { kind: 'video' | 'song'; url: string; by: string; minutes: number; parts: { title: string; sub: string; text: string }[] }
   steps: QuestStep[]
 }
 
@@ -173,7 +181,9 @@ export interface QuestStep {
   /** Opens a page, e.g. "lesson/<setId>". */
   link?: string
   /** Auto-checked: this share of the pool at this level. */
-  pool?: { kind: ItemKind; groups: string }
+  pool?: { kind: ItemKind; groups?: string; ids?: string[] }
+  /** A speaking task (content/sets/<id>/speaking.json); done when an attempt passes. */
+  speak?: string
   level?: Level
   share?: number
 }
@@ -241,9 +251,13 @@ export interface AgentTask {
   status: 'open' | 'done' | 'cancelled'
   /** JSON: AgentRequest */
   request: string
-  /** JSON: AgentResult, written by the agent */
+  /** JSON: AgentResult, written by the agent (v1). For v2 tasks, the app's copy of response.json. */
   result: string
   updated: string
+  /** v2 (docs/SPEAKING.md): the attempt's Drive folder and files, by id. */
+  folder?: string
+  promptFile?: string
+  responseFile?: string
 }
 
 export interface AgentRequest {
@@ -269,6 +283,73 @@ export interface AgentResult {
   mistakes?: { said: string; better: string; note?: string }[]
   /** When the conversation happened (ISO). */
   at?: string
+}
+
+// ── Speaking tasks v2 (docs/SPEAKING.md) ─────────────────────────────────────
+
+export type SpeakKind = 'roleplay' | 'retell' | 'describe' | 'interview' | 'drill-talk' | 'free'
+export type Criterion = 'task' | 'targets' | 'accuracy' | 'independence' | 'pronunciation'
+export type Stage = 1 | 2 | 3
+
+/** One speaking task in content/sets/<id>/speaking.json. No learner data. */
+export interface SpeakTemplate {
+  id: string
+  title: string
+  kind: SpeakKind
+  /** Target length in minutes. */
+  minutes: number
+  /** One line, shown to the learner and the agent. */
+  goal: string
+  /** The agent's role and the situation. */
+  scenario: string
+  /** Ordered beats of the conversation. */
+  flow: string[]
+  targets: {
+    /** Words by group regex, by ids, or the pools of quest steps in the same set. */
+    words?: { groups?: string; ids?: string[]; steps?: string[] }
+    sentences?: { groups?: string; ids?: string[]; max?: number }
+    /** What to listen for, in plain words. */
+    forms: string[]
+    /** Only words at least this far along (default: started). */
+    minLevel?: 'started' | 'settled'
+  }
+  /** Overrides the learner's stage for the language mix. */
+  mix?: Stage
+  /** For retell/describe: the source parts this task covers (titles from quests.json). */
+  parts?: string[]
+  rubric: {
+    criteria: Criterion[]
+    extra?: { id: string; name: string; levels: [string, string, string, string] }[]
+    pass: { total: number; min?: Record<string, number> }
+    fairWinds?: { total: number }
+  }
+  agentNotes?: string[]
+}
+
+export interface SpeakingFile {
+  tasks: SpeakTemplate[]
+}
+
+/** response.json: created empty by the app, filled in by the agent. */
+export interface SpeakResponse {
+  lattice: 'speaking-response/2'
+  task: string
+  attempt: number
+  at: string | null
+  minutes: number | null
+  finished: boolean | null
+  scores: Record<string, { score: number | null; evidence: string }>
+  words: {
+    used: string[]
+    unprompted: string[]
+    missed: string[]
+    taught: { te: string; rom: string; en: string }[]
+  }
+  mistakes: { said: string; better: string; note?: string; key?: string }[]
+  hints: number | null
+  summary: string
+  nextTime: string
+  agentPassed: boolean | null
 }
 
 // ── Content in the repo (content/sets/<id>/, docs/CONTENT.md) ──────────────

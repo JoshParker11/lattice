@@ -1,11 +1,13 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { QUESTLINES } from '../lib/content'
-import { calendar, daySummaries, ensureShadowSet, knownTrend, nextMilestone, noteComplete, streakOf, todayWork } from '../lib/daily'
+import { addNewWords, calendar, daySummaries, ensureShadowSet, knownTrend, nextMilestone, noteComplete, streakOf, todayWork } from '../lib/daily'
 import { useAuth } from '../lib/google'
-import { lessonGrade, logMetSteps, questState } from '../lib/questline'
+import { levelOf, logMetSteps, todayLines } from '../lib/questline'
 import { href } from '../lib/router'
-import { dateKey, updateDay, useStore, type State } from '../lib/store'
+import { dateKey, useStore, type State } from '../lib/store'
 import type { ItemStatus } from '../lib/types'
+import { QuestCard } from './Quests'
+import Vine from './Vine'
 
 const STATUS_ORDER: [ItemStatus, string, string][] = [
   ['mature', 'Known', 'var(--good)'],
@@ -58,10 +60,6 @@ function Task({ done, title, detail, action, to }: { done: boolean; title: strin
   )
 }
 
-export function GradeBadge({ grade }: { grade: string }) {
-  return <span className={`grade g-${grade === 'S+' ? 'Sp' : grade}`}>{grade}</span>
-}
-
 export default function Home() {
   const state = useStore((s) => s)
   const auth = useAuth()
@@ -73,6 +71,12 @@ export default function Home() {
   const words = useMemo(() => statusCounts(state, 'word'), [state])
   const sentences = useMemo(() => statusCounts(state, 'sentence'), [state])
   const lines = Object.entries(QUESTLINES).filter(([id]) => state.sets[id])
+  const shown = todayLines(state, lines, state.settings.questsOnToday)
+  const anchored = useMemo(
+    () => Object.values(state.items).filter((i) => i.kind === 'word' && !i.suspended && levelOf(state, i) === 'anchored').length,
+    [state],
+  )
+  const [added, setAdded] = useState<string[] | null>(null)
 
   useEffect(() => {
     ensureShadowSet()
@@ -101,18 +105,19 @@ export default function Home() {
           <div className="stack" style={{ gap: '0.2rem' }}>
             <span className="section-title">Known words</span>
             <div className="row" style={{ alignItems: 'baseline', gap: '0.8rem' }}>
-              <span className="hero-num">{trend.known}</span>
+              <span className="hero-num">
+                {trend.known}
+                <span className="hero-of">/{next}</span>
+              </span>
               {trend.week > 0 && <span className="good">+{trend.week} this week</span>}
             </div>
-            <span className="muted small">
-              {next - trend.known} more to reach {next} known
-            </span>
           </div>
           <div className="stack streak" style={{ gap: '0.1rem', alignItems: 'flex-end' }}>
             <span className="hero-num small-num">{streak.current}</span>
             <span className="muted small">day streak</span>
           </div>
         </div>
+        <Vine known={trend.known} anchored={anchored} />
         <RankBar data={words} />
         <span className="muted small">
           Sentences: {sentences.counts.mature} known, {sentences.counts.review} reviewing, {sentences.counts.learning} learning, {sentences.counts.new} not started
@@ -135,66 +140,33 @@ export default function Home() {
         />
         <div className="more">
           <span className="muted small">More, when you have time:</span>
-          <button className="btn ghost" onClick={() => updateDay(dateKey(), (d) => ({ extraNew: d.extraNew + 5 }))}>
+          <button className="btn ghost" onClick={() => { const ids = addNewWords(5); setAdded((a) => [...(a ?? []), ...ids]) }}>
             +5 new words
           </button>
-          <a className="btn ghost" href={href('review', 'ahead')}>
-            Practise ahead
+          <a className="btn ghost" href={href('review', 'drill')}>
+            Drill learning words
           </a>
           <a className="btn ghost" href={href('shadow', 'more')}>
             Shadow more
           </a>
         </div>
+        {added && (
+          <p className="small muted">
+            {added.length
+              ? `Added ${added.map((id) => state.items[id]?.rom).join(', ')}. They're in today's word reviews now.`
+              : 'No new words left to add.'}
+          </p>
+        )}
       </div>
 
-      {lines.map(([id, line]) => {
-        const steps = questState(state, id, line)
-        const g = lessonGrade(state, id, line)
-        const cur = steps.find((s) => s.status === 'current')
-        const doneN = steps.filter((s) => s.done).length
-        return (
-          <a key={id} className="card stack quest-card" href={href('quests', id)} style={{ gap: '0.6rem', textDecoration: 'none' }}>
-            <div className="spread">
-              <div className="stack" style={{ gap: '0.1rem' }}>
-                <span className="section-title">Quest line</span>
-                <h3>{line.title}</h3>
-              </div>
-              <GradeBadge grade={g.grade} />
-            </div>
-            <div className="steps-mini">
-              {steps.map((s) => (
-                <span key={s.step.id} className={s.status} title={s.step.title} />
-              ))}
-            </div>
-            {cur ? (
-              <div className="stack" style={{ gap: '0.2rem' }}>
-                <span>
-                  <b>Next:</b> {cur.step.title}
-                  {cur.total > 0 && (
-                    <span className="muted small">
-                      {' '}
-                      · {cur.have}/{cur.total}
-                    </span>
-                  )}
-                </span>
-                {cur.total > 0 && (
-                  <div className="progress">
-                    <div style={{ width: `${Math.min(100, (100 * cur.share) / (cur.step.share ?? 1))}%` }} />
-                  </div>
-                )}
-              </div>
-            ) : (
-              <span>
-                <b>Quest line complete.</b>
-              </span>
-            )}
-            <span className="muted small">
-              {doneN} of {steps.length} steps · {g.anchored} of {g.words} words anchored ·{' '}
-              {g.finish === 'Not yet' ? `${g.toFinish} more to move on` : g.finish}
-            </span>
-          </a>
-        )
-      })}
+      {shown.map(([id, line]) => (
+        <QuestCard key={id} state={state} setId={id} line={line} folded />
+      ))}
+      {lines.length > shown.length && (
+        <a className="more-quests muted small" href={href('quests')}>
+          {lines.length - shown.length} more quest {lines.length - shown.length === 1 ? 'line' : 'lines'} · see all ›
+        </a>
+      )}
 
       <div className="card stack" style={{ gap: '0.6rem' }}>
         <div className="spread">
@@ -203,6 +175,12 @@ export default function Home() {
             {streak.current} now · longest {streak.longest} · {streak.total} days studied · {streak.complete} complete
           </span>
         </div>
+        <div className="cal-wrap">
+          <div className="cal-days" aria-hidden>
+            {['M', '', 'W', '', 'F', '', 'S'].map((d, i) => (
+              <span key={i}>{d}</span>
+            ))}
+          </div>
         <div className="cal" role="img" aria-label={`Study calendar, last 12 weeks. ${streak.total} days studied.`}>
           {cells.map((c) => (
             <i
@@ -212,7 +190,11 @@ export default function Home() {
             />
           ))}
         </div>
+        </div>
         <div className="row small muted" style={{ gap: '0.9rem' }}>
+          <span className="row" style={{ gap: '0.35rem' }}>
+            <i className="cal-key today" /> today
+          </span>
           <span className="row" style={{ gap: '0.35rem' }}>
             <i className="cal-key l1" /> studied
           </span>

@@ -2,6 +2,7 @@ import { useEffect, useSyncExternalStore } from 'react'
 import { syncGameSave } from '../game/save'
 import { AuthExpiredError, useAuth } from './google'
 import { createSpreadsheet, NoSheetError, sync } from './sheets'
+import { pollSpeaking } from './speakingDrive'
 import { useStore } from './store'
 
 interface SyncStatus {
@@ -31,6 +32,13 @@ export async function syncNow() {
   setStatus({ state: 'syncing', error: '' })
   try {
     await sync()
+    try {
+      // Speaking responses the agent wrote since the last sync; scoring them changes the state,
+      // which the next sync writes back.
+      await pollSpeaking()
+    } catch (e) {
+      console.warn('Reading speaking responses failed:', e)
+    }
     try {
       await syncGameSave()
     } catch (e) {

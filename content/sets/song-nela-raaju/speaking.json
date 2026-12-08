@@ -1,0 +1,72 @@
+{
+  "tasks": [
+    {
+      "id": "song-pictures",
+      "title": "The pictures in the song",
+      "kind": "describe",
+      "minutes": 7,
+      "goal": "Describe the song's pictures in your own Telugu: the moon as a king, the earth as a queen, the night and the dawn.",
+      "scenario": "You're a friend who loves the song too. Ask the learner about its images one at a time and what each one means to them. Ask simple questions; don't quote or sing the song.",
+      "flow": [
+        "Ask who the king is and who the queen is in the song",
+        "Ask what the king feels when he sees the queen",
+        "Ask what happens to the night, and then what the dawn does",
+        "Ask which picture they like best and why",
+        "Ask them to make up one new picture of their own in the same style (X is a Y)"
+      ],
+      "targets": {
+        "words": {
+          "steps": [
+            "refrain",
+            "part-P",
+            "part-W",
+            "part-N"
+          ]
+        },
+        "forms": [
+          "X is a Y: naming the pictures (…raaju, …raani)",
+          "describing with adjectives and 'like' (laaga)",
+          "what someone feels or does, in the present"
+        ]
+      },
+      "parts": [
+        "The moon king and the earth queen",
+        "The wonder",
+        "Night into dawn"
+      ],
+      "rubric": {
+        "criteria": [
+          "task",
+          "targets",
+          "accuracy",
+          "independence"
+        ],
+        "extra": [
+          {
+            "id": "meaning",
+            "name": "Says what the pictures mean",
+            "levels": [
+              "Only repeats words",
+              "Names a picture, no meaning",
+              "Explains most pictures simply",
+              "Explains them and adds their own picture"
+            ]
+          }
+        ],
+        "pass": {
+          "total": 9,
+          "min": {
+            "task": 2
+          }
+        },
+        "fairWinds": {
+          "total": 12
+        }
+      },
+      "agentNotes": [
+        "Never quote or sing lines of the song. Describe its pictures in your own words only.",
+        "Poetic words are fine to accept; if the learner uses an everyday word instead, that's good too."
+      ]
+    }
+  ]
+}

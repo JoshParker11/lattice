@@ -34,6 +34,18 @@
       "share": 1
     },
     {
+      "id": "speak-yesterday",
+      "title": "Speak: where did you go?",
+      "text": "A short chat with your speaking agent about where you and others went yesterday. Past tense of go, with he and she.",
+      "speak": "l1-yesterday"
+    },
+    {
+      "id": "speak-plans",
+      "title": "Speak: where are you going?",
+      "text": "Now and tomorrow: where you're going and where you'll go, and turning plans down.",
+      "speak": "l1-plans"
+    },
+    {
       "id": "do-words",
       "title": "Do, and doing for someone",
       "text": "Settle most of the forms of cheyatam and the four phrases with it (cook, help, phone, message).",
@@ -50,12 +62,24 @@
       "share": 1
     },
     {
+      "id": "speak-cookhouse",
+      "title": "Speak: who did what?",
+      "text": "A dinner-prep role-play: who cooked, who helped whom, who'll phone the guests. Do in three tenses, with -ku/-ki.",
+      "speak": "l1-cookhouse"
+    },
+    {
       "id": "little-words",
       "title": "Questions and little words",
       "text": "Settle where, when and what, yes and no, yesterday, tomorrow, now, and the endings -ku/-ki and -aa.",
       "pool": { "kind": "word", "groups": "^(Question word|Other|Ending)$" },
       "level": "settled",
       "share": 0.8
+    },
+    {
+      "id": "speak-turn-tables",
+      "title": "Speak: turn the tables",
+      "text": "A quick drill out loud: flip the agent's sentences into negatives and questions.",
+      "speak": "l1-turn-tables"
     },
     {
       "id": "tutor",

@@ -3,7 +3,7 @@
 // `npm run content -- check` and by the tests, so a broken lesson never deploys.
 
 import { itemKey } from './identity'
-import type { ContentSet, IslandManifest, QuestKind } from './types'
+import type { ContentSet, IslandManifest, QuestKind, QuestLine, SpeakingFile } from './types'
 
 const QUEST_KINDS: QuestKind[] = ['book', 'sort', 'produce', 'raid', 'plant', 'grow', 'timber', 'build', 'puzzle', 'speak']
 const SPECIES = ['mango', 'neem', 'banyan', 'tamarind', 'jackfruit', 'palm']
@@ -37,6 +37,35 @@ export function checkContent(sets: { dir: string; set: ContentSet; island?: Isla
       qids.add(q.id)
       if (q.kind === 'puzzle') for (const r of q.puzzle?.rounds ?? []) if (r.answer < 0 || r.answer >= r.options.length) out.push(`${where}/island.json: quest ${q.id} has an answer outside its options`)
     }
+  }
+  return out
+}
+
+const CRITERIA = ['task', 'targets', 'accuracy', 'independence', 'pronunciation']
+const SPEAK_KINDS = ['roleplay', 'retell', 'describe', 'interview', 'drill-talk', 'free']
+
+/** Quest steps that speak name a template that exists, and the templates make sense. */
+export function checkSpeaking(sets: { dir: string; quests?: QuestLine; speaking?: SpeakingFile }[]): string[] {
+  const out: string[] = []
+  for (const { dir, quests, speaking } of sets) {
+    const where = `content/sets/${dir}`
+    const ids = new Set<string>()
+    for (const t of speaking?.tasks ?? []) {
+      const at = `${where}/speaking.json: task ${t.id}`
+      if (!t.id || ids.has(t.id)) out.push(`${at}: missing or duplicate id`)
+      ids.add(t.id)
+      if (!SPEAK_KINDS.includes(t.kind)) out.push(`${at}: unknown kind "${t.kind}"`)
+      if (!t.title || !t.goal || !t.scenario || !t.flow?.length || !t.targets?.forms?.length) out.push(`${at}: needs title, goal, scenario, flow and targets.forms`)
+      for (const c of t.rubric?.criteria ?? []) if (!CRITERIA.includes(c)) out.push(`${at}: unknown criterion "${c}"`)
+      const n = (t.rubric?.criteria?.length ?? 0) + (t.rubric?.extra?.length ?? 0)
+      if (!n) out.push(`${at}: rubric has no criteria`)
+      if (!(t.rubric?.pass?.total <= n * 3)) out.push(`${at}: pass total ${t.rubric?.pass?.total} is more than the ${n * 3} possible`)
+      if (t.rubric?.fairWinds && t.rubric.fairWinds.total < t.rubric.pass.total) out.push(`${at}: fairWinds is below the pass bar`)
+      for (const step of t.targets?.words?.steps ?? [])
+        if (!quests?.steps.some((x) => x.id === step && x.pool?.ids)) out.push(`${at}: targets.words.steps names "${step}", which is not a quest step with a pool of ids`)
+      for (const part of t.parts ?? []) if (!quests?.source?.parts.some((p) => p.title === part)) out.push(`${at}: part "${part}" is not in quests.json source.parts`)
+    }
+    for (const st of quests?.steps ?? []) if (st.speak && !ids.has(st.speak)) out.push(`${where}/quests.json: step ${st.id} speaks "${st.speak}", which isn't in speaking.json`)
   }
   return out
 }

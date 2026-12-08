@@ -18,24 +18,35 @@ function eligible(s: State, c: Card, o: QueueOptions) {
   return true
 }
 
-/** New cards of each kind taken today (scheduled reviews of cards that were new). */
-export function newToday(s: State, now = Date.now()) {
-  const today = dateKey(now)
-  const seen = { word: new Set<string>(), sentence: new Set<string>() }
+/** When each item was first answered (scheduled reviews only), as a date key. */
+function startedOn(s: State) {
+  const first = new Map<string, string>()
   for (const l of s.log) {
-    if (l.stateBefore !== 'new' || l.mode === 'drill' || dateKey(l.ts) !== today) continue
-    const kind = s.items[l.itemId]?.kind
-    if (kind) seen[kind].add(l.cardId)
+    if (l.mode === 'drill' || first.has(l.itemId)) continue
+    first.set(l.itemId, dateKey(l.ts))
   }
-  return { word: seen.word.size, sentence: seen.sentence.size }
+  return first
 }
 
-/** Today's allowance of new cards, by kind: the settings, plus any "learn more" taken today. */
+/**
+ * New words and sentences started today, by kind: items first answered today. Words added by
+ * hand from Today ("+5 words") don't count: they're on top of the daily allowance.
+ */
+export function newToday(s: State, now = Date.now()) {
+  const today = dateKey(now)
+  const out = { word: 0, sentence: 0 }
+  for (const [id, date] of startedOn(s)) {
+    const kind = s.items[id]?.kind
+    if (kind && date === today) out[kind]++
+  }
+  return out
+}
+
+/** Today's allowance of new items (words or sentences, not cards), by kind. */
 export function newAllowance(s: State, now = Date.now()) {
   const taken = newToday(s, now)
-  const extra = s.days[dateKey(now)]?.extraNew ?? 0
   return {
-    word: Math.max(0, s.settings.newPerDay + extra - taken.word),
+    word: Math.max(0, s.settings.newPerDay - taken.word),
     sentence: Math.max(0, s.settings.newSentencesPerDay - taken.sentence),
   }
 }
@@ -67,6 +78,9 @@ function newOrder(s: State) {
   }
 }
 
+const isStarted = (s: State, itemId: string) => DIRS.some((d) => (s.cards[`${itemId}:${d}`]?.state ?? 'new') !== 'new')
+const DIRS = ['recognize', 'produce'] as const
+
 /** Cards that are due now, plus today's allowance of new cards. */
 export function buildQueue(s: State, o: QueueOptions, now = Date.now()) {
   const cards = Object.values(s.cards).filter((c) => eligible(s, c, o))
@@ -87,6 +101,8 @@ export function buildQueue(s: State, o: QueueOptions, now = Date.now()) {
     .filter((c) => c.direction === 'recognize' || o.dir === 'produce' || s.cards[`${c.itemId}:recognize`]?.state !== 'new')
     .sort(newOrder(s))
     .filter((c) => {
+      // The second card of an item you've already started comes free; a new item uses the allowance.
+      if (isStarted(s, c.itemId)) return true
       const kind = s.items[c.itemId].kind
       if (left[kind] <= 0) return false
       left[kind] -= 1
@@ -112,6 +128,76 @@ export function aheadQueue(s: State, o: QueueOptions, limit = 20, now = Date.now
   return Object.values(s.cards)
     .filter((c) => eligible(s, c, o) && c.state !== 'new' && !isDue(c, now))
     .sort((a, b) => a.due.localeCompare(b.due))
+    .slice(0, limit)
+    .map((c) => c.id)
+}
+
+/** The next `n` items of a kind that haven't been started, in lesson order. */
+export function nextNewItems(s: State, kind: ItemKind, n: number): string[] {
+  const out: string[] = []
+  const cards = Object.values(s.cards)
+    .filter((c) => c.direction === 'recognize' && c.state === 'new')
+    .filter((c) => {
+      const i = s.items[c.itemId]
+      return i && !i.suspended && i.kind === kind && !isStarted(s, i.id)
+    })
+    .sort(newOrder(s))
+  for (const c of cards) {
+    if (out.length >= n) break
+    out.push(c.itemId)
+  }
+  return out
+}
+
+const shuffle = <T,>(xs: T[]) => {
+  const a = [...xs]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
+/**
+ * A quick drill: cards of items you're still learning (started, not yet Known), the least
+ * settled first, shuffled a little. Answered as drills, so nothing about the schedule changes.
+ */
+export function drillQueue(s: State, o: QueueOptions, limit = 20) {
+  const pool = Object.values(s.cards).filter((c) => {
+    const item = s.items[c.itemId]
+    return eligible(s, c, o) && c.state !== 'new' && item.status !== 'mature'
+  })
+  // Weakest half first (short intervals, lapses), each half shuffled so drills don't repeat.
+  const weak = (c: Card) => (c.state === 'review' ? c.interval : 0) - c.lapses * 2
+  const sorted = [...pool].sort((a, b) => weak(a) - weak(b))
+  const cut = Math.ceil(sorted.length / 2)
+  return [...shuffle(sorted.slice(0, cut)), ...shuffle(sorted.slice(cut))].slice(0, limit).map((c) => c.id)
+}
+
+/**
+ * Studying one quest step: the step's due cards, then new ones from its pool (up to `fresh`
+ * new items, ignoring the daily allowance; you chose to). When there's nothing due or new, a
+ * drill of the pool instead (`drill` is true then: answers don't move schedules).
+ */
+export function poolQueue(s: State, itemIds: string[], fresh = 10, now = Date.now()): { queue: string[]; drill: boolean } {
+  const ids = new Set(itemIds)
+  const cards = Object.values(s.cards).filter((c) => ids.has(c.itemId) && !s.items[c.itemId]?.suspended)
+  const due = cards.filter((c) => c.state !== 'new' && isDue(c, now)).sort((a, b) => a.due.localeCompare(b.due))
+  let left = fresh
+  const news = cards
+    .filter((c) => c.state === 'new' && (c.direction === 'recognize' || isStarted(s, c.itemId)))
+    .sort(newOrder(s))
+    .filter((c) => isStarted(s, c.itemId) || left-- > 0)
+  const queue = [...due, ...news].map((c) => c.id)
+  if (queue.length) return { queue, drill: false }
+  const started = cards.filter((c) => c.state !== 'new')
+  return { queue: shuffle(started).slice(0, 20).map((c) => c.id), drill: true }
+}
+
+/** A drill of exactly these items' started cards, shuffled (nothing new; schedules don't change). */
+export function itemsDrill(s: State, itemIds: string[], limit = 40): string[] {
+  const ids = new Set(itemIds)
+  return shuffle(Object.values(s.cards).filter((c) => ids.has(c.itemId) && c.state !== 'new' && !s.items[c.itemId]?.suspended))
     .slice(0, limit)
     .map((c) => c.id)
 }

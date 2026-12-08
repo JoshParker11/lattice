@@ -4,8 +4,8 @@ import { islandModel } from '../game/islands'
 import { islandQuests } from '../game/quests'
 import { _setSave, emptySave } from '../game/save'
 import { LESSON_ITEMS, lessonBundle, loadLesson, SET_ID } from '../test/fixtures'
-import { CONTENT, contentDirs } from './content'
-import { checkContent } from './content-check'
+import { CONTENT, contentDirs, QUESTLINES, SPEAKING } from './content'
+import { checkContent, checkSpeaking } from './content-check'
 import { _setState, addAgentTask, applyContent, applySync, getState, introduce, setSuspended } from './store'
 
 describe('lessons from the repo', () => {
@@ -70,6 +70,11 @@ describe('the repo content itself', () => {
     const problems = checkContent(CONTENT.map((b) => ({ dir: b.set.set.id, set: b.set, island: b.island })))
     expect(problems).toEqual([])
     expect(contentDirs().length).toBeGreaterThan(0)
+  })
+
+  it('passes the speaking check: every speak step has a sensible template', () => {
+    const dirs = CONTENT.map((b) => b.set.set.id)
+    expect(checkSpeaking(dirs.map((d) => ({ dir: d, quests: QUESTLINES[d], speaking: { tasks: Object.values(SPEAKING[d] ?? {}) } })))).toEqual([])
   })
 
   it('loads without errors', () => {

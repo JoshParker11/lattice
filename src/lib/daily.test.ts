@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { DAY, GROUP, loadLesson, patchCard, SET_ID } from '../test/fixtures'
-import { calendar, daySummaries, pickShadowSet, shadowSetFor, streakOf, todayWork, type DaySummary } from './daily'
-import { buildQueue, newAllowance } from './queue'
-import { gradeOf, lessonGrade, questState } from './questline'
+import { addNewWords, calendar, daySummaries, pickShadowSet, shadowSetFor, streakOf, todayWork, type DaySummary } from './daily'
+import { buildQueue, drillQueue, newAllowance, poolQueue } from './queue'
+import { gradeOf, lessonGrade, poolOf, questState, todayLines } from './questline'
 import { mergeDay } from './sheets'
 import { _setState, dateKey, getState, updateDay, updateSettings } from './store'
 import type { QuestLine } from './types'
@@ -53,9 +53,40 @@ describe('the day', () => {
     expect(newAllowance(getState(), NOW)).toEqual({ word: 1, sentence: 2 })
     expect(buildQueue(getState(), { kind: 'word', dir: 'both' }, NOW).newCount).toBe(1)
     expect(buildQueue(getState(), { kind: 'sentence', dir: 'both' }, NOW).newCount).toBe(2)
-    updateDay(dateKey(NOW), (d) => ({ extraNew: d.extraNew + 5 }))
-    // Only two words in the lesson, so only their two recognize cards can come today.
-    expect(buildQueue(getState(), { kind: 'word', dir: 'both' }, NOW).newCount).toBe(2)
+  })
+
+  it('counts new items, not cards: a started word\'s second card comes free', () => {
+    patchCard('w-nenu:recognize', review('w-nenu', 1))
+    const q = buildQueue(getState(), { kind: 'word', dir: 'both' }, NOW).queue
+    expect(q).toEqual(['w-nenu:produce', 'w-vellaanu:recognize'])
+  })
+
+  it('+5 words starts the next words now, on top of the allowance, as often as you like', () => {
+    expect(addNewWords(1, NOW)).toEqual(['w-nenu'])
+    const s = getState()
+    expect(s.cards['w-nenu:recognize'].state).toBe('learning')
+    expect(s.days[dateKey(NOW)].extraNew).toBe(1)
+    expect(newAllowance(s, NOW).word).toBe(1)
+    expect(buildQueue(s, { kind: 'word', dir: 'both' }, NOW).dueCount).toBe(2)
+    expect(addNewWords(5, NOW)).toEqual(['w-vellaanu'])
+    expect(addNewWords(5, NOW)).toEqual([])
+  })
+
+  it('drills only started, not-yet-known cards and leaves schedules alone', () => {
+    patchCard('w-nenu:recognize', review('w-nenu', 2))
+    patchCard('s-0:recognize', review('s-0', 40))
+    patchCard('s-0:produce', review('s-0', 40))
+    _setState({ ...getState(), items: { ...getState().items, 's-0': { ...getState().items['s-0'], status: 'mature' } } })
+    expect(drillQueue(getState(), { kind: 'all', dir: 'both' })).toEqual(['w-nenu:recognize'])
+  })
+
+  it('studies a quest step: due and new from its pool, then a drill when there is nothing left', () => {
+    const pool = ['s-0', 's-1']
+    expect(poolQueue(getState(), pool, 10, NOW)).toEqual({ queue: ['s-0:recognize', 's-1:recognize'], drill: false })
+    for (const id of pool) for (const d of ['recognize', 'produce']) patchCard(`${id}:${d}`, review(id, 5))
+    const r = poolQueue(getState(), pool, 10, NOW)
+    expect(r.drill).toBe(true)
+    expect(r.queue.sort()).toEqual(['s-0:produce', 's-0:recognize', 's-1:produce', 's-1:recognize'])
   })
 
   it('shadows the least settled started sentences first, then the next in lesson order', () => {
@@ -125,10 +156,33 @@ describe('quest line', () => {
   })
 
   it('finishes the lesson on anchored words', () => {
-    expect(lessonGrade(getState(), SET_ID, line)).toMatchObject({ words: 2, anchored: 0, finish: 'Not yet', toFinish: 1 })
+    expect(lessonGrade(getState(), SET_ID, line)).toMatchObject({ words: 2, anchored: 0, finish: 'Not yet', toGo: '1 to go' })
     patchCard('w-nenu:recognize', review('w-nenu', 8))
     patchCard('w-nenu:produce', review('w-nenu', 9))
-    expect(lessonGrade(getState(), SET_ID, line)).toMatchObject({ anchored: 1, share: 0.5, grade: 'S+', finish: 'Seaworthy' })
+    expect(lessonGrade(getState(), SET_ID, line)).toMatchObject({ anchored: 1, share: 0.5, grade: 'S+', finish: 'Seaworthy', toGo: '' })
+  })
+
+  it('grades a source by the share of its running words that anchored words cover', () => {
+    const src: QuestLine = { ...line, finish: { by: 'coverage', anchored: 0.6, fairWinds: 0.8 }, coverage: { total: 10, weights: { 'w-nenu': 7, 'w-vellaanu': 2 } } }
+    expect(lessonGrade(getState(), SET_ID, src)).toMatchObject({ share: 0, grade: 'S+', toGo: '60% to go' })
+    patchCard('w-nenu:recognize', review('w-nenu', 8))
+    patchCard('w-nenu:produce', review('w-nenu', 9))
+    expect(lessonGrade(getState(), SET_ID, src)).toMatchObject({ share: 0.7, grade: 'S', finish: 'Seaworthy' })
+  })
+
+  it('takes a step pool from a list of ids', () => {
+    const step = { id: 'x', title: '', text: '', pool: { kind: 'word' as const, ids: ['w-vellaanu', 'w-missing'] }, level: 'started' as const }
+    expect(poolOf(getState(), SET_ID, step).map((i) => i.id)).toEqual(['w-vellaanu'])
+  })
+
+  it('shows Today only unfinished lines, in order, up to the limit', () => {
+    const done: QuestLine = { ...line, title: 'done', finish: { anchored: 0, fairWinds: 0 } }
+    const open = (title: string): [string, QuestLine] => [SET_ID, { ...line, title }]
+    const titles = (ls: [string, QuestLine][]) => ls.map(([, l]) => l.title)
+    const s = getState()
+    expect(titles(todayLines(s, [[SET_ID, done], open('b'), open('c'), open('d')], 2))).toEqual(['b', 'c'])
+    expect(titles(todayLines(s, [[SET_ID, done]], 2))).toEqual(['done'])
+    expect(todayLines(s, [open('b')], 0)).toEqual([])
   })
 })
 
@@ -140,5 +194,28 @@ describe('mergeDay', () => {
     const b = rec({ shadow: 3, shadowSet: 's-3 s-4', extraNew: 5, updated: '2026-12-07T11:00:00Z' })
     expect(mergeDay(a, b)).toEqual({ date: '2026-12-07', shadow: 6, shadowSet: 's-3 s-4', extraNew: 5, done: true, updated: '2026-12-07T11:00:00Z' })
     expect(mergeDay(undefined, b)).toBe(b)
+  })
+})
+
+describe('learning steps', () => {
+  it('asks for three Good answers in the first session before a card graduates', async () => {
+    const { newCard, schedule } = await import('./srs')
+    let c = newCard('w', 'recognize')
+    const t = NOW
+    c = schedule(c, 3, t)
+    expect(c.state).toBe('learning')
+    c = schedule(c, 3, t + 5 * 60_000)
+    expect(c.state).toBe('learning')
+    c = schedule(c, 3, t + 20 * 60_000)
+    expect(c).toMatchObject({ state: 'review', interval: 1 })
+  })
+})
+
+describe('youtubeId', () => {
+  it('reads the id from the usual link shapes', async () => {
+    const { youtubeId } = await import('../views/Source')
+    for (const u of ['https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=3', 'https://youtu.be/dQw4w9WgXcQ', 'https://www.youtube.com/shorts/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'])
+      expect(youtubeId(u)).toBe('dQw4w9WgXcQ')
+    expect(youtubeId('')).toBe('')
   })
 })

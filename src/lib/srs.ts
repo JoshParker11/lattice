@@ -6,7 +6,13 @@ import type { Card, Direction, Grade, Item, ItemStatus } from './types'
 const MINUTE = 60_000
 const DAY = 86_400_000
 
-export const LEARNING_STEPS_MIN = [1, 10]
+/**
+ * A new card has to be answered Good three times in its first session (then 5 and 15 minutes
+ * later; Again sends it back to 1 minute) before it graduates to tomorrow. Three correct recalls is the initial criterion used
+ * in the successive-relearning studies (Rawson & Dunlosky); the spaced days after it do most
+ * of the long-term work.
+ */
+export const LEARNING_STEPS_MIN = [1, 5, 15]
 export const RELEARNING_STEPS_MIN = [10]
 const GRADUATING_INTERVAL = 1
 const EASY_INTERVAL = 4
