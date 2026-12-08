@@ -99,22 +99,34 @@ function GoogleSection() {
   )
 }
 
+function NumberField({ label, value, max, onChange }: { label: string; value: number; max: number; onChange: (v: number) => void }) {
+  return (
+    <label className="field">
+      {label}
+      <input
+        className="input"
+        type="number"
+        min={0}
+        max={max}
+        value={value}
+        onChange={(e) => onChange(Math.min(max, Math.max(0, Number(e.target.value) || 0)))}
+      />
+    </label>
+  )
+}
+
 function StudySection() {
   const settings = useStore((s) => s.settings)
   return (
     <section className="card stack">
       <h2>Study</h2>
-      <label className="field" style={{ maxWidth: 220 }}>
-        New cards per day
-        <input
-          className="input"
-          type="number"
-          min={0}
-          max={200}
-          value={settings.newPerDay}
-          onChange={(e) => updateSettings({ newPerDay: Math.max(0, Number(e.target.value) || 0) })}
-        />
-      </label>
+      <div className="grid-2">
+        <NumberField label="New word cards a day" value={settings.newPerDay} max={200} onChange={(v) => updateSettings({ newPerDay: v })} />
+        <NumberField label="New sentence cards a day" value={settings.newSentencesPerDay} max={100} onChange={(v) => updateSettings({ newSentencesPerDay: v })} />
+        <NumberField label="Sentences to shadow a day" value={settings.shadowSentences} max={20} onChange={(v) => updateSettings({ shadowSentences: v })} />
+        <NumberField label="Times to say each one" value={settings.shadowReps} max={10} onChange={(v) => updateSettings({ shadowReps: v })} />
+      </div>
+      <p className="muted small">Each new word or sentence makes two cards (Telugu → English and English → Telugu). Changes to the shadowing set take effect tomorrow.</p>
       <label className="check">
         <input
           type="checkbox"

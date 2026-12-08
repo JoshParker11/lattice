@@ -1,0 +1,83 @@
+{
+  "title": "Lesson 1 · Going and doing",
+  "finish": { "anchored": 70, "fairWinds": 88 },
+  "steps": [
+    {
+      "id": "read",
+      "title": "Read the lesson",
+      "text": "The walkthrough: pronouns, how a verb is built (what, when, who), go and do, three kinds of no, and word order.",
+      "manual": true,
+      "link": "lesson/telugu-lesson-1-week-1-study-set"
+    },
+    {
+      "id": "pronouns",
+      "title": "Who: the pronouns",
+      "text": "Settle 20 of the 24 pronoun forms (I, you, he… and to me, to you…), a day or more each way.",
+      "pool": { "kind": "word", "groups": "^Pronoun$" },
+      "level": "settled",
+      "share": 0.8
+    },
+    {
+      "id": "go-words",
+      "title": "Go, in three tenses",
+      "text": "Settle most of the forms of vellatam: went, will go, am going, and their negatives.",
+      "pool": { "kind": "word", "groups": "^Verb: go" },
+      "level": "settled",
+      "share": 0.8
+    },
+    {
+      "id": "go-sentences",
+      "title": "Meet the go sentences",
+      "text": "Start all twelve go families (sentences 1–12): each a statement, its negative, a yes/no question and an open question.",
+      "pool": { "kind": "sentence", "groups": "^([1-9]|1[0-2]) · " },
+      "level": "started",
+      "share": 1
+    },
+    {
+      "id": "do-words",
+      "title": "Do, and doing for someone",
+      "text": "Settle most of the forms of cheyatam and the four phrases with it (cook, help, phone, message).",
+      "pool": { "kind": "word", "groups": "^(Verb: do|Phrase with do)" },
+      "level": "settled",
+      "share": 0.8
+    },
+    {
+      "id": "do-sentences",
+      "title": "Meet the do sentences",
+      "text": "Start all twelve do families (sentences 13–24).",
+      "pool": { "kind": "sentence", "groups": "^(1[3-9]|2[0-4]) · " },
+      "level": "started",
+      "share": 1
+    },
+    {
+      "id": "little-words",
+      "title": "Questions and little words",
+      "text": "Settle where, when and what, yes and no, yesterday, tomorrow, now, and the endings -ku/-ki and -aa.",
+      "pool": { "kind": "word", "groups": "^(Question word|Other|Ending)$" },
+      "level": "settled",
+      "share": 0.8
+    },
+    {
+      "id": "tutor",
+      "title": "Talk to your tutor",
+      "text": "Tell your tutor (or the speaking agent) what you did yesterday, what you're doing now and where you'll go tomorrow. Tick it when you have.",
+      "manual": true
+    },
+    {
+      "id": "sentences-settled",
+      "title": "Sentences that stick",
+      "text": "Three quarters of the 96 sentences settled, a day or more each way.",
+      "pool": { "kind": "sentence", "groups": "." },
+      "level": "settled",
+      "share": 0.75
+    },
+    {
+      "id": "anchor",
+      "title": "Anchor the lesson",
+      "text": "70 of the 93 words anchored (7+ days each way): enough to move on. 88 is Fair winds.",
+      "pool": { "kind": "word", "groups": "." },
+      "level": "anchored",
+      "share": 0.75
+    }
+  ]
+}

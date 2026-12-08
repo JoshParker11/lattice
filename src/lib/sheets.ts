@@ -8,12 +8,15 @@
 //   cards   newest `last_review` wins
 //   log, history, quests  union of both (append-only)
 //   agent   one row per speaking task, by id; the newer `updated` wins (the agent writes results)
+//   days    the compact study log, one row a day: counts come from the log; shadowing, the shadow
+//           set and "done" are merged per day (highest shadow count, done if either says so)
 // Tabs from earlier versions (pages, sets, islands) are no longer read or written.
 
 import { ensureLayout } from './drive'
 import { gfetch } from './google'
+import { daySummaries, streakOf } from './daily'
 import { applySync, getState, updateSettings } from './store'
-import type { AgentTask, Card, CardState, Direction, Grade, HistoryEvent, Item, QuestEvent, ReviewLog } from './types'
+import type { AgentTask, DayRecord, Card, CardState, Direction, Grade, HistoryEvent, Item, QuestEvent, ReviewLog } from './types'
 
 const TITLE = 'Lattice — Language Hub'
 const SHEETS = 'https://sheets.googleapis.com/v4/spreadsheets'
@@ -142,11 +145,54 @@ const AGENT: Tab<AgentTask> = {
       : null,
 }
 
+/** One row a day. Written in full from the log each sync; only the stored DayRecord fields are read back. */
+type DayRow = ReturnType<typeof daySummaries>[number] & { streak: number; record?: DayRecord }
+const DAYS: Tab<DayRow, DayRecord> = {
+  name: 'days',
+  headers: ['date', 'done', 'reviews', 'words', 'sentences', 'new', 'again', 'accuracy', 'drills', 'shadow', 'minutes', 'known_words', 'streak', 'shadow_set', 'extra_new', 'updated'],
+  toRow: (d) => [
+    d.date,
+    d.done,
+    d.reviews,
+    d.words,
+    d.sentences,
+    d.fresh,
+    d.again,
+    d.reviews ? Math.round((100 * (d.reviews - d.again)) / d.reviews) : '',
+    d.drills,
+    d.shadow,
+    d.minutes,
+    d.known,
+    d.streak,
+    d.record?.shadowSet ?? '',
+    d.record?.extraNew ?? 0,
+    d.record?.updated ?? '',
+  ],
+  fromRow: (r) =>
+    /^\d{4}-\d{2}-\d{2}$/.test(str(r.date))
+      ? { date: str(r.date), shadow: num(r.shadow), shadowSet: str(r.shadow_set), extraNew: num(r.extra_new), done: bool(r.done), updated: str(r.updated) }
+      : null,
+}
+
+/** Two copies of a day merged: shadowing only goes up, done sticks, the newer shadow set wins. */
+export function mergeDay(a: DayRecord | undefined, b: DayRecord): DayRecord {
+  if (!a) return b
+  const newer = b.updated > a.updated ? b : a
+  return {
+    date: a.date,
+    shadow: Math.max(a.shadow, b.shadow),
+    shadowSet: newer.shadowSet || a.shadowSet || b.shadowSet,
+    extraNew: Math.max(a.extraNew, b.extraNew),
+    done: a.done || b.done,
+    updated: newer.updated,
+  }
+}
+
 const PROTOCOL_DOC = 'https://github.com/joshparker11/lattice/blob/main/docs/AGENT_PROTOCOL.md'
 
 const README_ROWS: Row[] = [
   ['Lattice — Language Hub'],
-  ['Your progress in Telugu Isle (https://joshparker11.github.io/lattice/): what you have studied, when, and how it is going. The lessons themselves live in the app\'s repository (content/sets).'],
+  ['Your progress in Lattice (https://joshparker11.github.io/lattice/): what you have studied, when, and how it is going. The lessons themselves live in the app\'s repository (content/sets).'],
   [''],
   ['Tab', 'What it holds', 'Agent rules'],
   ['items', 'Every word and sentence in your lessons, with its status (new / learning / review / mature = known / suspended), the lessons it is in, and the date you first met it.', 'Read-only, rewritten by the app. To retire an item set suspended = TRUE and updated to the current ISO time.'],
@@ -154,12 +200,13 @@ const README_ROWS: Row[] = [
   ['log', 'Every review, append-only. grade 1–4 = again / hard / good / easy. ms = time to answer. mode = srs (a scheduled review) or drill (free practice that did not change the schedule).', 'Read-only. Use it to see what is hard and how practice is going.'],
   ['history', 'The learning path, append-only: added (first time an item appeared, by lesson), revisited (it came back in a later lesson), status changes (e.g. learning → review, new → mature (marked known)).', 'Read-only.'],
   ['quests', 'The game quest log, append-only: when each quest on each island (island_id = lesson id, or home) was started and done.', 'Read-only.'],
+  ['days', 'The study log, one row a day: done (all required work finished), scheduled reviews (split into words and sentences), new cards, again (lapses), accuracy %, drills (extra practice), shadowing reps, minutes, known words at the end of the day, and the streak.', 'Read-only, rewritten by the app each sync.'],
   ['agent', 'Speaking tasks for the conversation agent: the game writes a request (JSON), the agent writes a result (JSON) and sets status = done.', 'Follow ' + PROTOCOL_DOC + '. Only edit status, result and updated, on rows with status = open.'],
   [''],
   ['Sync happens when the app opens, after study sessions and every minute while there are unsynced changes. Do not rename tabs or headers. The pages, sets and islands tabs (if present) are from an earlier version and are no longer used.'],
 ]
 
-const TABS = [ITEMS, CARDS, LOG, HISTORY, QUESTS, AGENT] as const
+const TABS = [ITEMS, CARDS, LOG, HISTORY, QUESTS, AGENT, DAYS] as const
 
 export const sheetUrl = (id: string) => `https://docs.google.com/spreadsheets/d/${id}/edit`
 
@@ -302,13 +349,14 @@ async function doSync() {
   const res = await gfetch<{ valueRanges: { values?: unknown[][] }[] }>(
     `${SHEETS}/${id}/values:batchGet?${ranges}&valueRenderOption=UNFORMATTED_VALUE`,
   )
-  const [rItems, rCards, rLog, rHistory, rQuests, rAgent] = [
+  const [rItems, rCards, rLog, rHistory, rQuests, rAgent, rDays] = [
     parseTab(ITEMS, res.valueRanges[0].values),
     parseTab(CARDS, res.valueRanges[1].values),
     parseTab(LOG, res.valueRanges[2].values),
     parseTab(HISTORY, res.valueRanges[3].values),
     parseTab(QUESTS, res.valueRanges[4].values),
     parseTab(AGENT, res.valueRanges[5].values),
+    parseTab(DAYS, res.valueRanges[6].values),
   ]
 
   const local = getState()
@@ -340,8 +388,11 @@ async function doSync() {
     if (!l || r.updated > l.updated) agent.set(r.id, r)
   }
 
+  const days: Record<string, DayRecord> = { ...local.days }
+  for (const r of rDays) days[r.date] = mergeDay(days[r.date], r)
+
   const suspended = Object.fromEntries(rItems.map((r) => [r.id, r]))
-  applySync({ cards, log: mergedLog, history: mergedHistory, quests: mergedQuests, agent: [...agent.values()], suspended })
+  applySync({ cards, log: mergedLog, history: mergedHistory, quests: mergedQuests, agent: [...agent.values()], days, suspended })
 
   // Write the merged state back (statuses and new cards are now filled in).
   const s = getState()
@@ -357,6 +408,7 @@ async function doSync() {
     history: s.history.map(HISTORY.toRow),
     quests: s.quests.map(QUESTS.toRow),
     agent: s.agent.map(AGENT.toRow),
+    days: dayRows(s).map(DAYS.toRow),
   }
   await writeValues(
     id,
@@ -365,4 +417,10 @@ async function doSync() {
       ...TABS.map((t) => ({ range: `${t.name}!A1`, values: [t.headers, ...rowsFor[t.name]] })),
     ],
   )
+}
+
+/** The days tab's rows: every day with study or a record, with the streak as it stood that day. */
+function dayRows(s: ReturnType<typeof getState>): DayRow[] {
+  const all = daySummaries(s)
+  return all.map((d, i) => ({ ...d, streak: d.studied ? streakOf(all.slice(0, i + 1), Date.parse(`${d.date}T12:00:00`)).current : 0, record: s.days[d.date] }))
 }

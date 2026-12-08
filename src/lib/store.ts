@@ -17,12 +17,18 @@ import {
   type NotebookPage,
   type QuestEvent,
   type ReviewLog,
+  type DayRecord,
   type StudySet,
 } from './types'
 
 export interface Settings {
-  /** New cards introduced per day by the classic Review page (retired with the old views in step 4). */
+  /** New word cards a day (each word has two). */
   newPerDay: number
+  /** New sentence cards a day (a sentence family is 4 sentences, 8 cards). */
+  newSentencesPerDay: number
+  /** The daily shadow set: how many sentences, and reps of each. */
+  shadowSentences: number
+  shadowReps: number
   /** Sentence trees you can plant per day on the island. Each tree is its sentences' cards in both directions. */
   treesPerDay: number
   /** Show romanization on the front of Telugu → English cards. */
@@ -51,6 +57,10 @@ export interface State {
   islands: Record<string, IslandManifest>
   /** Speaking tasks for the conversation agent (sheet tab "agent"). */
   agent: AgentTask[]
+  /** The compact study log by date (sheet tab "days"). */
+  days: Record<string, DayRecord>
+  /** Today's shadowing reps per sentence, on this device only. */
+  shadowReps: { date: string; reps: Record<string, number> }
   /** Reviews not yet appended to the sheet's log tab. */
   pendingLog: ReviewLog[]
   /** Local changes not yet written to the sheet. */
@@ -64,7 +74,10 @@ const LEGACY_KEY = 'lattice:v1'
 const IDB_KEY = 'state'
 
 const DEFAULT_SETTINGS: Settings = {
-  newPerDay: 20,
+  newPerDay: 10,
+  newSentencesPerDay: 8,
+  shadowSentences: 4,
+  shadowReps: 3,
   treesPerDay: 6,
   showRomanOnFront: true,
   showScript: false,
@@ -85,6 +98,8 @@ export function emptyState(): State {
     quests: [],
     islands: {},
     agent: [],
+    days: {},
+    shadowReps: { date: '', reps: {} },
     pendingLog: [],
     dirty: false,
     lastSync: '',
@@ -97,7 +112,7 @@ export function fromSaved(saved: Partial<State> | undefined | null): State {
   const empty = emptyState()
   if (!saved) return empty
   const items = Object.fromEntries(Object.entries(saved.items ?? {}).map(([id, i]) => [id, withDefaults(i)]))
-  return { ...empty, ...saved, items, quests: saved.quests ?? [], islands: saved.islands ?? {}, agent: saved.agent ?? [], settings: { ...DEFAULT_SETTINGS, ...saved.settings } }
+  return { ...empty, ...saved, items, quests: saved.quests ?? [], islands: saved.islands ?? {}, agent: saved.agent ?? [], days: saved.days ?? {}, shadowReps: saved.shadowReps ?? { date: '', reps: {} }, settings: { ...DEFAULT_SETTINGS, ...saved.settings } }
 }
 
 /** Fills fields added after an item was first stored. */
@@ -489,7 +504,7 @@ export function logQuest(islandId: string, questId: string, event: QuestEvent['e
  * Takes in the merged result of a sheet sync: your progress only. Content comes from the repo
  * (applyContent); the only per-item thing the sheet carries back is suspension.
  */
-export function applySync(patch: Pick<State, 'cards' | 'log' | 'history' | 'quests' | 'agent'> & { suspended: Record<string, { suspended: boolean; updated: string }> }) {
+export function applySync(patch: Pick<State, 'cards' | 'log' | 'history' | 'quests' | 'agent'> & { days?: Record<string, DayRecord> } & { suspended: Record<string, { suspended: boolean; updated: string }> }) {
   const items = { ...state.items }
   for (const [id, r] of Object.entries(patch.suspended)) {
     const it = items[id]
@@ -497,15 +512,40 @@ export function applySync(patch: Pick<State, 'cards' | 'log' | 'history' | 'ques
   }
   const cards = { ...patch.cards }
   normalize(items, cards)
-  set_({ ...state, items, cards, log: patch.log, history: patch.history, quests: patch.quests, agent: patch.agent, pendingLog: [], dirty: false, lastSync: nowIso() })
+  set_({ ...state, items, cards, log: patch.log, history: patch.history, quests: patch.quests, agent: patch.agent, days: patch.days ?? state.days, pendingLog: [], dirty: false, lastSync: nowIso() })
 }
 
 /** Forgets this device's progress (the sheet keeps its copy). Lessons are reloaded from the repo by the caller. */
 export function resetLocalData() {
-  set_({ ...state, items: {}, cards: {}, pages: [], sets: {}, history: [], quests: [], islands: {}, agent: [], log: [], pendingLog: [], dirty: false, lastSync: '' })
+  set_({ ...state, items: {}, cards: {}, pages: [], sets: {}, history: [], quests: [], islands: {}, agent: [], days: {}, shadowReps: { date: '', reps: {} }, log: [], pendingLog: [], dirty: false, lastSync: '' })
 }
 
-// ── Derived stats (the hook for the future gamified layer) ──────────────────
+// ── Days: shadowing and the compact study log ──────────────────────────────
+
+/** Local date key, YYYY-MM-DD. */
+export function dateKey(t: number | string = Date.now()) {
+  const d = new Date(t)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+const blankDay = (date: string): DayRecord => ({ date, shadow: 0, shadowSet: '', extraNew: 0, done: false, updated: '' })
+
+/** Changes one day's record (created if missing). */
+export function updateDay(date: string, patch: (d: DayRecord) => Partial<DayRecord>) {
+  const d = state.days[date] ?? blankDay(date)
+  set_({ ...state, days: { ...state.days, [date]: { ...d, ...patch(d), updated: nowIso() } }, dirty: true })
+}
+
+/** One shadowing rep of a sentence, today. */
+export function addShadowRep(itemId: string, now = Date.now()) {
+  const date = dateKey(now)
+  const reps = state.shadowReps.date === date ? { ...state.shadowReps.reps } : {}
+  reps[itemId] = (reps[itemId] ?? 0) + 1
+  const d = state.days[date] ?? blankDay(date)
+  set_({ ...state, shadowReps: { date, reps }, days: { ...state.days, [date]: { ...d, shadow: d.shadow + 1, updated: nowIso() } }, dirty: true })
+}
+
+// ── Derived stats ───────────────────────────────────────────────────────────
 
 const dayKey = (iso: string) => {
   const d = new Date(iso)

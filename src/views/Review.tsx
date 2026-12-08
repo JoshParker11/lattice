@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { buildQueue, type DirFilter, type KindFilter } from '../lib/queue'
+import { aheadQueue, buildQueue, type DirFilter, type KindFilter } from '../lib/queue'
 import { href } from '../lib/router'
 import { formatInterval, schedule } from '../lib/srs'
-import { answerCard, getState, useStore } from '../lib/store'
+import { answerCard, getState, logDrill, useStore } from '../lib/store'
 import { GRADE_LABELS, type Grade, type Item } from '../lib/types'
 import { useAuth } from '../lib/google'
 import { syncNow } from '../lib/useSync'
@@ -36,8 +36,10 @@ function Details({ item }: { item: Item }) {
   )
 }
 
-export default function Review() {
-  const [kind, setKind] = useState<KindFilter>('all')
+/** mode: "word" or "sentence" start on that kind; "ahead" is extra practice (drills, schedules untouched). */
+export default function Review({ mode }: { mode?: string }) {
+  const ahead = mode === 'ahead'
+  const [kind, setKind] = useState<KindFilter>(mode === 'word' || mode === 'sentence' ? mode : 'all')
   const [dir, setDir] = useState<DirFilter>('both')
   const [queue, setQueue] = useState<string[]>([])
   const [total, setTotal] = useState(0)
@@ -49,13 +51,13 @@ export default function Review() {
   const signedIn = useAuth().status === 'signed-in'
 
   const start = useCallback(() => {
-    const q = buildQueue(getState(), { kind, dir }).queue
+    const q = ahead ? aheadQueue(getState(), { kind, dir }) : buildQueue(getState(), { kind, dir }).queue
     setQueue(q)
     setTotal(q.length)
     setDone(0)
     setRevealed(false)
     shownAt.current = Date.now()
-  }, [kind, dir])
+  }, [kind, dir, ahead])
 
   useEffect(start, [start])
 
@@ -71,20 +73,25 @@ export default function Review() {
   const grade = useCallback(
     (g: Grade) => {
       if (!card || !revealed) return
-      const after = answerCard(card.id, g, Date.now() - shownAt.current)
       setDone((d) => d + 1)
       const rest = queue.slice(1)
-      // Short learning steps come back later in this session.
-      if (Date.parse(after.due) - Date.now() < REQUEUE_WITHIN_MS) {
-        setTotal((t) => t + 1)
-        rest.splice(Math.min(rest.length, 4), 0, after.id)
+      if (ahead) {
+        logDrill(card.id, g, Date.now() - shownAt.current)
+        if (g === 1) rest.splice(Math.min(rest.length, 4), 0, card.id)
+      } else {
+        const after = answerCard(card.id, g, Date.now() - shownAt.current)
+        // Short learning steps come back later in this session.
+        if (Date.parse(after.due) - Date.now() < REQUEUE_WITHIN_MS) {
+          setTotal((t) => t + 1)
+          rest.splice(Math.min(rest.length, 4), 0, after.id)
+        }
       }
       if (rest.length === 0 && signedIn) void syncNow()
       setQueue(rest)
       setRevealed(false)
       shownAt.current = Date.now()
     },
-    [card, revealed, signedIn, queue],
+    [card, revealed, signedIn, queue, ahead],
   )
 
   useEffect(() => {
@@ -106,6 +113,7 @@ export default function Review() {
 
   const header = (
     <div className="spread">
+      {ahead && <span className="pill">Practise ahead · schedules don't change</span>}
       <Seg value={kind} onChange={setKind} options={[['all', 'Everything'], ['word', 'Words'], ['sentence', 'Sentences']]} />
       <Seg value={dir} onChange={setDir} options={[['both', 'Both ways'], ['recognize', 'తె → EN'], ['produce', 'EN → తె']]} />
     </div>
@@ -131,11 +139,11 @@ export default function Review() {
         {header}
         <div className="card flash">
           <div style={{ fontSize: '2.5rem' }}>✓</div>
-          <h2>{done ? `Session done · ${done} reviews` : 'All caught up'}</h2>
-          <p className="muted">Nothing else is due with these filters. New cards unlock again tomorrow.</p>
+          <h2>{done ? `Session done · ${done} ${ahead ? 'cards practised' : 'reviews'}` : 'All caught up'}</h2>
+          <p className="muted">{ahead ? 'Nothing more to practise with these filters.' : 'Nothing else is due with these filters. New cards come again tomorrow, or add more from Today.'}</p>
           <div className="row" style={{ justifyContent: 'center' }}>
-            <a className="btn" href={href('notebook')}>
-              Browse the notebook
+            <a className="btn primary" href={href('')}>
+              Back to Today
             </a>
             <button className="btn ghost" onClick={start}>
               Check again
@@ -211,7 +219,7 @@ export default function Review() {
             <button key={g} className={`btn g${g}`} onClick={() => grade(g)}>
               {GRADE_LABELS[g]}
               <small>
-                {previews?.[g - 1]} <kbd>{g}</kbd>
+                {ahead ? '' : previews?.[g - 1]} <kbd>{g}</kbd>
               </small>
             </button>
           ))}

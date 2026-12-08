@@ -135,6 +135,49 @@ export interface QuestEvent {
   detail: string
 }
 
+/**
+ * One study day (sheet tab "days"): the compact study log. Review counts are worked out from the
+ * review log; what is stored here is what the log can't tell: shadowing, today's shadow set, and
+ * whether the day's required work was finished. Dates are local (YYYY-MM-DD).
+ */
+export interface DayRecord {
+  date: string
+  /** Shadowing reps done that day (all sentences together). */
+  shadow: number
+  /** Item ids of the day's shadow set, space-separated, so every device shadows the same ones. */
+  shadowSet: string
+  /** Extra new word cards taken on that day ("learn more"). */
+  extraNew: number
+  /** The day's required work (due reviews, new cards, the shadow set) was all done. */
+  done: boolean
+  updated: string
+}
+
+/** A lesson's quest line (content/sets/<id>/quests.json): a short list of steps, done in order. */
+export interface QuestLine {
+  title: string
+  /** Finish line: words anchored (7+ days both ways) to move on, and to move on in style. */
+  finish: { anchored: number; fairWinds: number }
+  steps: QuestStep[]
+}
+
+/** started: met · settled: 1+ day both ways · anchored: 7+ days · known: 21+ days (mature). */
+export type Level = 'started' | 'settled' | 'anchored' | 'known'
+
+export interface QuestStep {
+  id: string
+  title: string
+  text: string
+  /** Ticked by hand (read the lesson, talk to your tutor). */
+  manual?: boolean
+  /** Opens a page, e.g. "lesson/<setId>". */
+  link?: string
+  /** Auto-checked: this share of the pool at this level. */
+  pool?: { kind: ItemKind; groups: string }
+  level?: Level
+  share?: number
+}
+
 // ── Notebook pages (verb seed trees, grids, sets, conversations) ─────────────
 
 export interface Phrase {
