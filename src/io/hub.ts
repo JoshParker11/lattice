@@ -24,7 +24,7 @@ const H = {
   items: ['id', 'kind', 'target', 'rom', 'en', 'set', 'validation', 'status', 'suspended'],
   cards: ['id', 'itemId', 'direction', 'state', 'due', 'interval', 'ease', 'reps', 'lapses', 'step', 'lastReview'],
   log: ['id', 'ts', 'cardId', 'itemId', 'direction', 'grade', 'stateBefore', 'intervalBefore', 'intervalAfter', 'ms', 'mode'],
-  days: ['date', 'shadow', 'listenSeconds', 'updated'],
+  days: ['date', 'shadow', 'listenSeconds', 'freeShadow', 'freeShadowSeconds', 'updated'],
   learning_evidence: ['id', 'at', 'sessionId', 'promptId', 'targetId', 'skill', 'modality', 'outcome', 'assistance', 'novel', 'first', 'confidence', 'source', 'trust', 'shape', 'errorTags', 'quote'],
   learning_events: ['id', 'at', 'type', 'targetId', 'unitId', 'detail', 'source', 'sessionId'],
   learning_packets: ['packetId', 'localDate', 'revision', 'status', 'primaryUnitId', 'mode', 'createdAt', 'json'],
@@ -81,7 +81,7 @@ export function parse(tabs: Partial<Record<Tab, string | null>>): HubSnapshot {
   return {
     cards,
     log: rows('log').map((r) => ({ id: r.id, ts: r.ts, cardId: r.cardId, itemId: r.itemId, direction: r.direction as ReviewLog['direction'], grade: num(r.grade) as ReviewLog['grade'], stateBefore: r.stateBefore as Card['state'], intervalBefore: num(r.intervalBefore), intervalAfter: num(r.intervalAfter), ms: num(r.ms), mode: (r.mode || 'srs') as ReviewLog['mode'] })),
-    days: Object.fromEntries(rows('days').map((r) => [r.date, { date: r.date, shadow: num(r.shadow), listenSeconds: num(r.listenSeconds), updated: r.updated }])),
+    days: Object.fromEntries(rows('days').map((r) => [r.date, { date: r.date, shadow: num(r.shadow), listenSeconds: num(r.listenSeconds), freeShadow: num(r.freeShadow), freeShadowSeconds: num(r.freeShadowSeconds), updated: r.updated }])),
     evidence: rows('learning_evidence').map((r) => ({
       id: r.id, at: r.at, sessionId: r.sessionId, promptId: r.promptId, targetId: r.targetId, skill: r.skill as Evidence['skill'], modality: r.modality as Evidence['modality'],
       outcome: r.outcome as Evidence['outcome'], assistance: r.assistance as Evidence['assistance'], novel: bool(r.novel), first: bool(r.first), confidence: r.confidence as Evidence['confidence'],

@@ -72,8 +72,12 @@ export interface ReviewLog {
 
 export interface DayRecord {
   date: string
+  /** Shadowing reps toward the day's shadow task. */
   shadow: number
   listenSeconds: number
+  /** Extra shadowing, outside the daily task: reps and seconds. Effort only; never evidence. */
+  freeShadow?: number
+  freeShadowSeconds?: number
   updated: string
 }
 

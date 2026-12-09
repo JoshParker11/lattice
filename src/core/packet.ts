@@ -79,6 +79,27 @@ export function activePacket(s: LearnerState, date: string): Packet | null {
 }
 
 const started = (s: LearnerState, itemId: string) => Object.values(s.cards).some((c) => c.itemId === itemId && c.state !== 'new')
+/**
+ * Sentences for free shadowing: every sentence you've started from units you've reached, least
+ * shadowed first, then most recent unit first. Never a sentence no lesson has reached.
+ */
+export function shadowLibrary(cur: Curriculum, s: LearnerState, totals: Record<string, number> = {}): { id: string; unitId: string }[] {
+  const reached = new Set(Object.values(s.packets).flatMap((p) => p.unitIds))
+  // Like the daily task: a day plan's new sentences count once planned, before their cards start.
+  const planned = new Set(Object.values(s.packets).filter((p) => p.status !== 'superseded').flatMap((p) => p.newItemIds))
+  const seen = new Set<string>()
+  const out: { id: string; unitId: string; order: number }[] = []
+  for (const u of cur.units) {
+    if (!reached.has(u.id)) continue
+    for (const id of [...u.newItemIds, ...u.practicePool]) {
+      if (seen.has(id) || s.items[id]?.kind !== 'sentence' || !(started(s, id) || planned.has(id))) continue
+      seen.add(id)
+      out.push({ id, unitId: u.id, order: u.order })
+    }
+  }
+  return out.sort((a, b) => (totals[a.id] ?? 0) - (totals[b.id] ?? 0) || b.order - a.order).map(({ id, unitId }) => ({ id, unitId }))
+}
+
 const lexical = (cur: Curriculum, s: LearnerState, id: string) => s.items[id]?.kind === 'word' || cur.annotations[id]?.role === 'chunk'
 
 /**

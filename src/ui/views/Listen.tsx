@@ -3,7 +3,8 @@ import { CURRICULUM } from '../../core/content'
 import { inputCoverage } from '../../core/drills'
 import type { Assistance, Evidence } from '../../core/types'
 import { hasVoice, say, sayAll } from '../../io/audio'
-import { addListenSeconds, addShadowRep, getState, recordLearning, today, useMastery, useStore } from '../../state/store'
+import { shadowLibrary } from '../../core/packet'
+import { addFreeShadowRep, addFreeShadowSeconds, addListenSeconds, addShadowRep, getState, recordLearning, today, useMastery, useStore } from '../../state/store'
 import { Seg, Te } from '../kit'
 import { go, href } from '../router'
 import { useToday } from '../useToday'
@@ -126,7 +127,11 @@ function Shadow({ ids }: { ids: string[] }) {
           <p className="faint small">Hear it, then say it along at the same pace, with the meaning in mind. Rep {Math.min((repsToday[item.id] ?? 0) + 1, 3)} of 3.</p>
         </div>
       ) : (
-        <div className="card flash"><div style={{ fontSize: '2.5rem' }}>✓</div><h2>Shadowing done for today</h2></div>
+        <div className="card flash">
+          <div style={{ fontSize: '2.5rem' }}>✓</div>
+          <h2>Shadowing done for today</h2>
+          <p className="muted">Got spare time? <a href={href('listen', 'free')}>Free shadowing</a> lets you keep going with any sentence you've started.</p>
+        </div>
       )}
       {item && (
         <div className="row" style={{ justifyContent: 'center' }}>
@@ -146,6 +151,109 @@ function Shadow({ ids }: { ids: string[] }) {
   )
 }
 
+const REPS_EACH = 3
+
+/** Open-ended shadowing for spare time: any sentence you've started, least shadowed first. Effort only. */
+function FreeShadow() {
+  const s = useStore((x) => x)
+  const autoplay = useStore((x) => x.settings.autoplay)
+  // The order is fixed when the page opens, so sentences don't jump around as you rep them.
+  const [library] = useState(() => shadowLibrary(CURRICULUM, getState(), getState().shadowTotals))
+  const [unit, setUnit] = useState<string>('all')
+  const [i, setI] = useState(0)
+  const [reps, setReps] = useState(0)
+  const [session, setSession] = useState(0)
+  const [hideText, setHideText] = useState(false)
+  const [showEn, setShowEn] = useState(true)
+  const [looping, setLooping] = useState(false)
+  const loopRef = useRef(false)
+  const opened = useRef(Date.now())
+  useEffect(() => () => {
+    loopRef.current = false
+    addFreeShadowSeconds(Math.min(3600, (Date.now() - opened.current) / 1000))
+  }, [])
+  const units = CURRICULUM.units.filter((u) => library.some((x) => x.unitId === u.id))
+  const list = library.filter((x) => unit === 'all' || x.unitId === unit)
+  const id = list.length ? list[i % list.length].id : undefined
+  const item = id ? s.items[id] : undefined
+  useEffect(() => {
+    if (item && autoplay) void say(item.target)
+  }, [id])
+  const stopLoop = () => {
+    loopRef.current = false
+    setLooping(false)
+  }
+  const next = () => {
+    stopLoop()
+    setReps(0)
+    setI((n) => n + 1)
+  }
+  const loop = async () => {
+    if (!item) return
+    if (loopRef.current) return stopLoop()
+    loopRef.current = true
+    setLooping(true)
+    while (loopRef.current) {
+      await say(item.target)
+      // A gap as long as the sentence, to say it back.
+      await new Promise((r) => setTimeout(r, 1200 + item.target.length * 80))
+    }
+  }
+  const total = (id && s.shadowTotals[id]) ?? 0
+  if (!library.length) return <div className="card flash"><h2>Nothing to shadow yet</h2><p className="muted">Shadowing uses sentences you've already started, never unseen ones.</p></div>
+  return (
+    <div className="stack" style={{ gap: '1rem' }}>
+      <p className="muted small" style={{ margin: 0 }}>
+        Extra shadowing for spare time: every sentence you've started. It's for your ear and mouth, so it doesn't count toward today's tasks or your progress numbers.
+      </p>
+      <div className="spread">
+        <select value={unit} onChange={(e) => { stopLoop(); setUnit(e.target.value); setI(0); setReps(0) }} aria-label="Which sentences">
+          <option value="all">All units ({library.length})</option>
+          {units.map((u) => <option key={u.id} value={u.id}>Unit {u.code} ({library.filter((x) => x.unitId === u.id).length})</option>)}
+        </select>
+        <span className="muted small">{session} rep{session === 1 ? '' : 's'} this session</span>
+      </div>
+      {item && (
+        <div className="card flash">
+          {hideText ? <div className="prompt-te sentence faint">· · ·</div> : <><div className="prompt-te sentence">{item.target}</div><div className="rom">{item.rom}</div></>}
+          {showEn && <><hr /><div className="prompt-en" style={{ fontSize: '1.2rem' }}>{item.en}</div></>}
+          <p className="faint small">
+            Sentence {(i % list.length) + 1} of {list.length} · rep {Math.min(reps + 1, REPS_EACH)} of {REPS_EACH}
+            {total ? ` · ${total} rep${total === 1 ? '' : 's'} all-time` : ''}
+          </p>
+        </div>
+      )}
+      {item && (
+        <>
+          <div className="row" style={{ justifyContent: 'center' }}>
+            <button className="btn big" onClick={() => { stopLoop(); void say(item.target) }}>▶ Hear it</button>
+            <button className="btn big" onClick={() => { stopLoop(); void say(item.target, 0.6) }}>Slower</button>
+            <button className={`btn big ${looping ? 'on' : ''}`} onClick={() => void loop()} aria-pressed={looping}>{looping ? '■ Stop loop' : '↻ Loop'}</button>
+          </div>
+          <div className="row" style={{ justifyContent: 'center' }}>
+            <button
+              className="btn primary big"
+              onClick={() => {
+                addFreeShadowRep(item.id)
+                setSession((n) => n + 1)
+                if (reps + 1 >= REPS_EACH) next()
+                else setReps(reps + 1)
+              }}
+            >
+              Said it
+            </button>
+            <button className="btn ghost big" onClick={next}>Next sentence</button>
+          </div>
+          <div className="row" style={{ justifyContent: 'center' }}>
+            <label className="row small muted" style={{ gap: '0.35rem' }}><input type="checkbox" checked={hideText} onChange={(e) => setHideText(e.target.checked)} /> Hide the Telugu (listen only)</label>
+            <label className="row small muted" style={{ gap: '0.35rem' }}><input type="checkbox" checked={showEn} onChange={(e) => setShowEn(e.target.checked)} /> Show the meaning</label>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
 export default function Listen({ tab, assetId }: { tab?: string; assetId?: string }) {
   const t = useToday()
   // The clip chosen when the page opened stays put after it's finished (so its transcript shows).
@@ -161,9 +269,11 @@ export default function Listen({ tab, assetId }: { tab?: string; assetId?: strin
     <div className="stack" style={{ gap: '1.25rem' }}>
       <div className="spread">
         <h1>Listen</h1>
-        <Seg value={tab === 'shadow' ? 'shadow' : 'input'} options={[['input', 'Listen'], ['shadow', 'Shadow']]} onChange={(v) => go('listen', v === 'shadow' ? 'shadow' : '')} />
+        <Seg value={tab === 'shadow' || tab === 'free' ? tab : 'input'} options={[['input', 'Listen'], ['shadow', 'Shadow'], ['free', 'Free shadow']]} onChange={(v) => go('listen', v === 'input' ? '' : v)} />
       </div>
-      {tab === 'shadow' ? (
+      {tab === 'free' ? (
+        <FreeShadow />
+      ) : tab === 'shadow' ? (
         <Shadow ids={t.packet.shadowIds} />
       ) : (
         <>

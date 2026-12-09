@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { CONTENT_SETS } from './content'
 import { checkCurriculum } from './contentCheck'
 import { currentUnit, freshEligible, heldBack } from './curriculum'
-import { activePacket, dueCardIds, ensurePacket, workState } from './packet'
+import { activePacket, dueCardIds, ensurePacket, shadowLibrary, workState } from './packet'
 import { drillSet } from './drills'
 import { DAY, HOUR } from './time'
+import { _setState, addFreeShadowRep, addShadowRep, emptyState, getState } from '../state/store'
 import { add, cur, ev, freshState, intro, mastery, passGate, start, T0, TZ } from '../test/fixtures'
 
 const plan = (s = freshState(), now = T0, budget = 90) => {
@@ -363,5 +364,36 @@ describe('word forms', () => {
     // Meeru, ippudu and gym ki weren't what the miss was about.
     expect(f.stages.meeru).toBe('usable')
     expect(f.stages.ippudu).toBe('usable')
+  })
+})
+
+describe('free shadowing', () => {
+  const sentences = (unitId: string, s: ReturnType<typeof freshState>) => {
+    const u = cur.units.find((x) => x.id === unitId)!
+    return [...u.newItemIds, ...u.practicePool].filter((id) => s.items[id]?.kind === 'sentence')
+  }
+
+  it('offers started sentences from units you have reached, least shadowed first', () => {
+    const { s } = plan()
+    const [a, b] = sentences('te.l01.u01', s)
+    const [later] = sentences('te.l01.u02', s)
+    for (const id of [a, b, later]) start(s, id, T0)
+    const planned = new Set(Object.values(s.packets).flatMap((p) => p.newItemIds))
+    const lib = shadowLibrary(cur, s, { [a]: 5 }).map((x) => x.id)
+    // Unit 2 hasn't been reached by any day plan; other sentences appear only once today's plan has them.
+    expect(lib).not.toContain(later)
+    expect(lib.at(-1)).toBe(a)
+    expect(new Set(lib)).toEqual(new Set([a, b, ...sentences('te.l01.u01', s).filter((id) => planned.has(id))]))
+  })
+
+  it("free reps are effort only: they don't tick off the daily shadow task", () => {
+    _setState(emptyState())
+    addFreeShadowRep('x', T0)
+    addFreeShadowRep('x', T0)
+    addShadowRep('y', T0)
+    const d = Object.values(getState().days)[0]
+    expect(d.shadow).toBe(1)
+    expect(d.freeShadow).toBe(2)
+    expect(getState().shadowTotals).toEqual({ x: 2, y: 1 })
   })
 })

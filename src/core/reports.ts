@@ -48,6 +48,8 @@ export function weeklyReport(cur: Curriculum, s: LearnerState, weekStart: string
   const days = Object.values(s.days).filter((d) => d.date >= f.from && d.date <= f.to)
   const listenMin = Math.round(days.reduce((a, d) => a + d.listenSeconds, 0) / 60)
   const shadow = days.reduce((a, d) => a + d.shadow, 0)
+  const freeShadow = days.reduce((a, d) => a + (d.freeShadow ?? 0), 0)
+  const freeShadowMin = Math.round(days.reduce((a, d) => a + (d.freeShadowSeconds ?? 0), 0) / 60)
   const muse = Object.values(s.slots).filter((x) => x.status === 'imported' && x.importedAt && f.inWeek(x.importedAt))
   const museMin = muse.reduce((a, x) => a + (x.response?.minutes ?? 0), 0)
   const due = Object.values(s.cards).filter((c) => c.state !== 'new' && Date.parse(c.due) <= now).length
@@ -80,7 +82,7 @@ export function weeklyReport(cur: Curriculum, s: LearnerState, weekStart: string
     '',
     '## Listening',
     '',
-    `- ${listen.filter(isCorrect).length} of ${listen.length} audio comprehension checks right on the first try; ${listenMin} min listened; ${shadow} shadowing reps.`,
+    `- ${listen.filter(isCorrect).length} of ${listen.length} audio comprehension checks right on the first try; ${listenMin} min listened; ${shadow} shadowing reps${freeShadow ? ` (plus ${freeShadow} extra, ${freeShadowMin} min)` : ''}.`,
     '',
     '## Recurring slips',
     '',

@@ -35,6 +35,8 @@ export interface AppState extends LearnerState {
   version: 3
   settings: Settings
   shadowReps: { date: string; reps: Record<string, number> }
+  /** Lifetime shadowing reps per sentence on this device (orders free shadowing: least shadowed first). */
+  shadowTotals: Record<string, number>
   dirty: boolean
   lastSync: string
   manifestRevision: number
@@ -59,7 +61,7 @@ const KEY = 'state-v3'
 export function emptyState(): AppState {
   return {
     version: 3, items: {}, cards: {}, log: [], days: {}, evidence: {}, events: {}, packets: {}, slots: {}, receipts: {}, credits: {}, explore: [],
-    settings: DEFAULT_SETTINGS, shadowReps: { date: '', reps: {} }, dirty: false, lastSync: '', manifestRevision: 0, conflicts: [],
+    settings: DEFAULT_SETTINGS, shadowReps: { date: '', reps: {} }, shadowTotals: {}, dirty: false, lastSync: '', manifestRevision: 0, conflicts: [],
   }
 }
 
@@ -247,8 +249,24 @@ export function addShadowRep(itemId: string, now = Date.now()) {
   const date = today(now)
   const reps = state.shadowReps.date === date ? { ...state.shadowReps.reps } : {}
   reps[itemId] = (reps[itemId] ?? 0) + 1
+  const shadowTotals = { ...state.shadowTotals, [itemId]: (state.shadowTotals[itemId] ?? 0) + 1 }
   const d = state.days[date] ?? { date, shadow: 0, listenSeconds: 0, updated: '' }
-  set({ ...state, shadowReps: { date, reps }, days: { ...state.days, [date]: { ...d, shadow: d.shadow + 1, updated: new Date(now).toISOString() } } }, { dirty: true })
+  set({ ...state, shadowReps: { date, reps }, shadowTotals, days: { ...state.days, [date]: { ...d, shadow: d.shadow + 1, updated: new Date(now).toISOString() } } }, { dirty: true })
+}
+
+/** A rep of free shadowing: effort for the day, never toward the daily task or any progress count. */
+export function addFreeShadowRep(itemId: string, now = Date.now()) {
+  const date = today(now)
+  const d = state.days[date] ?? { date, shadow: 0, listenSeconds: 0, updated: '' }
+  const totals = { ...state.shadowTotals, [itemId]: (state.shadowTotals[itemId] ?? 0) + 1 }
+  set({ ...state, shadowTotals: totals, days: { ...state.days, [date]: { ...d, freeShadow: (d.freeShadow ?? 0) + 1, updated: new Date(now).toISOString() } } }, { dirty: true })
+}
+
+export function addFreeShadowSeconds(sec: number, now = Date.now()) {
+  if (sec < 1) return
+  const date = today(now)
+  const d = state.days[date] ?? { date, shadow: 0, listenSeconds: 0, updated: '' }
+  set({ ...state, days: { ...state.days, [date]: { ...d, freeShadowSeconds: (d.freeShadowSeconds ?? 0) + Math.round(sec), updated: new Date(now).toISOString() } } }, { dirty: true })
 }
 
 export function addListenSeconds(sec: number, now = Date.now()) {
