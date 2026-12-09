@@ -3,6 +3,7 @@ import { CONTENT_SETS } from './content'
 import { checkCurriculum } from './contentCheck'
 import { currentUnit, freshEligible, heldBack } from './curriculum'
 import { activePacket, dueCardIds, ensurePacket, workState } from './packet'
+import { drillSet } from './drills'
 import { DAY, HOUR } from './time'
 import { add, cur, ev, freshState, intro, mastery, passGate, start, T0, TZ } from '../test/fixtures'
 
@@ -242,5 +243,68 @@ describe('planning', () => {
     intro(s, packet.teachTargetIds)
     const w2 = workState(packet, s, mastery(s), cur, T0, TZ)
     expect(w2.objectives.find((o) => o.kind === 'teach')?.done).toBe(true)
+  })
+})
+
+describe('unit gate progress', () => {
+  // Unit 2 as one learner left it: understanding and new sentences done, four typed answers
+  // (one miss), and several answers only "said aloud".
+  const unit2 = () => {
+    const s = freshState()
+    passGate(s, 'te.l01.u01', T0 - DAY)
+    const u = cur.units.find((x) => x.id === 'te.l01.u02')!
+    intro(s, [...u.introduceLexemes, ...u.introduceTargets], T0 - HOUR)
+    const [sg, yn] = u.gate!.cellIds
+    let k = 0
+    const t = () => T0 + (k++) * 1000
+    for (let i = 0; i < 5; i++) add(s, ev(i % 2 ? yn : sg, { skill: 'recognition', shape: 'meaning', at: t() }))
+    for (let i = 0; i < 3; i++) add(s, ev(sg, { skill: 'production', trust: 'self', at: t() }))
+    add(s, ev(sg, { skill: 'transfer', novel: true, ok: false, at: t() }))
+    add(s, ev(sg, { skill: 'transfer', novel: true, at: t() }))
+    add(s, ev(sg, { skill: 'transfer', novel: true, shape: 'transform', at: t() }))
+    add(s, ev(yn, { skill: 'transfer', novel: true, at: t() }))
+    return { s, u, now: t() }
+  }
+
+  it('shows each requirement, its recent answers, and exactly how many right answers are left', () => {
+    const { s, u, now } = unit2()
+    const g = mastery(s, now).units[u.id].gate!
+    expect(g.met).toBe(false)
+    expect(g.recognition.ok).toBe(true)
+    expect(g.transfer.ok).toBe(true)
+    // "Said aloud" answers don't count: four typed answers, one miss.
+    expect(g.production.recent).toEqual([false, true, true, true])
+    expect(g.production.toGo).toBe(1)
+    expect(g.nextPart).toBe('production')
+    expect(g.missing[0]).toBe('Type 1 more Telugu answer correctly, without hints')
+    // One more typed answer passes it.
+    add(s, ev(u.gate!.cellIds[0], { skill: 'production', at: now + 1000 }))
+    expect(mastery(s, now + 2000).units[u.id].gate!.met).toBe(true)
+  })
+
+  it('a full window that is short of right answers asks for right answers, not just more', () => {
+    const { s, u, now } = unit2()
+    add(s, ev(u.gate!.cellIds[0], { skill: 'production', ok: false, at: now + 1000 }))
+    const g = mastery(s, now + 2000).units[u.id].gate!
+    expect(g.production.recent).toEqual([false, true, true, true, false])
+    // One right answer pushes the oldest miss out of the last five: 4 of 5.
+    expect(g.production.toGo).toBe(1)
+    add(s, ev(u.gate!.cellIds[0], { skill: 'production', ok: false, at: now + 1500 }))
+    const g2 = mastery(s, now + 2000).units[u.id].gate!
+    expect(g2.production.recent).toEqual([true, true, true, false, false])
+    // Both misses have to leave the last five: four right answers in a row.
+    expect(g2.production.toGo).toBe(4)
+    expect(g2.missing[0]).toBe('Type 4 more Telugu answers correctly, without hints')
+  })
+
+  it('"what\'s left" practice picks typed prompts on the unit\'s new forms when saying it is what\'s missing', () => {
+    const { s, u, now } = unit2()
+    const r = plan(s, now)
+    const set = drillSet({ cur, units: [u], packet: r.packet, mastery: mastery(s, now), answered: new Set(), mode: 'gate', seed: 'x' })
+    expect(set.length).toBeGreaterThan(0)
+    for (const p of set) {
+      expect(p.options).toBeUndefined()
+      expect(p.targetIds.some((t) => u.gate!.cellIds.includes(t))).toBe(true)
+    }
   })
 })

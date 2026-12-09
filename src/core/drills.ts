@@ -94,19 +94,21 @@ function isPronoun(t: string, cur: Curriculum): boolean {
   return Object.values(cur.lexemes).some((l) => l.pos === 'pronoun' && l.forms.some((f) => f.rom.toLowerCase() === t))
 }
 
-export type DrillMode = 'practice' | 'check' | 'repair'
+export type DrillMode = 'practice' | 'check' | 'repair' | 'gate'
 
 /**
  * Prompts for a drill round.
  *   practice: today's focus + due constructions, practice tier, mixed shapes (≈10).
  *   check:    unanswered holdouts on today's gate cells: listening, production and transfer (≈6).
  *   repair:   practice prompts on weak cells only (≈3 each).
+ *   gate:     practice prompts aimed at what the last unit's gate still lacks (≈4).
  */
 export function drillSet(o: { cur: Curriculum; units: Unit[]; packet: Packet; mastery: Mastery; answered: Set<string>; mode: DrillMode; seed: string; targets?: string[] }): Probe[] {
   const { cur, units, packet: p, mode } = o
   const last = units.at(-1)
   if (!last) return []
   const rand = seededRandom(o.seed)
+  if (mode === 'gate') return gateSet(cur, last, o.mastery, o.answered, rand)
   const focus = o.targets ?? (mode === 'repair' ? p.repairTargetIds : [...units.flatMap(focusTargets), ...(mode === 'practice' ? p.reviewTargetIds : [])])
   if (mode === 'check') {
     const hold = shuffled(probesFor(cur, last, focus, 'holdout').filter((x) => !o.answered.has(x.id)), rand)
@@ -130,6 +132,26 @@ export function drillSet(o: { cur: Curriculum; units: Unit[]; packet: Packet; ma
     if (prod.length) out.push(prod.shift()!)
   }
   return out
+}
+
+/** Prompts on a unit's gate forms, chosen for the requirement still missing; unanswered ones first. */
+function gateSet(cur: Curriculum, u: Unit, m: Mastery, answered: Set<string>, rand: () => number): Probe[] {
+  const g = m.units[u.id]?.gate
+  const cells = u.gate?.cellIds ?? []
+  const weakCell = g?.cells.find((c) => !c.success || c.unresolved || !c.covered)?.id
+  const pool = probesFor(cur, u, cells, 'practice').filter((x) => x.targetIds.some((t) => cells.includes(t)))
+  const typed = pool.filter((x) => !x.options && x.check)
+  const byPart: Record<string, Probe[]> = {
+    recognition: pool.filter((x) => x.options),
+    production: typed,
+    transfer: typed.filter((x) => x.novel),
+    cells: pool.filter((x) => weakCell && x.targetIds.includes(weakCell) && (x.novel || x.shape === 'transform' || !x.options)),
+  }
+  const want = (g?.nextPart && byPart[g.nextPart]?.length ? byPart[g.nextPart] : typed.length ? typed : pool)
+  // Enough prompts to meet the requirement if every answer is right, plus one spare.
+  const toGo = g?.nextPart && g.nextPart !== 'cells' ? g[g.nextPart].toGo : 2
+  const ordered = shuffled(want, rand).sort((a, b) => Number(answered.has(a.id)) - Number(answered.has(b.id)))
+  return ordered.slice(0, Math.max(3, toGo + 1))
 }
 
 /** A fresh prompt on the same target for a later retest in the same session (never the same prompt). */

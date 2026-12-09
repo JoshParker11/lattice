@@ -57,14 +57,49 @@ export interface TargetState {
   failSessions: string[]
 }
 
+/** One gate requirement over a sliding window: the last `window` answers, `need` of them right. */
+export interface GateWindow {
+  n: number
+  correct: number
+  window: number
+  need: number
+  /** The answers in the window, oldest first (true = right). */
+  recent: boolean[]
+  ok: boolean
+  /** Right answers still needed in a row to meet it (0 when met). */
+  toGo: number
+}
+
+export type GatePart = 'recognition' | 'production' | 'transfer' | 'cells'
+
 export interface GateDetail {
-  recognition: { n: number; correct: number; window: number; need: number }
-  production: { n: number; correct: number; window: number; need: number; shapes: number; needShapes: number }
-  transfer: { n: number; correct: number; window: number; need: number; planned: boolean }
+  recognition: GateWindow
+  production: GateWindow & { shapes: number; needShapes: number }
+  transfer: GateWindow & { planned: boolean }
   cells: { id: string; success: boolean; unresolved: boolean; covered: boolean }[]
   met: boolean
+  /** Plain-language steps still needed, most useful first. */
   missing: string[]
+  /** The part the first missing step belongs to (for routing to the right practice). */
+  nextPart: GatePart | null
 }
+
+/** Fewest right answers in a row that would meet a window of `w` needing `k` right. */
+function rightToGo(recent: boolean[], w: number, k: number): number {
+  for (let extra = 0; extra <= w; extra++) {
+    const win = [...recent, ...Array(extra).fill(true)].slice(-w)
+    if (win.length >= w && win.filter(Boolean).length >= k) return extra
+  }
+  return w
+}
+
+const windowOf = (es: Evidence[], w: number, k: number): GateWindow => {
+  const recent = es.map(isCorrect)
+  const toGo = rightToGo(recent, w, k)
+  return { n: es.length, correct: recent.filter(Boolean).length, window: w, need: k, recent, ok: toGo === 0, toGo }
+}
+
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 
 export type UnitState = 'locked' | 'available' | 'passed' | 'confirmed'
 
@@ -308,29 +343,31 @@ export function evaluateGate(u: Unit, sample: Evidence[], cur: Curriculum): Gate
     const contrast = mine.some((e) => e.novel || e.shape === 'transform' || e.shape === 'contrast' || e.skill === 'transfer')
     return { id, success: mine.some(isCorrect), unresolved: mine.length > 0 && !isCorrect(mine.at(-1)!), covered: contrast }
   })
-  const recOk = rec.length >= g.recognition.window && rec.filter(isCorrect).length >= g.recognition.correct
-  const prodOk = prod.length >= g.production.window && prod.filter(isCorrect).length >= g.production.correct && shapes >= Math.min(g.production.shapes, 2)
+  const recW = windowOf(rec, g.recognition.window, g.recognition.correct)
+  const prodW = windowOf(prod, g.production.window, g.production.correct)
+  const needShapes = Math.min(g.production.shapes, 2)
+  const prodOk = prodW.ok && shapes >= needShapes
   const plannedTransfer = novel.some((e) => isCorrect(e) && e.trust === 'planned')
-  const transOk = novel.length >= Math.min(g.transfer.window, 3) && novel.filter(isCorrect).length >= g.transfer.correct && plannedTransfer
-  const missing: string[] = []
-  const more = (n: number, what: string) => n > 0 && missing.push(`${n} more ${what}`)
-  if (!recOk) more(Math.max(g.recognition.window - rec.length, rec.length >= g.recognition.window ? 1 : 0), 'recognition checks (meaning or listening)')
-  if (!prodOk) more(Math.max(g.production.window - prod.length, prod.length >= g.production.window ? 1 : 0), 'independent production answers')
-  if (prod.length >= g.production.window && shapes < 2) missing.push('a different kind of production prompt (translate and transform)')
-  if (!transOk) more(Math.max(g.transfer.window - novel.length, novel.length >= g.transfer.window ? 1 : 0), 'new-sentence (transfer) checks')
-  if (novel.length >= g.transfer.window && !plannedTransfer) missing.push('a planned transfer check (a drill or a Muse check)')
+  const transW = windowOf(novel, Math.min(g.transfer.window, 3), g.transfer.correct)
+  const transOk = transW.ok && plannedTransfer
+  const steps: [GatePart, string][] = []
+  if (!recW.ok) steps.push(['recognition', `Get ${plural(recW.toGo, 'more meaning or listening question')} right`])
+  if (!prodW.ok) steps.push(['production', `Type ${plural(prodW.toGo, 'more Telugu answer')} correctly, without hints`])
+  else if (shapes < needShapes) steps.push(['production', 'Type a Telugu answer to a different kind of prompt (translate or transform)'])
+  if (!transW.ok) steps.push(['transfer', `Get ${plural(transW.toGo, 'more new sentence')} right`])
+  else if (!plannedTransfer) steps.push(['transfer', 'Get a new sentence right in Practise or the check'])
   for (const c of cellRows) {
     const label = cur.cells[c.id]?.label ?? c.id
-    if (!c.success) missing.push(`${label}: one independent success`)
-    else if (c.unresolved) missing.push(`${label}: get the last slip right`)
-    else if (!c.covered) missing.push(`${label}: one contrast or new-sentence check`)
+    if (!c.success) steps.push(['cells', `${label}: get one right`])
+    else if (c.unresolved) steps.push(['cells', `${label}: your last try missed; get the next one right`])
+    else if (!c.covered) steps.push(['cells', `${label}: try it in a new sentence`])
   }
-  const met = recOk && prodOk && transOk && cellRows.every((c) => c.success && !c.unresolved && c.covered)
+  const met = recW.ok && prodOk && transOk && cellRows.every((c) => c.success && !c.unresolved && c.covered)
   return {
-    recognition: { n: rec.length, correct: rec.filter(isCorrect).length, window: g.recognition.window, need: g.recognition.correct },
-    production: { n: prod.length, correct: prod.filter(isCorrect).length, window: g.production.window, need: g.production.correct, shapes, needShapes: g.production.shapes },
-    transfer: { n: novel.length, correct: novel.filter(isCorrect).length, window: g.transfer.window, need: g.transfer.correct, planned: plannedTransfer },
-    cells: cellRows, met, missing,
+    recognition: recW,
+    production: { ...prodW, ok: prodOk, shapes, needShapes },
+    transfer: { ...transW, ok: transOk, planned: plannedTransfer },
+    cells: cellRows, met, missing: steps.map(([, t]) => t), nextPart: steps[0]?.[0] ?? null,
   }
 }
 

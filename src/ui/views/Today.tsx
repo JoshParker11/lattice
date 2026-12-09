@@ -10,6 +10,7 @@ import { Bar, plural, Seg, Stat } from '../kit'
 import { href } from '../router'
 import { calendar, daySummaries, streakOf, useToday } from '../useToday'
 import Vine, { nextMilestone } from '../Vine'
+import GateCard, { openGateUnit } from '../GateCard'
 
 const ACTION: Record<Objective['kind'], string> = {
   repair: 'Repair', review: 'Review', teach: 'Learn', cards: 'Start', practice: 'Practise', check: 'Check', listen: 'Listen', speak: 'Talk', shadow: 'Shadow',
@@ -62,6 +63,9 @@ export default function Today() {
   const unitNo = unit ? `Unit ${unit.code}` : 'Review'
   const next = unit ? nextAfter(CURRICULUM, m, unit) : null
   const unitStatus = unit ? m.units[unit.id] : null
+  const aim = openGateUnit(units, m)
+  const aimStatus = aim ? m.units[aim.id] : undefined
+  const aimStarted = !!aimStatus?.gate && (aimStatus.taught || aimStatus.gate.recognition.n + aimStatus.gate.production.n + aimStatus.gate.transfer.n > 0)
   const pendingCredits = Object.values(s.credits).filter((c) => c.status === 'pending')
   const slotsToday = Object.values(s.slots).filter((x) => x.studyDate === t.date && x.kind !== 'maintenance' && x.status !== 'cancelled')
   const ready = slotsToday.filter((x) => x.status === 'ready').length
@@ -140,16 +144,12 @@ export default function Today() {
             </div>
           </div>
         )}
+        {aim && aimStarted && !isPassed(aimStatus) && <GateCard unit={aim} status={aimStatus} />}
         {(weak.length > 0 || next) && (
           <div className="stack small" style={{ gap: '0.3rem', borderTop: '1px dashed var(--border)', paddingTop: '0.75rem' }}>
             {weak.length > 0 && (
               <span>
                 <b>Needs attention:</b> {weak.map((w) => `${targetLabel(w.targetId)}${w.quote ? ` (“${w.quote}”)` : ''}`).join(' · ')}
-              </span>
-            )}
-            {unit?.gate && unitStatus && !isPassed(unitStatus) && unitStatus.gate && (
-              <span>
-                <b>To open the next unit:</b> {unitStatus.gate.missing.slice(0, 3).join(' · ') || 'ready for the check'}
               </span>
             )}
             {unitStatus?.passedAt && !unitStatus.confirmedAt && <span className="muted">Passed; a quick check tomorrow confirms it.</span>}

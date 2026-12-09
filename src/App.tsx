@@ -86,7 +86,7 @@ export default function App() {
       view = <Learn />
       break
     case 'practice':
-      view = <Practice key={key} mode={rest[0] === 'focus' ? 'practice' : rest[0]} target={rest[0] === 'focus' ? rest[1] : undefined} />
+      view = <Practice key={key} mode={rest[0] === 'focus' ? 'practice' : rest[0]} target={rest[0] === 'focus' ? rest[1] : undefined} unitId={rest[0] === 'gate' ? rest[1] : undefined} />
       break
     case 'review':
       view = <Review key={key} mode={rest[0]} />

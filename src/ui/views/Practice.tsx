@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CURRICULUM, targetLabel } from '../../core/content'
-import { isPassed } from '../../core/curriculum'
+
+import GateCard, { openGateUnit } from '../GateCard'
 import { checkAnswer, drillSet, retestFor, type AnswerResult, type DrillMode } from '../../core/drills'
 import type { Assistance, Evidence, Probe } from '../../core/types'
 import { hasVoice, say } from '../../io/audio'
@@ -38,19 +39,20 @@ function hintText(p: Probe, rung: number): string {
   return `${p.expected[0]}  (${p.en ?? ''})`
 }
 
-export default function Practice({ mode: routeMode, target }: { mode?: string; target?: string }) {
+export default function Practice({ mode: routeMode, target, unitId }: { mode?: string; target?: string; unitId?: string }) {
   const t = useToday()
   const m = useMastery()
-  const mode: DrillMode = routeMode === 'check' ? 'check' : routeMode === 'repair' ? 'repair' : 'practice'
+  const mode: DrillMode = routeMode === 'check' ? 'check' : routeMode === 'repair' ? 'repair' : routeMode === 'gate' ? 'gate' : 'practice'
+  const gateUnit = mode === 'gate' ? CURRICULUM.units.find((u) => u.id === unitId) : undefined
   const [round, setRound] = useState(0)
   const session = useMemo(() => `drill:${mode}:${Date.now().toString(36)}:${round}`, [mode, round])
   const initial = useMemo(() => {
     if (!t) return []
     const answered = new Set(Object.values(getState().evidence).map((e) => e.promptId))
-    return drillSet({ cur: CURRICULUM, units: t.units.filter((u) => u.gate), packet: t.packet, mastery: m, answered, mode, seed: session, targets: target ? [target] : undefined })
+    return drillSet({ cur: CURRICULUM, units: gateUnit ? [gateUnit] : t.units.filter((u) => u.gate), packet: t.packet, mastery: m, answered, mode, seed: session, targets: target ? [target] : undefined })
     // Built once per round.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [t?.packet.packetId, mode, target, session])
+  }, [t?.packet.packetId, mode, target, session, gateUnit?.id])
   const [queue, setQueue] = useState<Probe[]>([])
   const [i, setI] = useState(0)
   const [done, setDone] = useState<Done[]>([])
@@ -82,7 +84,8 @@ export default function Practice({ mode: routeMode, target }: { mode?: string; t
 
   if (!t) return <p className="muted">Getting today ready…</p>
   const gated = t.units.filter((u) => u.gate)
-  const unit = gated.at(-1)
+  const unit = gateUnit ?? gated.at(-1)
+  const aim = gateUnit ?? openGateUnit(t.units, m)
   const hints = mode !== 'check'
 
   const record = (probe: Probe, r: AnswerResult, assistance: Assistance, given: string, self = false) => {
@@ -117,11 +120,10 @@ export default function Practice({ mode: routeMode, target }: { mode?: string; t
   }
   const next = () => setI((x) => x + 1)
 
-  const st = unit ? m.units[unit.id] : undefined
   const header = (
     <div className="stack" style={{ gap: '0.5rem' }}>
       <div className="spread">
-        <h1>{mode === 'check' ? 'Independent check' : mode === 'repair' ? 'Repair' : 'Practise'}</h1>
+        <h1>{mode === 'check' ? 'Independent check' : mode === 'repair' ? 'Repair' : mode === 'gate' ? "What's left" : 'Practise'}</h1>
         <Seg
           value={mode}
           options={[['practice', 'Practise'], ['check', 'Check'], ...(t.packet.repairTargetIds.length ? [['repair', 'Repair'] as [DrillMode, string]] : [])]}
@@ -129,7 +131,8 @@ export default function Practice({ mode: routeMode, target }: { mode?: string; t
         />
       </div>
       {target && <span className="pill">Focus: {targetLabel(target)}</span>}
-      {mode === 'check' && <p className="muted small">New sentences you haven't practised. No hints; results at the end. This is what opens the next unit.</p>}
+      {mode === 'check' && <p className="muted small">New sentences you haven't practised: no hints, results at the end. Type each answer; each sentence can be used once.</p>}
+      {mode === 'gate' && gateUnit && <p className="muted small">Aimed at what Unit {gateUnit.code} still needs. Type your answers without hints so they count.</p>}
       {mode === 'repair' && <p className="muted small">{t.packet.repairTargetIds.map((x) => `${targetLabel(x)}: ${CURRICULUM.constructions[CURRICULUM.cells[x]?.constructionId]?.rule ?? ''}`).join(' · ')}</p>}
       {queue.length > 0 && <Bar value={Math.min(i, queue.length)} max={queue.length} />}
     </div>
@@ -139,36 +142,56 @@ export default function Practice({ mode: routeMode, target }: { mode?: string; t
     return (
       <div className="review-wrap">
         {header}
-        <div className="card flash">
-          <h2>{mode === 'check' ? 'No unseen check sentences left for this unit' : 'Nothing to practise yet'}</h2>
-          <p className="muted">{mode === 'check' ? 'Muse has its own held-out checks: a voice session can finish the check.' : 'Learn today\'s pattern first.'}</p>
-          <a className="btn primary" href={href(mode === 'check' ? 'speak' : 'learn')}>{mode === 'check' ? 'Talk with Muse' : 'Learn'}</a>
-        </div>
+        {mode === 'check' && aim ? (
+          <div className="card stack" style={{ gap: '0.75rem' }}>
+            <h2>You've used every check sentence</h2>
+            <p className="muted small">That's fine: Practise answers count too, as long as you type them without hints.</p>
+            <GateCard unit={aim} status={m.units[aim.id]} />
+          </div>
+        ) : (
+          <div className="card flash">
+            <h2>Nothing to practise yet</h2>
+            <p className="muted">Learn today's pattern first.</p>
+            <a className="btn primary" href={href('learn')}>Learn</a>
+          </div>
+        )}
       </div>
     )
 
   if (!p) {
-    const right = done.filter((d) => d.result.outcome === 'correct' && d.assistance === 'none').length
     const firsts = done.filter((d, k) => done.findIndex((x) => x.probe.id === d.probe.id) === k)
+    const counts = (d: Done) => d.result.outcome === 'correct' && d.assistance === 'none' && !d.self
+    const groups = [...new Set(done.map((d) => d.probe.unitId))].map((id) => ({
+      unit: CURRICULUM.units.find((u) => u.id === id),
+      items: done.filter((d) => d.probe.unitId === id),
+    }))
     return (
       <div className="review-wrap">
         {header}
-        <div className="card stack" style={{ gap: '0.75rem' }}>
-          <h2>{right} of {firsts.length} right without help</h2>
-          {st && unit && (isPassed(st) ? <div className="notice ok">Unit {unit.code} passed{st.confirmedAt ? ' and confirmed' : '; a quick check tomorrow confirms it'}.</div> : st.gate && <p className="small">To pass Unit {unit.code}: {st.gate.missing.slice(0, 3).join(' · ') || 'almost there'}</p>)}
-          <ul className="plain stack" style={{ gap: '0.4rem' }}>
-            {done.map((d, k) => (
-              <li key={k} className="small">
-                <span className={d.result.outcome === 'correct' ? 'good' : 'bad'}>{d.result.outcome === 'correct' ? '✓' : '✗'}</span> {d.probe.prompt} {d.answer && <i className="muted">“{d.answer}”</i>}
-                {d.result.outcome !== 'correct' && <span className="muted"> → {d.probe.options ? d.probe.options[d.probe.answer ?? 0] : d.probe.expected[0]}{d.result.note ? ` · ${d.result.note}` : ''}</span>}
-                {d.assistance !== 'none' && <span className="faint"> · with help</span>}
-              </li>
-            ))}
-          </ul>
+        <div className="card stack" style={{ gap: '0.9rem' }}>
+          <h2>{firsts.filter(counts).length} of {firsts.length} right without help</h2>
+          {groups.map(({ unit: gu, items }) => (
+            <div key={gu?.id ?? 'other'} className="stack" style={{ gap: '0.4rem' }}>
+              {groups.length > 1 && (
+                <span className="section-title">
+                  Unit {gu?.code}: {items.filter(counts).length} of {items.length} right
+                </span>
+              )}
+              <ul className="plain stack" style={{ gap: '0.4rem' }}>
+                {items.map((d, k) => (
+                  <li key={k} className="small">
+                    <span className={d.result.outcome === 'correct' ? 'good' : 'bad'}>{d.result.outcome === 'correct' ? '✓' : '✗'}</span> {d.probe.prompt} {d.answer && <i className="muted">“{d.answer}”</i>}
+                    {d.result.outcome !== 'correct' && <span className="muted"> → {d.probe.options ? d.probe.options[d.probe.answer ?? 0] : d.probe.expected[0]}{d.result.note ? ` · ${d.result.note}` : ''}</span>}
+                    {d.self ? <span className="faint"> · said aloud, doesn't count toward passing</span> : d.assistance !== 'none' && <span className="faint"> · with help, doesn't count toward passing</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          {aim && <GateCard unit={aim} status={m.units[aim.id]} />}
           <div className="row">
-            <button className="btn primary" onClick={() => setRound((r) => r + 1)}>Another round</button>
-            <a className="btn" href={href('')}>Back to Today</a>
-            <a className="btn ghost" href={href('speak')}>Talk with Muse</a>
+            <button className="btn" onClick={() => setRound((r) => r + 1)}>Another round</button>
+            <a className="btn ghost" href={href('')}>Back to Today</a>
           </div>
         </div>
       </div>
@@ -199,7 +222,7 @@ export default function Practice({ mode: routeMode, target }: { mode?: string; t
           </div>
         ) : (
           <form className="stack" style={{ gap: '0.5rem' }} onSubmit={(e) => { e.preventDefault(); submit(answer) }}>
-            <input className="input answer" autoFocus value={answer} disabled={!!result || revealedSelf} onChange={(e) => setAnswer(e.target.value)} placeholder="Type it (romanized or Telugu), or say it aloud and check yourself" lang="te" autoComplete="off" spellCheck={false} />
+            <input className="input answer" autoFocus value={answer} disabled={!!result || revealedSelf} onChange={(e) => setAnswer(e.target.value)} placeholder={mode === 'check' ? 'Type it (romanized or Telugu)' : 'Type it (romanized or Telugu), or say it aloud and check yourself'} lang="te" autoComplete="off" spellCheck={false} />
             {!result && !revealedSelf && (
               <div className="row">
                 <button className="btn primary" type="submit" disabled={!answer.trim()}>Check</button>
@@ -208,7 +231,7 @@ export default function Practice({ mode: routeMode, target }: { mode?: string; t
                     Hint{rung >= 0 ? ` (${rung + 2}/${RUNGS.length})` : ''}
                   </button>
                 )}
-                <button type="button" className="btn ghost" onClick={() => setRevealedSelf(true)}>I said it aloud</button>
+                {mode !== 'check' && <button type="button" className="btn ghost" onClick={() => setRevealedSelf(true)}>I said it aloud</button>}
               </div>
             )}
           </form>
