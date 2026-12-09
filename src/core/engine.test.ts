@@ -330,3 +330,38 @@ describe('word-meaning questions in practice', () => {
     expect(mastery(s, T0 + 3 * HOUR).words.recognized).toContain(word)
   })
 })
+
+describe('word forms', () => {
+  const u1 = () => cur.units.find((x) => x.id === 'te.l01.u01')!
+  const taught = () => intro(plan().s, [...u1().introduceLexemes, ...u1().introduceTargets], T0)
+
+  it("counts each form of a taught headword and taught ending as met, and nothing from later units", () => {
+    const f = mastery(taught(), T0 + HOUR).forms
+    expect(f.met).toEqual(expect.arrayContaining(['velthunnaanu', 'chesthunnaanu', 'velthunnaaru', 'chesthunnaaru', 'nenu', 'meeru']))
+    // You (informal) is Unit 2; Naaku arrives with its own unit; questions need the -aa unit.
+    for (const k of ['velthunnaavu', 'naaku', 'velthunnaanaa']) expect(f.met).not.toContain(k)
+    expect(f.productive).toEqual([])
+  })
+
+  it('a form you type right in two sessions is one you can use; other forms of the verb are not', () => {
+    const s = taught()
+    add(s, ev('te.form.progressive.1sg', { promptId: 'u01.p01', sessionId: 'drill:practice:a', at: T0 + HOUR }))
+    add(s, ev('te.form.progressive.1sg', { promptId: 'u01.p01', sessionId: 'drill:practice:b', at: T0 + 2 * HOUR }))
+    const f = mastery(s, T0 + 3 * HOUR).forms
+    // "Nenu intiki velthunnaanu": every form in the answer counts.
+    expect(f.productive).toEqual(expect.arrayContaining(['velthunnaanu', 'nenu', 'intiki']))
+    expect(f.stages.chesthunnaanu).toBe('met')
+    expect(f.usableSince.velthunnaanu).toBe(new Date(T0 + 2 * HOUR).toISOString())
+  })
+
+  it('a miss counts only against the form it tested, and does not undo recognizing it', () => {
+    const s = taught()
+    for (const [i, id] of ['a', 'b'].entries()) add(s, ev('te.form.progressive.2resp', { promptId: 'u01.p10', sessionId: `drill:practice:${id}`, at: T0 + (i + 1) * HOUR }))
+    add(s, ev('te.form.progressive.2resp', { promptId: 'u01.p10', sessionId: 'drill:practice:c', ok: false, at: T0 + 3 * HOUR }))
+    const f = mastery(s, T0 + 4 * HOUR).forms
+    expect(f.stages.velthunnaaru).toBe('recognized')
+    // Meeru, ippudu and gym ki weren't what the miss was about.
+    expect(f.stages.meeru).toBe('usable')
+    expect(f.stages.ippudu).toBe('usable')
+  })
+})

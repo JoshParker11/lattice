@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { CURRICULUM } from '../../core/content'
 import { isPassed } from '../../core/curriculum'
 import { computeMastery, levelRank, type Level, type Mastery, type TargetState } from '../../core/mastery'
+import { formInventory } from '../../core/forms'
 import { weeklyReport } from '../../core/reports'
 import { addDays, DAY, localDate, weekStart } from '../../core/time'
 import type { Cell, Person, Tense } from '../../core/types'
@@ -190,6 +191,51 @@ function milestones(m: Mastery) {
   ] as [string, boolean][]
 }
 
+const STAGE_LABEL = { usable: 'can use', recognized: 'recognized', met: 'met' } as const
+const STAGE_PILL = { usable: 'mature', recognized: 'review', met: 'new' } as const
+
+/** Every word form met so far, grouped by headword, coloured by how far along it is. */
+function FormList({ m }: { m: Mastery }) {
+  const inv = formInventory(CURRICULUM)
+  const f = m.forms
+  const groups = new Map<string, string[]>()
+  for (const k of f.met) {
+    const id = inv.get(k)!.lexemeId
+    groups.set(id, [...(groups.get(id) ?? []), k])
+  }
+  const rank = { usable: 0, recognized: 1, met: 2 }
+  return (
+    <div className="stack" style={{ gap: '0.75rem' }}>
+      <div className="spread">
+        <h2>Your word forms</h2>
+        <span className="muted small">
+          {f.productive.length} can use · {f.recognized.length} recognized · {f.met.length} met
+        </span>
+      </div>
+      {groups.size === 0 && <span className="muted">Forms appear here as you learn them.</span>}
+      {[...groups].map(([id, keys]) => {
+        const lex = CURRICULUM.lexemes[id]
+        keys.sort((a, b) => rank[f.stages[a]] - rank[f.stages[b]])
+        return (
+          <div key={id} className="form-group">
+            <span className="small muted form-head">{lex.rom} · {lex.gloss}</span>
+            <div className="form-pills">
+              {keys.map((k) => (
+                <span key={k} className={`pill ${STAGE_PILL[f.stages[k]]}`} title={STAGE_LABEL[f.stages[k]]}>
+                  {f.stages[k] === 'usable' ? '✓ ' : ''}{inv.get(k)!.rom}
+                </span>
+              ))}
+            </div>
+          </div>
+        )
+      })}
+      <span className="faint small">
+        A form is a word as you'd say it. <span className="pill mature">✓ can use</span> typed or said unaided in two sessions · <span className="pill review">recognized</span> understood in two sessions · <span className="pill new">met</span> taught or seen, not yet shown twice.
+      </span>
+    </div>
+  )
+}
+
 export default function Progress() {
   const m = useMastery()
   const s = useStore((x) => x)
@@ -214,9 +260,10 @@ export default function Progress() {
         </div>
         <Series range={range} />
         <span className="faint small">
-          Counts are unique headwords (a verb and all its forms count once). Words can dip when one slips; that is honest, and earned milestones stay. Legacy: {m.legacy.matureEntries}/{m.legacy.studyEntries} study entries mature (21+ days).
+          Counts here are headwords (a verb and all its forms count once; Today counts forms). Words can dip when one slips; that is honest, and earned milestones stay. Legacy: {m.legacy.matureEntries}/{m.legacy.studyEntries} study entries mature (21+ days).
         </span>
       </div>
+      <div className="card"><FormList m={m} /></div>
       <div className="card"><Atlas m={m} /></div>
       <div className="card stack" style={{ gap: '0.5rem' }}>
         <h2>What you can do</h2>

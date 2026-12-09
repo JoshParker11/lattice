@@ -11,6 +11,7 @@
 //   fragile:    was usable, but the latest clear independent attempt failed.
 
 import { heldBack } from './curriculum'
+import { formCounts, type FormCounts } from './forms'
 import { byTime, isClear, isCorrect, isGateGrade, isIndependent, productionLike } from './evidence'
 import { DAY, HOUR, localDate } from './time'
 import type { Band, Card, Curriculum, Evidence, Item, LearningEvent, Outcome, Packet, Unit } from './types'
@@ -141,6 +142,8 @@ export interface Mastery {
   targets: Record<string, TargetState>
   words: WordCounts
   phrases: WordCounts
+  /** Individual word forms (velthunnaanu, velthunnaavu…), counted with the same rule as words. */
+  forms: FormCounts
   legacy: { studyEntries: number; matureEntries: number }
   units: Record<string, UnitStatus>
   capabilities: Record<string, { demonstratedAt: string | null; solid: boolean }>
@@ -304,6 +307,7 @@ export function computeMastery({ cur, evidence, events, cards, items, asOf, time
   const itemList = Object.values(items)
   return {
     asOf: asOfIso, targets, words, phrases,
+    forms: formCounts(cur, ev, items, (t) => !!targets[t]?.introducedAt),
     legacy: { studyEntries: itemList.filter((i) => i.kind === 'word').length, matureEntries: itemList.filter((i) => i.kind === 'word' && i.status === 'mature').length },
     units, capabilities, dueTargets, weaknesses, band: bandOf(ev, timeZone),
   }

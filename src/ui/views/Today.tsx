@@ -10,14 +10,11 @@ import { Bar, plural, Seg, Stat } from '../kit'
 import { href } from '../router'
 import { calendar, daySummaries, streakOf, useToday } from '../useToday'
 import Vine, { nextMilestone } from '../Vine'
+import { formInventory } from '../../core/forms'
 import GateCard, { openGateUnit } from '../GateCard'
 
 const ACTION: Record<Objective['kind'], string> = {
   repair: 'Repair', review: 'Review', teach: 'Learn', cards: 'Start', practice: 'Practise', check: 'Check', listen: 'Listen', speak: 'Talk', shadow: 'Shadow',
-}
-
-function weekAgo(ids: string[], introducedAt: (id: string) => string | null | undefined, since: string) {
-  return ids.filter((id) => (introducedAt(id) ?? '') >= since).length
 }
 
 function Task({ o, n }: { o: Objective; n: number }) {
@@ -58,7 +55,8 @@ export default function Today() {
   const bonusLeft = bonusTasks.filter((o) => !o.done).reduce((a, o) => a + o.minutes, 0)
   const words = m.words
   const weekStart = new Date(Date.now() - 7 * 86_400_000).toISOString()
-  const recent = (ids: string[]) => weekAgo(ids, (id) => m.targets[id]?.introducedAt, weekStart)
+  const forms = m.forms
+  const formsThisWeek = Object.values(forms.usableSince).filter((at) => at >= weekStart).length
   const cellsUsable = Object.values(m.targets).filter((x) => CURRICULUM.cells[x.id] && levelRank(x.prod.level) >= levelRank('usable')).length
   const unitNo = unit ? `Unit ${unit.code}` : 'Review'
   const next = unit ? nextAfter(CURRICULUM, m, unit) : null
@@ -87,18 +85,18 @@ export default function Today() {
         <div className="hero-stats">
           <div className="stack" style={{ gap: '0.1rem' }}>
             <span className="hero-num">
-              {words.recognized.length}
-              <span className="hero-of">/{nextMilestone(words.recognized.length)}</span>
+              {forms.productive.length}
+              <span className="hero-of">/{nextMilestone(forms.productive.length)}</span>
             </span>
-            <span className="muted small">words recognized{recent(words.recognized) ? <span className="good"> · +{recent(words.recognized)} this week</span> : null}</span>
+            <span className="muted small">forms you can use{formsThisWeek ? <span className="good"> · +{formsThisWeek} this week</span> : null}</span>
           </div>
-          <Stat n={words.productive.length} label="you can use" hint="Recognized, plus produced unaided in two sessions" />
-          <Stat n={words.retained.length} label="retained" hint="Can use, and still right a week or more later" />
-          <Stat n={cellsUsable} label="grammar forms usable" hint="Endings you produce unaided (see Progress for the atlas)" />
+          <Stat n={forms.recognized.length} label="forms recognized" hint="Each word form (velthunnaanu, velthunnaavu…) understood unaided in two sessions" />
+          <Stat n={words.recognized.length} label="words recognized" hint="Headwords: go, I, now… however many forms of each you know" />
+          <Stat n={cellsUsable} label="endings usable" hint="Grammar endings you produce unaided (see Progress for the atlas)" />
         </div>
-        <Vine known={words.recognized.length} coming={words.met.length - words.recognized.length} />
+        <Vine known={forms.productive.length} coming={forms.met.length - forms.productive.length} noun="forms you can use" />
         <span className="muted small">
-          Met {plural(words.met.length, 'word')} and {plural(m.phrases.met.length, 'phrase')} · counts are unique headwords, not forms ·{' '}
+          Met {plural(forms.met.length, 'form')} of {plural(new Set(forms.met.map((k) => formInventory(CURRICULUM).get(k)!.lexemeId)).size, 'word')} · a form is a word as you'd say it: velthunnaanu and velthunnaavu are two forms of "go" ·{' '}
           <a href={href('progress')}>progress</a>
         </span>
       </div>

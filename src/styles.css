@@ -592,3 +592,8 @@ table.atlas thead th { text-align: center; }
 .gate-dot.ok { background: var(--good-soft); color: var(--good); }
 .gate-dot.no { background: var(--bad-soft); color: var(--bad); }
 .gate-dot.empty { border: 1.5px dashed var(--faint); }
+
+/* Progress: word forms grouped by headword */
+.form-group { display: grid; grid-template-columns: 11rem 1fr; gap: 0.5rem; align-items: baseline; }
+.form-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+@media (max-width: 640px) { .form-group { grid-template-columns: 1fr; gap: 0.25rem; } }

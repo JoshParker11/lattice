@@ -1,5 +1,5 @@
-// The words picture, kept from Lattice: a vine climbing a lattice. Each recognized word is a leaf;
-// words met but not yet recognized are buds just ahead of the tip. The vine runs from the last
+// The words picture, kept from Lattice: a vine climbing a lattice. Each counted word form is a leaf;
+// forms met but not yet counted are buds just ahead of the tip. The vine runs from the last
 // milestone to the next; every milestone passed is a flower on the left. New leaves grow in.
 
 import { useEffect, useMemo, useState } from 'react'
@@ -55,7 +55,8 @@ function Flower({ x, y, label }: { x: number; y: number; label: number }) {
   )
 }
 
-export default function Vine({ known, coming }: { known: number; coming: number }) {
+export default function Vine({ known, coming, noun = 'words recognized' }: { known: number; coming: number; noun?: string }) {
+  const seenKey = noun === 'words recognized' ? SEEN_KEY : `${SEEN_KEY}.${noun}`
   const prev = [...MILESTONES].reverse().find((m) => m <= known) ?? 0
   const next = nextMilestone(known)
   const passed = MILESTONES.filter((m) => m <= known)
@@ -63,12 +64,12 @@ export default function Vine({ known, coming }: { known: number; coming: number 
   const per = Math.max(1, Math.ceil(span / MAX_LEAVES))
   const tipX = X0 + (X1 - X0) * Math.min(1, (known - prev) / span)
   const [seen] = useState(() => {
-    const v = Number(localStorage.getItem(SEEN_KEY))
+    const v = Number(localStorage.getItem(seenKey))
     return Number.isFinite(v) ? v : known
   })
   useEffect(() => {
-    localStorage.setItem(SEEN_KEY, String(known))
-  }, [known])
+    localStorage.setItem(seenKey, String(known))
+  }, [known, seenKey])
 
   const leaves = useMemo(() => {
     const n = Math.floor((known - prev) / per)
@@ -86,7 +87,7 @@ export default function Vine({ known, coming }: { known: number; coming: number 
     lattice.push(<line key={`b${x}`} x1={x} y1={0} x2={x + H} y2={H} />)
   }
   return (
-    <svg className="vine" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${known} words recognized. ${coming} more on the way. Next milestone ${next}.`}>
+    <svg className="vine" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${known} ${noun}. ${coming} more on the way. Next milestone ${next}.`}>
       <defs>
         <clipPath id="vine-panel">
           <rect x={X0 - 8} y="4" width={W - X0} height={H - 8} rx="10" />
