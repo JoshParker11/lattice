@@ -182,7 +182,7 @@ export default function Review({ mode }: { mode?: string }) {
           </>
         ) : (
           <p className="faint small" style={{ marginTop: '1rem' }}>
-            {recognize ? 'What does it mean?' : 'Say it in Telugu, out loud.'} <kbd>Space</kbd> to show
+            {recognize ? 'What does it mean?' : 'Say it in Telugu, out loud.'}<span className="keys-only"> <kbd>Space</kbd> to show</span>
           </p>
         )}
       </div>
