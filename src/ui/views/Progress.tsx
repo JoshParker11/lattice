@@ -23,11 +23,11 @@ function Series({ range }: { range: 7 | 30 | 90 }) {
     for (let k = range; k >= 0; k -= step) {
       const date = addDays(end, -k)
       const asOf = Math.min(Date.now(), Date.parse(`${addDays(date, 1)}T00:00:00Z`) + 8 * 3_600_000)
-      const m = computeMastery({ cur: CURRICULUM, evidence: Object.values(s.evidence), events: Object.values(s.events), cards: s.cards, items: s.items, asOf, timeZone: tz })
+      const m = computeMastery({ cur: CURRICULUM, evidence: Object.values(s.evidence), events: Object.values(s.events), cards: s.cards, items: s.items, packets: s.packets, explore: s.explore, asOf, timeZone: tz })
       out.push({ date, met: m.words.met.length, recognized: m.words.recognized.length, productive: m.words.productive.length, retained: m.words.retained.length })
     }
     return out
-  }, [s.evidence, s.events, s.cards, range])
+  }, [s.evidence, s.events, s.cards, s.packets, s.explore, range])
   const W = 600
   const H = 140
   const max = Math.max(5, ...points.map((p) => p.met))

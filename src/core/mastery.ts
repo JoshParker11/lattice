@@ -10,9 +10,10 @@
 //               days, one of them a novel prompt (cells).
 //   fragile:    was usable, but the latest clear independent attempt failed.
 
+import { heldBack } from './curriculum'
 import { byTime, isClear, isCorrect, isGateGrade, isIndependent, productionLike } from './evidence'
 import { DAY, HOUR, localDate } from './time'
-import type { Band, Card, Curriculum, Evidence, Item, LearningEvent, Outcome, Unit } from './types'
+import type { Band, Card, Curriculum, Evidence, Item, LearningEvent, Outcome, Packet, Unit } from './types'
 
 export const LADDER_DAYS = [0, 1, 3, 7, 14, 30]
 export type Level = 'unseen' | 'introduced' | 'developing' | 'usable' | 'stable'
@@ -147,9 +148,12 @@ export interface MasteryInput {
   items: Record<string, Item>
   asOf: number
   timeZone?: string
+  /** Day plans so far and practise-ahead items: a card whose unit no plan had reached by `asOf` doesn't introduce its words (see heldBack). */
+  packets?: Record<string, Packet>
+  explore?: string[]
 }
 
-export function computeMastery({ cur, evidence, events, cards, items, asOf, timeZone }: MasteryInput): Mastery {
+export function computeMastery({ cur, evidence, events, cards, items, asOf, timeZone, packets, explore }: MasteryInput): Mastery {
   const asOfIso = new Date(asOf).toISOString()
   const ev = evidence.filter((e) => e.at <= asOfIso).sort(byTime)
   const intro = new Map<string, string>()
@@ -157,9 +161,10 @@ export function computeMastery({ cur, evidence, events, cards, items, asOf, time
     const had = intro.get(e.targetId)
     if (!had || e.at < had) intro.set(e.targetId, e.at)
   }
-  // A started flashcard introduces its word's headword.
+  // A started flashcard introduces its word's headword (once its unit has been reached).
+  const held = packets ? heldBack(cur, Object.values(packets).filter((p) => p.createdAt <= asOfIso), explore) : () => false
   for (const c of Object.values(cards)) {
-    if (c.state === 'new' || !c.lastReview || c.lastReview > asOfIso) continue
+    if (c.state === 'new' || !c.lastReview || c.lastReview > asOfIso || held(c.itemId)) continue
     const a = cur.annotations[c.itemId]
     if (a?.role === 'sentence') continue
     for (const l of a?.lexemeIds ?? []) if (!intro.has(l) || c.lastReview < intro.get(l)!) intro.set(l, c.lastReview)

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { freshEligible } from '../../core/curriculum'
+import { freshEligible, heldBack } from '../../core/curriculum'
+import { CURRICULUM } from '../../core/content'
 import { formatInterval, isDue, schedule } from '../../core/srs'
 import { GRADE_LABELS, type Grade, type Item } from '../../core/types'
 import { say } from '../../io/audio'
@@ -14,8 +15,9 @@ type Dir = 'both' | 'recognize' | 'produce'
 function dueQueue(dir: Dir, only?: Set<string>): string[] {
   const s = getState()
   const now = Date.now()
+  const held = heldBack(CURRICULUM, Object.values(s.packets), s.explore)
   return Object.values(s.cards)
-    .filter((c) => isDue(c, now) && !s.items[c.itemId]?.suspended && (dir === 'both' || c.direction === dir) && (!only || only.has(c.itemId)))
+    .filter((c) => isDue(c, now) && !s.items[c.itemId]?.suspended && !held(c.itemId) && (dir === 'both' || c.direction === dir) && (!only || only.has(c.itemId)))
     .sort((a, b) => Number(b.state === 'learning' || b.state === 'relearning') - Number(a.state === 'learning' || a.state === 'relearning') || a.due.localeCompare(b.due))
     .map((c) => c.id)
 }

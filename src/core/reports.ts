@@ -19,7 +19,7 @@ interface WeekFacts {
 function facts(cur: Curriculum, s: LearnerState, weekStart: string, now: number, tz: string): WeekFacts {
   const to = addDays(weekStart, 6)
   const startMs = Date.parse(`${weekStart}T00:00:00Z`) - 12 * 3_600_000
-  const common = { cur, evidence: Object.values(s.evidence), events: Object.values(s.events), cards: s.cards, items: s.items, timeZone: tz }
+  const common = { cur, evidence: Object.values(s.evidence), events: Object.values(s.events), cards: s.cards, items: s.items, packets: s.packets, explore: s.explore, timeZone: tz }
   return {
     from: weekStart,
     to,

@@ -16,7 +16,7 @@ export function freshState(): LearnerState {
 }
 
 export const mastery = (s: LearnerState, now = T0) =>
-  computeMastery({ cur, evidence: Object.values(s.evidence), events: Object.values(s.events), cards: s.cards, items: s.items, asOf: now, timeZone: TZ })
+  computeMastery({ cur, evidence: Object.values(s.evidence), events: Object.values(s.events), cards: s.cards, items: s.items, packets: s.packets, explore: s.explore, asOf: now, timeZone: TZ })
 
 let n = 0
 export function ev(targetId: string, o: Omit<Partial<Evidence>, 'at'> & { ok?: boolean; at?: number } = {}): Evidence {

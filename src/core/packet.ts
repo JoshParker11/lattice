@@ -3,7 +3,7 @@
 // only an explicit replan or an earned same-day extension makes a new revision. Missed days are
 // never caught up: the planner only ever plans today.
 
-import { currentUnit, focusTargets, freshEligible, isPassed, nextAfter } from './curriculum'
+import { currentUnit, focusTargets, freshEligible, heldBack, isPassed, nextAfter } from './curriculum'
 import { isCorrect, isIndependent } from './evidence'
 import { seededRandom, shuffled } from './ids'
 import type { Mastery } from './mastery'
@@ -23,11 +23,14 @@ export function allocation(budget: number): Allocation {
   return Object.fromEntries(Object.entries(base).map(([key, v]) => [key, Math.round(v * k)])) as unknown as Allocation
 }
 
-export const dueCardIds = (s: LearnerState, now: number) =>
-  Object.values(s.cards)
-    .filter((c) => isDue(c, now) && !s.items[c.itemId]?.suspended)
+/** Due cards, oldest first. Cards whose unit no plan has reached yet are held back (see heldBack). */
+export const dueCardIds = (s: LearnerState, now: number, cur: Curriculum, extraUnitIds: string[] = []) => {
+  const held = heldBack(cur, Object.values(s.packets), s.explore, extraUnitIds)
+  return Object.values(s.cards)
+    .filter((c) => isDue(c, now) && !s.items[c.itemId]?.suspended && !held(c.itemId))
     .sort((a, b) => a.due.localeCompare(b.due))
     .map((c) => c.id)
+}
 
 /** Minutes to clear `due` cards: rolling median answer time per kind, ×1.4 for learning-step repeats. */
 export function estimateReviewMinutes(s: LearnerState, due: string[]): number {
@@ -110,7 +113,7 @@ function planPacket(o: PlanOptions, date: string, revision: number, pinnedUnits:
       if (nx) units.push(nx)
     }
   }
-  const due = dueCardIds(s, now)
+  const due = dueCardIds(s, now, cur, units.map((u) => u.id))
   const reviewMin = estimateReviewMinutes(s, due)
   const budget = o.budgetMinutes
   const ratio = budget ? reviewMin / budget : 0
@@ -205,7 +208,7 @@ function extensionUnit(o: PlanOptions, p: Packet): Unit | null {
   const primary = o.cur.units.find((u) => u.id === p.primaryUnitId)
   const st = primary && o.mastery.units[primary.id]
   if (!primary || !st?.passedAt || localDate(st.passedAt, o.timeZone) !== p.localDate) return null
-  if (estimateReviewMinutes(o.state, dueCardIds(o.state, o.now)) > 0.35 * p.budgetMinutes || recentFailureRate(o.state, o.timeZone) > 0.2) return null
+  if (estimateReviewMinutes(o.state, dueCardIds(o.state, o.now, o.cur)) > 0.35 * p.budgetMinutes || recentFailureRate(o.state, o.timeZone) > 0.2) return null
   const next = nextAfter(o.cur, o.mastery, primary)
   return next && o.mastery.units[next.id]?.available ? next : null
 }
@@ -233,7 +236,7 @@ function withBonus(o: PlanOptions, base: Packet, next: Unit, revision: number): 
     newItemIds: [...base.newItemIds, ...newItemIds],
     teachTargetIds: [...base.teachTargetIds, ...teachTargetIds],
     inputIds: [...base.inputIds, ...inputIds],
-    dueCardIds: dueCardIds(s, o.now),
+    dueCardIds: dueCardIds(s, o.now, cur, [...base.unitIds, next.id]),
     teachingAuthorized: [...new Set([...base.teachingAuthorized, ...intro])],
     bonus: { unitIds: [next.id], teachTargetIds, newItemIds, inputIds, reason: bonusReason(cur.units.find((u) => u.id === base.primaryUnitId), next) },
     createdAt: new Date(o.now).toISOString(),
@@ -302,7 +305,7 @@ export function workState(p: Packet, s: LearnerState, m: Mastery, cur: Curriculu
   // Work done earlier today still counts after a replan or a bonus (later revisions).
   const since = packetsFor(s, p.localDate)[0]?.createdAt ?? p.createdAt
   const evToday = Object.values(s.evidence).filter((e) => localDate(e.at, timeZone) === today)
-  const due = dueCardIds(s, now)
+  const due = dueCardIds(s, now, cur)
   const answered = new Set(s.log.filter((l) => l.mode !== 'drill' && localDate(l.ts, timeZone) === today).map((l) => l.cardId))
   const b = p.bonus
   const without = (xs: string[], drop: string[] = []) => xs.filter((x) => !drop.includes(x))
@@ -402,7 +405,7 @@ export interface Recommendation {
 /** One next action, with a one-sentence reason. The bonus only after the day's own work. */
 export function recommend(w: WorkState, p: Packet, m: Mastery, cur: Curriculum, s: LearnerState, now: number): Recommendation {
   const by = (k: ObjectiveKind) => w.objectives.find((o) => o.kind === k && !o.done && !o.bonus)
-  const urgent = Object.values(s.cards).some((c) => (c.state === 'learning' || c.state === 'relearning') && isDue(c, now))
+  const urgent = dueCardIds(s, now, cur).some((id) => ['learning', 'relearning'].includes(s.cards[id]?.state))
   const label = (t: string) => cur.cells[t]?.label ?? cur.lexemes[t]?.rom ?? t
   const w0 = m.weaknesses.find((x) => p.repairTargetIds.includes(x.targetId))
   const bonusUnit = cur.units.find((u) => u.id === p.bonus?.unitIds[0])
@@ -426,7 +429,7 @@ export function recommend(w: WorkState, p: Packet, m: Mastery, cur: Curriculum, 
 
 /** The 10-minute minimum day: urgent cards, two oral questions, one familiar clip. */
 export function minimumDay(s: LearnerState, p: Packet, cur: Curriculum, now: number) {
-  const due = dueCardIds(s, now)
+  const due = dueCardIds(s, now, cur)
   const urgent = due.filter((id) => ['learning', 'relearning'].includes(s.cards[id]?.state))
   const cards = [...urgent, ...due.filter((id) => !urgent.includes(id))].slice(0, 10)
   const unit = cur.units.find((u) => u.id === p.primaryUnitId)

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { CONTENT_SETS } from './content'
 import { checkCurriculum } from './contentCheck'
-import { currentUnit, freshEligible } from './curriculum'
-import { activePacket, ensurePacket, workState } from './packet'
+import { currentUnit, freshEligible, heldBack } from './curriculum'
+import { activePacket, dueCardIds, ensurePacket, workState } from './packet'
 import { DAY, HOUR } from './time'
 import { add, cur, ev, freshState, intro, mastery, passGate, start, T0, TZ } from '../test/fixtures'
 
@@ -147,13 +147,37 @@ describe('planning', () => {
     expect(r2.packet.packetId).toBe(r1.packet.packetId)
   })
 
-  it('fresh cards are only the packet\'s; due cards from other units stay reviewable', () => {
+  it('fresh cards are only the packet\'s; cards you practise ahead stay reviewable', () => {
     const { s, packet } = plan()
     const pastSentence = 's0yaurtm02mc9'
     expect(freshEligible(pastSentence, packet)).toBe(false)
     start(s, pastSentence, T0 - 3 * DAY)
+    s.explore = [pastSentence]
     const next = plan(s, T0 + 2 * DAY)
     expect(next.packet.dueCardIds).toContain(`${pastSentence}:recognize`)
+  })
+
+  it('carried-over cards from units not reached yet are held back, then resume when the unit opens', () => {
+    const { s, packet } = plan()
+    // "Nenu ninna gym ki vellaanu" (Unit 6) and "Nuvvu" (Unit 2), reviewed in an earlier version of Lattice.
+    const pastSentence = 's0yaurtm02mc9'
+    const nuvvu = 'w0ysb5x51s1vj'
+    start(s, pastSentence, T0 - 3 * DAY)
+    start(s, nuvvu, T0 - 3 * DAY)
+    const now = T0 + 2 * DAY
+    const due = dueCardIds(s, now, cur)
+    expect(due).not.toContain(`${pastSentence}:recognize`)
+    expect(due).not.toContain(`${nuvvu}:recognize`)
+    expect(workState(packet, s, mastery(s, now), cur, now, TZ).objectives.find((o) => o.kind === 'review')?.detail).not.toMatch(/[1-9]\d* due/)
+    // Held cards don't count as introducing their words.
+    expect(mastery(s, now).targets['te.lex.nuvvu']?.introducedAt ?? null).toBeNull()
+    expect(heldBack(cur, Object.values(s.packets))(pastSentence)).toBe(true)
+    // Once a plan includes Unit 2, its carried-over card is due again; Unit 6's still waits.
+    passGate(s, 'te.l01.u01', T0 + HOUR)
+    const later = plan(s, now)
+    expect(later.packet.unitIds).toContain('te.l01.u02')
+    expect(later.packet.dueCardIds).toContain(`${nuvvu}:recognize`)
+    expect(later.packet.dueCardIds).not.toContain(`${pastSentence}:recognize`)
   })
 
   it('missed days are not caught up: one unit, not four', () => {
@@ -165,7 +189,9 @@ describe('planning', () => {
 
   it('a heavy review load suspends new cards but keeps conversation (backlog)', () => {
     const s = freshState()
-    for (const id of Object.keys(s.items).slice(0, 120)) start(s, id, T0 - 10 * DAY)
+    const ids = Object.keys(s.items).slice(0, 120)
+    for (const id of ids) start(s, id, T0 - 10 * DAY)
+    s.explore = ids
     const { packet } = plan(s, T0, 60)
     expect(packet.mode).toBe('maintenance')
     expect(packet.newItemIds).toEqual([])

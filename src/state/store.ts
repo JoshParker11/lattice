@@ -147,9 +147,9 @@ export function applyContent() {
 let memo: { key: unknown[]; m: Mastery } | null = null
 export function masteryOf(s: AppState = state, now = Date.now()): Mastery {
   const minute = Math.floor(now / 60_000)
-  const key = [s.evidence, s.events, s.cards, s.items, minute]
+  const key = [s.evidence, s.events, s.cards, s.items, s.packets, s.explore, minute]
   if (memo && memo.key.every((k, i) => k === key[i])) return memo.m
-  const m = computeMastery({ cur: CURRICULUM, evidence: Object.values(s.evidence), events: Object.values(s.events), cards: s.cards, items: s.items, asOf: now, timeZone: timeZone(s) })
+  const m = computeMastery({ cur: CURRICULUM, evidence: Object.values(s.evidence), events: Object.values(s.events), cards: s.cards, items: s.items, packets: s.packets, explore: s.explore, asOf: now, timeZone: timeZone(s) })
   memo = { key, m }
   return m
 }
