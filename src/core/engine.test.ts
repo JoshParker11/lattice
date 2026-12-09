@@ -308,3 +308,25 @@ describe('unit gate progress', () => {
     }
   })
 })
+
+describe('word-meaning questions in practice', () => {
+  it('a practice round asks about taught words, and two right rounds make a word recognized', () => {
+    const r = plan()
+    const s = r.s
+    const u = cur.units.find((x) => x.id === 'te.l01.u01')!
+    intro(s, [...u.introduceLexemes, ...u.introduceTargets], T0)
+    const m = mastery(s, T0 + HOUR)
+    const set = drillSet({ cur, units: [u], packet: r.packet, mastery: m, answered: new Set(), mode: 'practice', seed: 'w' })
+    const words = set.filter((p) => p.targetIds.every((t) => t.startsWith('te.lex.')))
+    expect(words.length).toBe(3)
+    expect(words.every((p) => p.options && p.targetIds.every((t) => m.targets[t]?.introducedAt))).toBe(true)
+    // Untaught words (Unit 2's) are never asked.
+    expect(words.some((p) => p.unitId === 'te.l01.u02')).toBe(false)
+
+    const word = words[0].targetIds[0]
+    expect(m.words.recognized).not.toContain(word)
+    add(s, ev(word, { skill: 'recognition', shape: 'meaning', sessionId: 'drill:practice:a', at: T0 + HOUR }))
+    add(s, ev(word, { skill: 'recognition', shape: 'meaning', sessionId: 'drill:practice:b', at: T0 + 2 * HOUR }))
+    expect(mastery(s, T0 + 3 * HOUR).words.recognized).toContain(word)
+  })
+})

@@ -122,8 +122,9 @@ export function drillSet(o: { cur: Curriculum; units: Unit[]; packet: Packet; ma
   // Today's unit first, fresh prompts before ones already answered, then interleave shapes.
   const mine = new Set(units.map((u) => u.id))
   const ordered = shuffled(pool, rand).sort((a, b) => Number(o.answered.has(a.id)) - Number(o.answered.has(b.id)) || Number(!mine.has(a.unitId)) - Number(!mine.has(b.unitId)))
-  const pick = ordered.slice(0, 10)
-  const recog = pick.filter((x) => x.options)
+  const words = o.targets ? [] : wordQuestions(cur, last, o.mastery, rand, 3)
+  const pick = [...ordered.slice(0, 10 - words.length), ...words]
+  const recog = shuffled(pick.filter((x) => x.options), rand)
   const prod = pick.filter((x) => !x.options)
   const out: Probe[] = []
   while (recog.length || prod.length) {
@@ -132,6 +133,22 @@ export function drillSet(o: { cur: Curriculum; units: Unit[]; packet: Packet; ma
     if (prod.length) out.push(prod.shift()!)
   }
   return out
+}
+
+/**
+ * "What does this word mean?" questions for words you've been taught (up to unit `u`), words not
+ * yet recognized first. Answered unaided in two sessions, a word counts as recognized.
+ */
+export function wordQuestions(cur: Curriculum, u: Unit, m: Mastery, rand: () => number, n: number): Probe[] {
+  const recognized = new Set(m.words.recognized)
+  const taught = (t: string) => t.startsWith('te.lex.') && !!m.targets[t]?.introducedAt
+  const pool = Object.values(cur.probes).filter((p) => {
+    const pu = cur.units.find((x) => x.id === p.unitId)
+    return p.tier === 'practice' && !!p.options && !!pu && pu.order <= u.order && p.targetIds.length > 0 && p.targetIds.every(taught)
+  })
+  return shuffled(pool, rand)
+    .sort((a, b) => Number(a.targetIds.every((t) => recognized.has(t))) - Number(b.targetIds.every((t) => recognized.has(t))))
+    .slice(0, n)
 }
 
 /** Prompts on a unit's gate forms, chosen for the requirement still missing; unanswered ones first. */

@@ -204,7 +204,7 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
       {header}
       <div className="card stack drill" style={{ gap: '0.9rem' }}>
         <div className="spread small muted">
-          <span>{p.shape === 'listen' ? 'Listening' : p.options ? 'Meaning' : p.shape === 'transform' ? 'Transform' : p.skill === 'transfer' ? 'New sentence' : 'Say it'} · {p.targetIds.map((x) => targetLabel(x)).join(', ')}</span>
+          <span>{p.shape === 'listen' ? 'Listening' : p.options ? 'Meaning' : p.shape === 'transform' ? 'Transform' : p.skill === 'transfer' ? 'New sentence' : 'Say it'} · {p.targetIds.every((x) => CURRICULUM.lexemes[x]) ? 'word' : p.targetIds.map((x) => targetLabel(x)).join(', ')}</span>
           <span>{i + 1} / {queue.length}</span>
         </div>
         <h2 className="prompt">{p.prompt}</h2>
