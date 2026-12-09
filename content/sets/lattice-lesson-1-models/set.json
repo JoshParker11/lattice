@@ -1,0 +1,220 @@
+{
+  "set": {
+    "id": "lattice-lesson-1-models",
+    "title": "Lesson 1 — model sentences (draft, built from the tutor's words)",
+    "lang": "te",
+    "date": "2026-12-08T00:00:00.000Z",
+    "notes": "Authored from verified Lesson 1 spellings. Needs a tutor check before it counts as approved."
+  },
+  "items": [
+    {
+      "id": "s0j449o41r2o4",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నేను ఇంటికి వెళ్తున్నాను.",
+      "rom": "Nenu intiki velthunnaanu.",
+      "en": "I am going home.",
+      "source": "Lesson 1 models (draft)",
+      "group": "u01 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s0cbwrmz1toww",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "మీరు ఎక్కడికి వెళ్తున్నారు?",
+      "rom": "Meeru ekkadiki velthunnaaru?",
+      "en": "Where are you going?",
+      "source": "Lesson 1 models (draft)",
+      "group": "u01 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s0fn3ycs188li",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నేను వంట చేస్తున్నాను.",
+      "rom": "Nenu vanta chesthunnaanu.",
+      "en": "I am cooking.",
+      "source": "Lesson 1 models (draft)",
+      "group": "u01 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s11nsa301pse7",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నువ్వు ఏమి చేస్తున్నావు?",
+      "rom": "Nuvvu emi chesthunnaavu?",
+      "en": "What are you doing?",
+      "source": "Lesson 1 models (draft)",
+      "group": "u02 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s0slq3at11lcs",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "అతను ఇప్పుడు ఆఫీస్ కి వెళ్తున్నాడు.",
+      "rom": "Athanu ippudu office ki velthunnaadu.",
+      "en": "He is going to the office now.",
+      "source": "Lesson 1 models (draft)",
+      "group": "u03 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s0a10pk70d0ii",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "ఆమె వంట చేస్తోంది.",
+      "rom": "Aame vanta chesthondi.",
+      "en": "She is cooking.",
+      "source": "Lesson 1 models (draft)",
+      "group": "u03 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s0smgkhe0auhh",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "మేము ఇంటికి వెళ్తున్నాము.",
+      "rom": "Memu intiki velthunnaamu.",
+      "en": "We are going home.",
+      "source": "Lesson 1 models (draft)",
+      "group": "u04 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s0ajo8tc157c8",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "వాళ్ళు ఇప్పుడు పార్క్ కి వెళ్తున్నారు.",
+      "rom": "Vaallu ippudu park ki velthunnaaru.",
+      "en": "They are going to the park now.",
+      "source": "Lesson 1 models (draft)",
+      "group": "u04 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s0zbervx196o3",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నేను ఆఫీస్ కి వెళ్ళట్లేదు.",
+      "rom": "Nenu office ki vellatledu.",
+      "en": "I'm not going to the office.",
+      "source": "Lesson 1 models (draft)",
+      "group": "u05 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s0pe64321fbuf",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నేను నిన్న ఆఫీస్ కి వెళ్ళాను.",
+      "rom": "Nenu ninna office ki vellaanu.",
+      "en": "I went to the office yesterday.",
+      "source": "Lesson 1 models (draft)",
+      "group": "u06 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s0bqur4o0sjcx",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "ఆమె నిన్న వంట చేసింది.",
+      "rom": "Aame ninna vanta chesindi.",
+      "en": "She cooked yesterday.",
+      "source": "Lesson 1 models (draft)",
+      "group": "u07 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s0v3qtzt08ojd",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "ఆమె నిన్న వంట చేయలేదు.",
+      "rom": "Aame ninna vanta cheyaledu.",
+      "en": "She didn't cook yesterday.",
+      "source": "Lesson 1 models (draft)",
+      "group": "u08 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s1t5he4c1i5vz",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నేను రేపు పార్క్ కి వెళ్తాను.",
+      "rom": "Nenu repu park ki velthaanu.",
+      "en": "I will go to the park tomorrow.",
+      "source": "Lesson 1 models (draft)",
+      "group": "u09 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s02okach0xwmz",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "వాళ్ళు రేపు ఇంటికి వెళ్తారు.",
+      "rom": "Vaallu repu intiki velthaaru.",
+      "en": "They will go home tomorrow.",
+      "source": "Lesson 1 models (draft)",
+      "group": "u10 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s0qp0tg61vcrq",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నేను రేపు జిమ్ కి వెళ్ళను.",
+      "rom": "Nenu repu gym ki vellanu.",
+      "en": "I won't go to the gym tomorrow.",
+      "source": "Lesson 1 models (draft)",
+      "group": "u11a model",
+      "validation": "draft"
+    },
+    {
+      "id": "s09w4pc31653u",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "అతను రేపు ఆఫీస్ కి వెళ్ళడు.",
+      "rom": "Athanu repu office ki velladu.",
+      "en": "He won't go to the office tomorrow.",
+      "source": "Lesson 1 models (draft)",
+      "group": "u11b model",
+      "validation": "draft"
+    },
+    {
+      "id": "s1crd4au0d648",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "ఆమె రేపు వంట చేయదు.",
+      "rom": "Aame repu vanta cheyadhu.",
+      "en": "She won't cook tomorrow.",
+      "source": "Lesson 1 models (draft)",
+      "group": "u11b model",
+      "validation": "draft"
+    },
+    {
+      "id": "s06v9vkh06jnu",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "అతను నిన్న మాకు హెల్ప్ చేశాడు.",
+      "rom": "Athanu ninna maaku help chesaadu.",
+      "en": "He helped us yesterday.",
+      "source": "Lesson 1 models (draft)",
+      "group": "u12b model",
+      "validation": "draft"
+    },
+    {
+      "id": "s0g4gqmx18bpe",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "ఆమె మనకు వంట చేస్తోంది.",
+      "rom": "Aame manaku vanta chesthondi.",
+      "en": "She is cooking for us.",
+      "source": "Lesson 1 models (draft)",
+      "group": "u12b model",
+      "validation": "draft"
+    }
+  ]
+}

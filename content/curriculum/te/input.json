@@ -1,0 +1,2738 @@
+{
+  "revision": "lesson01-r1",
+  "inputs": [
+    {
+      "id": "te.l01.u01-a",
+      "unitId": "te.l01.u01",
+      "kind": "micro",
+      "title": "Leaving work",
+      "context": "Two colleagues are leaving the office at the end of the day.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Meeru ekkadiki velthunnaaru?",
+          "te": "మీరు ఎక్కడికి వెళ్తున్నారు?",
+          "en": "Where are you going?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Nenu intiki velthunnaanu. Meeru?",
+          "te": "నేను ఇంటికి వెళ్తున్నాను. మీరు?",
+          "en": "I'm going home. And you?"
+        },
+        {
+          "speaker": "A",
+          "rom": "Nenu gym ki velthunnaanu.",
+          "te": "నేను జిమ్ కి వెళ్తున్నాను.",
+          "en": "I'm going to the gym."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.ekkadiki",
+        "te.lex.go",
+        "te.lex.nenu",
+        "te.lex.intiki",
+        "te.loan.gym"
+      ],
+      "cellIds": [
+        "te.form.progressive.2resp",
+        "te.case.destination",
+        "te.form.progressive.1sg"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u01-a.q1",
+          "prompt": "Where is B going?",
+          "options": [
+            "home",
+            "to the office",
+            "to the gym"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.1sg",
+            "te.lex.intiki"
+          ]
+        },
+        {
+          "id": "te.l01.u01-a.q2",
+          "prompt": "Who is going to the gym?",
+          "options": [
+            "both of them",
+            "B",
+            "A, the speaker"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.1sg"
+          ]
+        },
+        {
+          "id": "te.l01.u01-a.q3",
+          "prompt": "How would B ask A the same question?",
+          "options": [
+            "Meeru ekkadiki velthunnaaru?",
+            "Meeru intiki velthunnaaru.",
+            "Nenu ekkadiki velthunnaanu?"
+          ],
+          "answer": 0,
+          "kind": "transfer",
+          "targetIds": [
+            "te.form.progressive.2resp",
+            "te.lex.ekkadiki"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u01-b",
+      "unitId": "te.l01.u01",
+      "kind": "micro",
+      "title": "An evening call",
+      "context": "A friend calls in the evening and asks what you are doing.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Meeru emi chesthunnaaru?",
+          "te": "మీరు ఏమి చేస్తున్నారు?",
+          "en": "What are you doing?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Nenu vanta chesthunnaanu. Meeru emi chesthunnaaru?",
+          "te": "నేను వంట చేస్తున్నాను. మీరు ఏమి చేస్తున్నారు?",
+          "en": "I'm cooking. What are you doing?"
+        },
+        {
+          "speaker": "A",
+          "rom": "Nenu intiki velthunnaanu.",
+          "te": "నేను ఇంటికి వెళ్తున్నాను.",
+          "en": "I'm going home."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.emi",
+        "te.lex.do",
+        "te.lex.nenu",
+        "te.chunk.vanta",
+        "te.lex.intiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.progressive.2resp",
+        "te.form.progressive.1sg",
+        "te.case.destination"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u01-b.q1",
+          "prompt": "What is B doing?",
+          "options": [
+            "going home",
+            "going to the gym",
+            "cooking"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.1sg"
+          ]
+        },
+        {
+          "id": "te.l01.u01-b.q2",
+          "prompt": "What is A doing?",
+          "options": [
+            "going to the office",
+            "cooking",
+            "going home"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.1sg",
+            "te.lex.intiki"
+          ]
+        },
+        {
+          "id": "te.l01.u01-b.q3",
+          "prompt": "Which ending means \"you\" (respectful)?",
+          "options": [
+            "-naaru",
+            "-naanu"
+          ],
+          "answer": 0,
+          "kind": "transfer",
+          "targetIds": [
+            "te.form.progressive.2resp"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u02-a",
+      "unitId": "te.l01.u02",
+      "kind": "micro",
+      "title": "A friend on the street",
+      "context": "Your friend sees you on the street. Friends use Nuvvu.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Nuvvu ippudu intiki velthunnaavaa?",
+          "te": "నువ్వు ఇప్పుడు ఇంటికి వెళ్తున్నావా?",
+          "en": "Are you going home now?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Avunu, nenu intiki velthunnaanu. Nuvvu?",
+          "te": "అవును, నేను ఇంటికి వెళ్తున్నాను. నువ్వు?",
+          "en": "Yes, I'm going home. You?"
+        },
+        {
+          "speaker": "A",
+          "rom": "Nenu park ki velthunnaanu.",
+          "te": "నేను పార్క్ కి వెళ్తున్నాను.",
+          "en": "I'm going to the park."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ippudu",
+        "te.lex.intiki",
+        "te.lex.go",
+        "te.lex.avunu",
+        "te.lex.nenu",
+        "te.loan.park"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.progressive.2sg",
+        "te.q.yesno",
+        "te.form.progressive.1sg"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u02-a.q1",
+          "prompt": "What did A ask?",
+          "options": [
+            "Where are you going now?",
+            "Are you going to the park?",
+            "Are you going home now?"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.q.yesno",
+            "te.form.progressive.2sg"
+          ]
+        },
+        {
+          "id": "te.l01.u02-a.q2",
+          "prompt": "Where is A going?",
+          "options": [
+            "to the gym",
+            "to the park",
+            "home"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.1sg"
+          ]
+        },
+        {
+          "id": "te.l01.u02-a.q3",
+          "prompt": "B wants to ask an elder the same question. Which fits?",
+          "options": [
+            "Meeru ippudu intiki velthunnaaraa?",
+            "Nuvvu ippudu intiki velthunnaavaa?"
+          ],
+          "answer": 0,
+          "kind": "transfer",
+          "targetIds": [
+            "te.register.you"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u02-b",
+      "unitId": "te.l01.u02",
+      "kind": "micro",
+      "title": "An elder neighbour",
+      "context": "An older neighbour greets you in the morning. You both use Meeru.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Meeru office ki velthunnaaraa?",
+          "te": "మీరు ఆఫీస్ కి వెళ్తున్నారా?",
+          "en": "Are you going to the office?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Avunu. Meeru ekkadiki velthunnaaru?",
+          "te": "అవును. మీరు ఎక్కడికి వెళ్తున్నారు?",
+          "en": "Yes. Where are you going?"
+        },
+        {
+          "speaker": "A",
+          "rom": "Nenu intiki velthunnaanu.",
+          "te": "నేను ఇంటికి వెళ్తున్నాను.",
+          "en": "I'm going home."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.loan.office",
+        "te.lex.go",
+        "te.lex.avunu",
+        "te.lex.ekkadiki",
+        "te.lex.nenu",
+        "te.lex.intiki"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.progressive.2resp",
+        "te.q.yesno",
+        "te.form.progressive.1sg"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u02-b.q1",
+          "prompt": "Is B going to the office?",
+          "options": [
+            "yes",
+            "no",
+            "we don't know"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.lex.avunu",
+            "te.q.yesno"
+          ]
+        },
+        {
+          "id": "te.l01.u02-b.q2",
+          "prompt": "Why do they say Meeru, not Nuvvu?",
+          "options": [
+            "because there are many people",
+            "to be respectful",
+            "because it is a question"
+          ],
+          "answer": 1,
+          "kind": "transfer",
+          "targetIds": [
+            "te.register.you"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u03-a",
+      "unitId": "te.l01.u03",
+      "kind": "micro",
+      "title": "At a family gathering",
+      "context": "Your cousin points out two relatives across the room.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Athanu ekkadiki velthunnaadu?",
+          "te": "అతను ఎక్కడికి వెళ్తున్నాడు?",
+          "en": "Where is he going?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Athanu office ki velthunnaadu.",
+          "te": "అతను ఆఫీస్ కి వెళ్తున్నాడు.",
+          "en": "He's going to the office."
+        },
+        {
+          "speaker": "A",
+          "rom": "Aame emi chesthondi?",
+          "te": "ఆమె ఏమి చేస్తోంది?",
+          "en": "What is she doing?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Aame vanta chesthondi.",
+          "te": "ఆమె వంట చేస్తోంది.",
+          "en": "She's cooking."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.athanu",
+        "te.lex.ekkadiki",
+        "te.lex.go",
+        "te.loan.office",
+        "te.lex.aame",
+        "te.lex.emi",
+        "te.lex.do",
+        "te.chunk.vanta"
+      ],
+      "cellIds": [
+        "te.form.progressive.3m",
+        "te.case.destination",
+        "te.form.progressive.3f"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u03-a.q1",
+          "prompt": "Who is going to the office?",
+          "options": [
+            "B",
+            "she",
+            "he"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.3m"
+          ]
+        },
+        {
+          "id": "te.l01.u03-a.q2",
+          "prompt": "What is she doing?",
+          "options": [
+            "making a call",
+            "going to the office",
+            "cooking"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.3f",
+            "te.chunk.vanta"
+          ]
+        },
+        {
+          "id": "te.l01.u03-a.q3",
+          "prompt": "\"She is going to the office\" would be…",
+          "options": [
+            "Aame office ki velthunnaadu.",
+            "Athanu office ki velthondi.",
+            "Aame office ki velthondi."
+          ],
+          "answer": 2,
+          "kind": "transfer",
+          "targetIds": [
+            "te.form.progressive.3f"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u03-b",
+      "unitId": "te.l01.u03",
+      "kind": "micro",
+      "title": "Out of the window",
+      "context": "Two friends watch the neighbours from a window.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Aame ippudu park ki velthondaa?",
+          "te": "ఆమె ఇప్పుడు పార్క్ కి వెళ్తోందా?",
+          "en": "Is she going to the park now?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Avunu. Athanu phone chesthunnaadu.",
+          "te": "అవును. అతను ఫోన్ చేస్తున్నాడు.",
+          "en": "Yes. He's making a call."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.aame",
+        "te.lex.ippudu",
+        "te.loan.park",
+        "te.lex.go",
+        "te.lex.avunu",
+        "te.lex.athanu",
+        "te.chunk.phone",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.progressive.3f",
+        "te.q.yesno",
+        "te.form.progressive.3m"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u03-b.q1",
+          "prompt": "Is she going to the park?",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.3f",
+            "te.q.yesno"
+          ]
+        },
+        {
+          "id": "te.l01.u03-b.q2",
+          "prompt": "What is he doing?",
+          "options": [
+            "going to the park",
+            "cooking",
+            "making a call"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.3m",
+            "te.chunk.phone"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.c03",
+      "unitId": "te.l01.u03",
+      "kind": "cumulative",
+      "title": "A busy evening",
+      "context": "Everything from units 1–3 in one scene.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Meeru ekkadiki velthunnaaru?",
+          "te": "మీరు ఎక్కడికి వెళ్తున్నారు?",
+          "en": "Where are you going?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Nenu intiki velthunnaanu. Aame vanta chesthondi.",
+          "te": "నేను ఇంటికి వెళ్తున్నాను. ఆమె వంట చేస్తోంది.",
+          "en": "I'm going home. She's cooking."
+        },
+        {
+          "speaker": "A",
+          "rom": "Athanu emi chesthunnaadu?",
+          "te": "అతను ఏమి చేస్తున్నాడు?",
+          "en": "What is he doing?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Athanu phone chesthunnaadu.",
+          "te": "అతను ఫోన్ చేస్తున్నాడు.",
+          "en": "He's making a call."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.ekkadiki",
+        "te.lex.go",
+        "te.lex.nenu",
+        "te.lex.intiki",
+        "te.lex.aame",
+        "te.chunk.vanta",
+        "te.lex.do",
+        "te.lex.athanu",
+        "te.lex.emi",
+        "te.chunk.phone"
+      ],
+      "cellIds": [
+        "te.form.progressive.2resp",
+        "te.case.destination",
+        "te.form.progressive.1sg",
+        "te.form.progressive.3f",
+        "te.form.progressive.3m"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.c03.q1",
+          "prompt": "Who is cooking?",
+          "options": [
+            "B",
+            "he",
+            "she"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.3f"
+          ]
+        },
+        {
+          "id": "te.l01.c03.q2",
+          "prompt": "What is he doing?",
+          "options": [
+            "cooking",
+            "going home",
+            "making a call"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.3m"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u04-a",
+      "unitId": "te.l01.u04",
+      "kind": "micro",
+      "title": "Weekend plans, right now",
+      "context": "A relative calls while your family is heading out.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Meeru ekkadiki velthunnaaru?",
+          "te": "మీరు ఎక్కడికి వెళ్తున్నారు?",
+          "en": "Where are you (all) going?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Memu park ki velthunnaamu. Vaallu intiki velthunnaaru.",
+          "te": "మేము పార్క్ కి వెళ్తున్నాము. వాళ్ళు ఇంటికి వెళ్తున్నారు.",
+          "en": "We're going to the park. They're going home."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.ekkadiki",
+        "te.lex.go",
+        "te.lex.memu",
+        "te.loan.park",
+        "te.lex.vaallu",
+        "te.lex.intiki"
+      ],
+      "cellIds": [
+        "te.form.progressive.2resp",
+        "te.pronoun.inclusive",
+        "te.case.destination",
+        "te.form.progressive.1pl",
+        "te.form.progressive.3pl"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u04-a.q1",
+          "prompt": "Where are B and family going?",
+          "options": [
+            "home",
+            "to the gym",
+            "to the park"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.1pl"
+          ]
+        },
+        {
+          "id": "te.l01.u04-a.q2",
+          "prompt": "Is the caller included in \"Memu\"?",
+          "options": [
+            "no",
+            "yes"
+          ],
+          "answer": 0,
+          "kind": "transfer",
+          "targetIds": [
+            "te.pronoun.inclusive"
+          ]
+        },
+        {
+          "id": "te.l01.u04-a.q3",
+          "prompt": "Who is going home?",
+          "options": [
+            "we",
+            "they",
+            "the caller"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.3pl"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u04-b",
+      "unitId": "te.l01.u04",
+      "kind": "micro",
+      "title": "You and me",
+      "context": "You and your partner are in the kitchen together.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Manamu ippudu emi chesthunnaamu?",
+          "te": "మనము ఇప్పుడు ఏమి చేస్తున్నాము?",
+          "en": "What are we doing now?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Manamu vanta chesthunnaamu!",
+          "te": "మనము వంట చేస్తున్నాము!",
+          "en": "We're cooking!"
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.manamu",
+        "te.lex.ippudu",
+        "te.lex.emi",
+        "te.lex.do",
+        "te.chunk.vanta"
+      ],
+      "cellIds": [
+        "te.pronoun.inclusive",
+        "te.form.progressive.1pl"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u04-b.q1",
+          "prompt": "Who is cooking?",
+          "options": [
+            "both speakers",
+            "other people",
+            "only B"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.1pl",
+            "te.pronoun.inclusive"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u05-a",
+      "unitId": "te.l01.u05",
+      "kind": "micro",
+      "title": "A wrong guess",
+      "context": "A colleague guesses where you are going and gets it wrong.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Meeru gym ki velthunnaaraa?",
+          "te": "మీరు జిమ్ కి వెళ్తున్నారా?",
+          "en": "Are you going to the gym?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Ledu, nenu gym ki vellatledu. Nenu intiki velthunnaanu.",
+          "te": "లేదు, నేను జిమ్ కి వెళ్ళట్లేదు. నేను ఇంటికి వెళ్తున్నాను.",
+          "en": "No, I'm not going to the gym. I'm going home."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.loan.gym",
+        "te.lex.go",
+        "te.lex.ledu",
+        "te.lex.nenu",
+        "te.lex.intiki"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.progressive.2resp",
+        "te.q.yesno",
+        "te.neg.progressive",
+        "te.form.progressive.1sg"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u05-a.q1",
+          "prompt": "Is B going to the gym?",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.neg.progressive",
+            "te.lex.ledu"
+          ]
+        },
+        {
+          "id": "te.l01.u05-a.q2",
+          "prompt": "Where is B going?",
+          "options": [
+            "to the gym",
+            "to the office",
+            "home"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.1sg"
+          ]
+        },
+        {
+          "id": "te.l01.u05-a.q3",
+          "prompt": "\"She isn't going to the gym\" would be…",
+          "options": [
+            "Aame gym ki vellatledu.",
+            "Aame gym ki velthondi."
+          ],
+          "answer": 0,
+          "kind": "transfer",
+          "targetIds": [
+            "te.neg.progressive"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u05-b",
+      "unitId": "te.l01.u05",
+      "kind": "micro",
+      "title": "Is she cooking?",
+      "context": "Someone asks about your sister.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Aame vanta chesthondaa?",
+          "te": "ఆమె వంట చేస్తోందా?",
+          "en": "Is she cooking?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Ledu, aame vanta cheyatledu. Aame phone chesthondi.",
+          "te": "లేదు, ఆమె వంట చేయట్లేదు. ఆమె ఫోన్ చేస్తోంది.",
+          "en": "No, she isn't cooking. She's making a call."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.aame",
+        "te.chunk.vanta",
+        "te.lex.do",
+        "te.lex.ledu",
+        "te.chunk.phone"
+      ],
+      "cellIds": [
+        "te.form.progressive.3f",
+        "te.q.yesno",
+        "te.neg.progressive"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u05-b.q1",
+          "prompt": "What is she actually doing?",
+          "options": [
+            "cooking",
+            "making a call",
+            "going home"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.3f"
+          ]
+        },
+        {
+          "id": "te.l01.u05-b.q2",
+          "prompt": "Which word says \"isn't doing\"?",
+          "options": [
+            "cheyatledu",
+            "chesthondi",
+            "chesthondaa"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.neg.progressive"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.c05",
+      "unitId": "te.l01.u05",
+      "kind": "cumulative",
+      "title": "Who is going?",
+      "context": "Units 4–5: we, they, and not.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Vaallu park ki velthunnaaraa?",
+          "te": "వాళ్ళు పార్క్ కి వెళ్తున్నారా?",
+          "en": "Are they going to the park?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Ledu, vaallu vellatledu. Memu park ki velthunnaamu.",
+          "te": "లేదు, వాళ్ళు వెళ్ళట్లేదు. మేము పార్క్ కి వెళ్తున్నాము.",
+          "en": "No, they aren't going. We're going to the park."
+        },
+        {
+          "speaker": "A",
+          "rom": "Manamu gym ki velthunnaamaa?",
+          "te": "మనము జిమ్ కి వెళ్తున్నామా?",
+          "en": "Are we (you and me) going to the gym?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Ledu, manamu intiki velthunnaamu.",
+          "te": "లేదు, మనము ఇంటికి వెళ్తున్నాము.",
+          "en": "No, we're going home."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.vaallu",
+        "te.loan.park",
+        "te.lex.go",
+        "te.lex.ledu",
+        "te.lex.memu",
+        "te.lex.manamu",
+        "te.loan.gym",
+        "te.lex.intiki"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.progressive.3pl",
+        "te.q.yesno",
+        "te.neg.progressive",
+        "te.pronoun.inclusive",
+        "te.form.progressive.1pl"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.c05.q1",
+          "prompt": "Who is going to the park?",
+          "options": [
+            "A and B",
+            "B and others",
+            "they"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.1pl",
+            "te.pronoun.inclusive"
+          ]
+        },
+        {
+          "id": "te.l01.c05.q2",
+          "prompt": "Where are A and B going?",
+          "options": [
+            "to the park",
+            "home",
+            "to the gym"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.1pl"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u06-a",
+      "unitId": "te.l01.u06",
+      "kind": "micro",
+      "title": "Yesterday's log",
+      "context": "A colleague asks about yesterday.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Meeru ninna ekkadiki vellaaru?",
+          "te": "మీరు నిన్న ఎక్కడికి వెళ్ళారు?",
+          "en": "Where did you go yesterday?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Nenu ninna office ki vellaanu. Meeru?",
+          "te": "నేను నిన్న ఆఫీస్ కి వెళ్ళాను. మీరు?",
+          "en": "I went to the office yesterday. And you?"
+        },
+        {
+          "speaker": "A",
+          "rom": "Nenu park ki vellaanu.",
+          "te": "నేను పార్క్ కి వెళ్ళాను.",
+          "en": "I went to the park."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.ninna",
+        "te.lex.ekkadiki",
+        "te.lex.go",
+        "te.lex.nenu",
+        "te.loan.office",
+        "te.loan.park"
+      ],
+      "cellIds": [
+        "te.form.past.2resp",
+        "te.case.destination",
+        "te.form.past.1sg"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u06-a.q1",
+          "prompt": "When is this about?",
+          "options": [
+            "yesterday",
+            "now",
+            "tomorrow"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.lex.ninna",
+            "te.form.past.1sg"
+          ]
+        },
+        {
+          "id": "te.l01.u06-a.q2",
+          "prompt": "Where did B go?",
+          "options": [
+            "to the office",
+            "home",
+            "to the park"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.past.1sg"
+          ]
+        },
+        {
+          "id": "te.l01.u06-a.q3",
+          "prompt": "\"I am going to the park\" (now) would be…",
+          "options": [
+            "Nenu park ki vellaanu.",
+            "Nenu park ki velthunnaanu."
+          ],
+          "answer": 1,
+          "kind": "transfer",
+          "targetIds": [
+            "te.form.progressive.1sg",
+            "te.form.past.1sg"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u06-b",
+      "unitId": "te.l01.u06",
+      "kind": "micro",
+      "title": "Then and now",
+      "context": "Two friends catch up.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Nuvvu ninna emi chesaavu?",
+          "te": "నువ్వు నిన్న ఏమి చేశావు?",
+          "en": "What did you do yesterday?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Nenu ninna vanta chesaanu. Ippudu nenu gym ki velthunnaanu.",
+          "te": "నేను నిన్న వంట చేశాను. ఇప్పుడు నేను జిమ్ కి వెళ్తున్నాను.",
+          "en": "I cooked yesterday. Now I'm going to the gym."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ninna",
+        "te.lex.emi",
+        "te.lex.do",
+        "te.lex.nenu",
+        "te.chunk.vanta",
+        "te.lex.ippudu",
+        "te.loan.gym",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.past.2sg",
+        "te.form.past.1sg",
+        "te.case.destination",
+        "te.form.progressive.1sg"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u06-b.q1",
+          "prompt": "What did B do yesterday?",
+          "options": [
+            "went home",
+            "cooked",
+            "went to the gym"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.past.1sg"
+          ]
+        },
+        {
+          "id": "te.l01.u06-b.q2",
+          "prompt": "What is B doing now?",
+          "options": [
+            "going home",
+            "cooking",
+            "going to the gym"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.1sg"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u07-a",
+      "unitId": "te.l01.u07",
+      "kind": "micro",
+      "title": "Who went where",
+      "context": "Your aunt asks what everyone did yesterday.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Athanu ninna ekkadiki vellaadu?",
+          "te": "అతను నిన్న ఎక్కడికి వెళ్ళాడు?",
+          "en": "Where did he go yesterday?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Athanu ninna office ki vellaadu. Aame park ki vellindi.",
+          "te": "అతను నిన్న ఆఫీస్ కి వెళ్ళాడు. ఆమె పార్క్ కి వెళ్ళింది.",
+          "en": "He went to the office yesterday. She went to the park."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.athanu",
+        "te.lex.ninna",
+        "te.lex.ekkadiki",
+        "te.lex.go",
+        "te.loan.office",
+        "te.lex.aame",
+        "te.loan.park"
+      ],
+      "cellIds": [
+        "te.form.past.3m",
+        "te.case.destination",
+        "te.form.past.3f"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u07-a.q1",
+          "prompt": "Who went to the park?",
+          "options": [
+            "she",
+            "both",
+            "he"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.past.3f"
+          ]
+        },
+        {
+          "id": "te.l01.u07-a.q2",
+          "prompt": "Where did he go?",
+          "options": [
+            "home",
+            "to the office",
+            "to the park"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.past.3m"
+          ]
+        },
+        {
+          "id": "te.l01.u07-a.q3",
+          "prompt": "\"She went to the office\" would be…",
+          "options": [
+            "Aame office ki vellaadu.",
+            "Aame office ki vellindi."
+          ],
+          "answer": 1,
+          "kind": "transfer",
+          "targetIds": [
+            "te.form.past.3f"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u07-b",
+      "unitId": "te.l01.u07",
+      "kind": "micro",
+      "title": "The family report",
+      "context": "Your aunt keeps going.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Vaallu ninna emi chesaaru?",
+          "te": "వాళ్ళు నిన్న ఏమి చేశారు?",
+          "en": "What did they do yesterday?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Vaallu vanta chesaaru. Memu gym ki vellaamu.",
+          "te": "వాళ్ళు వంట చేశారు. మేము జిమ్ కి వెళ్ళాము.",
+          "en": "They cooked. We went to the gym."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.vaallu",
+        "te.lex.ninna",
+        "te.lex.emi",
+        "te.lex.do",
+        "te.chunk.vanta",
+        "te.lex.memu",
+        "te.loan.gym",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.past.3pl",
+        "te.pronoun.inclusive",
+        "te.case.destination",
+        "te.form.past.1pl"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u07-b.q1",
+          "prompt": "Who cooked?",
+          "options": [
+            "she",
+            "we",
+            "they"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.past.3pl"
+          ]
+        },
+        {
+          "id": "te.l01.u07-b.q2",
+          "prompt": "Who went to the gym?",
+          "options": [
+            "B and others, not the aunt",
+            "the aunt",
+            "they"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.past.1pl"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.c07",
+      "unitId": "te.l01.u07",
+      "kind": "cumulative",
+      "title": "Yesterday, all of us",
+      "context": "Units 6–7: the past for everyone.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Meeru ninna emi chesaaru?",
+          "te": "మీరు నిన్న ఏమి చేశారు?",
+          "en": "What did you do yesterday?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Nenu ninna office ki vellaanu. Aame vanta chesindi.",
+          "te": "నేను నిన్న ఆఫీస్ కి వెళ్ళాను. ఆమె వంట చేసింది.",
+          "en": "I went to the office yesterday. She cooked."
+        },
+        {
+          "speaker": "A",
+          "rom": "Vaallu ekkadiki vellaaru?",
+          "te": "వాళ్ళు ఎక్కడికి వెళ్ళారు?",
+          "en": "Where did they go?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Vaallu park ki vellaaru.",
+          "te": "వాళ్ళు పార్క్ కి వెళ్ళారు.",
+          "en": "They went to the park."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.ninna",
+        "te.lex.emi",
+        "te.lex.do",
+        "te.lex.nenu",
+        "te.loan.office",
+        "te.lex.go",
+        "te.lex.aame",
+        "te.chunk.vanta",
+        "te.lex.vaallu",
+        "te.lex.ekkadiki",
+        "te.loan.park"
+      ],
+      "cellIds": [
+        "te.form.past.2resp",
+        "te.case.destination",
+        "te.form.past.1sg",
+        "te.form.past.3f",
+        "te.form.past.3pl"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.c07.q1",
+          "prompt": "Who cooked?",
+          "options": [
+            "she",
+            "they",
+            "B"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.past.3f"
+          ]
+        },
+        {
+          "id": "te.l01.c07.q2",
+          "prompt": "Where did they go?",
+          "options": [
+            "home",
+            "to the office",
+            "to the park"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.past.3pl"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u08-a",
+      "unitId": "te.l01.u08",
+      "kind": "micro",
+      "title": "Fixing the log",
+      "context": "Someone has the story of yesterday wrong.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Athanu ninna gym ki vellaadaa?",
+          "te": "అతను నిన్న జిమ్ కి వెళ్ళాడా?",
+          "en": "Did he go to the gym yesterday?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Ledu, athanu gym ki vellaledu. Athanu intiki vellaadu.",
+          "te": "లేదు, అతను జిమ్ కి వెళ్ళలేదు. అతను ఇంటికి వెళ్ళాడు.",
+          "en": "No, he didn't go to the gym. He went home."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.athanu",
+        "te.lex.ninna",
+        "te.loan.gym",
+        "te.lex.go",
+        "te.lex.ledu",
+        "te.lex.intiki"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.past.3m",
+        "te.q.yesno",
+        "te.neg.past"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u08-a.q1",
+          "prompt": "Did he go to the gym?",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.neg.past"
+          ]
+        },
+        {
+          "id": "te.l01.u08-a.q2",
+          "prompt": "Where did he go?",
+          "options": [
+            "to the gym",
+            "to the office",
+            "home"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.past.3m"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u08-b",
+      "unitId": "te.l01.u08",
+      "kind": "micro",
+      "title": "Not now, not yesterday",
+      "context": "A friend checks on your office plans.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Nuvvu ippudu office ki velthunnaavaa?",
+          "te": "నువ్వు ఇప్పుడు ఆఫీస్ కి వెళ్తున్నావా?",
+          "en": "Are you going to the office now?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Ledu, nenu vellatledu.",
+          "te": "లేదు, నేను వెళ్ళట్లేదు.",
+          "en": "No, I'm not going."
+        },
+        {
+          "speaker": "A",
+          "rom": "Nuvvu ninna office ki vellaavaa?",
+          "te": "నువ్వు నిన్న ఆఫీస్ కి వెళ్ళావా?",
+          "en": "Did you go to the office yesterday?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Ledu, nenu ninna vellaledu.",
+          "te": "లేదు, నేను నిన్న వెళ్ళలేదు.",
+          "en": "No, I didn't go yesterday."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ippudu",
+        "te.loan.office",
+        "te.lex.go",
+        "te.lex.ledu",
+        "te.lex.nenu",
+        "te.lex.ninna"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.progressive.2sg",
+        "te.q.yesno",
+        "te.neg.progressive",
+        "te.form.past.2sg",
+        "te.neg.past"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u08-b.q1",
+          "prompt": "Which one means \"didn't go\"?",
+          "options": [
+            "vellaledu",
+            "vellatledu"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.neg.past",
+            "te.neg.progressive"
+          ]
+        },
+        {
+          "id": "te.l01.u08-b.q2",
+          "prompt": "Is B going to the office now?",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.neg.progressive"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u09-a",
+      "unitId": "te.l01.u09",
+      "kind": "micro",
+      "title": "Tomorrow's plans",
+      "context": "Colleagues talk about tomorrow.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Meeru repu ekkadiki velthaaru?",
+          "te": "మీరు రేపు ఎక్కడికి వెళ్తారు?",
+          "en": "Where will you go tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Nenu repu office ki velthaanu. Meeru?",
+          "te": "నేను రేపు ఆఫీస్ కి వెళ్తాను. మీరు?",
+          "en": "I'll go to the office tomorrow. And you?"
+        },
+        {
+          "speaker": "A",
+          "rom": "Nenu repu gym ki velthaanu.",
+          "te": "నేను రేపు జిమ్ కి వెళ్తాను.",
+          "en": "I'll go to the gym tomorrow."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.repu",
+        "te.lex.ekkadiki",
+        "te.lex.go",
+        "te.lex.nenu",
+        "te.loan.office",
+        "te.loan.gym"
+      ],
+      "cellIds": [
+        "te.form.future.2resp",
+        "te.case.destination",
+        "te.form.future.1sg"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u09-a.q1",
+          "prompt": "When is this about?",
+          "options": [
+            "yesterday",
+            "now",
+            "tomorrow"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.lex.repu",
+            "te.form.future.1sg"
+          ]
+        },
+        {
+          "id": "te.l01.u09-a.q2",
+          "prompt": "Where will A go?",
+          "options": [
+            "home",
+            "to the gym",
+            "to the office"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.future.1sg"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u09-b",
+      "unitId": "te.l01.u09",
+      "kind": "micro",
+      "title": "Three days",
+      "context": "A friend asks about yesterday and tomorrow.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Nuvvu ninna emi chesaavu?",
+          "te": "నువ్వు నిన్న ఏమి చేశావు?",
+          "en": "What did you do yesterday?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Nenu ninna vanta chesaanu.",
+          "te": "నేను నిన్న వంట చేశాను.",
+          "en": "I cooked yesterday."
+        },
+        {
+          "speaker": "A",
+          "rom": "Repu emi chesthaavu?",
+          "te": "రేపు ఏమి చేస్తావు?",
+          "en": "What will you do tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Repu nenu park ki velthaanu.",
+          "te": "రేపు నేను పార్క్ కి వెళ్తాను.",
+          "en": "Tomorrow I'll go to the park."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ninna",
+        "te.lex.emi",
+        "te.lex.do",
+        "te.lex.nenu",
+        "te.chunk.vanta",
+        "te.lex.repu",
+        "te.loan.park",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.past.2sg",
+        "te.form.past.1sg",
+        "te.form.future.2sg",
+        "te.case.destination",
+        "te.form.future.1sg"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u09-b.q1",
+          "prompt": "What will B do tomorrow?",
+          "options": [
+            "cook",
+            "go to the park",
+            "go to the gym"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.future.1sg"
+          ]
+        },
+        {
+          "id": "te.l01.u09-b.q2",
+          "prompt": "Which is \"I went\"?",
+          "options": [
+            "velthaanu",
+            "vellaanu",
+            "velthunnaanu"
+          ],
+          "answer": 1,
+          "kind": "transfer",
+          "targetIds": [
+            "te.form.past.1sg",
+            "te.form.future.1sg"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u10-a",
+      "unitId": "te.l01.u10",
+      "kind": "micro",
+      "title": "The family outing",
+      "context": "Planning tomorrow together.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Manamu repu ekkadiki velthaamu?",
+          "te": "మనము రేపు ఎక్కడికి వెళ్తాము?",
+          "en": "Where will we go tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Manamu park ki velthaamu. Athanu office ki velthaadu.",
+          "te": "మనము పార్క్ కి వెళ్తాము. అతను ఆఫీస్ కి వెళ్తాడు.",
+          "en": "We'll go to the park. He'll go to the office."
+        },
+        {
+          "speaker": "A",
+          "rom": "Aame emi chesthundi?",
+          "te": "ఆమె ఏమి చేస్తుంది?",
+          "en": "What will she do?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Aame vanta chesthundi.",
+          "te": "ఆమె వంట చేస్తుంది.",
+          "en": "She'll cook."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.manamu",
+        "te.lex.repu",
+        "te.lex.ekkadiki",
+        "te.lex.go",
+        "te.loan.park",
+        "te.lex.athanu",
+        "te.loan.office",
+        "te.lex.aame",
+        "te.lex.emi",
+        "te.lex.do",
+        "te.chunk.vanta"
+      ],
+      "cellIds": [
+        "te.pronoun.inclusive",
+        "te.form.future.1pl",
+        "te.case.destination",
+        "te.form.future.3m",
+        "te.form.future.3f"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u10-a.q1",
+          "prompt": "Who will go to the office?",
+          "options": [
+            "he",
+            "everyone",
+            "she"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.future.3m"
+          ]
+        },
+        {
+          "id": "te.l01.u10-a.q2",
+          "prompt": "What will she do?",
+          "options": [
+            "go to the park",
+            "cook",
+            "go to the office"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.future.3f"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u10-b",
+      "unitId": "te.l01.u10",
+      "kind": "micro",
+      "title": "Going home tomorrow",
+      "context": "Asking about relatives' travel.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Vaallu repu intiki velthaaraa?",
+          "te": "వాళ్ళు రేపు ఇంటికి వెళ్తారా?",
+          "en": "Will they go home tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Avunu, vaallu repu intiki velthaaru.",
+          "te": "అవును, వాళ్ళు రేపు ఇంటికి వెళ్తారు.",
+          "en": "Yes, they'll go home tomorrow."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.vaallu",
+        "te.lex.repu",
+        "te.lex.intiki",
+        "te.lex.go",
+        "te.lex.avunu"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.future.3pl",
+        "te.q.yesno"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u10-b.q1",
+          "prompt": "Will they go home tomorrow?",
+          "options": [
+            "no",
+            "yes"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.future.3pl"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.c10",
+      "unitId": "te.l01.u10",
+      "kind": "cumulative",
+      "title": "Didn't, will",
+      "context": "Units 8–10: what didn't happen and what will.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Athanu ninna gym ki vellaadaa?",
+          "te": "అతను నిన్న జిమ్ కి వెళ్ళాడా?",
+          "en": "Did he go to the gym yesterday?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Ledu, athanu vellaledu. Repu velthaadu.",
+          "te": "లేదు, అతను వెళ్ళలేదు. రేపు వెళ్తాడు.",
+          "en": "No, he didn't go. He'll go tomorrow."
+        },
+        {
+          "speaker": "A",
+          "rom": "Manamu repu emi chesthaamu?",
+          "te": "మనము రేపు ఏమి చేస్తాము?",
+          "en": "What will we do tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Manamu repu vanta chesthaamu.",
+          "te": "మనము రేపు వంట చేస్తాము.",
+          "en": "We'll cook tomorrow."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.athanu",
+        "te.lex.ninna",
+        "te.loan.gym",
+        "te.lex.go",
+        "te.lex.ledu",
+        "te.lex.repu",
+        "te.lex.manamu",
+        "te.lex.emi",
+        "te.lex.do",
+        "te.chunk.vanta"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.past.3m",
+        "te.q.yesno",
+        "te.neg.past",
+        "te.form.future.3m",
+        "te.pronoun.inclusive",
+        "te.form.future.1pl"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.c10.q1",
+          "prompt": "When will he go to the gym?",
+          "options": [
+            "tomorrow",
+            "yesterday",
+            "now"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.future.3m",
+            "te.neg.past"
+          ]
+        },
+        {
+          "id": "te.l01.c10.q2",
+          "prompt": "What will A and B do tomorrow?",
+          "options": [
+            "cook",
+            "go home",
+            "go to the gym"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.future.1pl"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u11a-a",
+      "unitId": "te.l01.u11a",
+      "kind": "micro",
+      "title": "Declining",
+      "context": "A colleague suggests the park tomorrow.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Meeru repu park ki velthaaraa?",
+          "te": "మీరు రేపు పార్క్ కి వెళ్తారా?",
+          "en": "Will you go to the park tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Ledu, nenu repu park ki vellanu. Nenu intiki velthaanu.",
+          "te": "లేదు, నేను రేపు పార్క్ కి వెళ్ళను. నేను ఇంటికి వెళ్తాను.",
+          "en": "No, I won't go to the park tomorrow. I'll go home."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.repu",
+        "te.loan.park",
+        "te.lex.go",
+        "te.lex.ledu",
+        "te.lex.nenu",
+        "te.lex.intiki"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.future.2resp",
+        "te.q.yesno",
+        "te.neg.future.1sg",
+        "te.form.future.1sg"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u11a-a.q1",
+          "prompt": "Will B go to the park?",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.neg.future.1sg"
+          ]
+        },
+        {
+          "id": "te.l01.u11a-a.q2",
+          "prompt": "Vellanu or vellaanu: which means \"I won't go\"?",
+          "options": [
+            "vellaanu (long aa)",
+            "vellanu (short a)"
+          ],
+          "answer": 1,
+          "kind": "transfer",
+          "targetIds": [
+            "te.neg.future.1sg",
+            "te.form.past.1sg"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u11a-b",
+      "unitId": "te.l01.u11a",
+      "kind": "micro",
+      "title": "Went, will, won't",
+      "context": "A friend asks about the gym.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Nuvvu ninna gym ki vellaavaa?",
+          "te": "నువ్వు నిన్న జిమ్ కి వెళ్ళావా?",
+          "en": "Did you go to the gym yesterday?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Avunu, nenu ninna gym ki vellaanu. Repu vellanu.",
+          "te": "అవును, నేను నిన్న జిమ్ కి వెళ్ళాను. రేపు వెళ్ళను.",
+          "en": "Yes, I went to the gym yesterday. Tomorrow I won't go."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ninna",
+        "te.loan.gym",
+        "te.lex.go",
+        "te.lex.avunu",
+        "te.lex.nenu",
+        "te.lex.repu"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.past.2sg",
+        "te.q.yesno",
+        "te.form.past.1sg",
+        "te.neg.future.1sg"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u11a-b.q1",
+          "prompt": "Will B go to the gym tomorrow?",
+          "options": [
+            "no",
+            "yes"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.neg.future.1sg"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u11b-a",
+      "unitId": "te.l01.u11b",
+      "kind": "micro",
+      "title": "Plans change",
+      "context": "Checking who is going tomorrow.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Athanu repu office ki velthaadaa?",
+          "te": "అతను రేపు ఆఫీస్ కి వెళ్తాడా?",
+          "en": "Will he go to the office tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Ledu, athanu repu office ki velladu.",
+          "te": "లేదు, అతను రేపు ఆఫీస్ కి వెళ్ళడు.",
+          "en": "No, he won't go to the office tomorrow."
+        },
+        {
+          "speaker": "A",
+          "rom": "Aame velthundaa?",
+          "te": "ఆమె వెళ్తుందా?",
+          "en": "Will she go?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Ledu, aame velladhu. Vaallu velthaaru.",
+          "te": "లేదు, ఆమె వెళ్ళదు. వాళ్ళు వెళ్తారు.",
+          "en": "No, she won't go. They will."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.athanu",
+        "te.lex.repu",
+        "te.loan.office",
+        "te.lex.go",
+        "te.lex.ledu",
+        "te.lex.aame",
+        "te.lex.vaallu"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.future.3m",
+        "te.q.yesno",
+        "te.neg.future.3m",
+        "te.form.future.3f",
+        "te.neg.future.3f",
+        "te.form.future.3pl"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u11b-a.q1",
+          "prompt": "Who will go?",
+          "options": [
+            "she",
+            "they",
+            "he"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.future.3pl"
+          ]
+        },
+        {
+          "id": "te.l01.u11b-a.q2",
+          "prompt": "Which means \"she won't go\"?",
+          "options": [
+            "velladu",
+            "velthundi",
+            "velladhu"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.neg.future.3f"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u12a-a",
+      "unitId": "te.l01.u12a",
+      "kind": "micro",
+      "title": "Did you call me?",
+      "context": "Two friends sort out a missed call.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Nuvvu ninna naaku phone chesaavaa?",
+          "te": "నువ్వు నిన్న నాకు ఫోన్ చేశావా?",
+          "en": "Did you call me yesterday?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Avunu, nenu neeku phone chesaanu.",
+          "te": "అవును, నేను నీకు ఫోన్ చేశాను.",
+          "en": "Yes, I called you."
+        },
+        {
+          "speaker": "A",
+          "rom": "Nenu repu neeku message chesthaanu.",
+          "te": "నేను రేపు నీకు మెసేజ్ చేస్తాను.",
+          "en": "I'll message you tomorrow."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ninna",
+        "te.lex.nenu",
+        "te.chunk.phone",
+        "te.lex.do",
+        "te.lex.avunu",
+        "te.lex.repu",
+        "te.chunk.message"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.form.past.2sg",
+        "te.q.yesno",
+        "te.form.past.1sg",
+        "te.form.future.1sg"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u12a-a.q1",
+          "prompt": "Who called whom?",
+          "options": [
+            "A called B",
+            "B called A"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.case.recipient"
+          ]
+        },
+        {
+          "id": "te.l01.u12a-a.q2",
+          "prompt": "What will A do tomorrow?",
+          "options": [
+            "help B",
+            "call B",
+            "message B"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.chunk.message",
+            "te.case.recipient"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u12a-b",
+      "unitId": "te.l01.u12a",
+      "kind": "micro",
+      "title": "Place or person?",
+      "context": "Leaving work, a colleague checks in.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Meeru intiki velthunnaaraa?",
+          "te": "మీరు ఇంటికి వెళ్తున్నారా?",
+          "en": "Are you going home?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Avunu. Repu meeku phone chesthaanu.",
+          "te": "అవును. రేపు మీకు ఫోన్ చేస్తాను.",
+          "en": "Yes. I'll call you tomorrow."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.intiki",
+        "te.lex.go",
+        "te.lex.avunu",
+        "te.lex.repu",
+        "te.chunk.phone",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.progressive.2resp",
+        "te.q.yesno",
+        "te.case.recipient",
+        "te.form.future.1sg"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u12a-b.q1",
+          "prompt": "In \"meeku phone chesthaanu\", -ku marks…",
+          "options": [
+            "a place",
+            "the person being called"
+          ],
+          "answer": 1,
+          "kind": "transfer",
+          "targetIds": [
+            "te.case.recipient",
+            "te.case.destination"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.c12",
+      "unitId": "te.l01.u12a",
+      "kind": "cumulative",
+      "title": "Call or message?",
+      "context": "Units 11–12: won't, and who you call.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Meeru repu naaku phone chesthaaraa?",
+          "te": "మీరు రేపు నాకు ఫోన్ చేస్తారా?",
+          "en": "Will you call me tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Ledu, nenu repu phone cheyanu. Meeku message chesthaanu.",
+          "te": "లేదు, నేను రేపు ఫోన్ చేయను. మీకు మెసేజ్ చేస్తాను.",
+          "en": "No, I won't call tomorrow. I'll message you."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.repu",
+        "te.lex.nenu",
+        "te.chunk.phone",
+        "te.lex.do",
+        "te.lex.ledu",
+        "te.chunk.message"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.form.future.2resp",
+        "te.q.yesno",
+        "te.neg.future.1sg",
+        "te.form.future.1sg"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.c12.q1",
+          "prompt": "What will B do?",
+          "options": [
+            "nothing",
+            "call A",
+            "message A"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.case.recipient",
+            "te.neg.future.1sg"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u12b-a",
+      "unitId": "te.l01.u12b",
+      "kind": "micro",
+      "title": "Help for us",
+      "context": "A neighbour asks about the man next door.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Athanu ninna meeku help chesaadaa?",
+          "te": "అతను నిన్న మీకు హెల్ప్ చేశాడా?",
+          "en": "Did he help you (all) yesterday?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Avunu, athanu maaku help chesaadu.",
+          "te": "అవును, అతను మాకు హెల్ప్ చేశాడు.",
+          "en": "Yes, he helped us."
+        },
+        {
+          "speaker": "A",
+          "rom": "Aame ippudu manaku vanta chesthondi.",
+          "te": "ఆమె ఇప్పుడు మనకు వంట చేస్తోంది.",
+          "en": "She's cooking for us (you and me) now."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.athanu",
+        "te.lex.ninna",
+        "te.lex.meeru",
+        "te.chunk.help",
+        "te.lex.do",
+        "te.lex.avunu",
+        "te.lex.memu",
+        "te.lex.aame",
+        "te.lex.ippudu",
+        "te.lex.manamu",
+        "te.chunk.vanta"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.form.past.3m",
+        "te.q.yesno",
+        "te.pronoun.inclusive",
+        "te.form.progressive.3f"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u12b-a.q1",
+          "prompt": "Is the neighbour (A) included in \"maaku\"?",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "answer": 1,
+          "kind": "transfer",
+          "targetIds": [
+            "te.pronoun.inclusive"
+          ]
+        },
+        {
+          "id": "te.l01.u12b-a.q2",
+          "prompt": "Who is she cooking for?",
+          "options": [
+            "A and B together",
+            "only B",
+            "him"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.case.recipient",
+            "te.pronoun.inclusive"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u13a-a",
+      "unitId": "te.l01.u13a",
+      "kind": "micro",
+      "title": "In the photo",
+      "context": "Looking at a family photo: one man is close, one is far.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Ithanu ekkadiki velthunnaadu?",
+          "te": "ఇతను ఎక్కడికి వెళ్తున్నాడు?",
+          "en": "Where is this man going?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Ithanu office ki velthunnaadu. Athanu intiki velthunnaadu.",
+          "te": "ఇతను ఆఫీస్ కి వెళ్తున్నాడు. అతను ఇంటికి వెళ్తున్నాడు.",
+          "en": "This man is going to the office. That man is going home."
+        },
+        {
+          "speaker": "A",
+          "rom": "Repu nenu athaniki phone chesthaanu.",
+          "te": "రేపు నేను అతనికి ఫోన్ చేస్తాను.",
+          "en": "Tomorrow I'll call that man."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.ithanu",
+        "te.lex.ekkadiki",
+        "te.lex.go",
+        "te.loan.office",
+        "te.lex.athanu",
+        "te.lex.intiki",
+        "te.lex.repu",
+        "te.lex.nenu",
+        "te.chunk.phone",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.form.progressive.3m",
+        "te.case.destination",
+        "te.case.recipient",
+        "te.form.future.1sg"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u13a-a.q1",
+          "prompt": "Who is going home?",
+          "options": [
+            "that man",
+            "this man"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.ref.proximal"
+          ]
+        },
+        {
+          "id": "te.l01.u13a-a.q2",
+          "prompt": "Who will A call?",
+          "options": [
+            "that man",
+            "this man"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.case.recipient",
+            "te.ref.proximal"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u13a-b",
+      "unitId": "te.l01.u13a",
+      "kind": "micro",
+      "title": "A trip",
+      "context": "Talking about a friend you both know.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Thanu repu ekkadiki velthundi?",
+          "te": "తను రేపు ఎక్కడికి వెళ్తుంది?",
+          "en": "Where will she go tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Thanu repu Dallas ki velthundi.",
+          "te": "తను రేపు డాలస్ కి వెళ్తుంది.",
+          "en": "She'll go to Dallas tomorrow."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.thanu",
+        "te.lex.repu",
+        "te.lex.ekkadiki",
+        "te.lex.go",
+        "te.loan.dallas"
+      ],
+      "cellIds": [
+        "te.form.future.3f",
+        "te.case.destination"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u13a-b.q1",
+          "prompt": "Where is she going tomorrow?",
+          "options": [
+            "home",
+            "Dallas",
+            "the office"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.lex.thanu",
+            "te.form.future.3f"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u13b-a",
+      "unitId": "te.l01.u13b",
+      "kind": "micro",
+      "title": "This woman, that woman",
+      "context": "At a party: one woman next to you, one across the room.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Eeme ippudu emi chesthondi?",
+          "te": "ఈమె ఇప్పుడు ఏమి చేస్తోంది?",
+          "en": "What is this woman doing now?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Eeme vanta chesthondi. Aame phone chesthondi.",
+          "te": "ఈమె వంట చేస్తోంది. ఆమె ఫోన్ చేస్తోంది.",
+          "en": "This woman is cooking. That woman is making a call."
+        },
+        {
+          "speaker": "A",
+          "rom": "Nenu eemeki help chesthaanu.",
+          "te": "నేను ఈమెకి హెల్ప్ చేస్తాను.",
+          "en": "I'll help this woman."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.eeme",
+        "te.lex.ippudu",
+        "te.lex.emi",
+        "te.lex.do",
+        "te.chunk.vanta",
+        "te.lex.aame",
+        "te.chunk.phone",
+        "te.lex.nenu",
+        "te.chunk.help"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.form.progressive.3f",
+        "te.case.recipient",
+        "te.form.future.1sg"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u13b-a.q1",
+          "prompt": "Who is cooking?",
+          "options": [
+            "the woman across the room",
+            "the woman nearby"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.ref.proximal"
+          ]
+        },
+        {
+          "id": "te.l01.u13b-a.q2",
+          "prompt": "Who will A help?",
+          "options": [
+            "the woman across the room",
+            "the woman nearby"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.case.recipient",
+            "te.ref.proximal"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u13c-a",
+      "unitId": "te.l01.u13c",
+      "kind": "micro",
+      "title": "Two groups",
+      "context": "Guests are leaving a party.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Veellu ekkadiki velthunnaaru?",
+          "te": "వీళ్ళు ఎక్కడికి వెళ్తున్నారు?",
+          "en": "Where are these people going?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Veellu intiki velthunnaaru. Vaallu park ki velthunnaaru.",
+          "te": "వీళ్ళు ఇంటికి వెళ్తున్నారు. వాళ్ళు పార్క్ కి వెళ్తున్నారు.",
+          "en": "These people are going home. Those people are going to the park."
+        },
+        {
+          "speaker": "A",
+          "rom": "Memu ippudu veellaki vanta chesthunnaamu.",
+          "te": "మేము ఇప్పుడు వీళ్ళకి వంట చేస్తున్నాము.",
+          "en": "We're cooking for these people now."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.veellu",
+        "te.lex.ekkadiki",
+        "te.lex.go",
+        "te.lex.intiki",
+        "te.lex.vaallu",
+        "te.loan.park",
+        "te.lex.memu",
+        "te.lex.ippudu",
+        "te.chunk.vanta",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.form.progressive.3pl",
+        "te.case.destination",
+        "te.pronoun.inclusive",
+        "te.case.recipient",
+        "te.form.progressive.1pl"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u13c-a.q1",
+          "prompt": "Who is going to the park?",
+          "options": [
+            "the people here",
+            "the people over there"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.ref.proximal"
+          ]
+        },
+        {
+          "id": "te.l01.u13c-a.q2",
+          "prompt": "Who is the cooking for?",
+          "options": [
+            "the people here",
+            "the people over there"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.case.recipient",
+            "te.ref.proximal"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l01.u14-a",
+      "unitId": "te.l01.u14",
+      "kind": "recap",
+      "title": "A whole week",
+      "context": "Everything in Lesson 1: yesterday, now, tomorrow, won't, and calling someone.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Nuvvu ninna ekkadiki vellaavu?",
+          "te": "నువ్వు నిన్న ఎక్కడికి వెళ్ళావు?",
+          "en": "Where did you go yesterday?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Nenu ninna office ki vellaanu. Ippudu intiki velthunnaanu.",
+          "te": "నేను నిన్న ఆఫీస్ కి వెళ్ళాను. ఇప్పుడు ఇంటికి వెళ్తున్నాను.",
+          "en": "I went to the office yesterday. Now I'm going home."
+        },
+        {
+          "speaker": "A",
+          "rom": "Repu emi chesthaavu?",
+          "te": "రేపు ఏమి చేస్తావు?",
+          "en": "What will you do tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Repu nenu vanta chesthaanu. Gym ki vellanu.",
+          "te": "రేపు నేను వంట చేస్తాను. జిమ్ కి వెళ్ళను.",
+          "en": "Tomorrow I'll cook. I won't go to the gym."
+        },
+        {
+          "speaker": "A",
+          "rom": "Nenu repu neeku phone chesthaanu.",
+          "te": "నేను రేపు నీకు ఫోన్ చేస్తాను.",
+          "en": "I'll call you tomorrow."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ninna",
+        "te.lex.ekkadiki",
+        "te.lex.go",
+        "te.lex.nenu",
+        "te.loan.office",
+        "te.lex.ippudu",
+        "te.lex.intiki",
+        "te.lex.repu",
+        "te.lex.emi",
+        "te.lex.do",
+        "te.chunk.vanta",
+        "te.loan.gym",
+        "te.chunk.phone"
+      ],
+      "cellIds": [
+        "te.form.past.2sg",
+        "te.case.destination",
+        "te.form.past.1sg",
+        "te.form.progressive.1sg",
+        "te.form.future.2sg",
+        "te.form.future.1sg",
+        "te.neg.future.1sg",
+        "te.case.recipient"
+      ],
+      "questions": [
+        {
+          "id": "te.l01.u14-a.q1",
+          "prompt": "Where is B going now?",
+          "options": [
+            "to the office",
+            "to the gym",
+            "home"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.form.progressive.1sg"
+          ]
+        },
+        {
+          "id": "te.l01.u14-a.q2",
+          "prompt": "What won't B do tomorrow?",
+          "options": [
+            "go home",
+            "go to the gym",
+            "cook"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.neg.future.1sg"
+          ]
+        },
+        {
+          "id": "te.l01.u14-a.q3",
+          "prompt": "Who will call whom?",
+          "options": [
+            "A will call B",
+            "B will call A"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.case.recipient"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    }
+  ]
+}

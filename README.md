@@ -1,113 +1,113 @@
-# Telugu Isle (Lattice)
+# Lattice · adaptive Telugu with Muse
 
-A language-learning game, starting with Telugu. Every lesson is an island:
-- its words come to the market to be sorted;
-- you defend its shore from monster raids (word reviews);
-- its sentences grow as trees you water (sentence reviews);
-- you shadow at the lumber camp for timber;
-- its quest line opens the route to the next island.
+A personal Telugu learning manager. Open it, do the one thing it recommends, and talk to Muse
+(your voice tutor) whenever you have a few minutes. Lattice plans each day, prepares Muse's
+sessions, reads what Muse observed, and shows an honest record of what you can actually do.
 
-Underneath is a spaced-repetition engine (SM-2), in both directions:
-- recognize: తెలుగు → English;
-- produce: English → తెలుగు.
+It runs on one learning engine:
 
-**Live site:** https://joshparker11.github.io/lattice/
+- **A curriculum, not a pile of cards.** Lesson 1 from the tutor (93 study entries, 96 sentences)
+  is split into 19 small units (0–14, with 11, 12 and 13 split). Each unit teaches one contrast,
+  starts at most 6 words and 4 sentences, and opens the next unit only when an unrehearsed check
+  shows you can use it.
+- **One shared memory between you, the app and Muse.** Flashcards, grammar drills, listening
+  questions and Muse conversations all write the same kind of evidence. Muse reads earlier
+  sessions; the app reads Muse's results. Whatever teaches or tests something counts once,
+  wherever it happened.
+- **Honest progress.** Words are unique headwords (a verb and its 26 forms count once):
+  met → recognized → can use → retained. The grammar atlas shows recognition, production and
+  new-sentence transfer for every person × time cell. A model you repeated is practice, not
+  knowledge.
+- **Mostly autonomous.** Each launch syncs, imports Muse's results, pins today's plan and
+  prepares three voice sessions (plus a maintenance one for tomorrow). You can talk to Muse
+  three times without reopening the app.
 
-## Where things live
+## Daily use
 
-| What | Where | Why |
-|---|---|---|
-| **Lessons:** words, sentences, lesson books, quests | This repository, `content/sets/` ([docs/CONTENT.md](docs/CONTENT.md)) | Versioned, reviewed by pull request, the same on every device, no API calls to load |
-| **Your progress:** review schedule, every review, the learning path, quests done, speaking tasks | Your Google Drive: the **Lattice — Language Hub** sheet, plus `Game/save.json` (timber, unlocks) | Private to you, and readable by agents you allow, such as the speaking agent |
-| **This device's copy** | IndexedDB in the browser | Works offline; syncs with Drive |
+Open the site (it's also fine saved to your phone's home screen) and connect Google Drive once:
+your progress and Muse's sessions live in a **Lattice** folder there, so every device and Muse see
+the same thing. Then:
 
-This repository is public, and so is everything the site loads. Keep personal
-details out of lessons.
+1. **Today** shows one recommended action and why, the day's checklist (about 90 minutes by
+   default; 60/120 or a 10-minute minimum day are one tap away), and Muse's status.
+2. Do the desk work you want: **Learn** (rule card, examples), **Review** (flashcards),
+   **Practise** (typed transformations with a hint ladder, and the independent check),
+   **Listen** (micro-dialogues, shadowing).
+3. Open Muse anywhere and say **"Let's continue my Telugu."** It picks the next prepared
+   session, adapts to "quick review", "just talk", "teach me the next thing", etc., and saves
+   its observations. See [docs/MUSE_SETUP.md](docs/MUSE_SETUP.md).
+4. Next time you open Lattice, results are imported exactly once and the plan adjusts.
 
-## Docs
+Missed days don't pile up: Lattice only ever plans today and never introduces the missed days'
+material. A heavy review load automatically lightens new material; conversation is never
+locked.
 
-- [docs/CONTENT.md](docs/CONTENT.md): adding and correcting lessons (`npm run content`).
-- [docs/IMPORT_FORMAT.md](docs/IMPORT_FORMAT.md): the study-set workbook (`.xlsx`) a lesson is converted from.
-- [docs/ISLAND_FORMAT.md](docs/ISLAND_FORMAT.md): island files (lesson book, quests, species, pictures).
-- [docs/AGENT_PROTOCOL.md](docs/AGENT_PROTOCOL.md): how the conversation agent picks up speaking quests and reports back.
-- [docs/game/DESIGN.md](docs/game/DESIGN.md) and [docs/game/VERTICAL_SLICE.md](docs/game/VERTICAL_SLICE.md): the game's design, and the plan for the first playable version.
+Telugu audio uses the browser's built-in Telugu voice and defaults to the male voice. In
+Microsoft Edge this is Azure's neural *Microsoft Mohan Online (Natural)*. **Settings › Display ›
+Telugu voice** switches to another Telugu voice, such as Shruti (female), on that device.
 
-## The progress sheet
+## Where your data lives
 
-The app creates the sheet the first time you connect, in a **Lattice** folder in
-your Drive, and finds it again from any browser by a hidden tag.
-
-| Tab | Contents | Agents may |
-|---|---|---|
-| `README` | Schema and rules, for humans and agents | read |
-| `items` | Every word and sentence in your lessons, with its status (new / learning / review / mature = known / suspended) | read; set `suspended` (with `updated`) |
-| `cards` | SRS state: two cards per item, with `due`, `interval_days`, `ease`, `reps`, `lapses` | read |
-| `log` | Every review (grade 1–4, timing, `srs` or `drill`) | read |
-| `history` | The learning path: added, revisited, and every status change | read |
-| `quests` | The quest log: each quest started and done, per island | read |
-| `agent` | Speaking tasks: the game's request, the agent's result | per [docs/AGENT_PROTOCOL.md](docs/AGENT_PROTOCOL.md) |
-
-How sync merges:
-- `cards`: the newest review wins.
-- `log`, `history` and `quests`: the union of both copies.
-- `agent`: rows merge by id, and the newer `updated` wins.
-- `items`: rewritten by the app; only `suspended` is read back.
-
-Sync runs on sign-in, after study sessions, a minute after any change, and from
-**Ledger › Sync**.
-
-### Google sign-in (security)
-
-- Uses Google Identity Services in the browser with the narrowest scope,
-  `drive.file`. The app can only see files it created, not the rest of your
-  Drive.
-- There is no client secret (a static site can't keep one). The OAuth client ID
-  is public by design, and Google only issues tokens to the authorized origins
-  configured on it.
-- The access token lives only in memory, expires after about an hour, and is
-  revoked when you disconnect.
-- The production build ships a strict Content-Security-Policy that only allows
-  Google's sign-in script and the Sheets and Drive APIs.
-
-### One-time Google Cloud setup
-
-1. In [Google Cloud Console](https://console.cloud.google.com/projectcreate), create a project.
-2. Enable the **Google Sheets API** and the **Google Drive API**.
-3. Configure **Google Auth Platform** (the consent screen): choose External, keep it in *Testing*, and add yourself as a test user.
-4. Under **Data access**, add the scope `https://www.googleapis.com/auth/drive.file`.
-5. Under **Clients**, create an OAuth client ID of type *Web application*. Add these authorized JavaScript origins: `http://localhost:5173` and `https://joshparker11.github.io`.
-6. Put the client ID in [`src/config.ts`](src/config.ts) (`GOOGLE_CLIENT_ID`). It's public by design, so committing it is safe.
-
-## Development
-
-```bash
-npm install
-npm run dev                  # http://localhost:5173/lattice/
-npm test                     # Vitest, including a check of every lesson in content/
-npm run build                # type-check + production build into dist/
-npm run content -- check     # check the lessons only
-```
-
-Stack: Vite, React and TypeScript for the app; plain-JavaScript WebGL2 for the
-world; no backend. Hash routes mean GitHub Pages needs no rewrite rules.
+On the hosted site, in a **Lattice** folder in your Google Drive (the app can see only files it
+created). Run on your computer (`npm run dev`, `npm start`), the same files go to a local folder
+instead. The layout is the same either way:
 
 ```
-content/sets/   lessons (set.json, island.json)
-src/
-  lib/          the study engine: types, srs, store (IndexedDB), content loader, Sheets/Drive sync
-  game/         rules on top of it: islands, trees, villagers, quests, game save, agent tasks, audio
-  isle/         the parchment screens (island view, market, raid, watering, shadowing, book, quests, ledger)
-  scene/        the 3D island: one region (WebGL context) per island
-  engine/       WebGL renderer, shaders, water
-  world/        procedural island, flora, buildings, villagers
-  views/        the classic Lattice pages (#/today, #/review, …), kept for now
-  proto/        the original prototype's code, for reference
-scripts/        content.ts: workbook → lesson, island files, checks
+Lattice/                             Google Drive, or drive/Lattice/ locally (LATTICE_DIR moves it)
+  Language Hub/*.csv                 your progress: one CSV per tab
+  Speaking/CURRENT.json              which Muse sessions are ready (Muse reads this)
+  Speaking/RULES-v3.md               Muse's rules
+  Speaking/TODAY.md                  the same list, for humans
+  Speaking/packets/<plan>/slots/<n>/prompt.md       a session's complete instructions
+  Speaking/packets/<plan>/slots/<n>/response.json   the only file Muse writes
+  Reports/this-week.md, tutor-handoff.md, week-YYYY-MM-DD.md
 ```
 
-Personal working files (source workbooks, notes) go in `local-data/`, which is
-git-ignored.
+It holds private learning data (the local folder is git-ignored). The browser keeps its own copy
+too (IndexedDB), so study works offline; the loop syncs whenever Drive (or the folder) is reachable.
+Google Drive, sign-in and Muse's access: [docs/GOOGLE_DRIVE.md](docs/GOOGLE_DRIVE.md). File formats:
+[docs/LOCAL_DRIVE.md](docs/LOCAL_DRIVE.md). Flashcard progress from the earlier version of Lattice
+carries over on its own, on each device that ran it.
 
-## Deployment
+## Commands
 
-Pushes to `main` run the tests and deploy via [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+```
+npm start                    build and serve on this computer, with the local data folder
+npm run dev                  development server with hot reload (http://localhost:5173, local folder)
+npm test                     engine, Muse protocol, loop and server tests
+npm run typecheck
+npm run content              rebuild the curriculum from the tutor's corpus (scripts/content/*)
+npm run curriculum -- check  validate the curriculum graph and scope (no leaks, no cycles)
+```
+
+`PORT` and `LATTICE_DIR` change the port and data folder; `LATTICE_BASE` sets the URL base for
+static hosting; `VITE_DRIVE=google` makes the dev server use Google Drive instead of the local
+folder. Pushing to `main` tests, checks the curriculum, builds and deploys to GitHub Pages.
+
+## What's draft
+
+The tutor's sentences are the only source of Telugu spellings. Every new line (model sentences,
+dialogues, practice prompts, four survival phrases and a few yes/no forms made by rule) is composed
+from those spellings and marked **draft** until the tutor checks it:
+[content/curriculum/te/REVIEW.md](content/curriculum/te/REVIEW.md). Thinu/Thinaki is not taught until
+confirmed. The weekly tutor handoff lists the drafts actually used and Muse's flagged forms.
+
+## Layout
+
+```
+content/
+  sets/telugu-lesson-1-week-1-study-set/   tutor corpus (IDs unchanged) + annotations sidecar
+  sets/lattice-lesson-1-models/            authored model sentences (draft)
+  curriculum/te/                           lexemes, constructions & cells, units, probes, input, lexicon
+  speaking/RULES-v3.md                     Muse policy (v3 + voice-first amendment), pinned into prompts
+scripts/                                   content build, curriculum check
+server/                                    local drive API (dev server plugin and npm start)
+src/core/                                  the engine: pure functions, no I/O
+src/io/                                    drive adapters (local, Google), sign-in, Language Hub sync, daily loop, audio
+src/state/                                 local store (IndexedDB)
+src/ui/                                    pages
+docs/                                      architecture, Google Drive, data formats, Muse setup, curriculum
+```
+
+How it fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Adding lessons:
+[docs/CURRICULUM.md](docs/CURRICULUM.md).

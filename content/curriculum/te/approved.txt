@@ -1,0 +1,3 @@
+# Lines your tutor has checked. One romanized line per row, exactly as in REVIEW.md
+# (punctuation and capitals don't matter). Then run: npm run content
+# Approved lines lose their "draft" mark and drop off REVIEW.md.

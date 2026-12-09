@@ -1,0 +1,2858 @@
+{
+  "revision": "lesson01-r1",
+  "annotations": [
+    {
+      "itemId": "w0ffams40phbk",
+      "lexemeIds": [
+        "te.lex.nenu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1alwj7y1rkap",
+      "lexemeIds": [
+        "te.lex.nenu"
+      ],
+      "cellIds": [
+        "te.case.recipient"
+      ],
+      "role": "surface-form"
+    },
+    {
+      "itemId": "w0v6k5rs17hhx",
+      "lexemeIds": [
+        "te.lex.memu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w19oqi9o1w9jq",
+      "lexemeIds": [
+        "te.lex.memu"
+      ],
+      "cellIds": [
+        "te.case.recipient"
+      ],
+      "role": "surface-form"
+    },
+    {
+      "itemId": "w0wgz3ap0rddc",
+      "lexemeIds": [
+        "te.lex.manamu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0gw528a1i4ya",
+      "lexemeIds": [
+        "te.lex.manamu"
+      ],
+      "cellIds": [
+        "te.case.recipient"
+      ],
+      "role": "surface-form"
+    },
+    {
+      "itemId": "w0ysb5x51s1vj",
+      "lexemeIds": [
+        "te.lex.nuvvu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1gnkheo04ycs",
+      "lexemeIds": [
+        "te.lex.nuvvu"
+      ],
+      "cellIds": [
+        "te.case.recipient"
+      ],
+      "role": "surface-form"
+    },
+    {
+      "itemId": "w0icn5nf1nxrp",
+      "lexemeIds": [
+        "te.lex.meeru"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0hcscte03eyo",
+      "lexemeIds": [
+        "te.lex.meeru"
+      ],
+      "cellIds": [
+        "te.case.recipient"
+      ],
+      "role": "surface-form"
+    },
+    {
+      "itemId": "w1310e3l09gi0",
+      "lexemeIds": [
+        "te.lex.thanu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0l74v1i0vl3l",
+      "lexemeIds": [
+        "te.lex.thanu"
+      ],
+      "cellIds": [
+        "te.case.recipient"
+      ],
+      "role": "surface-form"
+    },
+    {
+      "itemId": "w1yy8qec0h1vr",
+      "lexemeIds": [
+        "te.lex.athanu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1p86wcy1suez",
+      "lexemeIds": [
+        "te.lex.athanu"
+      ],
+      "cellIds": [
+        "te.case.recipient"
+      ],
+      "role": "surface-form"
+    },
+    {
+      "itemId": "w0ws5bnm0ivfx",
+      "lexemeIds": [
+        "te.lex.ithanu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0gkhvmg1u2r0",
+      "lexemeIds": [
+        "te.lex.ithanu"
+      ],
+      "cellIds": [
+        "te.case.recipient"
+      ],
+      "role": "surface-form"
+    },
+    {
+      "itemId": "w0hdlfuc15o20",
+      "lexemeIds": [
+        "te.lex.aame"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w10nrj381ejw1",
+      "lexemeIds": [
+        "te.lex.aame"
+      ],
+      "cellIds": [
+        "te.case.recipient"
+      ],
+      "role": "surface-form"
+    },
+    {
+      "itemId": "w037ed8u0vxmc",
+      "lexemeIds": [
+        "te.lex.eeme"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0ut5yfu1idxv",
+      "lexemeIds": [
+        "te.lex.eeme"
+      ],
+      "cellIds": [
+        "te.case.recipient"
+      ],
+      "role": "surface-form"
+    },
+    {
+      "itemId": "w1q3uk5t1wh5n",
+      "lexemeIds": [
+        "te.lex.vaallu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w12uxpbq0a267",
+      "lexemeIds": [
+        "te.lex.vaallu"
+      ],
+      "cellIds": [
+        "te.case.recipient"
+      ],
+      "role": "surface-form"
+    },
+    {
+      "itemId": "w0qudia70n5iz",
+      "lexemeIds": [
+        "te.lex.veellu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1g5z4qs1yps2",
+      "lexemeIds": [
+        "te.lex.veellu"
+      ],
+      "cellIds": [
+        "te.case.recipient"
+      ],
+      "role": "surface-form"
+    },
+    {
+      "itemId": "w0nzxigd08dks",
+      "lexemeIds": [
+        "te.morph.ki"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.case.recipient"
+      ],
+      "role": "morpheme"
+    },
+    {
+      "itemId": "w17p0put1ydio",
+      "lexemeIds": [
+        "te.morph.aa"
+      ],
+      "cellIds": [
+        "te.q.yesno"
+      ],
+      "role": "morpheme"
+    },
+    {
+      "itemId": "w0hfwdxr0pbwa",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1b0c8qn13u3p",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.past.1sg"
+      ],
+      "role": "surface-form",
+      "person": "1sg",
+      "tense": "past",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w1pfl9t90w3hn",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.past.1pl"
+      ],
+      "role": "surface-form",
+      "person": "1pl",
+      "tense": "past",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w0s6kmcm1515r",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.past.2sg"
+      ],
+      "role": "surface-form",
+      "person": "2sg",
+      "tense": "past",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w1od2ah318d98",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.past.2resp",
+        "te.form.past.3pl"
+      ],
+      "role": "surface-form",
+      "tense": "past",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w17os3zu1774w",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.past.3m"
+      ],
+      "role": "surface-form",
+      "person": "3m",
+      "tense": "past",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w0l9f5q4169zl",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.past.3f"
+      ],
+      "role": "surface-form",
+      "person": "3f",
+      "tense": "past",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w1nyomgk0o721",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.future.1sg"
+      ],
+      "role": "surface-form",
+      "person": "1sg",
+      "tense": "future",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w0w86m6609rdj",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.future.1pl"
+      ],
+      "role": "surface-form",
+      "person": "1pl",
+      "tense": "future",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w1ko28b900tpe",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.future.2sg"
+      ],
+      "role": "surface-form",
+      "person": "2sg",
+      "tense": "future",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w11sbukc0jpfs",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.future.2resp",
+        "te.form.future.3pl"
+      ],
+      "role": "surface-form",
+      "tense": "future",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w10o8hm10ku0u",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.future.3m"
+      ],
+      "role": "surface-form",
+      "person": "3m",
+      "tense": "future",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w0ukyn0z14r4w",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.future.3f"
+      ],
+      "role": "surface-form",
+      "person": "3f",
+      "tense": "future",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w07rbz481q079",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.progressive.1sg"
+      ],
+      "role": "surface-form",
+      "person": "1sg",
+      "tense": "progressive",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w0sw55cq0y9rh",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.progressive.1pl"
+      ],
+      "role": "surface-form",
+      "person": "1pl",
+      "tense": "progressive",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w08yvqgx1ot57",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.progressive.2sg"
+      ],
+      "role": "surface-form",
+      "person": "2sg",
+      "tense": "progressive",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w0cawzj41lil0",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.progressive.2resp",
+        "te.form.progressive.3pl"
+      ],
+      "role": "surface-form",
+      "tense": "progressive",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w0b4d6dp1mn62",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.progressive.3m"
+      ],
+      "role": "surface-form",
+      "person": "3m",
+      "tense": "progressive",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w1lgmahx1e3z8",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.progressive.3f"
+      ],
+      "role": "surface-form",
+      "person": "3f",
+      "tense": "progressive",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w108d05k16ypx",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.neg.past"
+      ],
+      "role": "surface-form",
+      "tense": "past",
+      "polarity": "neg"
+    },
+    {
+      "itemId": "w1hyuwus0o525",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.neg.progressive"
+      ],
+      "role": "surface-form",
+      "tense": "progressive",
+      "polarity": "neg"
+    },
+    {
+      "itemId": "w1cqsy0t0uiar",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.neg.future.1sg"
+      ],
+      "role": "surface-form",
+      "person": "1sg",
+      "tense": "future",
+      "polarity": "neg"
+    },
+    {
+      "itemId": "w0yb283z18xjs",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.neg.future.1pl"
+      ],
+      "role": "surface-form",
+      "person": "1pl",
+      "tense": "future",
+      "polarity": "neg"
+    },
+    {
+      "itemId": "w0pde3m40icms",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.neg.future.2sg"
+      ],
+      "role": "surface-form",
+      "person": "2sg",
+      "tense": "future",
+      "polarity": "neg"
+    },
+    {
+      "itemId": "w1875q050yzhj",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.neg.future.2resp",
+        "te.neg.future.3pl"
+      ],
+      "role": "surface-form",
+      "tense": "future",
+      "polarity": "neg"
+    },
+    {
+      "itemId": "w19da1x40xtd7",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.neg.future.3m"
+      ],
+      "role": "surface-form",
+      "person": "3m",
+      "tense": "future",
+      "polarity": "neg"
+    },
+    {
+      "itemId": "w1kgxb5z0mppy",
+      "lexemeIds": [
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.neg.future.3f"
+      ],
+      "role": "surface-form",
+      "person": "3f",
+      "tense": "future",
+      "polarity": "neg"
+    },
+    {
+      "itemId": "w0towqkf1b90k",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1oflq5i1np5c",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.past.1sg"
+      ],
+      "role": "surface-form",
+      "person": "1sg",
+      "tense": "past",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w0h4hzmk033s0",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.past.1pl"
+      ],
+      "role": "surface-form",
+      "person": "1pl",
+      "tense": "past",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w0889akf05aw1",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.past.2sg"
+      ],
+      "role": "surface-form",
+      "person": "2sg",
+      "tense": "past",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w0bkcr8e020rc",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.past.2resp",
+        "te.form.past.3pl"
+      ],
+      "role": "surface-form",
+      "tense": "past",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w1rqo6230ktl7",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.past.3m"
+      ],
+      "role": "surface-form",
+      "person": "3m",
+      "tense": "past",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w16cluc90yfrq",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.past.3f"
+      ],
+      "role": "surface-form",
+      "person": "3f",
+      "tense": "past",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w1vvydo702255",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.future.1sg"
+      ],
+      "role": "surface-form",
+      "person": "1sg",
+      "tense": "future",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w0baiu050ghvv",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.future.1pl"
+      ],
+      "role": "surface-form",
+      "person": "1pl",
+      "tense": "future",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w04ok1f207l5h",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.future.2sg"
+      ],
+      "role": "surface-form",
+      "person": "2sg",
+      "tense": "future",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w01dxn9r0o808",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.future.2resp",
+        "te.form.future.3pl"
+      ],
+      "role": "surface-form",
+      "tense": "future",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w0k6rj2a05f6c",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.future.3m"
+      ],
+      "role": "surface-form",
+      "person": "3m",
+      "tense": "future",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w03kcgae03h2p",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.future.3f"
+      ],
+      "role": "surface-form",
+      "person": "3f",
+      "tense": "future",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w0qvpmgb0yztg",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.progressive.1sg"
+      ],
+      "role": "surface-form",
+      "person": "1sg",
+      "tense": "progressive",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w1io46ht0r9p3",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.progressive.1pl"
+      ],
+      "role": "surface-form",
+      "person": "1pl",
+      "tense": "progressive",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w130vwu20r6lf",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.progressive.2sg"
+      ],
+      "role": "surface-form",
+      "person": "2sg",
+      "tense": "progressive",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w0me15sj0uiow",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.progressive.2resp",
+        "te.form.progressive.3pl"
+      ],
+      "role": "surface-form",
+      "tense": "progressive",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w0niof6u1b6hd",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.progressive.3m"
+      ],
+      "role": "surface-form",
+      "person": "3m",
+      "tense": "progressive",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w152sg8g12q7m",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.progressive.3f"
+      ],
+      "role": "surface-form",
+      "person": "3f",
+      "tense": "progressive",
+      "polarity": "pos"
+    },
+    {
+      "itemId": "w0faakmw10qfh",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.neg.past"
+      ],
+      "role": "surface-form",
+      "tense": "past",
+      "polarity": "neg"
+    },
+    {
+      "itemId": "w0qnd6jo0cr67",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.neg.progressive"
+      ],
+      "role": "surface-form",
+      "tense": "progressive",
+      "polarity": "neg"
+    },
+    {
+      "itemId": "w07sjuml1gexc",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.neg.future.1sg"
+      ],
+      "role": "surface-form",
+      "person": "1sg",
+      "tense": "future",
+      "polarity": "neg"
+    },
+    {
+      "itemId": "w1sfy5nj1uuo2",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.neg.future.1pl"
+      ],
+      "role": "surface-form",
+      "person": "1pl",
+      "tense": "future",
+      "polarity": "neg"
+    },
+    {
+      "itemId": "w02bi9z0149r2",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.neg.future.2sg"
+      ],
+      "role": "surface-form",
+      "person": "2sg",
+      "tense": "future",
+      "polarity": "neg"
+    },
+    {
+      "itemId": "w0l59wd11kwlt",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.neg.future.2resp",
+        "te.neg.future.3pl"
+      ],
+      "role": "surface-form",
+      "tense": "future",
+      "polarity": "neg"
+    },
+    {
+      "itemId": "w04gzpvs1jsg8",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.neg.future.3m"
+      ],
+      "role": "surface-form",
+      "person": "3m",
+      "tense": "future",
+      "polarity": "neg"
+    },
+    {
+      "itemId": "w0fkmz4n18osz",
+      "lexemeIds": [
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.neg.future.3f"
+      ],
+      "role": "surface-form",
+      "person": "3f",
+      "tense": "future",
+      "polarity": "neg"
+    },
+    {
+      "itemId": "w0xmpfn01pmiy",
+      "lexemeIds": [
+        "te.lex.avunu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w103hijg0lqxy",
+      "lexemeIds": [
+        "te.lex.ledu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0mdjpc00mkpw",
+      "lexemeIds": [
+        "te.lex.ninna"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w09l4q251243h",
+      "lexemeIds": [
+        "te.lex.ippudu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w04gm8t61nbu4",
+      "lexemeIds": [
+        "te.lex.repu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0xtjeo50s0st",
+      "lexemeIds": [
+        "te.lex.ekkadiki"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0nd66s6158f3",
+      "lexemeIds": [
+        "te.lex.eppudu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w07utwq80c6eo",
+      "lexemeIds": [
+        "te.lex.emi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w00wev5l0o4ou",
+      "lexemeIds": [
+        "te.lex.intiki"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0ld5kyf17zvj",
+      "lexemeIds": [
+        "te.chunk.vanta"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0380rlo0o65s",
+      "lexemeIds": [
+        "te.chunk.help"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0nujs8e0rmv1",
+      "lexemeIds": [
+        "te.chunk.phone"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w16ryv3l0cveo",
+      "lexemeIds": [
+        "te.chunk.message"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "s0yaurtm02mc9",
+      "lexemeIds": [
+        "te.lex.nenu",
+        "te.lex.ninna",
+        "te.loan.gym",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.past.1sg"
+      ],
+      "role": "sentence",
+      "person": "1sg",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s0to99dr18hbc",
+      "lexemeIds": [
+        "te.lex.nenu",
+        "te.lex.ninna",
+        "te.loan.gym",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.neg.past"
+      ],
+      "role": "sentence",
+      "person": "1sg",
+      "tense": "past",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s1ysxbvd1y6ub",
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ninna",
+        "te.loan.gym",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.past.2sg",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "2sg",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s0o8qa4t016lo",
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ninna",
+        "te.lex.ekkadiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.past.2sg"
+      ],
+      "role": "sentence",
+      "person": "2sg",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s05tykqp1s3f5",
+      "lexemeIds": [
+        "te.lex.memu",
+        "te.lex.ninna",
+        "te.loan.park",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.pronoun.inclusive",
+        "te.case.destination",
+        "te.form.past.1pl"
+      ],
+      "role": "sentence",
+      "person": "1pl",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s04cczjo0tqti",
+      "lexemeIds": [
+        "te.lex.memu",
+        "te.lex.ninna",
+        "te.loan.park",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.pronoun.inclusive",
+        "te.case.destination",
+        "te.neg.past"
+      ],
+      "role": "sentence",
+      "person": "1pl",
+      "tense": "past",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s1g61sy30kz80",
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.ninna",
+        "te.loan.park",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.past.2resp",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "2resp",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s0aqjqwq0ctsg",
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.ninna",
+        "te.lex.ekkadiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.past.2resp"
+      ],
+      "role": "sentence",
+      "person": "2resp",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s0yap1jb1qyv8",
+      "lexemeIds": [
+        "te.lex.athanu",
+        "te.lex.ninna",
+        "te.loan.office",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.past.3m"
+      ],
+      "role": "sentence",
+      "person": "3m",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s171pshz0ltg0",
+      "lexemeIds": [
+        "te.lex.athanu",
+        "te.lex.ninna",
+        "te.loan.office",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.neg.past"
+      ],
+      "role": "sentence",
+      "person": "3m",
+      "tense": "past",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s0zon2061a1jg",
+      "lexemeIds": [
+        "te.lex.athanu",
+        "te.lex.ninna",
+        "te.loan.office",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.past.3m",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "3m",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s0mu82lw0043t",
+      "lexemeIds": [
+        "te.lex.athanu",
+        "te.lex.ninna",
+        "te.lex.ekkadiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.past.3m"
+      ],
+      "role": "sentence",
+      "person": "3m",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s10sfowc1gsf6",
+      "lexemeIds": [
+        "te.lex.vaallu",
+        "te.lex.ninna",
+        "te.lex.intiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.past.3pl"
+      ],
+      "role": "sentence",
+      "person": "3pl",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s1lt1o1p0sov2",
+      "lexemeIds": [
+        "te.lex.vaallu",
+        "te.lex.ninna",
+        "te.lex.intiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.neg.past"
+      ],
+      "role": "sentence",
+      "person": "3pl",
+      "tense": "past",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s1xt4eg10x37d",
+      "lexemeIds": [
+        "te.lex.vaallu",
+        "te.lex.ninna",
+        "te.lex.intiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.past.3pl",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "3pl",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s001daye0vkgf",
+      "lexemeIds": [
+        "te.lex.vaallu",
+        "te.lex.eppudu",
+        "te.lex.intiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.past.3pl"
+      ],
+      "role": "sentence",
+      "person": "3pl",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s0x7r94z192yv",
+      "lexemeIds": [
+        "te.lex.manamu",
+        "te.lex.repu",
+        "te.loan.park",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.pronoun.inclusive",
+        "te.case.destination",
+        "te.form.future.1pl"
+      ],
+      "role": "sentence",
+      "person": "1pl",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s1rbjsn80atbq",
+      "lexemeIds": [
+        "te.lex.manamu",
+        "te.lex.repu",
+        "te.loan.park",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.pronoun.inclusive",
+        "te.case.destination",
+        "te.neg.future.1pl"
+      ],
+      "role": "sentence",
+      "person": "1pl",
+      "tense": "future",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s0ni55uy1ybyp",
+      "lexemeIds": [
+        "te.lex.manamu",
+        "te.lex.repu",
+        "te.loan.park",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.pronoun.inclusive",
+        "te.case.destination",
+        "te.form.future.1pl",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "1pl",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s1lawubv02llr",
+      "lexemeIds": [
+        "te.lex.manamu",
+        "te.lex.repu",
+        "te.lex.ekkadiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.pronoun.inclusive",
+        "te.form.future.1pl"
+      ],
+      "role": "sentence",
+      "person": "1pl",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s0mhaui41gueb",
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.repu",
+        "te.loan.office",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.future.2resp"
+      ],
+      "role": "sentence",
+      "person": "2resp",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s0boa1bp1t2in",
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.repu",
+        "te.loan.office",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.neg.future.2resp"
+      ],
+      "role": "sentence",
+      "person": "2resp",
+      "tense": "future",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s0283uv51vjt9",
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.repu",
+        "te.loan.office",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.future.2resp",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "2resp",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s1h4xu231g7p8",
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.repu",
+        "te.lex.ekkadiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.future.2resp"
+      ],
+      "role": "sentence",
+      "person": "2resp",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s04ujxg51ssq3",
+      "lexemeIds": [
+        "te.lex.thanu",
+        "te.lex.repu",
+        "te.loan.dallas",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.future.3f"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s0vnjllp0ts7b",
+      "lexemeIds": [
+        "te.lex.thanu",
+        "te.lex.repu",
+        "te.loan.dallas",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.neg.future.3f"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "future",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s04kkbr61t2pp",
+      "lexemeIds": [
+        "te.lex.thanu",
+        "te.lex.repu",
+        "te.loan.dallas",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.future.3f",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s1vy00r50gr8b",
+      "lexemeIds": [
+        "te.lex.thanu",
+        "te.lex.eppudu",
+        "te.loan.dallas",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.future.3f"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s131ca481f23z",
+      "lexemeIds": [
+        "te.lex.eeme",
+        "te.lex.repu",
+        "te.loan.gym",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.destination",
+        "te.form.future.3f"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s1ev0wgw0fftn",
+      "lexemeIds": [
+        "te.lex.eeme",
+        "te.lex.repu",
+        "te.loan.gym",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.destination",
+        "te.neg.future.3f"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "future",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s13bbvt71es4d",
+      "lexemeIds": [
+        "te.lex.eeme",
+        "te.lex.repu",
+        "te.loan.gym",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.destination",
+        "te.form.future.3f",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s0zyexau0m7xs",
+      "lexemeIds": [
+        "te.lex.eeme",
+        "te.lex.eppudu",
+        "te.loan.gym",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.destination",
+        "te.form.future.3f"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s1vvzk1j1awrt",
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ippudu",
+        "te.lex.intiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.progressive.2sg"
+      ],
+      "role": "sentence",
+      "person": "2sg",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s07766bi12v3p",
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ippudu",
+        "te.lex.intiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.neg.progressive"
+      ],
+      "role": "sentence",
+      "person": "2sg",
+      "tense": "progressive",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s1oeaaba1dynf",
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ippudu",
+        "te.lex.intiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.progressive.2sg",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "2sg",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s0fdesxb1x1p0",
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ippudu",
+        "te.lex.ekkadiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.progressive.2sg"
+      ],
+      "role": "sentence",
+      "person": "2sg",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s0jdjzs314nmt",
+      "lexemeIds": [
+        "te.lex.ithanu",
+        "te.lex.ippudu",
+        "te.loan.office",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.destination",
+        "te.form.progressive.3m"
+      ],
+      "role": "sentence",
+      "person": "3m",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s1dcn8720tdzm",
+      "lexemeIds": [
+        "te.lex.ithanu",
+        "te.lex.ippudu",
+        "te.loan.office",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.destination",
+        "te.neg.progressive"
+      ],
+      "role": "sentence",
+      "person": "3m",
+      "tense": "progressive",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s1qxre2y0wlyc",
+      "lexemeIds": [
+        "te.lex.ithanu",
+        "te.lex.ippudu",
+        "te.loan.office",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.destination",
+        "te.form.progressive.3m",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "3m",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s1h831c808a3m",
+      "lexemeIds": [
+        "te.lex.ithanu",
+        "te.lex.ippudu",
+        "te.lex.ekkadiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.form.progressive.3m"
+      ],
+      "role": "sentence",
+      "person": "3m",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s0pu7eua1acqy",
+      "lexemeIds": [
+        "te.lex.aame",
+        "te.lex.ippudu",
+        "te.loan.park",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.progressive.3f"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s0whfeff1et10",
+      "lexemeIds": [
+        "te.lex.aame",
+        "te.lex.ippudu",
+        "te.loan.park",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.neg.progressive"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "progressive",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s0q470j91a2rc",
+      "lexemeIds": [
+        "te.lex.aame",
+        "te.lex.ippudu",
+        "te.loan.park",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.case.destination",
+        "te.form.progressive.3f",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s1apgiu219qs8",
+      "lexemeIds": [
+        "te.lex.aame",
+        "te.lex.ippudu",
+        "te.lex.ekkadiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.form.progressive.3f"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s0gkgfgc00mxw",
+      "lexemeIds": [
+        "te.lex.veellu",
+        "te.lex.ippudu",
+        "te.lex.intiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.destination",
+        "te.form.progressive.3pl"
+      ],
+      "role": "sentence",
+      "person": "3pl",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s1ncz8j41o3uu",
+      "lexemeIds": [
+        "te.lex.veellu",
+        "te.lex.ippudu",
+        "te.lex.intiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.destination",
+        "te.neg.progressive"
+      ],
+      "role": "sentence",
+      "person": "3pl",
+      "tense": "progressive",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s056wq0h0kw4v",
+      "lexemeIds": [
+        "te.lex.veellu",
+        "te.lex.ippudu",
+        "te.lex.intiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.destination",
+        "te.form.progressive.3pl",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "3pl",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s1t4t03w1bnlz",
+      "lexemeIds": [
+        "te.lex.veellu",
+        "te.lex.ippudu",
+        "te.lex.ekkadiki",
+        "te.lex.go"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.form.progressive.3pl"
+      ],
+      "role": "sentence",
+      "person": "3pl",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s154bakg1a083",
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ninna",
+        "te.lex.nenu",
+        "te.chunk.help",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.form.past.2sg"
+      ],
+      "role": "sentence",
+      "person": "2sg",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s1wydg2x0b3se",
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ninna",
+        "te.lex.nenu",
+        "te.chunk.help",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.neg.past"
+      ],
+      "role": "sentence",
+      "person": "2sg",
+      "tense": "past",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s14ubovh07ftk",
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ninna",
+        "te.lex.nenu",
+        "te.chunk.help",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.form.past.2sg",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "2sg",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s1ehecab1j3ps",
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ninna",
+        "te.lex.emi",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.past.2sg"
+      ],
+      "role": "sentence",
+      "person": "2sg",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s0kl7u3b1schf",
+      "lexemeIds": [
+        "te.lex.thanu",
+        "te.lex.ninna",
+        "te.lex.memu",
+        "te.chunk.vanta",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.pronoun.inclusive",
+        "te.form.past.3f"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s10gu9iu0uy1f",
+      "lexemeIds": [
+        "te.lex.thanu",
+        "te.lex.ninna",
+        "te.lex.memu",
+        "te.chunk.vanta",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.pronoun.inclusive",
+        "te.neg.past"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "past",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s053y1mq16d3u",
+      "lexemeIds": [
+        "te.lex.thanu",
+        "te.lex.ninna",
+        "te.lex.meeru",
+        "te.chunk.vanta",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.form.past.3f",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s0gkym2j1fcsd",
+      "lexemeIds": [
+        "te.lex.thanu",
+        "te.lex.ninna",
+        "te.lex.emi",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.past.3f"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s038jcnt19d39",
+      "lexemeIds": [
+        "te.lex.ithanu",
+        "te.lex.ninna",
+        "te.lex.manamu",
+        "te.chunk.help",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.recipient",
+        "te.pronoun.inclusive",
+        "te.form.past.3m"
+      ],
+      "role": "sentence",
+      "person": "3m",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s0j48ppe1hhxt",
+      "lexemeIds": [
+        "te.lex.ithanu",
+        "te.lex.ninna",
+        "te.lex.manamu",
+        "te.chunk.help",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.recipient",
+        "te.pronoun.inclusive",
+        "te.neg.past"
+      ],
+      "role": "sentence",
+      "person": "3m",
+      "tense": "past",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s1ikfmdw0cwdr",
+      "lexemeIds": [
+        "te.lex.ithanu",
+        "te.lex.ninna",
+        "te.lex.manamu",
+        "te.chunk.help",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.recipient",
+        "te.pronoun.inclusive",
+        "te.form.past.3m",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "3m",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s1j5wwzu0biws",
+      "lexemeIds": [
+        "te.lex.ithanu",
+        "te.lex.ninna",
+        "te.lex.emi",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.form.past.3m"
+      ],
+      "role": "sentence",
+      "person": "3m",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s1aitmdz1wtqh",
+      "lexemeIds": [
+        "te.lex.veellu",
+        "te.lex.ninna",
+        "te.lex.nuvvu",
+        "te.chunk.phone",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.recipient",
+        "te.form.past.3pl"
+      ],
+      "role": "sentence",
+      "person": "3pl",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s0rg7jsr0l2xu",
+      "lexemeIds": [
+        "te.lex.veellu",
+        "te.lex.ninna",
+        "te.lex.nuvvu",
+        "te.chunk.phone",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.recipient",
+        "te.neg.past"
+      ],
+      "role": "sentence",
+      "person": "3pl",
+      "tense": "past",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s0l9ts9i06ea4",
+      "lexemeIds": [
+        "te.lex.veellu",
+        "te.lex.ninna",
+        "te.lex.nuvvu",
+        "te.chunk.phone",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.recipient",
+        "te.form.past.3pl",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "3pl",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s1i91e5d05bsm",
+      "lexemeIds": [
+        "te.lex.veellu",
+        "te.lex.eppudu",
+        "te.lex.nuvvu",
+        "te.chunk.phone",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.recipient",
+        "te.form.past.3pl"
+      ],
+      "role": "sentence",
+      "person": "3pl",
+      "tense": "past",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s0vr72uw1sc2n",
+      "lexemeIds": [
+        "te.lex.nenu",
+        "te.lex.repu",
+        "te.lex.meeru",
+        "te.chunk.message",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.form.future.1sg"
+      ],
+      "role": "sentence",
+      "person": "1sg",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s15i0hyc10ym7",
+      "lexemeIds": [
+        "te.lex.nenu",
+        "te.lex.repu",
+        "te.lex.meeru",
+        "te.chunk.message",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.neg.future.1sg"
+      ],
+      "role": "sentence",
+      "person": "1sg",
+      "tense": "future",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s1jxrba60s663",
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.repu",
+        "te.lex.nenu",
+        "te.chunk.message",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.form.future.2resp",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "2resp",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s0ae74bj11r0z",
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.repu",
+        "te.lex.emi",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.future.2resp"
+      ],
+      "role": "sentence",
+      "person": "2resp",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s14uqoqg09pp7",
+      "lexemeIds": [
+        "te.lex.athanu",
+        "te.lex.repu",
+        "te.lex.aame",
+        "te.chunk.phone",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.form.future.3m"
+      ],
+      "role": "sentence",
+      "person": "3m",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s0adnrlu0mvmt",
+      "lexemeIds": [
+        "te.lex.athanu",
+        "te.lex.repu",
+        "te.lex.aame",
+        "te.chunk.phone",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.neg.future.3m"
+      ],
+      "role": "sentence",
+      "person": "3m",
+      "tense": "future",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s0idmvjp0hrdo",
+      "lexemeIds": [
+        "te.lex.athanu",
+        "te.lex.repu",
+        "te.lex.aame",
+        "te.chunk.phone",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.form.future.3m",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "3m",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s0ucl0gl06exf",
+      "lexemeIds": [
+        "te.lex.athanu",
+        "te.lex.repu",
+        "te.lex.emi",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.future.3m"
+      ],
+      "role": "sentence",
+      "person": "3m",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s0wa3if80b2jz",
+      "lexemeIds": [
+        "te.lex.aame",
+        "te.lex.repu",
+        "te.lex.thanu",
+        "te.chunk.help",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.form.future.3f"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s0rliky10arzm",
+      "lexemeIds": [
+        "te.lex.aame",
+        "te.lex.repu",
+        "te.lex.thanu",
+        "te.chunk.help",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.neg.future.3f"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "future",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s0wk34470askd",
+      "lexemeIds": [
+        "te.lex.aame",
+        "te.lex.repu",
+        "te.lex.thanu",
+        "te.chunk.help",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.form.future.3f",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s17fgw310aawf",
+      "lexemeIds": [
+        "te.lex.aame",
+        "te.lex.repu",
+        "te.lex.emi",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.future.3f"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s1u4v44a0p32f",
+      "lexemeIds": [
+        "te.lex.vaallu",
+        "te.lex.repu",
+        "te.lex.ithanu",
+        "te.chunk.phone",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.ref.proximal",
+        "te.form.future.3pl"
+      ],
+      "role": "sentence",
+      "person": "3pl",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s1oxa0ii13500",
+      "lexemeIds": [
+        "te.lex.vaallu",
+        "te.lex.repu",
+        "te.lex.ithanu",
+        "te.chunk.phone",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.ref.proximal",
+        "te.neg.future.3pl"
+      ],
+      "role": "sentence",
+      "person": "3pl",
+      "tense": "future",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s1uytx770x4qw",
+      "lexemeIds": [
+        "te.lex.vaallu",
+        "te.lex.repu",
+        "te.lex.ithanu",
+        "te.chunk.phone",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.ref.proximal",
+        "te.form.future.3pl",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "3pl",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s1jfmpn21hv8h",
+      "lexemeIds": [
+        "te.lex.vaallu",
+        "te.lex.eppudu",
+        "te.lex.ithanu",
+        "te.chunk.phone",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.ref.proximal",
+        "te.form.future.3pl"
+      ],
+      "role": "sentence",
+      "person": "3pl",
+      "tense": "future",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s191km0l08fyx",
+      "lexemeIds": [
+        "te.lex.memu",
+        "te.lex.ippudu",
+        "te.lex.veellu",
+        "te.chunk.vanta",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.pronoun.inclusive",
+        "te.case.recipient",
+        "te.ref.proximal",
+        "te.form.progressive.1pl"
+      ],
+      "role": "sentence",
+      "person": "1pl",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s1ci5hgw0f5ni",
+      "lexemeIds": [
+        "te.lex.memu",
+        "te.lex.ippudu",
+        "te.lex.veellu",
+        "te.chunk.vanta",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.pronoun.inclusive",
+        "te.case.recipient",
+        "te.ref.proximal",
+        "te.neg.progressive"
+      ],
+      "role": "sentence",
+      "person": "1pl",
+      "tense": "progressive",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s0lq7bun0y99o",
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.ippudu",
+        "te.lex.veellu",
+        "te.chunk.vanta",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.ref.proximal",
+        "te.form.progressive.2resp",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "2resp",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s0w8rs8y1fkjn",
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.ippudu",
+        "te.lex.emi",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.form.progressive.2resp"
+      ],
+      "role": "sentence",
+      "person": "2resp",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s05xq88h1k9g9",
+      "lexemeIds": [
+        "te.lex.manamu",
+        "te.lex.ippudu",
+        "te.lex.athanu",
+        "te.chunk.help",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.pronoun.inclusive",
+        "te.case.recipient",
+        "te.form.progressive.1pl"
+      ],
+      "role": "sentence",
+      "person": "1pl",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s0iafhw40jqqe",
+      "lexemeIds": [
+        "te.lex.manamu",
+        "te.lex.ippudu",
+        "te.lex.athanu",
+        "te.chunk.help",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.pronoun.inclusive",
+        "te.case.recipient",
+        "te.neg.progressive"
+      ],
+      "role": "sentence",
+      "person": "1pl",
+      "tense": "progressive",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s0hb9xoc15k1b",
+      "lexemeIds": [
+        "te.lex.manamu",
+        "te.lex.ippudu",
+        "te.lex.athanu",
+        "te.chunk.help",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.pronoun.inclusive",
+        "te.case.recipient",
+        "te.form.progressive.1pl",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "1pl",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s0nkniiu1cj77",
+      "lexemeIds": [
+        "te.lex.manamu",
+        "te.lex.ippudu",
+        "te.lex.emi",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.pronoun.inclusive",
+        "te.form.progressive.1pl"
+      ],
+      "role": "sentence",
+      "person": "1pl",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s0qu347f0cq76",
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.ippudu",
+        "te.lex.eeme",
+        "te.chunk.help",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.ref.proximal",
+        "te.form.progressive.2resp"
+      ],
+      "role": "sentence",
+      "person": "2resp",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s07c1wbg0zj82",
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.ippudu",
+        "te.lex.eeme",
+        "te.chunk.help",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.ref.proximal",
+        "te.neg.progressive"
+      ],
+      "role": "sentence",
+      "person": "2resp",
+      "tense": "progressive",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s13bl8f61utzg",
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.ippudu",
+        "te.lex.eeme",
+        "te.chunk.help",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.ref.proximal",
+        "te.form.progressive.2resp",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "2resp",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s0e1t4iz01nbh",
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.eeme",
+        "te.lex.emi",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.case.recipient",
+        "te.ref.proximal",
+        "te.form.progressive.2resp"
+      ],
+      "role": "sentence",
+      "person": "2resp",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    },
+    {
+      "itemId": "s12u7e9r002pa",
+      "lexemeIds": [
+        "te.lex.eeme",
+        "te.lex.ippudu",
+        "te.lex.vaallu",
+        "te.chunk.phone",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.recipient",
+        "te.form.progressive.3f"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "statement"
+    },
+    {
+      "itemId": "s1ec11aj03cjn",
+      "lexemeIds": [
+        "te.lex.eeme",
+        "te.lex.ippudu",
+        "te.lex.vaallu",
+        "te.chunk.phone",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.recipient",
+        "te.neg.progressive"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "progressive",
+      "polarity": "neg",
+      "speechAct": "negative"
+    },
+    {
+      "itemId": "s12k7sks00cov",
+      "lexemeIds": [
+        "te.lex.eeme",
+        "te.lex.ippudu",
+        "te.lex.vaallu",
+        "te.chunk.phone",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.case.recipient",
+        "te.form.progressive.3f",
+        "te.q.yesno"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "question"
+    },
+    {
+      "itemId": "s0rkc5000urvj",
+      "lexemeIds": [
+        "te.lex.eeme",
+        "te.lex.ippudu",
+        "te.lex.emi",
+        "te.lex.do"
+      ],
+      "cellIds": [
+        "te.ref.proximal",
+        "te.form.progressive.3f"
+      ],
+      "role": "sentence",
+      "person": "3f",
+      "tense": "progressive",
+      "polarity": "pos",
+      "speechAct": "open-question"
+    }
+  ]
+}

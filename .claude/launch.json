@@ -18,6 +18,8 @@
       "runtimeArgs": [
         "node_modules/vite/bin/vite.js",
         "preview",
+        "--base",
+        "/lattice/",
         "--port",
         "4173",
         "--strictPort"

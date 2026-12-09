@@ -1,56 +1,50 @@
 import { useEffect } from 'react'
-import { signIn, useAuth } from './lib/google'
-import { href, useRoute } from './lib/router'
-import { useStore } from './lib/store'
-import { useAutoSync, useSyncStatus } from './lib/useSync'
-import Home from './views/Home'
-import Lesson from './views/Lesson'
-import Library from './views/Library'
-import Notebook from './views/Notebook'
-import Quests from './views/Quests'
-import InputLibrary from './views/Input'
-import ReaderPage from './views/Reader'
-import Review from './views/Review'
-import Settings from './views/Settings'
-import Shadow from './views/Shadow'
-import Source from './views/Source'
-import { SpeakRoute } from './views/Speak'
+import { useAuth } from './io/google'
+import { useLoop, useLoopStatus } from './io/orchestrator'
+import { connectGoogle, usesGoogle } from './ui/connect'
+import { useStore } from './state/store'
+import Boundary from './ui/Boundary'
+import { href, useRoute } from './ui/router'
+import Learn from './ui/views/Learn'
+import Listen from './ui/views/Listen'
+import Practice from './ui/views/Practice'
+import Progress from './ui/views/Progress'
+import Review from './ui/views/Review'
+import Settings from './ui/views/Settings'
+import Speak from './ui/views/Speak'
+import Today from './ui/views/Today'
 
-// Lattice: Today (#/), reviews, shadowing, the quest line, input (stories to read and hear) and the lessons. The 3D island that
-// briefly replaced these pages is retired (its code is in git history; docs/game/).
 const NAV = [
   ['', 'Today'],
+  ['learn', 'Learn'],
   ['review', 'Review'],
-  ['shadow', 'Shadow'],
-  ['quests', 'Quests'],
-  ['input', 'Input'],
-  ['notebook', 'Notebook'],
-  ['library', 'Library'],
+  ['listen', 'Listen'],
+  ['speak', 'Speak'],
+  ['progress', 'Progress'],
   ['settings', 'Settings'],
 ] as const
 
 function SyncPill() {
-  const auth = useAuth()
-  const sync = useSyncStatus()
+  const loop = useLoopStatus()
   const dirty = useStore((s) => s.dirty)
-  let cls = ''
-  let label = 'Not connected'
-  if (auth.status === 'signed-in') {
-    if (sync.state === 'syncing') [cls, label] = ['busy', 'Syncing…']
-    else if (sync.state === 'error') [cls, label] = ['err', 'Sync error']
-    else if (sync.state === 'needs-sheet') [cls, label] = ['err', 'Create your sheet']
-    else [cls, label] = ['ok', dirty ? 'Changes pending' : 'Synced']
-  } else if (auth.wasConnected) {
-    // One tap reconnects without leaving the page; Google skips the consent screen.
+  const ready = useStore((s) => Object.values(s.slots).filter((x) => x.status === 'ready' && x.kind !== 'maintenance').length)
+  const auth = useAuth()
+  if (loop.state === 'offline' && usesGoogle()) {
+    // One tap signs in again (Google skips the consent screen after the first time).
     return (
-      <button className="sync-pill" onClick={() => void signIn()} title="Reconnect Google Sheets">
+      <button className="sync-pill" onClick={() => void connectGoogle()} title={loop.message}>
         <span className="dot err" />
-        {auth.status === 'signing-in' ? 'Connecting…' : 'Tap to reconnect'}
+        {auth.status === 'signing-in' ? 'Connecting…' : auth.wasConnected ? 'Tap to reconnect' : 'Connect Google Drive'}
       </button>
     )
   }
+  const [cls, label] =
+    loop.state === 'working' ? ['busy', 'Syncing…']
+    : loop.state === 'offline' ? ['err', 'Offline']
+    : loop.state === 'error' ? ['err', 'Sync problem']
+    : [ready ? 'ok' : '', ready ? `Muse: ${ready} ready` : dirty ? 'Changes pending' : 'Synced']
   return (
-    <a className="sync-pill" href={href('settings')} title="Google Sheets sync">
+    <a className="sync-pill" href={href(loop.state === 'idle' ? 'speak' : 'settings')} title={loop.message || 'Data folder and Muse sessions'}>
       <span className={`dot ${cls}`} />
       {label}
     </a>
@@ -58,52 +52,41 @@ function SyncPill() {
 }
 
 export default function App() {
-  useAutoSync()
   const route = useRoute()
   const [section = '', ...rest] = route
-  const routeKey = route.join('/')
+  useLoop(section === 'speak')
+  const key = route.join('/')
   useEffect(() => {
     window.scrollTo(0, 0)
-  }, [routeKey])
+  }, [key])
 
   let view
   switch (section) {
+    case 'learn':
+      view = <Learn />
+      break
+    case 'practice':
+      view = <Practice key={key} mode={rest[0] === 'focus' ? 'practice' : rest[0]} target={rest[0] === 'focus' ? rest[1] : undefined} />
+      break
     case 'review':
-      view = <Review key={routeKey} mode={rest[0]} />
+      view = <Review key={key} mode={rest[0]} />
       break
-    case 'study':
-      view = <Review key={routeKey} mode="step" setId={rest[0]} stepId={rest[1]} />
-      break
-    case 'shadow':
-      view = <Shadow key={routeKey} more={rest[0] === 'more'} />
-      break
-    case 'quests':
-      view = <Quests setId={rest[0]} />
+    case 'listen':
+      view = <Listen key={key} tab={rest[0]} assetId={rest[0] === 'clip' ? rest[1] : undefined} />
       break
     case 'speak':
-      view = <SpeakRoute key={routeKey} rest={rest} />
+      view = <Speak />
       break
-    case 'source':
-      view = <Source setId={rest[0]} />
-      break
-    case 'input':
-      view = rest[0] ? <ReaderPage key={rest[0]} id={rest[0]} at={rest[1]} /> : <InputLibrary />
-      break
-    case 'lesson':
-      view = <Lesson setId={rest[0]} />
-      break
-    case 'notebook':
-      view = <Notebook pageId={rest[0]} />
-      break
-    case 'library':
-      view = <Library />
+    case 'progress':
+      view = <Progress />
       break
     case 'settings':
       view = <Settings />
       break
     default:
-      view = <Home />
+      view = <Today />
   }
+  const active = section === 'practice' ? 'learn' : section
 
   return (
     <>
@@ -118,14 +101,16 @@ export default function App() {
         </a>
         <nav className="nav">
           {NAV.map(([path, label]) => (
-            <a key={path} href={href(path)} className={section === path || (path === '' && section === 'today') ? 'active' : ''}>
+            <a key={path} href={href(path)} className={active === path ? 'active' : ''}>
               {label}
             </a>
           ))}
         </nav>
         <SyncPill />
       </header>
-      <main className={`page ${section === 'notebook' ? 'wide' : ''}`}>{view}</main>
+      <main className="page">
+        <Boundary resetKey={key}>{view}</Boundary>
+      </main>
     </>
   )
 }

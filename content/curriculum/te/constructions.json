@@ -1,0 +1,1048 @@
+{
+  "revision": "lesson01-r1",
+  "constructions": [
+    {
+      "id": "te.form.progressive",
+      "title": "Now (progressive)",
+      "grid": "affirmative",
+      "rule": "velthunna- / chesthunna- + person ending",
+      "explanation": "Something happening right now. The stem says what, the ending says who: -naanu I, -naamu we, -naavu you (informal), -naaru you (respectful) / they, -naadu he; she is -ondi.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.form.progressive.1sg",
+        "te.form.progressive.1pl",
+        "te.form.progressive.2sg",
+        "te.form.progressive.2resp",
+        "te.form.progressive.3m",
+        "te.form.progressive.3f",
+        "te.form.progressive.3pl"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.form.past",
+      "title": "Yesterday (past)",
+      "grid": "affirmative",
+      "rule": "vell- / ches- + -aanu, -aamu, -aavu, -aaru, -aadu; she -indi",
+      "explanation": "A finished action. The past stem differs from the now-stem: vell- (went) vs velth- (going), ches- (did) vs chesth- (doing).",
+      "prerequisites": [],
+      "cellIds": [
+        "te.form.past.1sg",
+        "te.form.past.1pl",
+        "te.form.past.2sg",
+        "te.form.past.2resp",
+        "te.form.past.3m",
+        "te.form.past.3f",
+        "te.form.past.3pl"
+      ],
+      "contrasts": [
+        "te.form.progressive"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.form.future",
+      "title": "Tomorrow / habit (future)",
+      "grid": "affirmative",
+      "rule": "velth- / chesth- + -aanu, -aamu, -aavu, -aaru, -aadu; she -undi",
+      "explanation": "Will do, or does habitually; context decides.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.form.future.1sg",
+        "te.form.future.1pl",
+        "te.form.future.2sg",
+        "te.form.future.2resp",
+        "te.form.future.3m",
+        "te.form.future.3f",
+        "te.form.future.3pl"
+      ],
+      "contrasts": [
+        "te.form.progressive"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.neg.progressive",
+      "title": "Isn't happening now",
+      "grid": "negative",
+      "rule": "vellatledu / cheyatledu for every person",
+      "explanation": "One form for everyone; the pronoun says who.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.neg.progressive"
+      ],
+      "contrasts": [
+        "te.form.progressive"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.neg.past",
+      "title": "Didn't happen",
+      "grid": "negative",
+      "rule": "vellaledu / cheyaledu for every person",
+      "explanation": "One form for everyone. Don't confuse it with vellatledu (not now).",
+      "prerequisites": [],
+      "cellIds": [
+        "te.neg.past"
+      ],
+      "contrasts": [
+        "te.neg.progressive"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.neg.future",
+      "title": "Won't happen",
+      "grid": "negative",
+      "rule": "vell- / chey- + short endings: -anu, -amu, -avu, -aru, -adu; she -adhu",
+      "explanation": "Short vowels: vellanu (I won't go) vs vellaanu (I went).",
+      "prerequisites": [],
+      "cellIds": [
+        "te.neg.future.1sg",
+        "te.neg.future.1pl",
+        "te.neg.future.2sg",
+        "te.neg.future.2resp",
+        "te.neg.future.3m",
+        "te.neg.future.3f",
+        "te.neg.future.3pl"
+      ],
+      "contrasts": [
+        "te.form.past"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.q.yesno",
+      "title": "Yes/no questions",
+      "grid": "question",
+      "rule": "final -u / -i → -aa",
+      "explanation": "Velthunnaavu → Velthunnaavaa? Answer Avunu or Ledu.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.q.yesno"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.discourse.qa_shift",
+      "title": "Answering: you → I",
+      "grid": "discourse",
+      "rule": "Meeru …-naaru? → Nenu …-naanu",
+      "explanation": "When asked about yourself, switch the pronoun and the ending.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.discourse.qa_shift"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.register.you",
+      "title": "Informal or respectful you",
+      "grid": "discourse",
+      "rule": "Nuvvu (friends, younger) vs Meeru (elders, polite, plural)",
+      "explanation": "Choose by relationship, not by grammar.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.register.you"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.pronoun.inclusive",
+      "title": "We: with or without you",
+      "grid": "referent",
+      "rule": "Memu / Maaku (not you) vs Manamu / Manaku (you and me)",
+      "explanation": "Telugu marks whether the listener is included.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.pronoun.inclusive"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.case.destination",
+      "title": "To a place",
+      "grid": "case",
+      "rule": "-ki / -ku after a place: intiki, office ki",
+      "explanation": "Where someone goes.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.case.destination"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.case.recipient",
+      "title": "To a person",
+      "grid": "case",
+      "rule": "-ki / -ku on the person: naaku, meeku, athaniki",
+      "explanation": "The person you help, call or message.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.case.recipient"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.ref.proximal",
+      "title": "This one / that one",
+      "grid": "referent",
+      "rule": "Ithanu, Eeme, Veellu (here) vs Athanu, Aame, Vaallu (there)",
+      "explanation": "Proximal vs distal people.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.ref.proximal"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    }
+  ],
+  "cells": [
+    {
+      "id": "te.form.progressive.1sg",
+      "constructionId": "te.form.progressive",
+      "label": "I · now",
+      "person": "1sg",
+      "tense": "progressive",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Velthunnaanu",
+          "te": "వెళ్తున్నాను",
+          "itemId": "w07rbz481q079"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesthunnaanu",
+          "te": "చేస్తున్నాను",
+          "itemId": "w0qvpmgb0yztg"
+        }
+      ]
+    },
+    {
+      "id": "te.form.progressive.1pl",
+      "constructionId": "te.form.progressive",
+      "label": "we · now",
+      "person": "1pl",
+      "tense": "progressive",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Velthunnaamu",
+          "te": "వెళ్తున్నాము",
+          "itemId": "w0sw55cq0y9rh"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesthunnaamu",
+          "te": "చేస్తున్నాము",
+          "itemId": "w1io46ht0r9p3"
+        }
+      ]
+    },
+    {
+      "id": "te.form.progressive.2sg",
+      "constructionId": "te.form.progressive",
+      "label": "you (informal) · now",
+      "person": "2sg",
+      "tense": "progressive",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Velthunnaavu",
+          "te": "వెళ్తున్నావు",
+          "itemId": "w08yvqgx1ot57"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesthunnaavu",
+          "te": "చేస్తున్నావు",
+          "itemId": "w130vwu20r6lf"
+        }
+      ]
+    },
+    {
+      "id": "te.form.progressive.2resp",
+      "constructionId": "te.form.progressive",
+      "label": "you (respectful) · now",
+      "person": "2resp",
+      "tense": "progressive",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Velthunnaaru",
+          "te": "వెళ్తున్నారు",
+          "itemId": "w0cawzj41lil0"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesthunnaaru",
+          "te": "చేస్తున్నారు",
+          "itemId": "w0me15sj0uiow"
+        }
+      ]
+    },
+    {
+      "id": "te.form.progressive.3m",
+      "constructionId": "te.form.progressive",
+      "label": "he · now",
+      "person": "3m",
+      "tense": "progressive",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Velthunnaadu",
+          "te": "వెళ్తున్నాడు",
+          "itemId": "w0b4d6dp1mn62"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesthunnaadu",
+          "te": "చేస్తున్నాడు",
+          "itemId": "w0niof6u1b6hd"
+        }
+      ]
+    },
+    {
+      "id": "te.form.progressive.3f",
+      "constructionId": "te.form.progressive",
+      "label": "she · now",
+      "person": "3f",
+      "tense": "progressive",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Velthondi",
+          "te": "వెళ్తోంది",
+          "itemId": "w1lgmahx1e3z8"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesthondi",
+          "te": "చేస్తోంది",
+          "itemId": "w152sg8g12q7m"
+        }
+      ]
+    },
+    {
+      "id": "te.form.progressive.3pl",
+      "constructionId": "te.form.progressive",
+      "label": "they · now",
+      "person": "3pl",
+      "tense": "progressive",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Velthunnaaru",
+          "te": "వెళ్తున్నారు",
+          "itemId": "w0cawzj41lil0"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesthunnaaru",
+          "te": "చేస్తున్నారు",
+          "itemId": "w0me15sj0uiow"
+        }
+      ]
+    },
+    {
+      "id": "te.form.past.1sg",
+      "constructionId": "te.form.past",
+      "label": "I · yesterday",
+      "person": "1sg",
+      "tense": "past",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Vellaanu",
+          "te": "వెళ్ళాను",
+          "itemId": "w1b0c8qn13u3p"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesaanu",
+          "te": "చేశాను",
+          "itemId": "w1oflq5i1np5c"
+        }
+      ]
+    },
+    {
+      "id": "te.form.past.1pl",
+      "constructionId": "te.form.past",
+      "label": "we · yesterday",
+      "person": "1pl",
+      "tense": "past",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Vellaamu",
+          "te": "వెళ్ళాము",
+          "itemId": "w1pfl9t90w3hn"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesaamu",
+          "te": "చేశాము",
+          "itemId": "w0h4hzmk033s0"
+        }
+      ]
+    },
+    {
+      "id": "te.form.past.2sg",
+      "constructionId": "te.form.past",
+      "label": "you (informal) · yesterday",
+      "person": "2sg",
+      "tense": "past",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Vellaavu",
+          "te": "వెళ్ళావు",
+          "itemId": "w0s6kmcm1515r"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesaavu",
+          "te": "చేశావు",
+          "itemId": "w0889akf05aw1"
+        }
+      ]
+    },
+    {
+      "id": "te.form.past.2resp",
+      "constructionId": "te.form.past",
+      "label": "you (respectful) · yesterday",
+      "person": "2resp",
+      "tense": "past",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Vellaaru",
+          "te": "వెళ్ళారు",
+          "itemId": "w1od2ah318d98"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesaaru",
+          "te": "చేశారు",
+          "itemId": "w0bkcr8e020rc"
+        }
+      ]
+    },
+    {
+      "id": "te.form.past.3m",
+      "constructionId": "te.form.past",
+      "label": "he · yesterday",
+      "person": "3m",
+      "tense": "past",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Vellaadu",
+          "te": "వెళ్ళాడు",
+          "itemId": "w17os3zu1774w"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesaadu",
+          "te": "చేశాడు",
+          "itemId": "w1rqo6230ktl7"
+        }
+      ]
+    },
+    {
+      "id": "te.form.past.3f",
+      "constructionId": "te.form.past",
+      "label": "she · yesterday",
+      "person": "3f",
+      "tense": "past",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Vellindi",
+          "te": "వెళ్ళింది",
+          "itemId": "w0l9f5q4169zl"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesindi",
+          "te": "చేసింది",
+          "itemId": "w16cluc90yfrq"
+        }
+      ]
+    },
+    {
+      "id": "te.form.past.3pl",
+      "constructionId": "te.form.past",
+      "label": "they · yesterday",
+      "person": "3pl",
+      "tense": "past",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Vellaaru",
+          "te": "వెళ్ళారు",
+          "itemId": "w1od2ah318d98"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesaaru",
+          "te": "చేశారు",
+          "itemId": "w0bkcr8e020rc"
+        }
+      ]
+    },
+    {
+      "id": "te.form.future.1sg",
+      "constructionId": "te.form.future",
+      "label": "I · tomorrow / habit",
+      "person": "1sg",
+      "tense": "future",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Velthaanu",
+          "te": "వెళ్తాను",
+          "itemId": "w1nyomgk0o721"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesthaanu",
+          "te": "చేస్తాను",
+          "itemId": "w1vvydo702255"
+        }
+      ]
+    },
+    {
+      "id": "te.form.future.1pl",
+      "constructionId": "te.form.future",
+      "label": "we · tomorrow / habit",
+      "person": "1pl",
+      "tense": "future",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Velthaamu",
+          "te": "వెళ్తాము",
+          "itemId": "w0w86m6609rdj"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesthaamu",
+          "te": "చేస్తాము",
+          "itemId": "w0baiu050ghvv"
+        }
+      ]
+    },
+    {
+      "id": "te.form.future.2sg",
+      "constructionId": "te.form.future",
+      "label": "you (informal) · tomorrow / habit",
+      "person": "2sg",
+      "tense": "future",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Velthaavu",
+          "te": "వెళ్తావు",
+          "itemId": "w1ko28b900tpe"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesthaavu",
+          "te": "చేస్తావు",
+          "itemId": "w04ok1f207l5h"
+        }
+      ]
+    },
+    {
+      "id": "te.form.future.2resp",
+      "constructionId": "te.form.future",
+      "label": "you (respectful) · tomorrow / habit",
+      "person": "2resp",
+      "tense": "future",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Velthaaru",
+          "te": "వెళ్తారు",
+          "itemId": "w11sbukc0jpfs"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesthaaru",
+          "te": "చేస్తారు",
+          "itemId": "w01dxn9r0o808"
+        }
+      ]
+    },
+    {
+      "id": "te.form.future.3m",
+      "constructionId": "te.form.future",
+      "label": "he · tomorrow / habit",
+      "person": "3m",
+      "tense": "future",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Velthaadu",
+          "te": "వెళ్తాడు",
+          "itemId": "w10o8hm10ku0u"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesthaadu",
+          "te": "చేస్తాడు",
+          "itemId": "w0k6rj2a05f6c"
+        }
+      ]
+    },
+    {
+      "id": "te.form.future.3f",
+      "constructionId": "te.form.future",
+      "label": "she · tomorrow / habit",
+      "person": "3f",
+      "tense": "future",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Velthundi",
+          "te": "వెళ్తుంది",
+          "itemId": "w0ukyn0z14r4w"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesthundi",
+          "te": "చేస్తుంది",
+          "itemId": "w03kcgae03h2p"
+        }
+      ]
+    },
+    {
+      "id": "te.form.future.3pl",
+      "constructionId": "te.form.future",
+      "label": "they · tomorrow / habit",
+      "person": "3pl",
+      "tense": "future",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Velthaaru",
+          "te": "వెళ్తారు",
+          "itemId": "w11sbukc0jpfs"
+        },
+        {
+          "verb": "do",
+          "rom": "Chesthaaru",
+          "te": "చేస్తారు",
+          "itemId": "w01dxn9r0o808"
+        }
+      ]
+    },
+    {
+      "id": "te.neg.progressive",
+      "constructionId": "te.neg.progressive",
+      "label": "not · now (everyone)",
+      "tense": "progressive",
+      "polarity": "neg",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Vellatledu",
+          "te": "వెళ్ళట్లేదు",
+          "itemId": "w1hyuwus0o525"
+        },
+        {
+          "verb": "do",
+          "rom": "Cheyatledu",
+          "te": "చేయట్లేదు",
+          "itemId": "w0qnd6jo0cr67"
+        }
+      ]
+    },
+    {
+      "id": "te.neg.past",
+      "constructionId": "te.neg.past",
+      "label": "didn't · yesterday (everyone)",
+      "tense": "past",
+      "polarity": "neg",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Vellaledu",
+          "te": "వెళ్ళలేదు",
+          "itemId": "w108d05k16ypx"
+        },
+        {
+          "verb": "do",
+          "rom": "Cheyaledu",
+          "te": "చేయలేదు",
+          "itemId": "w0faakmw10qfh"
+        }
+      ]
+    },
+    {
+      "id": "te.neg.future.1sg",
+      "constructionId": "te.neg.future",
+      "label": "I · won't",
+      "person": "1sg",
+      "tense": "future",
+      "polarity": "neg",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Vellanu",
+          "te": "వెళ్ళను",
+          "itemId": "w1cqsy0t0uiar"
+        },
+        {
+          "verb": "do",
+          "rom": "Cheyanu",
+          "te": "చేయను",
+          "itemId": "w07sjuml1gexc"
+        }
+      ]
+    },
+    {
+      "id": "te.neg.future.1pl",
+      "constructionId": "te.neg.future",
+      "label": "we · won't",
+      "person": "1pl",
+      "tense": "future",
+      "polarity": "neg",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Vellamu",
+          "te": "వెళ్ళము",
+          "itemId": "w0yb283z18xjs"
+        },
+        {
+          "verb": "do",
+          "rom": "Cheyamu",
+          "te": "చేయము",
+          "itemId": "w1sfy5nj1uuo2"
+        }
+      ]
+    },
+    {
+      "id": "te.neg.future.2sg",
+      "constructionId": "te.neg.future",
+      "label": "you (informal) · won't",
+      "person": "2sg",
+      "tense": "future",
+      "polarity": "neg",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Vellavu",
+          "te": "వెళ్ళవు",
+          "itemId": "w0pde3m40icms"
+        },
+        {
+          "verb": "do",
+          "rom": "Cheyavu",
+          "te": "చేయవు",
+          "itemId": "w02bi9z0149r2"
+        }
+      ]
+    },
+    {
+      "id": "te.neg.future.2resp",
+      "constructionId": "te.neg.future",
+      "label": "you (respectful) · won't",
+      "person": "2resp",
+      "tense": "future",
+      "polarity": "neg",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Vellaru",
+          "te": "వెళ్ళరు",
+          "itemId": "w1875q050yzhj"
+        },
+        {
+          "verb": "do",
+          "rom": "Cheyaru",
+          "te": "చేయరు",
+          "itemId": "w0l59wd11kwlt"
+        }
+      ]
+    },
+    {
+      "id": "te.neg.future.3m",
+      "constructionId": "te.neg.future",
+      "label": "he · won't",
+      "person": "3m",
+      "tense": "future",
+      "polarity": "neg",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Velladu",
+          "te": "వెళ్ళడు",
+          "itemId": "w19da1x40xtd7"
+        },
+        {
+          "verb": "do",
+          "rom": "Cheyadu",
+          "te": "చేయడు",
+          "itemId": "w04gzpvs1jsg8"
+        }
+      ]
+    },
+    {
+      "id": "te.neg.future.3f",
+      "constructionId": "te.neg.future",
+      "label": "she · won't",
+      "person": "3f",
+      "tense": "future",
+      "polarity": "neg",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Velladhu",
+          "te": "వెళ్ళదు",
+          "itemId": "w1kgxb5z0mppy"
+        },
+        {
+          "verb": "do",
+          "rom": "Cheyadhu",
+          "te": "చేయదు",
+          "itemId": "w0fkmz4n18osz"
+        }
+      ]
+    },
+    {
+      "id": "te.neg.future.3pl",
+      "constructionId": "te.neg.future",
+      "label": "they · won't",
+      "person": "3pl",
+      "tense": "future",
+      "polarity": "neg",
+      "forms": [
+        {
+          "verb": "go",
+          "rom": "Vellaru",
+          "te": "వెళ్ళరు",
+          "itemId": "w1875q050yzhj"
+        },
+        {
+          "verb": "do",
+          "rom": "Cheyaru",
+          "te": "చేయరు",
+          "itemId": "w0l59wd11kwlt"
+        }
+      ]
+    },
+    {
+      "id": "te.q.yesno",
+      "constructionId": "te.q.yesno",
+      "label": "Yes/no questions",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Velthunnaavaa",
+          "te": "వెళ్తున్నావా"
+        },
+        {
+          "verb": "",
+          "rom": "Chesaavaa",
+          "te": "చేశావా"
+        }
+      ]
+    },
+    {
+      "id": "te.discourse.qa_shift",
+      "constructionId": "te.discourse.qa_shift",
+      "label": "Answering: you → I",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Velthunnaaru",
+          "te": "వెళ్తున్నారు",
+          "itemId": "w0cawzj41lil0"
+        },
+        {
+          "verb": "",
+          "rom": "Velthunnaanu",
+          "te": "వెళ్తున్నాను",
+          "itemId": "w07rbz481q079"
+        }
+      ]
+    },
+    {
+      "id": "te.register.you",
+      "constructionId": "te.register.you",
+      "label": "Informal or respectful you",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Nuvvu",
+          "te": "నువ్వు",
+          "itemId": "w0ysb5x51s1vj"
+        },
+        {
+          "verb": "",
+          "rom": "Meeru",
+          "te": "మీరు",
+          "itemId": "w0icn5nf1nxrp"
+        }
+      ]
+    },
+    {
+      "id": "te.pronoun.inclusive",
+      "constructionId": "te.pronoun.inclusive",
+      "label": "We: with or without you",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Memu",
+          "te": "మేము",
+          "itemId": "w0v6k5rs17hhx"
+        },
+        {
+          "verb": "",
+          "rom": "Manamu",
+          "te": "మనము",
+          "itemId": "w0wgz3ap0rddc"
+        }
+      ]
+    },
+    {
+      "id": "te.case.destination",
+      "constructionId": "te.case.destination",
+      "label": "To a place",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Intiki",
+          "te": "ఇంటికి",
+          "itemId": "w00wev5l0o4ou"
+        }
+      ]
+    },
+    {
+      "id": "te.case.recipient",
+      "constructionId": "te.case.recipient",
+      "label": "To a person",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Naaku",
+          "te": "నాకు",
+          "itemId": "w1alwj7y1rkap"
+        },
+        {
+          "verb": "",
+          "rom": "Neeku",
+          "te": "నీకు",
+          "itemId": "w1gnkheo04ycs"
+        },
+        {
+          "verb": "",
+          "rom": "Meeku",
+          "te": "మీకు",
+          "itemId": "w0hcscte03eyo"
+        },
+        {
+          "verb": "",
+          "rom": "Athaniki",
+          "te": "అతనికి",
+          "itemId": "w1p86wcy1suez"
+        },
+        {
+          "verb": "",
+          "rom": "Aameki",
+          "te": "ఆమెకి",
+          "itemId": "w10nrj381ejw1"
+        },
+        {
+          "verb": "",
+          "rom": "Vaallaki",
+          "te": "వాళ్ళకి",
+          "itemId": "w12uxpbq0a267"
+        }
+      ]
+    },
+    {
+      "id": "te.ref.proximal",
+      "constructionId": "te.ref.proximal",
+      "label": "This one / that one",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Ithanu",
+          "te": "ఇతను",
+          "itemId": "w0ws5bnm0ivfx"
+        },
+        {
+          "verb": "",
+          "rom": "Athanu",
+          "te": "అతను",
+          "itemId": "w1yy8qec0h1vr"
+        },
+        {
+          "verb": "",
+          "rom": "Eeme",
+          "te": "ఈమె",
+          "itemId": "w037ed8u0vxmc"
+        },
+        {
+          "verb": "",
+          "rom": "Aame",
+          "te": "ఆమె",
+          "itemId": "w0hdlfuc15o20"
+        },
+        {
+          "verb": "",
+          "rom": "Veellu",
+          "te": "వీళ్ళు",
+          "itemId": "w0qudia70n5iz"
+        },
+        {
+          "verb": "",
+          "rom": "Vaallu",
+          "te": "వాళ్ళు",
+          "itemId": "w1q3uk5t1wh5n"
+        }
+      ]
+    }
+  ]
+}

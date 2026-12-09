@@ -1,0 +1,220 @@
+import { describe, expect, it } from 'vitest'
+import { CONTENT_SETS } from './content'
+import { checkCurriculum } from './contentCheck'
+import { currentUnit, freshEligible } from './curriculum'
+import { activePacket, ensurePacket, workState } from './packet'
+import { DAY, HOUR } from './time'
+import { add, cur, ev, freshState, intro, mastery, passGate, start, T0, TZ } from '../test/fixtures'
+
+const plan = (s = freshState(), now = T0, budget = 90) => {
+  const m = mastery(s, now)
+  const r = ensurePacket({ cur, state: s, mastery: m, now, timeZone: TZ, budgetMinutes: budget })
+  if (r.created) {
+    for (const p of Object.values(s.packets)) if (p.localDate === r.packet.localDate) p.status = 'superseded'
+    s.packets[r.packet.packetId] = r.packet
+  }
+  return { s, m, ...r }
+}
+
+describe('content', () => {
+  it('passes the curriculum check and keeps the tutor corpus IDs', () => {
+    const r = checkCurriculum(cur, CONTENT_SETS)
+    expect(r.errors).toEqual([])
+    expect(cur.annotations['w0ffams40phbk'].lexemeIds).toEqual(['te.lex.nenu'])
+    expect(cur.annotations['s0yaurtm02mc9'].cellIds).toContain('te.form.past.1sg')
+  })
+
+  it('counts a verb and all its forms as one headword', () => {
+    const go = cur.lexemes['te.lex.go']
+    expect(go.forms.length).toBeGreaterThan(25)
+    expect(go.countable).toBe(true)
+    expect(Object.values(cur.lexemes).filter((l) => l.kind === 'morpheme' || l.loanword).every((l) => !l.countable)).toBe(true)
+  })
+})
+
+describe('mastery', () => {
+  it('a modeled answer the learner repeats is practice, not independence', () => {
+    const s = freshState()
+    add(s, ev('te.form.progressive.1sg', { assistance: 'model' }), ev('te.form.progressive.1sg', { assistance: 'cue' }))
+    const t = mastery(s).targets['te.form.progressive.1sg']
+    expect(t.prod.level).toBe('introduced')
+    expect(t.prod.correct).toBe(0)
+  })
+
+  it('keeps the first error after a cued correction; a later fresh success counts separately', () => {
+    const s = freshState()
+    add(s, ev('te.form.progressive.1sg', { ok: false, promptId: 'p1' }), ev('te.form.progressive.1sg', { promptId: 'p1', first: false, assistance: 'cue', at: T0 + 1000 }))
+    let t = mastery(s).targets['te.form.progressive.1sg']
+    expect(t.unresolved).toBe(true)
+    expect(t.lastError?.errorTags).toContain('person_agreement')
+    add(s, ev('te.form.progressive.1sg', { promptId: 'p2', at: T0 + 60_000, novel: true }))
+    t = mastery(s, T0 + 120_000).targets['te.form.progressive.1sg']
+    expect(t.unresolved).toBe(false)
+    expect(t.prod.correct).toBe(1)
+  })
+
+  it('listening credit is recognition only', () => {
+    const s = add(freshState(), ev('te.form.progressive.3f', { skill: 'recognition', modality: 'audio' }))
+    const t = mastery(s).targets['te.form.progressive.3f']
+    expect(t.listening.correct).toBe(1)
+    expect(t.prod.correct).toBe(0)
+  })
+
+  it('unclear audio is neither credit nor penalty', () => {
+    const s = add(freshState(), ev('te.form.progressive.3m', { outcome: 'unknown', confidence: 'low', errorTags: ['asr_uncertain'] }))
+    const t = mastery(s).targets['te.form.progressive.3m']
+    expect(t.prod.trials).toBe(0)
+    expect(t.unresolved).toBe(false)
+  })
+
+  it('does not let a good average hide a weak cell (partial mastery)', () => {
+    const s = freshState()
+    const u = cur.units.find((x) => x.id === 'te.l01.u03')!
+    passGate(s, 'te.l01.u03')
+    // he keeps failing on the latest attempts
+    add(s, ev('te.form.progressive.3m', { ok: false, at: T0 + 100_000 }), ev('te.form.progressive.3m', { ok: false, at: T0 + 200_000, sessionId: 'drill-b' }))
+    const m = mastery(s, T0 + 300_000)
+    expect(m.units[u.id].repairCells).toContain('te.form.progressive.3m')
+  })
+
+  it('gives the same projection whatever order evidence was imported in', () => {
+    const es = [ev('te.form.past.1sg', { at: T0 }), ev('te.form.past.1sg', { ok: false, at: T0 + DAY }), ev('te.form.past.1sg', { at: T0 + 2 * DAY, novel: true })]
+    const a = add(freshState(), ...es)
+    const b = add(freshState(), ...[...es].reverse())
+    expect(mastery(a, T0 + 3 * DAY).targets['te.form.past.1sg']).toEqual(mastery(b, T0 + 3 * DAY).targets['te.form.past.1sg'])
+  })
+
+  it('stable needs delayed successes; a later lapse makes it fragile but the unit stays passed', () => {
+    const s = freshState()
+    passGate(s, 'te.l01.u01')
+    const c = 'te.form.progressive.1sg'
+    add(s, ev(c, { at: T0 + 2 * DAY, novel: true, sessionId: 'd2' }), ev(c, { at: T0 + 8 * DAY, novel: true, sessionId: 'd8' }), ev(c, { skill: 'recognition', at: T0 + 2 * DAY + HOUR, sessionId: 'd2' }), ev(c, { skill: 'recognition', at: T0 + 8 * DAY + HOUR, sessionId: 'd8' }))
+    let m = mastery(s, T0 + 9 * DAY)
+    expect(m.targets[c].stage).toBe('stable')
+    add(s, ev(c, { ok: false, at: T0 + 10 * DAY, sessionId: 'd10' }))
+    m = mastery(s, T0 + 11 * DAY)
+    expect(m.targets[c].fragile).toBe(true)
+    expect(m.units['te.l01.u01'].passedAt).not.toBeNull()
+  })
+
+  it('schedules constructions on the 1/3/7 ladder and resets to tomorrow on a miss', () => {
+    const s = intro(freshState(), ['te.form.progressive.1sg'])
+    add(s, ev('te.form.progressive.1sg', { at: T0, sessionId: 's1' }))
+    let t = mastery(s).targets['te.form.progressive.1sg']
+    expect(t.schedule.step).toBe(1)
+    expect(Date.parse(t.schedule.due!) - T0).toBe(DAY)
+    add(s, ev('te.form.progressive.1sg', { at: T0 + DAY, sessionId: 's2' }))
+    t = mastery(s, T0 + DAY).targets['te.form.progressive.1sg']
+    expect(t.schedule.step).toBe(2)
+    add(s, ev('te.form.progressive.1sg', { ok: false, at: T0 + 4 * DAY, sessionId: 's3' }))
+    t = mastery(s, T0 + 4 * DAY).targets['te.form.progressive.1sg']
+    expect(t.schedule.step).toBe(1)
+    expect(Date.parse(t.schedule.due!) - (T0 + 4 * DAY)).toBe(DAY)
+  })
+
+  it('counts words honestly: met, recognized (2 sessions), can use, retained (7 days)', () => {
+    const s = intro(freshState(), ['te.lex.nenu'])
+    add(s, ev('te.lex.nenu', { skill: 'recognition', sessionId: 'a' }))
+    expect(mastery(s).words.recognized).toEqual([])
+    add(s, ev('te.lex.nenu', { skill: 'recognition', sessionId: 'b', at: T0 + DAY }), ev('te.lex.nenu', { sessionId: 'b', at: T0 + DAY }), ev('te.lex.nenu', { sessionId: 'c', at: T0 + 2 * DAY }))
+    let m = mastery(s, T0 + 2 * DAY)
+    expect(m.words.met).toContain('te.lex.nenu')
+    expect(m.words.recognized).toContain('te.lex.nenu')
+    expect(m.words.productive).toContain('te.lex.nenu')
+    expect(m.words.retained).toEqual([])
+    add(s, ev('te.lex.nenu', { sessionId: 'd', at: T0 + 8 * DAY }))
+    m = mastery(s, T0 + 8 * DAY)
+    expect(m.words.retained).toContain('te.lex.nenu')
+  })
+})
+
+describe('planning', () => {
+  it('zero state: orientation + unit 1 only, no past/future cards', () => {
+    const { packet } = plan()
+    expect(packet.unitIds).toEqual(['te.l01.u00', 'te.l01.u01'])
+    for (const id of packet.newItemIds) {
+      const a = cur.annotations[id]
+      expect(a.cellIds.some((c) => /past|future|neg/.test(c))).toBe(false)
+    }
+    expect(packet.newItemIds.length).toBeLessThanOrEqual(10)
+    expect(packet.teachTargetIds).toContain('te.form.progressive.1sg')
+  })
+
+  it('reopening the same day reuses the pinned packet', () => {
+    const r1 = plan()
+    const r2 = plan(r1.s, T0 + 2 * HOUR)
+    expect(r2.created).toBe(false)
+    expect(r2.packet.packetId).toBe(r1.packet.packetId)
+  })
+
+  it('fresh cards are only the packet\'s; due cards from other units stay reviewable', () => {
+    const { s, packet } = plan()
+    const pastSentence = 's0yaurtm02mc9'
+    expect(freshEligible(pastSentence, packet)).toBe(false)
+    start(s, pastSentence, T0 - 3 * DAY)
+    const next = plan(s, T0 + 2 * DAY)
+    expect(next.packet.dueCardIds).toContain(`${pastSentence}:recognize`)
+  })
+
+  it('missed days are not caught up: one unit, not four', () => {
+    const { s } = plan()
+    const later = plan(s, T0 + 5 * DAY)
+    expect(later.packet.unitIds.filter((u) => u !== 'te.l01.u00').length).toBe(1)
+    expect(later.packet.localDate).toBe('2026-12-13')
+  })
+
+  it('a heavy review load suspends new cards but keeps conversation (backlog)', () => {
+    const s = freshState()
+    for (const id of Object.keys(s.items).slice(0, 120)) start(s, id, T0 - 10 * DAY)
+    const { packet } = plan(s, T0, 60)
+    expect(packet.mode).toBe('maintenance')
+    expect(packet.newItemIds).toEqual([])
+    expect(packet.teachTargetIds).toEqual([])
+    expect(packet.allocation.muse).toBeGreaterThan(0)
+  })
+
+  it('a gate passed early opens the next unit as an optional bonus; the day\'s own work stays as it was', () => {
+    const r1 = plan()
+    const s = r1.s
+    s.events['orient'] = { id: 'orient', at: new Date(T0).toISOString(), type: 'introduced', unitId: 'te.l01.u00', source: 'app' }
+    passGate(s, 'te.l01.u01', T0 + HOUR)
+    const now = T0 + 2 * HOUR
+    const before = workState(r1.packet, s, mastery(s, now), cur, now, TZ)
+    const r2 = plan(s, now)
+    expect(r2.created).toBe(true)
+    expect(r2.packet.revision).toBe(2)
+    expect(r2.packet.bonus?.unitIds).toEqual(['te.l01.u02'])
+    expect(activePacket(s, r2.packet.localDate)?.packetId).toBe(r2.packet.packetId)
+
+    const after = workState(r2.packet, s, mastery(s, now), cur, now, TZ)
+    expect(after.objectives.filter((o) => !o.bonus).map((o) => [o.id, o.done])).toEqual(before.objectives.map((o) => [o.id, o.done]))
+    expect(after.remainingMinutes).toBe(before.remainingMinutes)
+    const bonus = after.objectives.filter((o) => o.bonus)
+    expect(bonus.map((o) => o.kind)).toEqual(expect.arrayContaining(['teach', 'cards']))
+    expect(bonus.every((o) => !o.required && !o.done)).toBe(true)
+
+    // Changing the day's time keeps Unit 1 as the day's unit; the bonus stays a bonus.
+    const r3 = ensurePacket({ cur, state: s, mastery: mastery(s, now), now, timeZone: TZ, budgetMinutes: 60, replan: true })
+    expect(r3.packet.unitIds).toEqual(['te.l01.u00', 'te.l01.u01', 'te.l01.u02'])
+    expect(r3.packet.bonus?.unitIds).toEqual(['te.l01.u02'])
+  })
+
+  it('a blocked cell (3 failing sessions) opens an independent branch instead of stalling', () => {
+    const s = freshState()
+    s.events['orient'] = { id: 'orient', at: new Date(T0).toISOString(), type: 'introduced', unitId: 'te.l01.u00', source: 'app' }
+    for (const u of ['te.l01.u01', 'te.l01.u02', 'te.l01.u03', 'te.l01.u04']) passGate(s, u)
+    for (const sess of ['x1', 'x2', 'x3']) add(s, ev('te.neg.progressive', { ok: false, sessionId: sess, at: T0 + DAY }))
+    const m = mastery(s, T0 + 2 * DAY)
+    expect(m.units['te.l01.u05'].blocked).toBe(true)
+    expect(currentUnit(cur, m)?.id).toBe('te.l01.u06')
+  })
+
+  it('work objectives are satisfied by evidence from any activity', () => {
+    const { s, packet, m } = plan()
+    const w = workState(packet, s, m, cur, T0, TZ)
+    expect(w.objectives.find((o) => o.kind === 'teach')?.done).toBe(false)
+    intro(s, packet.teachTargetIds)
+    const w2 = workState(packet, s, mastery(s), cur, T0, TZ)
+    expect(w2.objectives.find((o) => o.kind === 'teach')?.done).toBe(true)
+  })
+})

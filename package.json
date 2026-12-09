@@ -1,36 +1,31 @@
 {
-  "name": "lattice",
+  "name": "lattice-muse",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview",
+    "start": "npm run build && tsx server/serve.ts",
+    "serve": "tsx server/serve.ts",
     "typecheck": "tsc -b",
     "test": "vitest run",
-    "content": "tsx scripts/content.ts"
+    "content": "tsx scripts/build-content.ts",
+    "curriculum": "tsx scripts/curriculum.ts"
   },
   "dependencies": {
-    "@fontsource/alegreya": "^5.3.0",
-    "@fontsource/caveat": "^5.3.0",
-    "@fontsource/im-fell-english": "^5.3.0",
-    "@fontsource/im-fell-english-sc": "^5.3.0",
-    "@fontsource/ramaraja": "^5.3.0",
-    "@fontsource/tiro-telugu": "^5.3.0",
-    "fflate": "^0.8.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
-    "@xmldom/xmldom": "^0.9.12",
-    "fake-indexeddb": "^6.2.9",
+    "@vitejs/plugin-react": "^6.3.0",
+    "fake-indexeddb": "^6.2.8",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vite": "^8.4.1",
+    "vite": "^8.4.0",
     "vitest": "^5.1.2"
   }
 }
