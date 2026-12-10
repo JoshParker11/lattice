@@ -3,7 +3,7 @@ import { CURRICULUM } from '../core/content'
 import { activePacket, recommend, workState } from '../core/packet'
 import { addDays, localDate } from '../core/time'
 import type { Unit } from '../core/types'
-import { ensureToday } from '../io/orchestrator'
+import { requestToday } from '../io/orchestrator'
 import { timeZone, today, useMastery, useStore, type AppState } from '../state/store'
 
 export function useToday() {
@@ -12,7 +12,7 @@ export function useToday() {
   const date = today()
   const packet = activePacket(s, date)
   useEffect(() => {
-    if (!packet) ensureToday()
+    if (!packet) requestToday()
   }, [packet])
   return useMemo(() => {
     if (!packet) return null

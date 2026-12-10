@@ -397,3 +397,29 @@ describe('free shadowing', () => {
     expect(getState().shadowTotals).toEqual({ x: 2, y: 1 })
   })
 })
+
+describe('a day planned before syncing', () => {
+  it('is replaced when its unit turns out to have been passed on an earlier day', () => {
+    // A device that hadn't synced plans day two as Unit 1 (it never saw the pass)...
+    const stale = plan(freshState(), T0 + DAY).packet
+    expect(stale.primaryUnitId).toBe('te.l01.u01')
+    // ...while the shared data shows Unit 1 was passed on day one.
+    const s = passGate(freshState(), 'te.l01.u01', T0)
+    s.packets[stale.packetId] = stale
+    const r = ensurePacket({ cur, state: s, mastery: mastery(s, T0 + DAY + HOUR), now: T0 + DAY + HOUR, timeZone: TZ, budgetMinutes: 90 })
+    expect(r.created).toBe(true)
+    expect(r.packet.primaryUnitId).toBe('te.l01.u02')
+    expect(r.packet.revision).toBe(stale.revision + 1)
+    expect(r.packet.reasons[0]).toMatch(/Unit 1 was already passed/)
+  })
+
+  it("is kept when its unit was passed today, during the day's own work", () => {
+    const r1 = plan(freshState(), T0)
+    passGate(r1.s, 'te.l01.u01', T0 + HOUR)
+    const r = ensurePacket({ cur, state: r1.s, mastery: mastery(r1.s, T0 + 2 * HOUR), now: T0 + 2 * HOUR, timeZone: TZ, budgetMinutes: 90 })
+    // The usual path: the same plan, with the next unit opened as a bonus.
+    expect(r.packet.unitIds).toContain('te.l01.u01')
+    expect(r.packet.bonus?.unitIds).toEqual(['te.l01.u02'])
+    expect(r.packet.reasons.join(' ')).not.toMatch(/already passed/)
+  })
+})

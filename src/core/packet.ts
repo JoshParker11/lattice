@@ -109,6 +109,17 @@ const lexical = (cur: Curriculum, s: LearnerState, id: string) => s.items[id]?.k
 export function ensurePacket(o: PlanOptions): { packet: Packet; created: boolean } {
   const date = localDate(o.now, o.timeZone)
   const existing = activePacket(o.state, date)
+  // A plan made without knowing its unit was already passed (on a device that hadn't synced yet) is
+  // out of date: plan the day again from what's known now. Passing a unit during the day is different:
+  // that plan keeps going and may open a bonus unit.
+  const stale = existing && staleUnit(o, existing)
+  if (existing && stale) {
+    const revision = (packetsFor(o.state, date).at(-1)?.revision ?? 0) + 1
+    const base = planPacket(o, date, revision, [])
+    base.reasons = [`Updated today's plan: Unit ${stale.code} was already passed, but the earlier plan was made on a device that hadn't synced yet.`, ...base.reasons]
+    const next = extensionUnit(o, base)
+    return { packet: next ? withBonus(o, base, next, revision) : base, created: true }
+  }
   if (existing && !o.replan) {
     const next = extensionUnit(o, existing)
     return next ? { packet: withBonus(o, existing, next, existing.revision + 1), created: true } : { packet: existing, created: false }
@@ -118,6 +129,16 @@ export function ensurePacket(o: PlanOptions): { packet: Packet; created: boolean
   const base = planPacket(o, date, revision, existing ? existing.unitIds.filter((id) => !existing.bonus?.unitIds.includes(id)) : [])
   const next = extensionUnit(o, base)
   return { packet: next ? withBonus(o, base, next, revision) : base, created: true }
+}
+
+/**
+ * The packet's main unit, if it was passed on an earlier day than the packet's own (a normal plan
+ * never picks a passed unit, so the plan was made from data that hadn't synced yet).
+ */
+function staleUnit(o: PlanOptions, p: Packet): Unit | null {
+  const u = o.cur.units.find((x) => x.id === p.primaryUnitId)
+  const passedAt = u?.gate ? o.mastery.units[u.id]?.passedAt : null
+  return u && passedAt && passedAt < p.createdAt && localDate(passedAt, o.timeZone) < p.localDate ? u : null
 }
 
 function planPacket(o: PlanOptions, date: string, revision: number, pinnedUnits: string[]): Packet {

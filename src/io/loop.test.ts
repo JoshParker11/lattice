@@ -1,11 +1,11 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { emptyResponse } from '../core/speakingV3'
 import type { DiscoveryManifest, SessionResponse, VoiceSlot } from '../core/types'
 import { MemoryDrive } from './drive'
-import { merge, parse, serialize } from './hub'
-import { reconcile, setDrive } from './orchestrator'
+import { merge, parse, serialize, tabPath, type Tab } from './hub'
+import { LOCK_RETRY_MS, reconcile, setDrive } from './orchestrator'
 import { _setState, applyContent, emptyState, getState, updateSettings } from '../state/store'
-import { freshState, T0 } from '../test/fixtures'
+import { freshState, passGate, T0 } from '../test/fixtures'
 
 let drive: MemoryDrive
 
@@ -35,6 +35,36 @@ const finished = (stub: SessionResponse, obs: SessionResponse['observations'] = 
 })
 
 describe('the daily loop', () => {
+  it("plans the day from the shared files, not this device's out-of-date copy", async () => {
+    // Another device passed Unit 1 and synced; this device has never seen that work.
+    const other = passGate(freshState(), 'te.l01.u01', T0)
+    for (const [t, text] of Object.entries(serialize(other))) await drive.write(tabPath(t as Tab), text)
+    await reconcile('startup', T0 + 86_400_000)
+    const active = Object.values(getState().packets).filter((p) => p.status === 'active')
+    expect(active).toHaveLength(1)
+    expect(active[0].primaryUnitId).toBe('te.l01.u02')
+  })
+
+  it("waits for another device's sync instead of planning from this device's copy", async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    try {
+      const other = passGate(freshState(), 'te.l01.u01', T0)
+      for (const [t, text] of Object.entries(serialize(other))) await drive.write(tabPath(t as Tab), text)
+      await drive.lock('lattice', 'other-device', 60_000)
+      await reconcile('startup', T0 + 86_400_000)
+      expect(Object.values(getState().packets)).toHaveLength(0)
+      // The other device finishes; the retry syncs, then plans from the shared data.
+      await drive.unlock('lattice', 'other-device')
+      await vi.advanceTimersByTimeAsync(LOCK_RETRY_MS)
+      await reconcile('timer', T0 + 86_400_000)
+      const active = Object.values(getState().packets).filter((p) => p.status === 'active')
+      expect(active.map((p) => p.primaryUnitId)).toEqual(['te.l01.u02'])
+    } finally {
+      vi.clearAllTimers()
+      vi.useRealTimers()
+    }
+  })
+
   it('cold start publishes today\'s packet, three slots, a maintenance slot and the manifest', async () => {
     await reconcile('startup', T0)
     const s = getState()

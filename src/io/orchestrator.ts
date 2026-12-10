@@ -74,6 +74,10 @@ async function writeIfChanged(path: string, text: string) {
   written.set(path, text)
 }
 
+/** How long to wait before retrying when another device holds the sync lock. */
+export const LOCK_RETRY_MS = 15_000
+let lockRetry: ReturnType<typeof setTimeout> | null = null
+
 let running: Promise<void> | null = null
 let again = false
 
@@ -96,7 +100,8 @@ export function reconcile(trigger = 'manual', now?: number): Promise<void> {
 
 async function runOnce(trigger: string, now: number) {
   setStatus({ state: 'working', message: trigger === 'startup' ? 'Getting today ready…' : 'Syncing…' })
-  ensureToday(now)
+  // Today's plan is made after reading the shared files, so it reflects work done on other devices.
+  // Offline (or if the sync fails) it's planned from this device's data, so study can continue.
   let online = false
   try {
     online = await drive.available()
@@ -108,12 +113,19 @@ async function runOnce(trigger: string, now: number) {
       drive.kind === 'google'
         ? 'Not connected to Google Drive. Study continues on this device; connect to sync and publish Muse sessions.'
         : 'Working offline: the data folder is unavailable. Study continues; Muse sessions will be published when it is back.'
+    ensureToday(now)
     setStatus({ state: 'offline', message, location: drive.location(), lastRun: new Date(now).toISOString() })
     return
   }
   setStatus({ location: drive.location() })
   if (!(await drive.lock('lattice', DEVICE, 60_000))) {
+    // Another device or window is mid-sync: don't plan from this copy, which may be out of date.
+    // Try again shortly; once it finishes, this one reads its work (and its plan for today).
     setStatus({ state: 'idle', message: 'Another Lattice window is syncing; this one will catch up.', lastRun: new Date(now).toISOString() })
+    if (!lockRetry) lockRetry = setTimeout(() => {
+      lockRetry = null
+      void reconcile('retry')
+    }, LOCK_RETRY_MS)
     return
   }
   try {
@@ -127,6 +139,7 @@ async function runOnce(trigger: string, now: number) {
     setStatus({ state: 'idle', message: '', lastRun: new Date(now).toISOString(), ...(imported && { lastImport: new Date(now).toISOString(), imported: status.imported + imported }) })
   } catch (e) {
     console.warn('Lattice loop:', e)
+    ensureToday(now)
     setStatus({ state: 'error', message: (e as Error).message, lastRun: new Date(now).toISOString() })
   } finally {
     await drive.unlock('lattice', DEVICE)
@@ -140,6 +153,24 @@ export function ensureToday(now = Date.now()) {
   const r = ensurePacket({ cur: CURRICULUM, state: s, mastery: m, now, timeZone: timeZone(s), budgetMinutes: s.settings.minimumDay === today(now) ? 10 : s.settings.budgetMinutes })
   if (r.created) putPacket(r.packet)
   return r.packet
+}
+
+/**
+ * Gets today's plan without planning from stale data: syncs first, then plans. While a sync is
+ * running or waiting its turn behind another device, it keeps waiting (up to `maxWaitMs`); offline
+ * or after an error the loop plans from this device's data, so study can always go on.
+ */
+export function requestToday(maxWaitMs = 60_000, checkMs = 5_000) {
+  const date = today()
+  if (activePacket(getState(), date)) return
+  void reconcile('new day')
+  const started = Date.now()
+  const check = () => {
+    if (activePacket(getState(), date)) return
+    if (Date.now() - started >= maxWaitMs) ensureToday()
+    else setTimeout(check, checkMs)
+  }
+  setTimeout(check, checkMs)
 }
 
 /** Re-plans today with the current settings (explicit replan: a new revision). */
