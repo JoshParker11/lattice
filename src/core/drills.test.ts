@@ -25,3 +25,41 @@ describe('answer checking', () => {
     expect(r.errorTags).toContain('lexeme_recall')
   })
 })
+
+describe('Lesson 2 answer checking', () => {
+  const l2 = Object.values(cur.probes).filter((p) => p.unitId.startsWith('te.l02.') && p.check)
+  const find = (rom: string) => l2.find((p) => p.expected[0] === rom)!
+
+  it('accepts every typed Lesson 2 answer as written, and in Telugu script', () => {
+    for (const p of l2) {
+      for (const e of p.expected) expect(checkAnswer(p, e, cur).outcome, `${p.id}: ${e}`).toBe('correct')
+      expect(checkAnswer(p, p.expectedTe!, cur).outcome, `${p.id}: ${p.expectedTe}`).toBe('correct')
+    }
+  })
+
+  it('marks a meaning-flipping extra word as wrong', () => {
+    const p = find('Neeku pizza ishtam.')
+    expect(checkAnswer(p, 'Neeku pizza ishtam ledu', cur).errorTags).toContain('polarity')
+  })
+
+  it('marks -ki for -lo as a case error, but takes d for dh and joined suffixes', () => {
+    const p = find('Athanu office lo unnaadu.')
+    expect(checkAnswer(p, 'Athanu office ki unnaadu', cur).errorTags).toContain('case_marker')
+    expect(checkAnswer(p, 'athanu officelo unnaadu', cur).outcome).toBe('correct')
+    const q = find('Aame mall lo ledu.')
+    expect(checkAnswer(q, 'Aame mall lo ledhu', cur).outcome).toBe('correct')
+  })
+})
+
+describe('Lesson 2 in the curriculum', () => {
+  it('comes after Lesson 1, with its own unit codes and no shared probe ids', () => {
+    const i14 = cur.units.findIndex((u) => u.id === 'te.l01.u14')
+    const l2 = cur.units.filter((u) => u.id.startsWith('te.l02.'))
+    expect(l2).toHaveLength(12)
+    expect(l2.every((u) => cur.units.indexOf(u) > i14)).toBe(true)
+    expect(l2.map((u) => u.code)).toEqual(Array.from({ length: 12 }, (_, k) => `2.${k + 1}`))
+    // Gates must be on Lesson 2's own cells, or the gate would pass from Lesson 1 evidence.
+    const l1Cells = new Set(cur.units.filter((u) => u.id.startsWith('te.l01.')).flatMap((u) => u.introduceTargets))
+    for (const u of l2) for (const c of u.gate?.cellIds ?? []) expect(l1Cells.has(c), `${u.id} gates on ${c}`).toBe(false)
+  })
+})

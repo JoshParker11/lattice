@@ -2,7 +2,7 @@
 // independently testable cells. Built from the corpus word list and the verb tables.
 
 import type { Cell, Construction, Lexeme } from '../../src/core/types'
-import { corpus, DATIVES, FORMS, lexicon, PERSON_LABEL, PERSONS, SUBJECTS, SURVIVAL, TENSE_LABEL, TENSES, VERBS, cellId } from './lexicon'
+import { BE, corpus, DATIVES, FORMS, lexicon, PERSON_LABEL, PERSONS, SUBJECTS, SURVIVAL, TENSE_LABEL, TENSES, VERBS, cellId } from './lexicon'
 
 type L = Omit<Lexeme, 'forms' | 'itemIds' | 'validation' | 'te'> & { te?: string; word?: string }
 
@@ -40,6 +40,44 @@ const LEX: L[] = [
   { id: 'te.loan.park', kind: 'lexeme', rom: 'park', gloss: 'park', pos: 'noun', topic: 'places', countable: false, loanword: true },
   { id: 'te.loan.gym', kind: 'lexeme', rom: 'gym', gloss: 'gym', pos: 'noun', topic: 'places', countable: false, loanword: true },
   { id: 'te.loan.dallas', kind: 'lexeme', rom: 'Dallas', gloss: 'Dallas', pos: 'name', topic: 'places', countable: false, loanword: true },
+  // ── Lesson 2 ──
+  { id: 'te.lex.ishtam', kind: 'lexeme', rom: 'Ishtam', gloss: 'liking (Naaku X ishtam: I like X)', pos: 'noun', topic: 'feelings', countable: true },
+  { id: 'te.lex.kaavaali', kind: 'lexeme', rom: 'Kaavaali', gloss: 'want, need', pos: 'verb', topic: 'feelings', countable: true },
+  { id: 'te.lex.vaddhu', kind: 'lexeme', rom: 'Vaddhu', gloss: "don't want", pos: 'verb', topic: 'feelings', countable: true },
+  { id: 'te.lex.kaadhu', kind: 'lexeme', rom: 'Kaadhu', gloss: "no, that's not so", pos: 'interjection', topic: 'conversation', countable: true },
+  { id: 'te.lex.kadha', kind: 'lexeme', rom: 'Kadha', gloss: "…isn't it?", pos: 'particle', topic: 'conversation', countable: true },
+  { id: 'te.lex.mana', kind: 'lexeme', rom: 'Mana', gloss: 'our (yours and mine)', pos: 'pronoun', topic: 'people', countable: true },
+  { id: 'te.lex.naa', kind: 'lexeme', rom: 'Naa', gloss: 'my', pos: 'pronoun', topic: 'people', countable: true },
+  { id: 'te.lex.oka', kind: 'lexeme', rom: 'Oka', gloss: 'a, an', pos: 'number', topic: 'numbers', countable: true },
+  { id: 'te.lex.okati', kind: 'lexeme', rom: 'Okati', gloss: 'one', pos: 'number', topic: 'numbers', countable: true },
+  { id: 'te.lex.chaala', kind: 'lexeme', rom: 'Chaala', gloss: 'a lot, very', pos: 'adverb', topic: 'other', countable: true },
+  { id: 'te.lex.watch', kind: 'lexeme', rom: 'Chudatam', word: 'chudatam', gloss: 'to watch, to see', pos: 'verb', topic: 'actions', countable: true },
+  { id: 'te.lex.eat', kind: 'lexeme', rom: 'Thinatam', word: 'thinatam', gloss: 'to eat', pos: 'verb', topic: 'actions', countable: true },
+  { id: 'te.lex.be', kind: 'lexeme', rom: 'Undatam', word: 'undatam', te: 'ఉండటం', gloss: 'to be (somewhere)', pos: 'verb', topic: 'actions', countable: true },
+  { id: 'te.lex.ekkada', kind: 'lexeme', rom: 'Ekkada', gloss: 'where? (at)', pos: 'question word', topic: 'questions', countable: true },
+  { id: 'te.chunk.baagunnaanu', kind: 'chunk', rom: 'Baagunnaanu', gloss: "I'm fine", pos: 'phrase', topic: 'conversation', countable: true },
+  { id: 'te.lex.aakali', kind: 'lexeme', rom: 'Aakali', gloss: 'hunger', pos: 'noun', topic: 'feelings', countable: true },
+  { id: 'te.lex.chali', kind: 'lexeme', rom: 'Chali', gloss: 'cold, chill', pos: 'noun', topic: 'feelings', countable: true },
+  { id: 'te.lex.ela', kind: 'lexeme', rom: 'Ela', gloss: 'how?', pos: 'question word', topic: 'questions', countable: true },
+  { id: 'te.lex.ala', kind: 'lexeme', rom: 'Ala', gloss: 'like that', pos: 'adverb', topic: 'this and that', countable: true },
+  { id: 'te.lex.ila', kind: 'lexeme', rom: 'Ila', gloss: 'like this', pos: 'adverb', topic: 'this and that', countable: true },
+  { id: 'te.lex.appudu', kind: 'lexeme', rom: 'Appudu', gloss: 'then, at that time', pos: 'adverb', topic: 'time', countable: true },
+  { id: 'te.lex.edi', kind: 'lexeme', rom: 'Edi', gloss: 'which (one)?', pos: 'question word', topic: 'questions', countable: true },
+  { id: 'te.lex.adhi', kind: 'lexeme', rom: 'Adhi', gloss: 'that (thing)', pos: 'pronoun', topic: 'this and that', countable: true },
+  { id: 'te.lex.idhi', kind: 'lexeme', rom: 'Idhi', gloss: 'this (thing)', pos: 'pronoun', topic: 'this and that', countable: true },
+  { id: 'te.morph.ga', kind: 'morpheme', rom: '-ga', word: '-ga', gloss: '-ly: how something is or feels', pos: 'ending', topic: 'grammar', countable: false },
+  { id: 'te.morph.lo', kind: 'morpheme', rom: '-lo', word: '-lo', gloss: 'in, at', pos: 'ending', topic: 'grammar', countable: false },
+  { id: 'te.loan.pizza', kind: 'lexeme', rom: 'pizza', gloss: 'pizza', pos: 'noun', topic: 'food', countable: false, loanword: true },
+  { id: 'te.loan.coffee', kind: 'lexeme', rom: 'coffee', gloss: 'coffee', pos: 'noun', topic: 'food', countable: false, loanword: true },
+  { id: 'te.loan.movies', kind: 'lexeme', rom: 'movies', gloss: 'movies', pos: 'noun', topic: 'things', countable: false, loanword: true },
+  { id: 'te.loan.flight', kind: 'lexeme', rom: 'flight', gloss: 'flight', pos: 'noun', topic: 'things', countable: false, loanword: true },
+  { id: 'te.loan.friend', kind: 'lexeme', rom: 'friend', gloss: 'friend', pos: 'noun', topic: 'people', countable: false, loanword: true },
+  { id: 'te.loan.fast', kind: 'lexeme', rom: 'fast', gloss: 'fast', pos: 'adverb', topic: 'other', countable: false, loanword: true },
+  { id: 'te.loan.next_week', kind: 'lexeme', rom: 'next week', word: 'next', te: 'నెక్స్ట్ వీక్', gloss: 'next week', pos: 'adverb', topic: 'time', countable: false, loanword: true },
+  { id: 'te.loan.delhi', kind: 'lexeme', rom: 'Delhi', gloss: 'Delhi', pos: 'name', topic: 'places', countable: false, loanword: true },
+  { id: 'te.loan.mall', kind: 'lexeme', rom: 'mall', gloss: 'mall', pos: 'noun', topic: 'places', countable: false, loanword: true },
+  { id: 'te.loan.ravi', kind: 'lexeme', rom: 'Ravi', gloss: 'Ravi (a name)', pos: 'name', topic: 'people', countable: false, loanword: true },
+  { id: 'te.loan.priya', kind: 'lexeme', rom: 'Priya', gloss: 'Priya (a name)', pos: 'name', topic: 'people', countable: false, loanword: true },
 ]
 
 const words = corpus.items.filter((i) => i.kind === 'word')
@@ -53,6 +91,9 @@ export function lexemeOfWord(rom: string, group: string): string | undefined {
   if (DATIVES[r]) return SUBJECTS[DATIVES[r]].lex
   if (group.startsWith('Verb: go')) return 'te.lex.go'
   if (group.startsWith('Verb: do')) return 'te.lex.do'
+  if (group.startsWith('Verb: watch')) return 'te.lex.watch'
+  if (group.startsWith('Verb: eat')) return 'te.lex.eat'
+  if (group === 'Be') return 'te.lex.be'
   return LEX.find((l) => (l.word ?? l.rom.toLowerCase()) === r)?.id
 }
 
@@ -76,6 +117,8 @@ for (const w of words) {
   LEXEMES[id].forms.push({ rom: w.rom, te: w.target, itemId: w.id })
 }
 
+const VERB_KEYS = Object.keys(VERBS) as (keyof typeof VERBS)[]
+
 export const CELLS: Record<string, Cell> = {}
 export const CONSTRUCTIONS: Record<string, Construction> = {}
 
@@ -98,6 +141,26 @@ const RULES: Record<string, [title: string, rule: string, explanation: string]> 
   'te.case.destination': ['To a place', '-ki / -ku after a place: intiki, office ki', 'Where someone goes.'],
   'te.case.recipient': ['To a person', '-ki / -ku on the person: naaku, meeku, athaniki', 'The person you help, call or message.'],
   'te.ref.proximal': ['This one / that one', 'Ithanu, Eeme, Veellu (here) vs Athanu, Aame, Vaallu (there)', 'Proximal vs distal people.'],
+  // Lesson 2
+  'te.like': ['Like', 'Naaku X ishtam · Naaku X ishtam ledu', 'The one who likes takes -ku / -ki (naaku, neeku); the thing liked comes next; ishtam ends it. Add ledu for "don\'t like".'],
+  'te.want': ['Want', 'Naaku X kaavaali · Naaku X vaddhu', 'Same shape as ishtam: to me, X, is wanted. Vaddhu is "don\'t want" (not ledu).'],
+  'te.like.q': ['Do you like / want?', 'ishtam → ishtamaa? · kaavaali → kaavaalaa?', 'The same -aa that makes any yes/no question.'],
+  'te.experiencer': ['Who likes: me, you', 'Naaku, Neeku, Meeku + ishtam / kaavaali', 'The person who likes, wants or feels is "to me", not "I".'],
+  'te.experiencer.other': ['Who likes: someone else', 'Ravi ki, naa friend ki, athaniki + ishtam', 'Put -ki on a name or a person, just like naaku.'],
+  'te.poss': ['My, our', 'naa (my) · mana (our: yours and mine)', 'Before the thing: naa friend, mana flight.'],
+  'te.be': ['Be somewhere', 'place + lo + unnaanu / unnaavu / unnaaru / unnaadu / undhi', 'The same endings as the verbs: -aanu I, -aavu you, -aaru you (respectful) / they, -aadu he; she / it: undhi.'],
+  'te.case.in': ['In a place', 'place + lo: Delhi lo, office lo', '-lo is "in, at"; -ki is "to".'],
+  'te.no.kaadhu': ["Kaadhu: that's not so", 'Kaadhu, … · Athanu Ravi kaadhu', 'Correcting something that isn\'t true, or saying someone or something isn\'t X.'],
+  'te.q.tag': ["…kadha? (isn't it?)", 'statement + kadha?', 'Check something you think is true. Answer Avunu or Kaadhu.'],
+  'te.no.choice': ['Which no', 'Ledu (isn\'t there, don\'t have) · Kaadhu (not so) · Vaddhu (don\'t want)', 'Three different noes.'],
+  'te.verb.watch': ['Watch (chudatam)', 'chusthunna- now · chus- past · chusth- future · chuda- not', 'The Lesson 1 endings on a new verb.'],
+  'te.verb.eat': ['Eat (thinatam)', 'thintunna- now · thinn- past · thint- future · thina- not', 'The Lesson 1 endings on a new verb.'],
+  'te.ref.thanu': ['Thanu: he or she', 'Thanu … velthaadu (he) · Thanu … velthundi (she)', 'Thanu is used for anyone you both know; the verb ending says he or she.'],
+  'te.register.respect3': ['Respectful he / she', 'Athanu / Aame + -aaru: velthaaru', 'For an elder or someone you respect, use the -aaru ending even for one person.'],
+  'te.q.wh': ['Question words: no -aa', 'ela / eppudu / ekkadiki … -aavu? vs … -aavaa?', 'With a question word the verb keeps its ending; -aa is only for yes/no questions.'],
+  'te.demo.thing': ['This, that, which', 'idhi (this) · adhi (that) · edi (which?)', 'For things. Like ila / ala / ela and ippudu / appudu / eppudu: i- here, a- there, e- question.'],
+  'te.adv.ga': ['-ga: how', 'word + ga: fast ga, aakali ga', 'Turns a word into how something is done or feels. Works on English words too.'],
+  'te.feel': ['How you feel', 'Naaku aakali ga undhi · Naaku chali ga undhi', 'To me it is hungry: the feeler takes -ku, and undhi ends it.'],
 }
 
 const GRID: Record<string, Construction['grid']> = {
@@ -105,6 +168,10 @@ const GRID: Record<string, Construction['grid']> = {
   'te.neg.progressive': 'negative', 'te.neg.past': 'negative', 'te.neg.future': 'negative',
   'te.q.yesno': 'question', 'te.discourse.qa_shift': 'discourse', 'te.register.you': 'discourse',
   'te.pronoun.inclusive': 'referent', 'te.ref.proximal': 'referent', 'te.case.destination': 'case', 'te.case.recipient': 'case',
+  'te.like': 'affirmative', 'te.want': 'affirmative', 'te.like.q': 'question', 'te.experiencer': 'case', 'te.experiencer.other': 'case',
+  'te.poss': 'referent', 'te.be': 'affirmative', 'te.case.in': 'case', 'te.no.kaadhu': 'negative', 'te.q.tag': 'question',
+  'te.no.choice': 'negative', 'te.verb.watch': 'affirmative', 'te.verb.eat': 'affirmative', 'te.ref.thanu': 'referent',
+  'te.register.respect3': 'discourse', 'te.q.wh': 'question', 'te.demo.thing': 'referent', 'te.adv.ga': 'affirmative', 'te.feel': 'affirmative',
 }
 
 function construction(id: string, cellIds: string[], contrasts: string[] = []) {
@@ -119,7 +186,7 @@ for (const tense of TENSES) {
     ids.push(id)
     CELLS[id] = {
       id, constructionId: `te.form.${tense}`, label: `${PERSON_LABEL[p]} · ${TENSE_LABEL[tense]}`, person: p, tense, polarity: 'pos',
-      forms: (['go', 'do'] as const).map((v) => ({ verb: v, ...formsOf(VERBS[v][tense][p]) })),
+      forms: VERB_KEYS.map((v) => ({ verb: v, ...formsOf(VERBS[v][tense][p]) })),
     }
   }
   construction(`te.form.${tense}`, ids, tense === 'progressive' ? [] : ['te.form.progressive'])
@@ -128,7 +195,7 @@ for (const tense of ['progressive', 'past'] as const) {
   const id = `te.neg.${tense}`
   CELLS[id] = {
     id, constructionId: id, label: tense === 'progressive' ? "not · now (everyone)" : "didn't · yesterday (everyone)", tense, polarity: 'neg',
-    forms: (['go', 'do'] as const).map((v) => ({ verb: v, ...formsOf(tense === 'progressive' ? VERBS[v].negProgressive : VERBS[v].negPast) })),
+    forms: VERB_KEYS.map((v) => ({ verb: v, ...formsOf(tense === 'progressive' ? VERBS[v].negProgressive : VERBS[v].negPast) })),
   }
   construction(id, [id], tense === 'past' ? ['te.neg.progressive'] : ['te.form.progressive'])
 }
@@ -139,7 +206,7 @@ for (const tense of ['progressive', 'past'] as const) {
     ids.push(id)
     CELLS[id] = {
       id, constructionId: 'te.neg.future', label: `${PERSON_LABEL[p]} · won't`, person: p, tense: 'future', polarity: 'neg',
-      forms: (['go', 'do'] as const).map((v) => ({ verb: v, ...formsOf(VERBS[v].negFuture[p]) })),
+      forms: VERB_KEYS.map((v) => ({ verb: v, ...formsOf(VERBS[v].negFuture[p]) })),
     }
   }
   construction('te.neg.future', ids, ['te.form.past'])
@@ -152,12 +219,40 @@ const single: Record<string, string[]> = {
   'te.case.destination': ['intiki'],
   'te.case.recipient': ['naaku', 'neeku', 'meeku', 'athaniki', 'aameki', 'vaallaki'],
   'te.ref.proximal': ['ithanu', 'athanu', 'eeme', 'aame', 'veellu', 'vaallu'],
+  'te.like.q': ['ishtamaa', 'kaavaalaa'],
+  'te.experiencer': ['naaku', 'neeku', 'meeku'],
+  'te.experiencer.other': ['athaniki', 'aameki', 'vaallaki'],
+  'te.poss': ['naa', 'mana'],
+  'te.case.in': ['lo'],
+  'te.no.kaadhu': ['kaadhu'],
+  'te.q.tag': ['kadha'],
+  'te.no.choice': ['ledu', 'kaadhu', 'vaddhu'],
+  'te.verb.watch': ['chusthunnaanu', 'chusaanu', 'chusthaanu', 'chudaledu'],
+  'te.verb.eat': ['thintunnaanu', 'thinnaanu', 'thintaanu', 'thinaledu'],
+  'te.ref.thanu': ['velthaadu', 'velthundi'],
+  'te.register.respect3': ['velthaaru', 'chesthaaru'],
+  'te.q.wh': ['ela', 'eppudu', 'ekkadiki'],
+  'te.demo.thing': ['idhi', 'adhi', 'edi'],
+  'te.adv.ga': ['ga'],
+  'te.feel': ['aakali', 'chali', 'undhi'],
 }
 for (const [id, roms] of Object.entries(single)) {
   CELLS[id] = { id, constructionId: id, label: RULES[id][0], polarity: 'pos', forms: roms.map((r) => ({ verb: '', ...formsOf(r) })) }
   construction(id, [id])
 }
 
-export const FORM_INDEX = Object.fromEntries(
-  [...FORMS].map(([rom, f]) => [rom, { lexemeId: f.lexemeId, cellIds: f.cellIds, ...(f.persons.length === 1 && { person: f.persons[0] }), tense: f.tense, neg: f.neg, question: f.question }]),
-)
+// Two-cell constructions: like / don't like, want / don't want, be / not there.
+const pair: [string, [string, string, string[]][]][] = [
+  ['te.like', [['te.like.pos', 'like (ishtam)', ['ishtam']], ['te.like.neg', "don't like (ishtam ledu)", ['ledu']]]],
+  ['te.want', [['te.want.pos', 'want (kaavaali)', ['kaavaali']], ['te.want.neg', "don't want (vaddhu)", ['vaddhu']]]],
+  ['te.be', [['te.be.loc', 'am / is somewhere (unnaanu…)', ['unnaanu', 'unnaavu', 'unnaaru', 'unnaadu', 'undhi']], ['te.be.neg', "isn't there (lenu…)", ['lenu', 'levu', 'leru', 'ledu']]]],
+]
+for (const [con, cells] of pair) {
+  for (const [id, label, roms] of cells) CELLS[id] = { id, constructionId: con, label, polarity: id.endsWith('neg') ? 'neg' : 'pos', forms: roms.map((r) => ({ verb: '', ...formsOf(r) })) }
+  construction(con, cells.map(([id]) => id))
+}
+
+export const FORM_INDEX = Object.fromEntries([
+  ...[...FORMS].map(([rom, f]) => [rom, { lexemeId: f.lexemeId, cellIds: f.cellIds, ...(f.persons.length === 1 && { person: f.persons[0] }), tense: f.tense, neg: f.neg, question: f.question }]),
+  ...Object.entries(BE).map(([rom, b]) => [rom, { lexemeId: 'te.lex.be', cellIds: [b.neg ? 'te.be.neg' : 'te.be.loc'], ...(b.person.length === 1 && { person: b.person[0] }), tense: 'progressive', neg: b.neg, question: !!b.question }]),
+])

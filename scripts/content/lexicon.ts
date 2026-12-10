@@ -11,7 +11,13 @@ import type { ContentSet, Person, Tense, Validation } from '../../src/core/types
 
 export const ROOT = path.resolve(import.meta.dirname, '..', '..')
 export const CORPUS_DIR = 'content/sets/telugu-lesson-1-week-1-study-set'
-export const corpus = JSON.parse(readFileSync(path.join(ROOT, CORPUS_DIR, 'set.json'), 'utf8')) as ContentSet
+export const CORPUS2_DIR = 'content/sets/telugu-lesson-2-study-set'
+const readSet = (dir: string) => JSON.parse(readFileSync(path.join(ROOT, dir, 'set.json'), 'utf8')) as ContentSet
+/** The tutor's corpora, one per lesson. Lesson 2's script was transcribed from the tutor's romanized notes. */
+export const CORPORA = [{ dir: CORPUS_DIR, set: readSet(CORPUS_DIR) }, { dir: CORPUS2_DIR, set: readSet(CORPUS2_DIR) }]
+export const corpus = { items: CORPORA.flatMap((c) => c.set.items) } as Pick<ContentSet, 'items'>
+/** Lesson 2 words whose Telugu script was transcribed (not written by the tutor): listed for a check. */
+export const TRANSCRIBED = new Set<string>()
 
 export const lexicon = new Map<string, { te: string; validation: Validation }>()
 
@@ -26,12 +32,43 @@ for (const it of corpus.items.filter((i) => i.kind === 'sentence')) {
     const had = lexicon.get(w)
     if (had && had.te !== t[i]) throw new Error(`Two spellings for "${w}": ${had.te} / ${t[i]}`)
     lexicon.set(w, { te: t[i], validation: 'tutor' })
+    if (CORPORA[1].set.items.includes(it)) TRANSCRIBED.add(w)
   })
 }
 for (const it of corpus.items.filter((i) => i.kind === 'word')) {
   const rom = it.rom.replace(/\s*\(.*\)$/, '').toLowerCase()
-  if (/^[a-z]+$/.test(rom) && !lexicon.has(rom)) lexicon.set(rom, { te: it.target, validation: 'tutor' })
+  if (/^[a-z]+$/.test(rom) && !lexicon.has(rom)) {
+    lexicon.set(rom, { te: it.target, validation: 'tutor' })
+    if (CORPORA[1].set.items.includes(it)) TRANSCRIBED.add(rom)
+  }
 }
+
+/**
+ * Lesson 2 words not in the tutor's lines: the other persons of be, watch and eat (made by the
+ * Lesson 1 patterns), a few loanwords and names, and -aa questions on like / want. Draft.
+ */
+const EXTRA: Record<string, string> = {
+  // be (somewhere)
+  unnaamu: 'ఉన్నాము', unnaavu: 'ఉన్నావు', unnaaru: 'ఉన్నారు', unnaadu: 'ఉన్నాడు', lemu: 'లేము', levu: 'లేవు', leru: 'లేరు',
+  baagunnaanu: 'బాగున్నాను', ekkada: 'ఎక్కడ',
+  ishtamaa: 'ఇష్టమా', kaavaalaa: 'కావాలా',
+  // loanwords and names
+  coffee: 'కాఫీ', friend: 'ఫ్రెండ్', fast: 'ఫాస్ట్', ravi: 'రవి', priya: 'ప్రియ',
+  // watch
+  chusthunnaamu: 'చూస్తున్నాము', chusthunnaavu: 'చూస్తున్నావు', chusthunnaaru: 'చూస్తున్నారు', chusthunnaadu: 'చూస్తున్నాడు', chusthondi: 'చూస్తోంది',
+  chusaamu: 'చూసాము', chusaavu: 'చూసావు', chusaaru: 'చూసారు', chusaadu: 'చూసాడు', chusindi: 'చూసింది',
+  chusthaamu: 'చూస్తాము', chusthaavu: 'చూస్తావు', chusthaaru: 'చూస్తారు', chusthaadu: 'చూస్తాడు', chusthundi: 'చూస్తుంది',
+  chudanu: 'చూడను', chudamu: 'చూడము', chudavu: 'చూడవు', chudaru: 'చూడరు', chudadu: 'చూడడు', chudadhu: 'చూడదు',
+  chudatledu: 'చూడట్లేదు', chudaledu: 'చూడలేదు',
+  // eat
+  thintunnaamu: 'తింటున్నాము', thintunnaavu: 'తింటున్నావు', thintunnaaru: 'తింటున్నారు', thintunnaadu: 'తింటున్నాడు', thintondi: 'తింటోంది',
+  thinnaamu: 'తిన్నాము', thinnaaru: 'తిన్నారు', thinnaadu: 'తిన్నాడు', thinnadi: 'తిన్నది',
+  thintaamu: 'తింటాము', thintaavu: 'తింటావు', thintaaru: 'తింటారు', thintaadu: 'తింటాడు', thintundi: 'తింటుంది',
+  thinanu: 'తినను', thinamu: 'తినము', thinavu: 'తినవు', thinaru: 'తినరు', thinadu: 'తినడు', thinadhu: 'తినదు',
+  thinatledu: 'తినట్లేదు', thinaledu: 'తినలేదు',
+}
+for (const [rom, te] of Object.entries(EXTRA)) if (!lexicon.has(rom)) lexicon.set(rom, { te, validation: 'draft' })
+
 
 /** Survival phrases. Common colloquial Telugu, but not from the tutor yet: draft. */
 export const SURVIVAL = [
@@ -70,6 +107,26 @@ export const VERBS = {
     negPast: 'cheyaledu',
     en: { base: 'do', ing: 'doing', past: 'did' },
   },
+  watch: {
+    lex: 'te.lex.watch',
+    progressive: row('chusthunnaanu', 'chusthunnaamu', 'chusthunnaavu', 'chusthunnaaru', 'chusthunnaadu', 'chusthondi', 'chusthunnaaru'),
+    past: row('chusaanu', 'chusaamu', 'chusaavu', 'chusaaru', 'chusaadu', 'chusindi', 'chusaaru'),
+    future: row('chusthaanu', 'chusthaamu', 'chusthaavu', 'chusthaaru', 'chusthaadu', 'chusthundi', 'chusthaaru'),
+    negFuture: row('chudanu', 'chudamu', 'chudavu', 'chudaru', 'chudadu', 'chudadhu', 'chudaru'),
+    negProgressive: 'chudatledu',
+    negPast: 'chudaledu',
+    en: { base: 'watch', ing: 'watching', past: 'watched' },
+  },
+  eat: {
+    lex: 'te.lex.eat',
+    progressive: row('thintunnaanu', 'thintunnaamu', 'thintunnaavu', 'thintunnaaru', 'thintunnaadu', 'thintondi', 'thintunnaaru'),
+    past: row('thinnaanu', 'thinnaamu', 'thinnaavu', 'thinnaaru', 'thinnaadu', 'thinnadi', 'thinnaaru'),
+    future: row('thintaanu', 'thintaamu', 'thintaavu', 'thintaaru', 'thintaadu', 'thintundi', 'thintaaru'),
+    negFuture: row('thinanu', 'thinamu', 'thinavu', 'thinaru', 'thinadu', 'thinadhu', 'thinaru'),
+    negProgressive: 'thinatledu',
+    negPast: 'thinaledu',
+    en: { base: 'eat', ing: 'eating', past: 'ate' },
+  },
 } as const
 export type Verb = keyof typeof VERBS
 
@@ -105,6 +162,8 @@ export interface Subject {
   obj: string
   proximal?: boolean
   inclusive?: boolean
+  /** Thanu: he or she; the verb ending says which. */
+  also?: Person
 }
 
 export const SUBJECTS: Record<string, Subject> = {
@@ -117,7 +176,7 @@ export const SUBJECTS: Record<string, Subject> = {
   ithanu: { person: '3m', lex: 'te.lex.ithanu', en: 'he', hint: 'this man', dative: 'ithaniki', obj: 'him', proximal: true },
   aame: { person: '3f', lex: 'te.lex.aame', en: 'she', hint: 'that woman', dative: 'aameki', obj: 'her' },
   eeme: { person: '3f', lex: 'te.lex.eeme', en: 'she', hint: 'this woman', dative: 'eemeki', obj: 'her', proximal: true },
-  thanu: { person: '3f', lex: 'te.lex.thanu', en: 'she', hint: 'she, someone you both know', dative: 'thanaki', obj: 'her' },
+  thanu: { person: '3f', lex: 'te.lex.thanu', en: 'she', hint: 'she, someone you both know', dative: 'thanaki', obj: 'her', also: '3m' },
   vaallu: { person: '3pl', lex: 'te.lex.vaallu', en: 'they', hint: 'those people', dative: 'vaallaki', obj: 'them' },
   veellu: { person: '3pl', lex: 'te.lex.veellu', en: 'they', hint: 'these people', dative: 'veellaki', obj: 'them', proximal: true },
 }
@@ -129,7 +188,30 @@ export const PLACES: Record<string, { tokens: string[]; en: string; lex: string 
   park: { tokens: ['park', 'ki'], en: ' to the park', lex: 'te.loan.park' },
   gym: { tokens: ['gym', 'ki'], en: ' to the gym', lex: 'te.loan.gym' },
   dallas: { tokens: ['dallas', 'ki'], en: ' to Dallas', lex: 'te.loan.dallas' },
+  delhi: { tokens: ['delhi', 'ki'], en: ' to Delhi', lex: 'te.loan.delhi' },
+  mall: { tokens: ['mall', 'ki'], en: ' to the mall', lex: 'te.loan.mall' },
 }
+
+/** Lesson 2: things (loanwords), people's names, and plain words with no grammar of their own. */
+export const NOUNS: Record<string, string> = {
+  pizza: 'te.loan.pizza', coffee: 'te.loan.coffee', movies: 'te.loan.movies', flight: 'te.loan.flight', friend: 'te.loan.friend',
+  fast: 'te.loan.fast', next: 'te.loan.next_week', week: 'te.loan.next_week',
+}
+export const NAMES: Record<string, string> = { ravi: 'te.loan.ravi', priya: 'te.loan.priya' }
+export const WORDS2: Record<string, string> = {
+  ishtam: 'te.lex.ishtam', ishtamaa: 'te.lex.ishtam', kaavaali: 'te.lex.kaavaali', kaavaalaa: 'te.lex.kaavaali', vaddhu: 'te.lex.vaddhu',
+  kaadhu: 'te.lex.kaadhu', kadha: 'te.lex.kadha', mana: 'te.lex.mana', naa: 'te.lex.naa', oka: 'te.lex.oka', okati: 'te.lex.okati',
+  chaala: 'te.lex.chaala', ela: 'te.lex.ela', ala: 'te.lex.ala', ila: 'te.lex.ila', appudu: 'te.lex.appudu', edi: 'te.lex.edi',
+  adhi: 'te.lex.adhi', idhi: 'te.lex.idhi', aakali: 'te.lex.aakali', chali: 'te.lex.chali', ga: 'te.morph.ga', lo: 'te.morph.lo',
+  baagunnaanu: 'te.chunk.baagunnaanu', ekkada: 'te.lex.ekkada',
+}
+/** Be (somewhere): present forms and their negatives. Ledu (he / she / it isn't) is the same word as "no". */
+export const BE: Record<string, { person: Person[]; neg: boolean; question?: boolean }> = {
+  unnaanu: { person: ['1sg'], neg: false }, unnaamu: { person: ['1pl'], neg: false }, unnaavu: { person: ['2sg'], neg: false },
+  unnaaru: { person: ['2resp', '3pl'], neg: false }, unnaadu: { person: ['3m'], neg: false }, undhi: { person: ['3f'], neg: false },
+  lenu: { person: ['1sg'], neg: true }, lemu: { person: ['1pl'], neg: true }, levu: { person: ['2sg'], neg: true }, leru: { person: ['2resp', '3pl'], neg: true },
+}
+for (const [rom, b] of Object.entries({ ...BE })) if (!b.neg) BE[questionForm(rom)] = { ...b, question: true }
 
 type VerbEn = { base: string; ing: string; past: string }
 export const OBJECTS: Record<string, { lex: string; en: VerbEn; bare?: VerbEn; forRecipient?: boolean }> = {
@@ -200,6 +282,9 @@ export interface Analysis {
   question?: boolean
 }
 
+/** Predicates of "to me it is …" sentences: the person who likes, wants or feels takes -ku / -ki. */
+const EXPERIENCER = new Set(['ishtam', 'ishtamaa', 'kaavaali', 'kaavaalaa', 'vaddhu'])
+
 /** What a Telugu line (romanized) uses: headwords and grammar cells. Throws on unknown words. */
 export function analyze(rom: string): Analysis {
   const lex = new Set<string>()
@@ -207,7 +292,11 @@ export function analyze(rom: string): Analysis {
   const out: Analysis = { lexemeIds: [], cellIds: [] }
   for (const clause of rom.split(/[.?!]/)) {
     let ctx: Person | undefined
+    let ctxWord = ''
     const toks = tokensOf(clause)
+    const feels = toks.includes('ga') && toks.some((t) => t === 'undhi' || t === 'undhaa' || t === 'ledu')
+    const nominal = toks.some((t) => EXPERIENCER.has(t)) || feels
+    const hasVerb = toks.some((t) => FORMS.has(t) || BE[t])
     toks.forEach((w, i) => {
       const s = SUBJECTS[w]
       const d = DATIVES[w]
@@ -215,12 +304,14 @@ export function analyze(rom: string): Analysis {
       if (s) {
         lex.add(s.lex)
         ctx = s.person
+        ctxWord = w
         if (s.proximal) cells.add('te.ref.proximal')
         if (s.inclusive) cells.add('te.pronoun.inclusive')
       } else if (d) {
         const b = SUBJECTS[d]
         lex.add(b.lex)
-        cells.add('te.case.recipient')
+        // Naaku pizza ishtam: the liker, not a recipient.
+        cells.add(nominal ? (b.person.startsWith('3') ? 'te.experiencer.other' : 'te.experiencer') : 'te.case.recipient')
         if (b.proximal) cells.add('te.ref.proximal')
         if (b.inclusive) cells.add('te.pronoun.inclusive')
       } else if (TIMES[w]) lex.add(TIMES[w].lex)
@@ -229,15 +320,52 @@ export function analyze(rom: string): Analysis {
         cells.add('te.case.destination')
       } else if (PLACES[w]) lex.add(PLACES[w].lex)
       else if (w === 'ki') {
-        if (!PLACES[toks[i - 1]]) throw new Error(`"ki" after a non-place in "${rom}"`)
-        cells.add('te.case.destination')
+        const prev = toks[i - 1]
+        if (PLACES[prev]) cells.add('te.case.destination')
+        else if (NAMES[prev] || prev === 'friend') cells.add(nominal ? 'te.experiencer.other' : 'te.case.recipient')
+        else throw new Error(`"ki" after "${prev}" in "${rom}"`)
+      } else if (w === 'lo') {
+        if (!PLACES[toks[i - 1]]) throw new Error(`"lo" after a non-place in "${rom}"`)
+        lex.add(WORDS2.lo)
+        cells.add('te.case.in')
       } else if (OBJECTS[w]) lex.add(OBJECTS[w].lex)
-      else if (SIMPLE[w]) lex.add(SIMPLE[w])
-      else if (f) {
+      else if (NOUNS[w]) lex.add(NOUNS[w])
+      else if (NAMES[w]) lex.add(NAMES[w])
+      else if (BE[w]) {
+        const b = BE[w]
+        lex.add('te.lex.be')
+        cells.add(feels && w.startsWith('undh') ? 'te.feel' : b.neg ? 'te.be.neg' : 'te.be.loc')
+        if (b.question) cells.add('te.q.yesno')
+        const person = ctx && b.person.includes(ctx) ? ctx : b.person[0]
+        Object.assign(out, { person, neg: b.neg, question: b.question || out.question })
+      } else if (w === 'ledu' && toks.length >= 2 && i === toks.length - 1 && !hasVerb && toks[i - 1] !== 'ishtam') {
+        // Athanu office lo ledu / mana flight repu ledu: isn't (there). Naaku aakali ga ledu: not feeling it.
+        lex.add(SIMPLE.ledu)
+        cells.add(feels ? 'te.feel' : 'te.be.neg')
+      } else if (SIMPLE[w]) lex.add(SIMPLE[w])
+      else if (WORDS2[w]) {
+        lex.add(WORDS2[w])
+        if (w === 'ishtam') cells.add(toks[i + 1] === 'ledu' ? 'te.like.neg' : 'te.like.pos')
+        else if (w === 'kaavaali') cells.add('te.want.pos')
+        else if (w === 'vaddhu') cells.add('te.want.neg')
+        else if (w === 'ishtamaa' || w === 'kaavaalaa') cells.add('te.like.q')
+        else if (w === 'kaadhu') cells.add('te.no.kaadhu')
+        else if (w === 'kadha') cells.add('te.q.tag')
+        else if (w === 'naa' || w === 'mana') cells.add('te.poss')
+        else if (w === 'idhi' || w === 'adhi' || w === 'edi') cells.add('te.demo.thing')
+        else if (w === 'ga') cells.add('te.adv.ga')
+      } else if (f) {
         lex.add(f.lexemeId)
-        const person = f.persons.length === 1 ? f.persons[0] : ctx && f.persons.includes(ctx) ? ctx : f.persons[0]
+        let person = f.persons.length === 1 ? f.persons[0] : ctx && f.persons.includes(ctx) ? ctx : f.persons[0]
+        if (ctxWord === 'thanu' && !f.persons.includes('3f') && f.persons.includes('3m')) cells.add('te.ref.thanu')
+        // Athanu / Aame with -aaru: respectful he or she.
+        if ((ctx === '3m' || ctx === '3f') && !f.persons.includes(ctx) && f.persons.includes('3pl') && ctxWord !== 'thanu') {
+          person = '3pl'
+          cells.add('te.register.respect3')
+        }
         const cell = f.neg && f.tense !== 'future' ? f.cellIds[0] : cellId(f.tense, person, f.neg)
         cells.add(cell)
+        if (f.lexemeId === 'te.lex.watch' || f.lexemeId === 'te.lex.eat') cells.add(f.lexemeId === 'te.lex.watch' ? 'te.verb.watch' : 'te.verb.eat')
         if (f.question) cells.add('te.q.yesno')
         Object.assign(out, { person, tense: f.tense, neg: f.neg, question: f.question || out.question })
       } else throw new Error(`Unknown word "${w}" in "${rom}"`)

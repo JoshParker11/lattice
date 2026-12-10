@@ -219,7 +219,7 @@ function planPacket(o: PlanOptions, date: string, revision: number, pinnedUnits:
   const code = primaryUnit?.id.split('.').at(-1) ?? 'review'
   return {
     version: 1,
-    packetId: `te-l01-${code}-${date}-r${revision}`,
+    packetId: `te-${primaryUnit?.id.split('.')[1] ?? 'l01'}-${code}-${date}-r${revision}`,
     localDate: date,
     revision,
     primaryUnitId: primaryUnit?.id ?? '',
@@ -272,7 +272,7 @@ function withBonus(o: PlanOptions, base: Packet, next: Unit, revision: number): 
   const inputIds = next.inputIds.filter((id) => !heard.has(id) && !base.inputIds.includes(id)).slice(0, 2)
   return {
     ...base,
-    packetId: `te-l01-${next.id.split('.').at(-1)}-${base.localDate}-r${revision}`,
+    packetId: `te-${next.id.split('.').slice(1).join('-')}-${base.localDate}-r${revision}`,
     revision,
     primaryUnitId: next.id,
     unitIds: [...base.unitIds, next.id],

@@ -1,0 +1,187 @@
+{
+  "set": {
+    "id": "lattice-lesson-2-models",
+    "title": "Lesson 2 — model sentences (draft, built from the tutor's words)",
+    "lang": "te",
+    "date": "2026-12-10T00:00:00.000Z",
+    "notes": "Authored from verified Lesson 2 spellings. Needs a tutor check before it counts as approved."
+  },
+  "items": [
+    {
+      "id": "s0yrk5ln0e64q",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నాకు కాఫీ ఇష్టం.",
+      "rom": "Naaku coffee ishtam.",
+      "en": "I like coffee.",
+      "source": "Lesson 2 models (draft)",
+      "group": "l2u01 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s0bmuok51kila",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నాకు ఒక కాఫీ కావాలి.",
+      "rom": "Naaku oka coffee kaavaali.",
+      "en": "I want a coffee.",
+      "source": "Lesson 2 models (draft)",
+      "group": "l2u02 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s0cgx8j502fud",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నీకు కాఫీ ఇష్టమా?",
+      "rom": "Neeku coffee ishtamaa?",
+      "en": "Do you like coffee?",
+      "source": "Lesson 2 models (draft)",
+      "group": "l2u03 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s1dgxdq90nbtf",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నా ఫ్రెండ్ కి కాఫీ ఇష్టం.",
+      "rom": "Naa friend ki coffee ishtam.",
+      "en": "My friend likes coffee.",
+      "source": "Lesson 2 models (draft)",
+      "group": "l2u03 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s0p30jrz0ugqz",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "రవి కి మూవీస్ చాలా ఇష్టం.",
+      "rom": "Ravi ki movies chaala ishtam.",
+      "en": "Ravi likes movies a lot.",
+      "source": "Lesson 2 models (draft)",
+      "group": "l2u03 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s1kxe4cz1axro",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "మీరు ఎక్కడ ఉన్నారు?",
+      "rom": "Meeru ekkada unnaaru?",
+      "en": "Where are you?",
+      "source": "Lesson 2 models (draft)",
+      "group": "l2u04 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s1wa1eey1go4g",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "ఆమె ఆఫీస్ లో ఉంది.",
+      "rom": "Aame office lo undhi.",
+      "en": "She's in the office.",
+      "source": "Lesson 2 models (draft)",
+      "group": "l2u04 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s15zq78m19kiv",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "అతను ఆఫీస్ లో లేదు.",
+      "rom": "Athanu office lo ledu.",
+      "en": "He isn't in the office.",
+      "source": "Lesson 2 models (draft)",
+      "group": "l2u05 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s1qor4s70bh2d",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "అతను రవి కాదు.",
+      "rom": "Athanu Ravi kaadhu.",
+      "en": "He isn't Ravi.",
+      "source": "Lesson 2 models (draft)",
+      "group": "l2u06 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s1aw7u150xkj1",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నేను బాగున్నాను.",
+      "rom": "Nenu baagunnaanu.",
+      "en": "I'm fine.",
+      "source": "Lesson 2 models (draft)",
+      "group": "l2u09 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s0kq8hhk093uq",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నువ్వు ఎప్పుడు ఇంటికి వెళ్తావు?",
+      "rom": "Nuvvu eppudu intiki velthaavu?",
+      "en": "When will you go home?",
+      "source": "Lesson 2 models (draft)",
+      "group": "l2u09 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s01lbng30am5b",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "ఇది నా కాఫీ.",
+      "rom": "Idhi naa coffee.",
+      "en": "This is my coffee.",
+      "source": "Lesson 2 models (draft)",
+      "group": "l2u10 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s1dxl60b0ecy5",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నా కాఫీ ఏది?",
+      "rom": "Naa coffee edi?",
+      "en": "Which one is my coffee?",
+      "source": "Lesson 2 models (draft)",
+      "group": "l2u10 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s05qhjhq02m3w",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "అది నాకు వద్దు.",
+      "rom": "Adhi naaku vaddhu.",
+      "en": "I don't want that.",
+      "source": "Lesson 2 models (draft)",
+      "group": "l2u10 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s0vfvrjv0e5ob",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నాకు చలి గా ఉంది.",
+      "rom": "Naaku chali ga undhi.",
+      "en": "I'm cold.",
+      "source": "Lesson 2 models (draft)",
+      "group": "l2u11 model",
+      "validation": "draft"
+    },
+    {
+      "id": "s18uiqnn0exeu",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "అతను ఫాస్ట్ గా వెళ్తున్నాడు.",
+      "rom": "Athanu fast ga velthunnaadu.",
+      "en": "He's going fast.",
+      "source": "Lesson 2 models (draft)",
+      "group": "l2u11 model",
+      "validation": "draft"
+    }
+  ]
+}

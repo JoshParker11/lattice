@@ -7,7 +7,7 @@
 import { seededRandom, shuffled } from '../../src/core/ids'
 import type { AnswerCheck, Person, Probe, Tense } from '../../src/core/types'
 import { compose, type Composed, type Frame } from './frames'
-import { analyze, lexicon, PERSONS, scriptOf, SUBJECTS, TENSES } from './lexicon'
+import { analyze, BE, FORMS, lexicon, PERSONS, scriptOf, SUBJECTS, TENSES, tokensOf } from './lexicon'
 import type { ExtraProbe, UnitDef } from './units'
 
 export const norm = (rom: string) => rom.toLowerCase().replace(/[.,!?]/g, '').replace(/\s+/g, ' ').trim()
@@ -214,6 +214,17 @@ export function generateProbes(ctx: ProbeContext): Probe[] {
   for (const x of unit.extras) out.push(extraProbe(x))
 
   function extraProbe(x: ExtraProbe): Probe {
+    if (x.kind === 'choice' && x.givenRom) {
+      analyze(x.givenRom)
+      const opts = x.options ?? []
+      const rand = seededRandom(`${unit.code}|${x.givenRom}|${x.shape}`)
+      const options = shuffled(opts, rand)
+      return {
+        id: nextId(), unitId: ctx.unitId, targetIds: x.targets, skill: 'recognition', shape: x.shape ?? 'meaning', prompt: x.prompt,
+        givenRom: x.givenRom, givenTe: scriptOf(x.givenRom), expected: [opts[0]], options, answer: options.indexOf(opts[0]), en: opts[0],
+        novel: !ctx.seen.has(norm(x.givenRom)), tier: x.tier, validation: lineValidation([x.givenRom], ctx.corpusRoms),
+      }
+    }
     if (x.kind === 'choice') {
       const opts = x.options ?? []
       for (const o of opts) if (lexicon.has(o.toLowerCase().split(/[\s.,?!]/)[0])) analyze(o)
@@ -225,6 +236,7 @@ export function generateProbes(ctx: ProbeContext): Probe[] {
         validation: lineValidation(opts.filter((o) => /[a-z]/.test(o)), ctx.corpusRoms),
       }
     }
+    if (typeof x.expected === 'string') return lineProbe(x, x.expected)
     const c = compose(x.expected!)
     const p = produceProbe(c, x.tier, x.targets, x.prompt, undefined, x.skill)
     if (x.givenRom) {
@@ -233,6 +245,31 @@ export function generateProbes(ctx: ProbeContext): Probe[] {
     }
     if (x.kind === 'produce' && x.skill === 'interaction') p.shape = 'ask'
     return p
+  }
+
+  /** A typed-answer prompt for a written-out line: the last word (Telugu is verb-final) must be exact. */
+  function lineProbe(x: ExtraProbe, rom: string): Probe {
+    analyze(rom)
+    const toks = tokensOf(rom)
+    const key = toks.at(-1)!
+    const subj = SUBJECTS[toks[0]] && !subjectRequired(toks[0]) && toks.length > 2 && (FORMS.has(key) || !!BE[key]) ? toks[0] : undefined
+    const optional = toks.filter((t, i) => (i === 0 && t === subj) || ['ippudu', 'ninna', 'repu'].includes(t))
+    const required = toks.slice(0, -1).filter((t) => !optional.includes(t))
+    const expected = [rom]
+    if (subj) {
+      const rest = rom.slice(rom.indexOf(' ') + 1)
+      expected.push(rest.charAt(0).toUpperCase() + rest.slice(1))
+    }
+    const novel = !ctx.seen.has(norm(rom))
+    if (x.tier === 'holdout' && !novel) throw new Error(`${unit.code}: holdout "${rom}" was already taught`)
+    if (x.givenRom) analyze(x.givenRom)
+    const shape = x.kind === 'transform' ? 'transform' : x.kind === 'answer' ? 'answer' : x.skill === 'interaction' ? 'ask' : 'translate'
+    return {
+      id: nextId(), unitId: ctx.unitId, targetIds: x.targets, skill: x.skill, shape, prompt: x.prompt,
+      ...(x.givenRom && { givenRom: x.givenRom, givenTe: scriptOf(x.givenRom) }),
+      expected, expectedTe: scriptOf(rom), en: x.en, check: { verb: key, required, optional }, novel, tier: x.tier,
+      validation: lineValidation([rom, ...(x.givenRom ? [x.givenRom] : [])], ctx.corpusRoms),
+    }
   }
 
   return out

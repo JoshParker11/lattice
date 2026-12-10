@@ -1,4 +1,4 @@
-// Builds the Lesson 1 adaptive curriculum from the tutor's corpus:   npm run content
+// Builds the Lesson 1 and Lesson 2 adaptive curriculum from the tutor's corpora:   npm run content
 //
 // Writes content/curriculum/te/*.json, the corpus annotations sidecar, the model-sentence set and
 // REVIEW.md (every draft line, for the tutor). Item IDs in the corpus never change.
@@ -9,24 +9,32 @@ import path from 'node:path'
 import { itemIdFor, seededRandom, shuffled } from '../src/core/ids'
 import type { Capability, ContentItem, InputAsset, ItemAnnotation, ModelLine, Probe, TeachCard, Unit } from '../src/core/types'
 import { CELLS, CONSTRUCTIONS, FORM_INDEX, LEXEMES, lexemeOfWord } from './content/catalog'
-import { DIALOGUES } from './content/dialogues'
+import { DIALOGUES as DIALOGUES1 } from './content/dialogues'
 import { compose } from './content/frames'
-import { analyze, corpus, CORPUS_DIR, FORMS, isDraftLine, lexicon, ROOT, scriptOf, SURVIVAL } from './content/lexicon'
+import { DIALOGUES2, UNITS2 } from './content/lesson2'
+import { analyze, BE, CORPORA, corpus, FORMS, isDraftLine, lexicon, PERSON_LABEL, PERSONS, ROOT, scriptOf, SURVIVAL, TENSES, TRANSCRIBED } from './content/lexicon'
 import { generateProbes, norm } from './content/probes'
-import { UNITS } from './content/units'
+import { UNITS as UNITS1 } from './content/units'
 
-const REVISION = 'lesson01-r1'
-const MODEL_SET = 'lattice-lesson-1-models'
+const REVISIONS = ['lesson01-r1', 'lesson02-r1']
+const MODEL_SETS = ['lattice-lesson-1-models', 'lattice-lesson-2-models']
+const UNITS = [...UNITS1, ...UNITS2]
+const DIALOGUES = [...DIALOGUES1, ...DIALOGUES2]
+/** 1 for Lesson 1 codes (u01), 2 for Lesson 2 codes (l2u01). */
+const lessonOf = (code: string) => (code.startsWith('l2') ? 2 : 1)
+const bare = (code: string) => (lessonOf(code) === 2 ? code.slice(2) : code)
 const write = (rel: string, data: unknown) => {
   const file = path.join(ROOT, rel)
   mkdirSync(path.dirname(file), { recursive: true })
   writeFileSync(file, typeof data === 'string' ? data : JSON.stringify(data, null, 2) + '\n', 'utf8')
 }
-const unitId = (code: string) => `te.l01.${code}`
+const unitId = (code: string) => `te.l0${lessonOf(code)}.${bare(code)}`
+const displayCode = (code: string) => `${lessonOf(code) === 2 ? '2.' : ''}${bare(code).slice(1).replace(/^0(?=\d)/, '')}`
 const ignorable = (id: string) => id.startsWith('te.loan.') || id.startsWith('te.morph.')
 
 // ── Corpus annotations ──────────────────────────────────────────────────────────────────
 const annotations: Record<string, ItemAnnotation> = {}
+const BE_CELLS = (rom: string) => (BE[rom] ? [BE[rom].neg ? 'te.be.neg' : 'te.be.loc'] : [])
 for (const it of corpus.items) {
   if (it.kind === 'word') {
     const lex = lexemeOfWord(it.rom, it.group ?? '')!
@@ -34,8 +42,8 @@ for (const it of corpus.items) {
     const f = FORMS.get(r)
     const L = LEXEMES[lex]
     const isDative = L.kind === 'lexeme' && L.pos === 'pronoun' && r !== L.rom.toLowerCase()
-    const cellIds = f ? f.cellIds : isDative ? ['te.case.recipient'] : lex === 'te.morph.aa' ? ['te.q.yesno'] : lex === 'te.morph.ki' ? ['te.case.destination', 'te.case.recipient'] : []
-    const role = L.kind === 'morpheme' ? 'morpheme' : L.kind === 'chunk' ? 'chunk' : f || isDative ? 'surface-form' : 'vocab'
+    const cellIds = f ? f.cellIds : BE[r] ? BE_CELLS(r) : isDative ? ['te.case.recipient'] : lex === 'te.morph.aa' ? ['te.q.yesno'] : lex === 'te.morph.ki' ? ['te.case.destination', 'te.case.recipient'] : []
+    const role = L.kind === 'morpheme' ? 'morpheme' : L.kind === 'chunk' ? 'chunk' : f || BE[r] || isDative ? 'surface-form' : 'vocab'
     annotations[it.id] = { itemId: it.id, lexemeIds: [lex], cellIds, role, ...(f?.persons.length === 1 && { person: f.persons[0] }), ...(f && { tense: f.tense, polarity: f.neg ? 'neg' : 'pos' }) }
   } else {
     const a = analyze(it.rom)
@@ -74,7 +82,8 @@ const seen = new Set<string>()
 const draftLines: { where: string; rom: string; te: string; en: string }[] = []
 const lexemesSoFar: string[] = []
 
-function modelFor(rom: string, en: string, where: string): ModelLine {
+const modelLesson = new Map<string, number>()
+function modelFor(rom: string, en: string, where: string, lesson: number): ModelLine {
   const a = analyze(rom)
   const corpusItem = corpusByRom.get(norm(rom))
   let itemId = corpusItem?.id
@@ -82,10 +91,11 @@ function modelFor(rom: string, en: string, where: string): ModelLine {
   if (!itemId) {
     itemId = itemIdFor('te', 'sentence', te, rom)
     const ok = approved.has(norm(rom))
-    if (!modelItems.some((m) => m.id === itemId)) modelItems.push({ id: itemId, kind: 'sentence', lang: 'te', target: te, rom, en, source: `Lesson 1 models${ok ? '' : ' (draft)'}`, group: where, validation: ok ? 'tutor' : 'draft' })
+    if (!modelItems.some((m) => m.id === itemId)) modelItems.push({ id: itemId, kind: 'sentence', lang: 'te', target: te, rom, en, source: `Lesson ${lesson} models${ok ? '' : ' (draft)'}`, group: where, validation: ok ? 'tutor' : 'draft' })
     if (!ok) draftLines.push({ where, rom, te, en })
   }
   const id = `m.${itemId}`
+  if (!modelLesson.has(id)) modelLesson.set(id, lesson)
   models[id] = { id, te, rom, en: corpusItem?.en ?? en, lexemeIds: a.lexemeIds, cellIds: a.cellIds, itemId, validation: corpusItem || approved.has(norm(rom)) ? 'tutor' : 'draft' }
   seen.add(norm(rom))
   return models[id]
@@ -105,10 +115,11 @@ UNITS.forEach((u, i) => {
   const known = (t: string) => ignorable(t) || supported.has(t) || (introducedBy.has(t) && introducedBy.get(t)! <= i)
   lexemesSoFar.push(...u.lex)
 
+  const lesson = lessonOf(u.code)
   const modelIds: string[] = []
   for (const f of u.models) {
-    const c = compose(f)
-    const m = modelFor(c.rom, c.en, `${u.code} model`)
+    const c = 'rom' in f ? f : compose(f)
+    const m = modelFor(c.rom, c.en, `${u.code} model`, lesson)
     modelIds.push(m.id)
     use(i, [...m.lexemeIds, ...m.cellIds])
   }
@@ -121,7 +132,7 @@ UNITS.forEach((u, i) => {
       continue
     }
     const existing = Object.values(models).find((m) => norm(m.rom) === norm(card))
-    const m = existing ?? modelFor(card, hit?.en ?? '', `${u.code} card`)
+    const m = existing ?? modelFor(card, hit?.en ?? '', `${u.code} card`, lesson)
     if (!hit && !existing) throw new Error(`${u.code}: card "${card}" is neither a corpus item nor a model`)
     newItemIds.push(m.itemId)
     if (!modelIds.includes(m.id)) modelIds.push(m.id)
@@ -130,7 +141,7 @@ UNITS.forEach((u, i) => {
 
   const inputIds: string[] = []
   for (const d of DIALOGUES.filter((x) => x.unit === u.code)) {
-    const aid = `te.l01.${d.id}`
+    const aid = `te.l0${lesson}.${bare(d.id)}`
     const lines = d.lines.map(([speaker, rom, en]) => {
       seen.add(norm(rom))
       if (isDraftLine(rom) || !checkedRoms.has(norm(rom))) draftLines.push({ where: `dialogue ${d.id}`, rom, te: scriptOf(rom), en })
@@ -173,9 +184,21 @@ UNITS.forEach((u, i) => {
   const verbCells = u.targets.filter((t) => /^te\.(form|neg)\./.test(t))
   const cons = [...new Set(verbCells.map((c) => CELLS[c].constructionId))]
   let table: TeachCard['table']
+  const verbs = ['go', 'do', 'watch', 'eat'].filter((v) => known(`te.lex.${v}`))
   if (cons.length) {
-    const rows = cons.flatMap((con) => CONSTRUCTIONS[con].cellIds.filter((c) => known(c)).map((c) => ({ label: CELLS[c].label, cells: CELLS[c].forms.map((f) => f.rom) })))
-    table = { columns: ['', 'go', 'do'], rows }
+    const rows = cons.flatMap((con) =>
+      CONSTRUCTIONS[con].cellIds.filter((c) => known(c)).map((c) => ({ label: CELLS[c].label, cells: CELLS[c].forms.filter((f) => verbs.includes(f.verb)).map((f) => f.rom) })),
+    )
+    table = { columns: ['', ...verbs], rows }
+  } else if (u.targets.includes('te.verb.watch')) {
+    const people = ['1sg', '3m', '3f'] as const
+    const rows = TENSES.flatMap((t) => people.map((p) => ({ label: CELLS[`te.form.${t}.${p}`].label, cells: CELLS[`te.form.${t}.${p}`].forms.filter((f) => f.verb === 'watch' || f.verb === 'eat').map((f) => f.rom) })))
+    rows.push({ label: CELLS['te.neg.past'].label, cells: CELLS['te.neg.past'].forms.filter((f) => f.verb === 'watch' || f.verb === 'eat').map((f) => f.rom) })
+    table = { columns: ['', 'watch', 'eat'], rows }
+  } else if (u.targets.includes('te.be.loc') || u.targets.includes('te.be.neg')) {
+    const neg = u.targets.includes('te.be.neg')
+    const of = (p: string, n: boolean) => (p === '3m' || p === '3f') && n ? 'ledu' : Object.keys(BE).find((k) => !BE[k].question && BE[k].neg === n && BE[k].person.includes(p as never)) ?? ''
+    table = { columns: neg ? ['', 'is there', "isn't"] : ['', 'is there'], rows: PERSONS.map((p) => ({ label: PERSON_LABEL[p], cells: neg ? [of(p, false), of(p, true)] : [of(p, false)] })) }
   } else if (u.code.startsWith('u12') || u.code.startsWith('u13')) {
     const pron = Object.values(LEXEMES).filter((l) => l.pos === 'pronoun' && known(l.id))
     table = { columns: ['', 'who', 'to whom'], rows: pron.map((l) => ({ label: l.gloss, cells: [l.rom, l.forms.find((f) => f.rom.toLowerCase() !== l.rom.toLowerCase())?.rom ?? ''] })) }
@@ -183,7 +206,7 @@ UNITS.forEach((u, i) => {
   const teach: TeachCard | null = u.rule ? { rule: u.rule, points: u.points, table, exampleIds: modelIds.slice(0, 2), contrast: u.contrast } : null
 
   units.push({
-    id, order: i, code: u.code.slice(1).replace(/^0(?=\d)/, ''), title: u.title, mission: u.mission, goal: u.goal, prerequisites: [],
+    id, order: i, code: displayCode(u.code), title: u.title, mission: u.mission, goal: u.goal, prerequisites: [],
     introduceLexemes: u.lex, supportedLexemes: [...u.supported], introduceTargets: u.targets, reviewTargets: [],
     teach, modelIds, newItemIds, practicePool: [], inputIds, scenario: u.scenario,
     gate: u.gate ? { cellIds: u.gate, recognition: { window: 5, correct: 4 }, production: { window: 5, correct: 4, shapes: 2 }, transfer: { window: 3, correct: 2 } } : null,
@@ -217,7 +240,9 @@ const unplaced: string[] = []
 for (const s of corpusSentences) {
   const a = annotations[s.id]
   const need = [...a.lexemeIds, ...a.cellIds].filter((t) => !ignorable(t))
-  const at = Math.max(0, ...need.map((t) => introducedBy.get(t) ?? 99))
+  // A sentence from a later lesson's notes waits for that lesson.
+  const lessonStart = CORPORA.findIndex((c) => c.set.items.includes(s)) === 1 ? UNITS.findIndex((u) => lessonOf(u.code) === 2) : 0
+  const at = Math.max(lessonStart, ...need.map((t) => introducedBy.get(t) ?? 99))
   if (at >= units.length) unplaced.push(s.rom)
   else units[at].practicePool.push(s.id)
 }
@@ -228,33 +253,54 @@ if (problems.length) {
 }
 
 // ── Write ───────────────────────────────────────────────────────────────────────────────
+const REVISION = REVISIONS.at(-1)!
 const survivalIds = SURVIVAL.map((s) => s.id)
 const lex = Object.fromEntries([...lexicon].sort(([a], [b]) => a.localeCompare(b)))
 write('content/curriculum/te/lexemes.json', { revision: REVISION, lexemes: Object.values(LEXEMES), survivalIds })
 write('content/curriculum/te/constructions.json', { revision: REVISION, constructions: Object.values(CONSTRUCTIONS), cells: Object.values(CELLS) })
-write('content/curriculum/te/lesson-01.json', { revision: REVISION, units, models: Object.values(models), probes: Object.values(probes), capabilities: Object.values(capabilities) })
 write('content/curriculum/te/input.json', { revision: REVISION, inputs: Object.values(inputs) })
 write('content/curriculum/te/lexicon.json', { revision: REVISION, lexicon: lex, forms: FORM_INDEX })
-write(`${CORPUS_DIR}/annotations.json`, { revision: REVISION, annotations: Object.values(annotations) })
-write(`content/sets/${MODEL_SET}/set.json`, {
-  set: { id: MODEL_SET, title: 'Lesson 1 — model sentences (draft, built from the tutor\'s words)', lang: 'te', date: '2026-12-08T00:00:00.000Z', notes: 'Authored from verified Lesson 1 spellings. Needs a tutor check before it counts as approved.' },
-  items: modelItems,
+const lessonOfUnit = (id: string) => Number(id.split('.')[1].slice(1))
+const LESSON_DATES = ['2026-12-08T00:00:00.000Z', '2026-12-10T00:00:00.000Z']
+REVISIONS.forEach((revision, k) => {
+  const n = k + 1
+  const us = units.filter((u) => lessonOfUnit(u.id) === n)
+  write(`content/curriculum/te/lesson-0${n}.json`, {
+    revision, units: us, models: Object.values(models).filter((m) => modelLesson.get(m.id) === n),
+    probes: us.flatMap((u) => u.probeIds.map((id) => probes[id])), capabilities: [...new Set(us.flatMap((u) => u.capabilityIds))].map((id) => capabilities[id]),
+  })
+  const c = CORPORA[k]
+  write(`${c.dir}/annotations.json`, { revision, annotations: c.set.items.map((it) => annotations[it.id]) })
+  write(`content/sets/${MODEL_SETS[k]}/set.json`, {
+    set: { id: MODEL_SETS[k], title: `Lesson ${n} — model sentences (draft, built from the tutor's words)`, lang: 'te', date: LESSON_DATES[k], notes: `Authored from verified Lesson ${n} spellings. Needs a tutor check before it counts as approved.` },
+    items: modelItems.filter((m) => m.source?.startsWith(`Lesson ${n} `)),
+  })
 })
 
 const uniq = new Map(draftLines.map((d) => [norm(d.rom), d]))
 const draftWords = [...lexicon].filter(([, v]) => v.validation === 'draft')
+const isL2 = (where: string) => /\bl2u\d|te\.l02\./.test(where)
+const sentenceLines = (xs: typeof draftLines) => xs.map((d) => `- [ ] ${d.rom} — ${d.te} — ${d.en} _(${d.where})_`)
+const l1 = [...uniq.values()].filter((d) => !isL2(d.where))
+const l2 = [...uniq.values()].filter((d) => isL2(d.where))
 write(
   'content/curriculum/te/REVIEW.md',
   [
-    '# Lesson 1: lines for the tutor to check',
+    '# Lessons 1 and 2: lines for the tutor to check',
     '',
-    `Revision ${REVISION}. Generated by \`npm run content\`. Every line below was composed from the tutor's own Lesson 1`,
+    `Revisions ${REVISIONS.join(', ')}. Generated by \`npm run content\`. Every line below was composed from the tutor's own`,
     'spellings, but the sentence itself is new, so it stays **draft** until checked. Tick a line when it sounds natural in',
     'everyday Hyderabad Telugu; note a better version next to any that doesn\'t.',
     '',
     '## Forms made by rule (not in the tutor\'s material)',
     '',
     ...draftWords.map(([rom, v]) => `- [ ] ${rom} — ${v.te}`),
+    '',
+    '## Lesson 2: Telugu script transcribed from romanized notes',
+    '',
+    'The Lesson 2 notes were romanized only; this script was written to match. Check spelling, vowel length and d / dh.',
+    '',
+    ...[...TRANSCRIBED].sort().map((w) => `- [ ] ${w} — ${lexicon.get(w)?.te ?? ''}`),
     '',
     '## Survival phrases',
     '',
@@ -264,14 +310,20 @@ write(
     '',
     '- [ ] Thinu / Thinaki: spelling, meaning and whether it is natural in the target dialect (not taught until confirmed).',
     '- [ ] Question vowel length, the she-forms (velthondi / velthundi / velladhu) and the d / dh contrast.',
+    '- [ ] Lesson 2: is "Naaku aakali ga undhi" written as one word (ఆకలిగా) or apart, and is "Aame … velthaaru" the usual respectful form?',
+    '- [ ] Lesson 2: Thanu with -aadu vs -undi / -ondi, and whether velthondi is natural for a planned trip.',
     '',
-    `## Sentences (${uniq.size})`,
+    `## Lesson 1 sentences (${l1.length})`,
     '',
-    ...[...uniq.values()].map((d) => `- [ ] ${d.rom} — ${d.te} — ${d.en} _(${d.where})_`),
+    ...sentenceLines(l1),
+    '',
+    `## Lesson 2 sentences (${l2.length})`,
+    '',
+    ...sentenceLines(l2),
     '',
   ].join('\n'),
 )
 
-const counts = units.map((u) => `${u.code.padEnd(4)} pre=[${u.prerequisites.map((p) => p.replace('te.l01.u', '')).join(',')}] cards=${u.newItemIds.length} probes=${u.probeIds.length} pool=${u.practicePool.length} input=${u.inputIds.length}`)
+const counts = units.map((u) => `${u.code.padEnd(5)} pre=[${u.prerequisites.map((p) => p.replace(/^te\.l0(\d)\.u0?/, (_, l) => (l === '1' ? '' : `${l}.`))).join(',')}] cards=${u.newItemIds.length} probes=${u.probeIds.length} pool=${u.practicePool.length} input=${u.inputIds.length}`)
 console.log(counts.join('\n'))
 console.log(`\n${Object.keys(LEXEMES).length} headwords, ${Object.keys(CELLS).length} cells, ${Object.keys(models).length} models (${modelItems.length} new), ${Object.keys(probes).length} probes, ${Object.keys(inputs).length} dialogues, ${uniq.size} draft lines for review.`)

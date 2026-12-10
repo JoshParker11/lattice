@@ -140,7 +140,7 @@ export function tutorHandoff(cur: Curriculum, s: LearnerState, now: number, tz: 
     '',
     '## Proposed next',
     '',
-    ...(next.length ? next.map((u) => `- ${u.title}: ${u.goal}`) : ['- Lesson 1 complete: ready for the next block (location, existence, here/there).']),
+    ...(next.length ? next.map((u) => `- ${u.title}: ${u.goal}`) : ['- Every lesson so far is complete: ready for the next block of new material.']),
     '',
   ].join('\n')
 }

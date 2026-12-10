@@ -6,15 +6,26 @@ import type { Skill } from '../../src/core/types'
 import type { Frame } from './frames'
 
 export interface ExtraProbe {
-  kind: 'choice' | 'produce' | 'answer'
+  kind: 'choice' | 'produce' | 'answer' | 'transform'
   targets: string[]
   skill: Skill
   prompt: string
   /** choice: Telugu or English options (first is correct; shuffled at build). produce/answer: the expected Telugu. */
   options?: string[]
-  expected?: Frame
+  /** A frame, or a written-out romanized line (Lesson 2). */
+  expected?: Frame | string
+  /** English meaning of a written-out expected line. */
+  en?: string
   givenRom?: string
+  /** choice with givenRom: what the Telugu line means, read or heard. */
+  shape?: 'meaning' | 'listen'
   tier: 'practice' | 'holdout'
+}
+
+/** A model sentence written out (Lesson 2), instead of a frame. */
+export interface Line {
+  rom: string
+  en: string
 }
 
 export interface UnitDef {
@@ -30,7 +41,7 @@ export interface UnitDef {
   rule: string
   points: string[]
   contrast?: string
-  models: Frame[]
+  models: (Frame | Line)[]
   /** Flashcards to start: corpus word romanizations, or sentence romanizations (corpus or model). */
   cards: string[]
   probeCells: string[]

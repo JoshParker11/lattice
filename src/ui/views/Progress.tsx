@@ -188,6 +188,7 @@ function milestones(m: Mastery) {
     ['50 words recognized', rec >= 50],
     ['Lesson 1 integrated', isPassed(m.units['te.l01.u14'])],
     ['100 words recognized', rec >= 100],
+    ['Lesson 2 integrated', isPassed(m.units['te.l02.u12'])],
   ] as [string, boolean][]
 }
 

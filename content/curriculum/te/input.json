@@ -1,5 +1,5 @@
 {
-  "revision": "lesson01-r1",
+  "revision": "lesson02-r1",
   "inputs": [
     {
       "id": "te.l01.u01-a",
@@ -2728,6 +2728,1150 @@
           "kind": "literal",
           "targetIds": [
             "te.case.recipient"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l02.u01-a",
+      "unitId": "te.l02.u01",
+      "kind": "micro",
+      "title": "At the café",
+      "context": "Two friends look at the menu.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Naaku coffee ishtam.",
+          "te": "నాకు కాఫీ ఇష్టం.",
+          "en": "I like coffee."
+        },
+        {
+          "speaker": "B",
+          "rom": "Naaku coffee ishtam ledu. Naaku pizza ishtam.",
+          "te": "నాకు కాఫీ ఇష్టం లేదు. నాకు పిజ్జా ఇష్టం.",
+          "en": "I don't like coffee. I like pizza."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.nenu",
+        "te.loan.coffee",
+        "te.lex.ishtam",
+        "te.lex.ledu",
+        "te.loan.pizza"
+      ],
+      "cellIds": [
+        "te.experiencer",
+        "te.like.pos",
+        "te.like.neg"
+      ],
+      "questions": [
+        {
+          "id": "te.l02.u01-a.q1",
+          "prompt": "What does B like?",
+          "options": [
+            "both",
+            "pizza",
+            "coffee"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.like.pos"
+          ]
+        },
+        {
+          "id": "te.l02.u01-a.q2",
+          "prompt": "What doesn't B like?",
+          "options": [
+            "coffee",
+            "pizza"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.like.neg"
+          ]
+        },
+        {
+          "id": "te.l02.u01-a.q3",
+          "prompt": "How would A say \"I don't like pizza\"?",
+          "options": [
+            "Naaku pizza ishtam.",
+            "Nenu pizza ishtam ledu.",
+            "Naaku pizza ishtam ledu."
+          ],
+          "answer": 2,
+          "kind": "transfer",
+          "targetIds": [
+            "te.like.neg",
+            "te.experiencer"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l02.u02-a",
+      "unitId": "te.l02.u02",
+      "kind": "micro",
+      "title": "Ordering",
+      "context": "A waiter takes your order.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Meeku emi kaavaali?",
+          "te": "మీకు ఏమి కావాలి?",
+          "en": "What would you like?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Naaku oka coffee kaavaali. Pizza vaddhu.",
+          "te": "నాకు ఒక కాఫీ కావాలి. పిజ్జా వద్దు.",
+          "en": "I'd like a coffee. No pizza."
+        },
+        {
+          "speaker": "A",
+          "rom": "Okati?",
+          "te": "ఒకటి?",
+          "en": "One?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Avunu, okati.",
+          "te": "అవును, ఒకటి.",
+          "en": "Yes, one."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.emi",
+        "te.lex.kaavaali",
+        "te.lex.nenu",
+        "te.lex.oka",
+        "te.loan.coffee",
+        "te.loan.pizza",
+        "te.lex.vaddhu",
+        "te.lex.okati",
+        "te.lex.avunu"
+      ],
+      "cellIds": [
+        "te.experiencer",
+        "te.want.pos",
+        "te.want.neg"
+      ],
+      "questions": [
+        {
+          "id": "te.l02.u02-a.q1",
+          "prompt": "What does B want?",
+          "options": [
+            "a pizza",
+            "a coffee",
+            "nothing"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.want.pos"
+          ]
+        },
+        {
+          "id": "te.l02.u02-a.q2",
+          "prompt": "What doesn't B want?",
+          "options": [
+            "pizza",
+            "coffee"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.want.neg"
+          ]
+        },
+        {
+          "id": "te.l02.u02-a.q3",
+          "prompt": "How would B say \"I want a pizza\"?",
+          "options": [
+            "Nenu oka pizza kaavaali.",
+            "Naaku oka pizza kaavaali.",
+            "Naaku oka pizza vaddhu."
+          ],
+          "answer": 1,
+          "kind": "transfer",
+          "targetIds": [
+            "te.want.pos"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l02.u03-a",
+      "unitId": "te.l02.u03",
+      "kind": "micro",
+      "title": "Movie night",
+      "context": "Planning a movie night with a friend.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Neeku movies ishtamaa?",
+          "te": "నీకు మూవీస్ ఇష్టమా?",
+          "en": "Do you like movies?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Avunu, naaku movies chaala ishtam.",
+          "te": "అవును, నాకు మూవీస్ చాలా ఇష్టం.",
+          "en": "Yes, I like movies a lot."
+        },
+        {
+          "speaker": "A",
+          "rom": "Naa friend ki movies ishtam ledu.",
+          "te": "నా ఫ్రెండ్ కి మూవీస్ ఇష్టం లేదు.",
+          "en": "My friend doesn't like movies."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.loan.movies",
+        "te.lex.ishtam",
+        "te.lex.avunu",
+        "te.lex.nenu",
+        "te.lex.chaala",
+        "te.lex.naa",
+        "te.loan.friend",
+        "te.lex.ledu"
+      ],
+      "cellIds": [
+        "te.experiencer",
+        "te.like.q",
+        "te.like.pos",
+        "te.poss",
+        "te.experiencer.other",
+        "te.like.neg"
+      ],
+      "questions": [
+        {
+          "id": "te.l02.u03-a.q1",
+          "prompt": "Does B like movies?",
+          "options": [
+            "No",
+            "Yes, a lot",
+            "Not much"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.like.q"
+          ]
+        },
+        {
+          "id": "te.l02.u03-a.q2",
+          "prompt": "Who doesn't like movies?",
+          "options": [
+            "B",
+            "A",
+            "A's friend"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.experiencer.other"
+          ]
+        },
+        {
+          "id": "te.l02.u03-a.q3",
+          "prompt": "How would A ask an elder the same question?",
+          "options": [
+            "Neeku movies ishtamaa?",
+            "Meeku movies ishtamaa?",
+            "Meeku movies ishtam."
+          ],
+          "answer": 1,
+          "kind": "transfer",
+          "targetIds": [
+            "te.like.q"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l02.u04-a",
+      "unitId": "te.l02.u04",
+      "kind": "micro",
+      "title": "Where is everyone?",
+      "context": "A phone call to find out where people are.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Meeru ekkada unnaaru?",
+          "te": "మీరు ఎక్కడ ఉన్నారు?",
+          "en": "Where are you?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Nenu mall lo unnaanu. Meeru?",
+          "te": "నేను మాల్ లో ఉన్నాను. మీరు?",
+          "en": "I'm at the mall. And you?"
+        },
+        {
+          "speaker": "A",
+          "rom": "Nenu office lo unnaanu. Ravi gym lo unnaadu.",
+          "te": "నేను ఆఫీస్ లో ఉన్నాను. రవి జిమ్ లో ఉన్నాడు.",
+          "en": "I'm at the office. Ravi is at the gym."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.meeru",
+        "te.lex.ekkada",
+        "te.lex.be",
+        "te.lex.nenu",
+        "te.loan.mall",
+        "te.morph.lo",
+        "te.loan.office",
+        "te.loan.ravi",
+        "te.loan.gym"
+      ],
+      "cellIds": [
+        "te.be.loc",
+        "te.case.in"
+      ],
+      "questions": [
+        {
+          "id": "te.l02.u04-a.q1",
+          "prompt": "Where is B?",
+          "options": [
+            "at the mall",
+            "at the gym",
+            "at the office"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.be.loc",
+            "te.case.in"
+          ]
+        },
+        {
+          "id": "te.l02.u04-a.q2",
+          "prompt": "Where is Ravi?",
+          "options": [
+            "at the gym",
+            "at the mall",
+            "going to the gym"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.case.in"
+          ]
+        },
+        {
+          "id": "te.l02.u04-a.q3",
+          "prompt": "How would B say \"I'm going to the mall\"?",
+          "options": [
+            "Nenu mall ki velthunnaanu.",
+            "Nenu mall lo unnaanu.",
+            "Nenu mall lo velthunnaanu."
+          ],
+          "answer": 0,
+          "kind": "transfer",
+          "targetIds": [
+            "te.case.in"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l02.u05-a",
+      "unitId": "te.l02.u05",
+      "kind": "micro",
+      "title": "Looking for Ravi",
+      "context": "Someone needs Ravi and asks around.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Ravi office lo unnaadaa?",
+          "te": "రవి ఆఫీస్ లో ఉన్నాడా?",
+          "en": "Is Ravi in the office?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Ledu, Ravi office lo ledu. Ravi gym lo unnaadu.",
+          "te": "లేదు, రవి ఆఫీస్ లో లేదు. రవి జిమ్ లో ఉన్నాడు.",
+          "en": "No, Ravi isn't in the office. He's at the gym."
+        },
+        {
+          "speaker": "A",
+          "rom": "Priya ekkada undhi?",
+          "te": "ప్రియ ఎక్కడ ఉంది?",
+          "en": "Where is Priya?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Priya mall lo undhi.",
+          "te": "ప్రియ మాల్ లో ఉంది.",
+          "en": "Priya is at the mall."
+        }
+      ],
+      "lexemeIds": [
+        "te.loan.ravi",
+        "te.loan.office",
+        "te.morph.lo",
+        "te.lex.be",
+        "te.lex.ledu",
+        "te.loan.gym",
+        "te.loan.priya",
+        "te.lex.ekkada",
+        "te.loan.mall"
+      ],
+      "cellIds": [
+        "te.case.in",
+        "te.be.loc",
+        "te.q.yesno",
+        "te.be.neg"
+      ],
+      "questions": [
+        {
+          "id": "te.l02.u05-a.q1",
+          "prompt": "Is Ravi in the office?",
+          "options": [
+            "No, he's at the gym",
+            "No, he's at the mall",
+            "Yes"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.be.neg"
+          ]
+        },
+        {
+          "id": "te.l02.u05-a.q2",
+          "prompt": "Where is Priya?",
+          "options": [
+            "at the mall",
+            "at the office",
+            "at the gym"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.be.loc"
+          ]
+        },
+        {
+          "id": "te.l02.u05-a.q3",
+          "prompt": "How do you say \"I'm not at the gym\"?",
+          "options": [
+            "Nenu gym lo lenu.",
+            "Nenu gym ki vellaledu.",
+            "Nenu gym lo ledu."
+          ],
+          "answer": 0,
+          "kind": "transfer",
+          "targetIds": [
+            "te.be.neg"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l02.u06-a",
+      "unitId": "te.l02.u06",
+      "kind": "micro",
+      "title": "At the airport",
+      "context": "Two travellers check their flight.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Mana flight ippudu kadha?",
+          "te": "మన ఫ్లైట్ ఇప్పుడు కదా?",
+          "en": "Our flight is now, isn't it?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Kaadhu, mana flight ippudu ledu. Repu.",
+          "te": "కాదు, మన ఫ్లైట్ ఇప్పుడు లేదు. రేపు.",
+          "en": "No, our flight isn't now. It's tomorrow."
+        },
+        {
+          "speaker": "A",
+          "rom": "Repu? Naaku coffee kaavaali.",
+          "te": "రేపు? నాకు కాఫీ కావాలి.",
+          "en": "Tomorrow? I want a coffee."
+        },
+        {
+          "speaker": "B",
+          "rom": "Naaku coffee vaddhu.",
+          "te": "నాకు కాఫీ వద్దు.",
+          "en": "I don't want coffee."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.mana",
+        "te.loan.flight",
+        "te.lex.ippudu",
+        "te.lex.kadha",
+        "te.lex.kaadhu",
+        "te.lex.ledu",
+        "te.lex.repu",
+        "te.lex.nenu",
+        "te.loan.coffee",
+        "te.lex.kaavaali",
+        "te.lex.vaddhu"
+      ],
+      "cellIds": [
+        "te.poss",
+        "te.q.tag",
+        "te.no.kaadhu",
+        "te.be.neg",
+        "te.experiencer",
+        "te.want.pos",
+        "te.want.neg"
+      ],
+      "questions": [
+        {
+          "id": "te.l02.u06-a.q1",
+          "prompt": "When is the flight?",
+          "options": [
+            "yesterday",
+            "tomorrow",
+            "now"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.no.kaadhu"
+          ]
+        },
+        {
+          "id": "te.l02.u06-a.q2",
+          "prompt": "Who doesn't want coffee?",
+          "options": [
+            "both",
+            "A",
+            "B"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.no.choice"
+          ]
+        },
+        {
+          "id": "te.l02.u06-a.q3",
+          "prompt": "B is sure the flight is tomorrow and checks with A. Which fits?",
+          "options": [
+            "Mana flight repu ledu.",
+            "Mana flight repu kaadhu.",
+            "Mana flight repu kadha?"
+          ],
+          "answer": 2,
+          "kind": "transfer",
+          "targetIds": [
+            "te.q.tag"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l02.u07-a",
+      "unitId": "te.l02.u07",
+      "kind": "micro",
+      "title": "Friday night",
+      "context": "A friend calls in the evening.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Nuvvu ippudu emi chesthunnaavu?",
+          "te": "నువ్వు ఇప్పుడు ఏమి చేస్తున్నావు?",
+          "en": "What are you doing now?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Nenu movies chusthunnaanu. Pizza thintunnaanu.",
+          "te": "నేను మూవీస్ చూస్తున్నాను. పిజ్జా తింటున్నాను.",
+          "en": "I'm watching movies. I'm eating pizza."
+        },
+        {
+          "speaker": "A",
+          "rom": "Nenu ninna pizza thinnaanu. Repu movies chusthaanu.",
+          "te": "నేను నిన్న పిజ్జా తిన్నాను. రేపు మూవీస్ చూస్తాను.",
+          "en": "I ate pizza yesterday. I'll watch movies tomorrow."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ippudu",
+        "te.lex.emi",
+        "te.lex.do",
+        "te.lex.nenu",
+        "te.loan.movies",
+        "te.lex.watch",
+        "te.loan.pizza",
+        "te.lex.eat",
+        "te.lex.ninna",
+        "te.lex.repu"
+      ],
+      "cellIds": [
+        "te.form.progressive.2sg",
+        "te.form.progressive.1sg",
+        "te.verb.watch",
+        "te.verb.eat",
+        "te.form.past.1sg",
+        "te.form.future.1sg"
+      ],
+      "questions": [
+        {
+          "id": "te.l02.u07-a.q1",
+          "prompt": "What is B doing?",
+          "options": [
+            "watching movies and eating pizza",
+            "going to the movies",
+            "only eating pizza"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.verb.watch"
+          ]
+        },
+        {
+          "id": "te.l02.u07-a.q2",
+          "prompt": "When did A eat pizza?",
+          "options": [
+            "now",
+            "tomorrow",
+            "yesterday"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.verb.eat"
+          ]
+        },
+        {
+          "id": "te.l02.u07-a.q3",
+          "prompt": "How would B ask \"Did you watch movies yesterday?\"",
+          "options": [
+            "Nuvvu ninna movies chusaavu.",
+            "Nuvvu ninna movies chusthaavaa?",
+            "Nuvvu ninna movies chusaavaa?"
+          ],
+          "answer": 2,
+          "kind": "transfer",
+          "targetIds": [
+            "te.verb.watch"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l02.u08-a",
+      "unitId": "te.l02.u08",
+      "kind": "micro",
+      "title": "Weekend plans",
+      "context": "Catching up on what friends are doing.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Ravi repu ekkadiki velthaadu?",
+          "te": "రవి రేపు ఎక్కడికి వెళ్తాడు?",
+          "en": "Where will Ravi go tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Thanu repu mall ki velthaadu.",
+          "te": "తను రేపు మాల్ కి వెళ్తాడు.",
+          "en": "He'll go to the mall tomorrow."
+        },
+        {
+          "speaker": "A",
+          "rom": "Priya?",
+          "te": "ప్రియ?",
+          "en": "And Priya?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Thanu next week Delhi ki velthundi.",
+          "te": "తను నెక్స్ట్ వీక్ ఢిల్లీ కి వెళ్తుంది.",
+          "en": "She'll go to Delhi next week."
+        }
+      ],
+      "lexemeIds": [
+        "te.loan.ravi",
+        "te.lex.repu",
+        "te.lex.ekkadiki",
+        "te.lex.go",
+        "te.lex.thanu",
+        "te.loan.mall",
+        "te.loan.priya",
+        "te.loan.next_week",
+        "te.loan.delhi"
+      ],
+      "cellIds": [
+        "te.form.future.3m",
+        "te.case.destination",
+        "te.ref.thanu",
+        "te.form.future.3f"
+      ],
+      "questions": [
+        {
+          "id": "te.l02.u08-a.q1",
+          "prompt": "Where will Ravi go tomorrow?",
+          "options": [
+            "to the gym",
+            "to the mall",
+            "to Delhi"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.ref.thanu"
+          ]
+        },
+        {
+          "id": "te.l02.u08-a.q2",
+          "prompt": "Who will go to Delhi next week?",
+          "options": [
+            "B",
+            "Ravi",
+            "Priya"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.ref.thanu"
+          ]
+        },
+        {
+          "id": "te.l02.u08-a.q3",
+          "prompt": "B talks politely about an elder going to Delhi. Which fits?",
+          "options": [
+            "Aame next week Delhi ki velthundi.",
+            "Aame next week Delhi ki velthaaru."
+          ],
+          "answer": 1,
+          "kind": "transfer",
+          "targetIds": [
+            "te.register.respect3"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l02.u09-a",
+      "unitId": "te.l02.u09",
+      "kind": "micro",
+      "title": "Bumping into a friend",
+      "context": "You meet a friend in the street.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Nuvvu ela unnaavu?",
+          "te": "నువ్వు ఎలా ఉన్నావు?",
+          "en": "How are you?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Nenu baagunnaanu. Nuvvu?",
+          "te": "నేను బాగున్నాను. నువ్వు?",
+          "en": "I'm fine. You?"
+        },
+        {
+          "speaker": "A",
+          "rom": "Baagunnaanu. Nuvvu eppudu Delhi ki velthaavu?",
+          "te": "బాగున్నాను. నువ్వు ఎప్పుడు ఢిల్లీ కి వెళ్తావు?",
+          "en": "I'm fine. When will you go to Delhi?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Nenu repu Delhi ki velthaanu.",
+          "te": "నేను రేపు ఢిల్లీ కి వెళ్తాను.",
+          "en": "I'll go to Delhi tomorrow."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ela",
+        "te.lex.be",
+        "te.lex.nenu",
+        "te.chunk.baagunnaanu",
+        "te.lex.eppudu",
+        "te.loan.delhi",
+        "te.lex.go",
+        "te.lex.repu"
+      ],
+      "cellIds": [
+        "te.be.loc",
+        "te.case.destination",
+        "te.form.future.2sg",
+        "te.form.future.1sg"
+      ],
+      "questions": [
+        {
+          "id": "te.l02.u09-a.q1",
+          "prompt": "How is B?",
+          "options": [
+            "fine",
+            "hungry",
+            "cold"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.q.wh"
+          ]
+        },
+        {
+          "id": "te.l02.u09-a.q2",
+          "prompt": "When will B go to Delhi?",
+          "options": [
+            "now",
+            "next week",
+            "tomorrow"
+          ],
+          "answer": 2,
+          "kind": "literal",
+          "targetIds": [
+            "te.q.wh"
+          ]
+        },
+        {
+          "id": "te.l02.u09-a.q3",
+          "prompt": "A asks yes/no instead: \"Will you go to Delhi tomorrow?\" Which fits?",
+          "options": [
+            "Nuvvu eppudu Delhi ki velthaavaa?",
+            "Nuvvu repu Delhi ki velthaavaa?",
+            "Nuvvu repu Delhi ki velthaavu?"
+          ],
+          "answer": 1,
+          "kind": "transfer",
+          "targetIds": [
+            "te.q.wh",
+            "te.q.yesno"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l02.u10-a",
+      "unitId": "te.l02.u10",
+      "kind": "micro",
+      "title": "Whose coffee?",
+      "context": "Two cups on the table.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Naa coffee edi?",
+          "te": "నా కాఫీ ఏది?",
+          "en": "Which one is my coffee?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Idhi.",
+          "te": "ఇది.",
+          "en": "This one."
+        },
+        {
+          "speaker": "A",
+          "rom": "Idhi naa coffee kaadhu. Naaku coffee vaddhu. Naaku pizza kaavaali.",
+          "te": "ఇది నా కాఫీ కాదు. నాకు కాఫీ వద్దు. నాకు పిజ్జా కావాలి.",
+          "en": "This isn't my coffee. I don't want coffee. I want pizza."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.naa",
+        "te.loan.coffee",
+        "te.lex.edi",
+        "te.lex.idhi",
+        "te.lex.kaadhu",
+        "te.lex.nenu",
+        "te.lex.vaddhu",
+        "te.loan.pizza",
+        "te.lex.kaavaali"
+      ],
+      "cellIds": [
+        "te.poss",
+        "te.demo.thing",
+        "te.no.kaadhu",
+        "te.experiencer",
+        "te.want.neg",
+        "te.want.pos"
+      ],
+      "questions": [
+        {
+          "id": "te.l02.u10-a.q1",
+          "prompt": "What is A looking for at first?",
+          "options": [
+            "a pizza",
+            "their coffee",
+            "their phone"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.demo.thing"
+          ]
+        },
+        {
+          "id": "te.l02.u10-a.q2",
+          "prompt": "Is that A's coffee?",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "answer": 0,
+          "kind": "literal",
+          "targetIds": [
+            "te.demo.thing",
+            "te.no.kaadhu"
+          ]
+        },
+        {
+          "id": "te.l02.u10-a.q3",
+          "prompt": "How would A say \"That's my coffee\"?",
+          "options": [
+            "Idhi naa coffee.",
+            "Adhi naaku coffee.",
+            "Adhi naa coffee."
+          ],
+          "answer": 2,
+          "kind": "transfer",
+          "targetIds": [
+            "te.demo.thing"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l02.u11-a",
+      "unitId": "te.l02.u11",
+      "kind": "micro",
+      "title": "A cold evening",
+      "context": "Walking home on a cold evening.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Neeku chali ga undhaa?",
+          "te": "నీకు చలి గా ఉందా?",
+          "en": "Are you cold?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Avunu, naaku chali ga undhi.",
+          "te": "అవును, నాకు చలి గా ఉంది.",
+          "en": "Yes, I'm cold."
+        },
+        {
+          "speaker": "A",
+          "rom": "Neeku aakali ga undhaa?",
+          "te": "నీకు ఆకలి గా ఉందా?",
+          "en": "Are you hungry?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Ledu. Naaku coffee kaavaali.",
+          "te": "లేదు. నాకు కాఫీ కావాలి.",
+          "en": "No. I want a coffee."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.chali",
+        "te.morph.ga",
+        "te.lex.be",
+        "te.lex.avunu",
+        "te.lex.nenu",
+        "te.lex.aakali",
+        "te.lex.ledu",
+        "te.loan.coffee",
+        "te.lex.kaavaali"
+      ],
+      "cellIds": [
+        "te.experiencer",
+        "te.adv.ga",
+        "te.feel",
+        "te.q.yesno",
+        "te.want.pos"
+      ],
+      "questions": [
+        {
+          "id": "te.l02.u11-a.q1",
+          "prompt": "Is B cold?",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.feel"
+          ]
+        },
+        {
+          "id": "te.l02.u11-a.q2",
+          "prompt": "What does B want?",
+          "options": [
+            "a pizza",
+            "a coffee",
+            "nothing"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.want.pos"
+          ]
+        },
+        {
+          "id": "te.l02.u11-a.q3",
+          "prompt": "How would B say \"I'm not hungry\"?",
+          "options": [
+            "Naaku aakali ga ledu.",
+            "Naaku aakali ga undhi.",
+            "Nenu aakali ga lenu."
+          ],
+          "answer": 0,
+          "kind": "transfer",
+          "targetIds": [
+            "te.feel"
+          ]
+        }
+      ],
+      "validation": "draft",
+      "revision": 1
+    },
+    {
+      "id": "te.l02.u12-a",
+      "unitId": "te.l02.u12",
+      "kind": "recap",
+      "title": "A day out",
+      "context": "Everything in Lesson 2: how you are, likes, wants and plans.",
+      "lines": [
+        {
+          "speaker": "A",
+          "rom": "Nuvvu ela unnaavu?",
+          "te": "నువ్వు ఎలా ఉన్నావు?",
+          "en": "How are you?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Baagunnaanu. Naaku aakali ga undhi.",
+          "te": "బాగున్నాను. నాకు ఆకలి గా ఉంది.",
+          "en": "Fine. I'm hungry."
+        },
+        {
+          "speaker": "A",
+          "rom": "Neeku pizza ishtamaa?",
+          "te": "నీకు పిజ్జా ఇష్టమా?",
+          "en": "Do you like pizza?"
+        },
+        {
+          "speaker": "B",
+          "rom": "Avunu, naaku pizza chaala ishtam.",
+          "te": "అవును, నాకు పిజ్జా చాలా ఇష్టం.",
+          "en": "Yes, I like pizza a lot."
+        },
+        {
+          "speaker": "A",
+          "rom": "Manamu mall ki velthaamu. Pizza thintaamu, movies chusthaamu.",
+          "te": "మనము మాల్ కి వెళ్తాము. పిజ్జా తింటాము, మూవీస్ చూస్తాము.",
+          "en": "Let's go to the mall. We'll eat pizza and watch movies."
+        }
+      ],
+      "lexemeIds": [
+        "te.lex.nuvvu",
+        "te.lex.ela",
+        "te.lex.be",
+        "te.chunk.baagunnaanu",
+        "te.lex.nenu",
+        "te.lex.aakali",
+        "te.morph.ga",
+        "te.loan.pizza",
+        "te.lex.ishtam",
+        "te.lex.avunu",
+        "te.lex.chaala",
+        "te.lex.manamu",
+        "te.loan.mall",
+        "te.lex.go",
+        "te.lex.eat",
+        "te.loan.movies",
+        "te.lex.watch"
+      ],
+      "cellIds": [
+        "te.be.loc",
+        "te.experiencer",
+        "te.adv.ga",
+        "te.feel",
+        "te.like.q",
+        "te.like.pos",
+        "te.pronoun.inclusive",
+        "te.case.destination",
+        "te.form.future.1pl",
+        "te.verb.eat",
+        "te.verb.watch"
+      ],
+      "questions": [
+        {
+          "id": "te.l02.u12-a.q1",
+          "prompt": "How does B feel?",
+          "options": [
+            "cold",
+            "hungry",
+            "not well"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.feel"
+          ]
+        },
+        {
+          "id": "te.l02.u12-a.q2",
+          "prompt": "What will they do?",
+          "options": [
+            "go home",
+            "eat pizza and watch movies",
+            "only eat pizza"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.verb.eat"
+          ]
+        },
+        {
+          "id": "te.l02.u12-a.q3",
+          "prompt": "Where will they go?",
+          "options": [
+            "to Delhi",
+            "to the mall",
+            "to the office"
+          ],
+          "answer": 1,
+          "kind": "literal",
+          "targetIds": [
+            "te.case.destination"
           ]
         }
       ],

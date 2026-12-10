@@ -1,5 +1,5 @@
 {
-  "revision": "lesson01-r1",
+  "revision": "lesson02-r1",
   "lexemes": [
     {
       "id": "te.lex.nenu",
@@ -1046,6 +1046,738 @@
       "countable": false,
       "loanword": true,
       "te": "డాలస్",
+      "forms": [],
+      "itemIds": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.ishtam",
+      "kind": "lexeme",
+      "rom": "Ishtam",
+      "gloss": "liking (Naaku X ishtam: I like X)",
+      "pos": "noun",
+      "topic": "feelings",
+      "countable": true,
+      "te": "ఇష్టం",
+      "forms": [
+        {
+          "rom": "Ishtam",
+          "te": "ఇష్టం",
+          "itemId": "w1v4t3z61whdf"
+        }
+      ],
+      "itemIds": [
+        "w1v4t3z61whdf"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.kaavaali",
+      "kind": "lexeme",
+      "rom": "Kaavaali",
+      "gloss": "want, need",
+      "pos": "verb",
+      "topic": "feelings",
+      "countable": true,
+      "te": "కావాలి",
+      "forms": [
+        {
+          "rom": "Kaavaali",
+          "te": "కావాలి",
+          "itemId": "w1s9da3900ght"
+        }
+      ],
+      "itemIds": [
+        "w1s9da3900ght"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.vaddhu",
+      "kind": "lexeme",
+      "rom": "Vaddhu",
+      "gloss": "don't want",
+      "pos": "verb",
+      "topic": "feelings",
+      "countable": true,
+      "te": "వద్దు",
+      "forms": [
+        {
+          "rom": "Vaddhu",
+          "te": "వద్దు",
+          "itemId": "w03zh4p50ohef"
+        }
+      ],
+      "itemIds": [
+        "w03zh4p50ohef"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.kaadhu",
+      "kind": "lexeme",
+      "rom": "Kaadhu",
+      "gloss": "no, that's not so",
+      "pos": "interjection",
+      "topic": "conversation",
+      "countable": true,
+      "te": "కాదు",
+      "forms": [
+        {
+          "rom": "Kaadhu",
+          "te": "కాదు",
+          "itemId": "w1fpwjpk0st9e"
+        }
+      ],
+      "itemIds": [
+        "w1fpwjpk0st9e"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.kadha",
+      "kind": "lexeme",
+      "rom": "Kadha",
+      "gloss": "…isn't it?",
+      "pos": "particle",
+      "topic": "conversation",
+      "countable": true,
+      "te": "కదా",
+      "forms": [
+        {
+          "rom": "Kadha",
+          "te": "కదా",
+          "itemId": "w0nj666h1qsr6"
+        }
+      ],
+      "itemIds": [
+        "w0nj666h1qsr6"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.mana",
+      "kind": "lexeme",
+      "rom": "Mana",
+      "gloss": "our (yours and mine)",
+      "pos": "pronoun",
+      "topic": "people",
+      "countable": true,
+      "te": "మన",
+      "forms": [
+        {
+          "rom": "Mana",
+          "te": "మన",
+          "itemId": "w07jkfuo1h5qd"
+        }
+      ],
+      "itemIds": [
+        "w07jkfuo1h5qd"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.naa",
+      "kind": "lexeme",
+      "rom": "Naa",
+      "gloss": "my",
+      "pos": "pronoun",
+      "topic": "people",
+      "countable": true,
+      "te": "నా",
+      "forms": [
+        {
+          "rom": "Naa",
+          "te": "నా",
+          "itemId": "w0doeijw1d9ho"
+        }
+      ],
+      "itemIds": [
+        "w0doeijw1d9ho"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.oka",
+      "kind": "lexeme",
+      "rom": "Oka",
+      "gloss": "a, an",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "te": "ఒక",
+      "forms": [
+        {
+          "rom": "Oka",
+          "te": "ఒక",
+          "itemId": "w16354rf0773g"
+        }
+      ],
+      "itemIds": [
+        "w16354rf0773g"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.okati",
+      "kind": "lexeme",
+      "rom": "Okati",
+      "gloss": "one",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "te": "ఒకటి",
+      "forms": [
+        {
+          "rom": "Okati",
+          "te": "ఒకటి",
+          "itemId": "w05qv5ft09wtv"
+        }
+      ],
+      "itemIds": [
+        "w05qv5ft09wtv"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.chaala",
+      "kind": "lexeme",
+      "rom": "Chaala",
+      "gloss": "a lot, very",
+      "pos": "adverb",
+      "topic": "other",
+      "countable": true,
+      "te": "చాలా",
+      "forms": [
+        {
+          "rom": "Chaala",
+          "te": "చాలా",
+          "itemId": "w1b8r5ni0sogc"
+        }
+      ],
+      "itemIds": [
+        "w1b8r5ni0sogc"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.watch",
+      "kind": "lexeme",
+      "rom": "Chudatam",
+      "gloss": "to watch, to see",
+      "pos": "verb",
+      "topic": "actions",
+      "countable": true,
+      "te": "చూడటం",
+      "forms": [
+        {
+          "rom": "Chudatam",
+          "te": "చూడటం",
+          "itemId": "w1wpjggw1lc64"
+        },
+        {
+          "rom": "Chusaanu",
+          "te": "చూసాను",
+          "itemId": "w1phap971a7sl"
+        },
+        {
+          "rom": "Chusthaanu",
+          "te": "చూస్తాను",
+          "itemId": "w1um278o0yuge"
+        },
+        {
+          "rom": "Chusthunnaanu",
+          "te": "చూస్తున్నాను",
+          "itemId": "w1m32xms13prz"
+        }
+      ],
+      "itemIds": [
+        "w1wpjggw1lc64",
+        "w1phap971a7sl",
+        "w1um278o0yuge",
+        "w1m32xms13prz"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.eat",
+      "kind": "lexeme",
+      "rom": "Thinatam",
+      "gloss": "to eat",
+      "pos": "verb",
+      "topic": "actions",
+      "countable": true,
+      "te": "తినటం",
+      "forms": [
+        {
+          "rom": "Thinatam",
+          "te": "తినటం",
+          "itemId": "w0yy9hrk0aond"
+        },
+        {
+          "rom": "Thinnaanu",
+          "te": "తిన్నాను",
+          "itemId": "w1b0lodt1y2w5"
+        },
+        {
+          "rom": "Thintaanu",
+          "te": "తింటాను",
+          "itemId": "w0h4txu91eb7g"
+        },
+        {
+          "rom": "Thintunnaanu",
+          "te": "తింటున్నాను",
+          "itemId": "w1rugt2l03qty"
+        }
+      ],
+      "itemIds": [
+        "w0yy9hrk0aond",
+        "w1b0lodt1y2w5",
+        "w0h4txu91eb7g",
+        "w1rugt2l03qty"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.be",
+      "kind": "lexeme",
+      "rom": "Undatam",
+      "te": "ఉండటం",
+      "gloss": "to be (somewhere)",
+      "pos": "verb",
+      "topic": "actions",
+      "countable": true,
+      "forms": [
+        {
+          "rom": "Unnaanu",
+          "te": "ఉన్నాను",
+          "itemId": "w1uclwd303ooh"
+        },
+        {
+          "rom": "Lenu",
+          "te": "లేను",
+          "itemId": "w0lnqsmm0g4c9"
+        },
+        {
+          "rom": "Undhi",
+          "te": "ఉంది",
+          "itemId": "w1wjf6uy1gv50"
+        }
+      ],
+      "itemIds": [
+        "w1uclwd303ooh",
+        "w0lnqsmm0g4c9",
+        "w1wjf6uy1gv50"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.ekkada",
+      "kind": "lexeme",
+      "rom": "Ekkada",
+      "gloss": "where? (at)",
+      "pos": "question word",
+      "topic": "questions",
+      "countable": true,
+      "te": "ఎక్కడ",
+      "forms": [],
+      "itemIds": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.chunk.baagunnaanu",
+      "kind": "chunk",
+      "rom": "Baagunnaanu",
+      "gloss": "I'm fine",
+      "pos": "phrase",
+      "topic": "conversation",
+      "countable": true,
+      "te": "బాగున్నాను",
+      "forms": [],
+      "itemIds": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.aakali",
+      "kind": "lexeme",
+      "rom": "Aakali",
+      "gloss": "hunger",
+      "pos": "noun",
+      "topic": "feelings",
+      "countable": true,
+      "te": "ఆకలి",
+      "forms": [
+        {
+          "rom": "Aakali",
+          "te": "ఆకలి",
+          "itemId": "w0vencew1u9nx"
+        }
+      ],
+      "itemIds": [
+        "w0vencew1u9nx"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.chali",
+      "kind": "lexeme",
+      "rom": "Chali",
+      "gloss": "cold, chill",
+      "pos": "noun",
+      "topic": "feelings",
+      "countable": true,
+      "te": "చలి",
+      "forms": [
+        {
+          "rom": "Chali",
+          "te": "చలి",
+          "itemId": "w0b3xllz0yqm0"
+        }
+      ],
+      "itemIds": [
+        "w0b3xllz0yqm0"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.ela",
+      "kind": "lexeme",
+      "rom": "Ela",
+      "gloss": "how?",
+      "pos": "question word",
+      "topic": "questions",
+      "countable": true,
+      "te": "ఎలా",
+      "forms": [
+        {
+          "rom": "Ela",
+          "te": "ఎలా",
+          "itemId": "w1cf17800742v"
+        }
+      ],
+      "itemIds": [
+        "w1cf17800742v"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.ala",
+      "kind": "lexeme",
+      "rom": "Ala",
+      "gloss": "like that",
+      "pos": "adverb",
+      "topic": "this and that",
+      "countable": true,
+      "te": "అలా",
+      "forms": [
+        {
+          "rom": "Ala",
+          "te": "అలా",
+          "itemId": "w1sbm7n10j5zc"
+        }
+      ],
+      "itemIds": [
+        "w1sbm7n10j5zc"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.ila",
+      "kind": "lexeme",
+      "rom": "Ila",
+      "gloss": "like this",
+      "pos": "adverb",
+      "topic": "this and that",
+      "countable": true,
+      "te": "ఇలా",
+      "forms": [
+        {
+          "rom": "Ila",
+          "te": "ఇలా",
+          "itemId": "w09jv50n1yltn"
+        }
+      ],
+      "itemIds": [
+        "w09jv50n1yltn"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.appudu",
+      "kind": "lexeme",
+      "rom": "Appudu",
+      "gloss": "then, at that time",
+      "pos": "adverb",
+      "topic": "time",
+      "countable": true,
+      "te": "అప్పుడు",
+      "forms": [
+        {
+          "rom": "Appudu",
+          "te": "అప్పుడు",
+          "itemId": "w06c4o2z05k3t"
+        }
+      ],
+      "itemIds": [
+        "w06c4o2z05k3t"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.edi",
+      "kind": "lexeme",
+      "rom": "Edi",
+      "gloss": "which (one)?",
+      "pos": "question word",
+      "topic": "questions",
+      "countable": true,
+      "te": "ఏది",
+      "forms": [
+        {
+          "rom": "Edi",
+          "te": "ఏది",
+          "itemId": "w17cpelk0c7ns"
+        }
+      ],
+      "itemIds": [
+        "w17cpelk0c7ns"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.adhi",
+      "kind": "lexeme",
+      "rom": "Adhi",
+      "gloss": "that (thing)",
+      "pos": "pronoun",
+      "topic": "this and that",
+      "countable": true,
+      "te": "అది",
+      "forms": [
+        {
+          "rom": "Adhi",
+          "te": "అది",
+          "itemId": "w1s0y1l20jgni"
+        }
+      ],
+      "itemIds": [
+        "w1s0y1l20jgni"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.idhi",
+      "kind": "lexeme",
+      "rom": "Idhi",
+      "gloss": "this (thing)",
+      "pos": "pronoun",
+      "topic": "this and that",
+      "countable": true,
+      "te": "ఇది",
+      "forms": [
+        {
+          "rom": "Idhi",
+          "te": "ఇది",
+          "itemId": "w0996yyo1yxqx"
+        }
+      ],
+      "itemIds": [
+        "w0996yyo1yxqx"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.morph.ga",
+      "kind": "morpheme",
+      "rom": "-ga",
+      "gloss": "-ly: how something is or feels",
+      "pos": "ending",
+      "topic": "grammar",
+      "countable": false,
+      "te": "గా",
+      "forms": [
+        {
+          "rom": "-ga",
+          "te": "గా",
+          "itemId": "w0e2hi1j1cjfy"
+        }
+      ],
+      "itemIds": [
+        "w0e2hi1j1cjfy"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.morph.lo",
+      "kind": "morpheme",
+      "rom": "-lo",
+      "gloss": "in, at",
+      "pos": "ending",
+      "topic": "grammar",
+      "countable": false,
+      "te": "లో",
+      "forms": [
+        {
+          "rom": "-lo",
+          "te": "లో",
+          "itemId": "w01nv3hh0a3kh"
+        }
+      ],
+      "itemIds": [
+        "w01nv3hh0a3kh"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.loan.pizza",
+      "kind": "lexeme",
+      "rom": "pizza",
+      "gloss": "pizza",
+      "pos": "noun",
+      "topic": "food",
+      "countable": false,
+      "loanword": true,
+      "te": "పిజ్జా",
+      "forms": [],
+      "itemIds": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.loan.coffee",
+      "kind": "lexeme",
+      "rom": "coffee",
+      "gloss": "coffee",
+      "pos": "noun",
+      "topic": "food",
+      "countable": false,
+      "loanword": true,
+      "te": "కాఫీ",
+      "forms": [],
+      "itemIds": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.loan.movies",
+      "kind": "lexeme",
+      "rom": "movies",
+      "gloss": "movies",
+      "pos": "noun",
+      "topic": "things",
+      "countable": false,
+      "loanword": true,
+      "te": "మూవీస్",
+      "forms": [],
+      "itemIds": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.loan.flight",
+      "kind": "lexeme",
+      "rom": "flight",
+      "gloss": "flight",
+      "pos": "noun",
+      "topic": "things",
+      "countable": false,
+      "loanword": true,
+      "te": "ఫ్లైట్",
+      "forms": [],
+      "itemIds": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.loan.friend",
+      "kind": "lexeme",
+      "rom": "friend",
+      "gloss": "friend",
+      "pos": "noun",
+      "topic": "people",
+      "countable": false,
+      "loanword": true,
+      "te": "ఫ్రెండ్",
+      "forms": [],
+      "itemIds": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.loan.fast",
+      "kind": "lexeme",
+      "rom": "fast",
+      "gloss": "fast",
+      "pos": "adverb",
+      "topic": "other",
+      "countable": false,
+      "loanword": true,
+      "te": "ఫాస్ట్",
+      "forms": [],
+      "itemIds": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.loan.next_week",
+      "kind": "lexeme",
+      "rom": "next week",
+      "te": "నెక్స్ట్ వీక్",
+      "gloss": "next week",
+      "pos": "adverb",
+      "topic": "time",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.loan.delhi",
+      "kind": "lexeme",
+      "rom": "Delhi",
+      "gloss": "Delhi",
+      "pos": "name",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "te": "ఢిల్లీ",
+      "forms": [],
+      "itemIds": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.loan.mall",
+      "kind": "lexeme",
+      "rom": "mall",
+      "gloss": "mall",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "te": "మాల్",
+      "forms": [],
+      "itemIds": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.loan.ravi",
+      "kind": "lexeme",
+      "rom": "Ravi",
+      "gloss": "Ravi (a name)",
+      "pos": "name",
+      "topic": "people",
+      "countable": false,
+      "loanword": true,
+      "te": "రవి",
+      "forms": [],
+      "itemIds": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.loan.priya",
+      "kind": "lexeme",
+      "rom": "Priya",
+      "gloss": "Priya (a name)",
+      "pos": "name",
+      "topic": "people",
+      "countable": false,
+      "loanword": true,
+      "te": "ప్రియ",
       "forms": [],
       "itemIds": [],
       "validation": "tutor"

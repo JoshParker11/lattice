@@ -3,20 +3,34 @@
 
 import constructionsJson from '../../content/curriculum/te/constructions.json'
 import inputJson from '../../content/curriculum/te/input.json'
-import lessonJson from '../../content/curriculum/te/lesson-01.json'
+import lesson1Json from '../../content/curriculum/te/lesson-01.json'
+import lesson2Json from '../../content/curriculum/te/lesson-02.json'
 import lexemesJson from '../../content/curriculum/te/lexemes.json'
 import lexiconJson from '../../content/curriculum/te/lexicon.json'
-import annotationsJson from '../../content/sets/telugu-lesson-1-week-1-study-set/annotations.json'
-import corpusJson from '../../content/sets/telugu-lesson-1-week-1-study-set/set.json'
-import modelsJson from '../../content/sets/lattice-lesson-1-models/set.json'
+import annotations1Json from '../../content/sets/telugu-lesson-1-week-1-study-set/annotations.json'
+import corpus1Json from '../../content/sets/telugu-lesson-1-week-1-study-set/set.json'
+import annotations2Json from '../../content/sets/telugu-lesson-2-study-set/annotations.json'
+import corpus2Json from '../../content/sets/telugu-lesson-2-study-set/set.json'
+import models1Json from '../../content/sets/lattice-lesson-1-models/set.json'
+import models2Json from '../../content/sets/lattice-lesson-2-models/set.json'
 import type { Capability, Cell, Construction, ContentSet, Curriculum, InputAsset, Item, ItemAnnotation, Lexeme, ModelLine, Probe, Unit } from './types'
 
 const byId = <T extends { id: string }>(xs: T[]) => Object.fromEntries(xs.map((x) => [x.id, x]))
 
 export function buildCurriculum(): Curriculum {
-  const lesson = lessonJson as unknown as { revision: string; units: Unit[]; models: ModelLine[]; probes: Probe[]; capabilities: Capability[] }
+  type Lesson = { revision: string; units: Unit[]; models: ModelLine[]; probes: Probe[]; capabilities: Capability[] }
+  const lessons = [lesson1Json, lesson2Json] as unknown as Lesson[]
+  const lesson = {
+    revision: lessons.map((l) => l.revision).join('+'),
+    units: lessons.flatMap((l) => l.units),
+    models: lessons.flatMap((l) => l.models),
+    probes: lessons.flatMap((l) => l.probes),
+    capabilities: lessons.flatMap((l) => l.capabilities),
+  }
   const lex = lexiconJson as unknown as { lexicon: Curriculum['lexicon']; forms: Curriculum['forms'] }
-  const annotations: Record<string, ItemAnnotation> = Object.fromEntries((annotationsJson as unknown as { annotations: ItemAnnotation[] }).annotations.map((a) => [a.itemId, a]))
+  const annotations: Record<string, ItemAnnotation> = Object.fromEntries(
+    ([annotations1Json, annotations2Json] as unknown as { annotations: ItemAnnotation[] }[]).flatMap((x) => x.annotations).map((a) => [a.itemId, a]),
+  )
   // Authored model sentences carry their own analysis.
   for (const m of lesson.models) annotations[m.itemId] ??= { itemId: m.itemId, lexemeIds: m.lexemeIds, cellIds: m.cellIds, role: 'sentence' }
   return {
@@ -39,7 +53,7 @@ export function buildCurriculum(): Curriculum {
 }
 
 export const CURRICULUM: Curriculum = buildCurriculum()
-export const CONTENT_SETS: ContentSet[] = [corpusJson as unknown as ContentSet, modelsJson as unknown as ContentSet]
+export const CONTENT_SETS: ContentSet[] = [corpus1Json, models1Json, corpus2Json, models2Json] as unknown as ContentSet[]
 
 /** Study items from the shipped sets (content fields only; status is derived from cards). */
 export function contentItems(sets: ContentSet[] = CONTENT_SETS): Record<string, Item> {

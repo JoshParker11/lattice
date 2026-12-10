@@ -1,5 +1,5 @@
 {
-  "revision": "lesson01-r1",
+  "revision": "lesson02-r1",
   "constructions": [
     {
       "id": "te.form.progressive",
@@ -203,6 +203,256 @@
       ],
       "contrasts": [],
       "validation": "tutor"
+    },
+    {
+      "id": "te.like.q",
+      "title": "Do you like / want?",
+      "grid": "question",
+      "rule": "ishtam → ishtamaa? · kaavaali → kaavaalaa?",
+      "explanation": "The same -aa that makes any yes/no question.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.like.q"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.experiencer",
+      "title": "Who likes: me, you",
+      "grid": "case",
+      "rule": "Naaku, Neeku, Meeku + ishtam / kaavaali",
+      "explanation": "The person who likes, wants or feels is \"to me\", not \"I\".",
+      "prerequisites": [],
+      "cellIds": [
+        "te.experiencer"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.experiencer.other",
+      "title": "Who likes: someone else",
+      "grid": "case",
+      "rule": "Ravi ki, naa friend ki, athaniki + ishtam",
+      "explanation": "Put -ki on a name or a person, just like naaku.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.experiencer.other"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.poss",
+      "title": "My, our",
+      "grid": "referent",
+      "rule": "naa (my) · mana (our: yours and mine)",
+      "explanation": "Before the thing: naa friend, mana flight.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.poss"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.case.in",
+      "title": "In a place",
+      "grid": "case",
+      "rule": "place + lo: Delhi lo, office lo",
+      "explanation": "-lo is \"in, at\"; -ki is \"to\".",
+      "prerequisites": [],
+      "cellIds": [
+        "te.case.in"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.no.kaadhu",
+      "title": "Kaadhu: that's not so",
+      "grid": "negative",
+      "rule": "Kaadhu, … · Athanu Ravi kaadhu",
+      "explanation": "Correcting something that isn't true, or saying someone or something isn't X.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.no.kaadhu"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.q.tag",
+      "title": "…kadha? (isn't it?)",
+      "grid": "question",
+      "rule": "statement + kadha?",
+      "explanation": "Check something you think is true. Answer Avunu or Kaadhu.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.q.tag"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.no.choice",
+      "title": "Which no",
+      "grid": "negative",
+      "rule": "Ledu (isn't there, don't have) · Kaadhu (not so) · Vaddhu (don't want)",
+      "explanation": "Three different noes.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.no.choice"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.verb.watch",
+      "title": "Watch (chudatam)",
+      "grid": "affirmative",
+      "rule": "chusthunna- now · chus- past · chusth- future · chuda- not",
+      "explanation": "The Lesson 1 endings on a new verb.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.verb.watch"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.verb.eat",
+      "title": "Eat (thinatam)",
+      "grid": "affirmative",
+      "rule": "thintunna- now · thinn- past · thint- future · thina- not",
+      "explanation": "The Lesson 1 endings on a new verb.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.verb.eat"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.ref.thanu",
+      "title": "Thanu: he or she",
+      "grid": "referent",
+      "rule": "Thanu … velthaadu (he) · Thanu … velthundi (she)",
+      "explanation": "Thanu is used for anyone you both know; the verb ending says he or she.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.ref.thanu"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.register.respect3",
+      "title": "Respectful he / she",
+      "grid": "discourse",
+      "rule": "Athanu / Aame + -aaru: velthaaru",
+      "explanation": "For an elder or someone you respect, use the -aaru ending even for one person.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.register.respect3"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.q.wh",
+      "title": "Question words: no -aa",
+      "grid": "question",
+      "rule": "ela / eppudu / ekkadiki … -aavu? vs … -aavaa?",
+      "explanation": "With a question word the verb keeps its ending; -aa is only for yes/no questions.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.q.wh"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.demo.thing",
+      "title": "This, that, which",
+      "grid": "referent",
+      "rule": "idhi (this) · adhi (that) · edi (which?)",
+      "explanation": "For things. Like ila / ala / ela and ippudu / appudu / eppudu: i- here, a- there, e- question.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.demo.thing"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.adv.ga",
+      "title": "-ga: how",
+      "grid": "affirmative",
+      "rule": "word + ga: fast ga, aakali ga",
+      "explanation": "Turns a word into how something is done or feels. Works on English words too.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.adv.ga"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.feel",
+      "title": "How you feel",
+      "grid": "affirmative",
+      "rule": "Naaku aakali ga undhi · Naaku chali ga undhi",
+      "explanation": "To me it is hungry: the feeler takes -ku, and undhi ends it.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.feel"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.like",
+      "title": "Like",
+      "grid": "affirmative",
+      "rule": "Naaku X ishtam · Naaku X ishtam ledu",
+      "explanation": "The one who likes takes -ku / -ki (naaku, neeku); the thing liked comes next; ishtam ends it. Add ledu for \"don't like\".",
+      "prerequisites": [],
+      "cellIds": [
+        "te.like.pos",
+        "te.like.neg"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.want",
+      "title": "Want",
+      "grid": "affirmative",
+      "rule": "Naaku X kaavaali · Naaku X vaddhu",
+      "explanation": "Same shape as ishtam: to me, X, is wanted. Vaddhu is \"don't want\" (not ledu).",
+      "prerequisites": [],
+      "cellIds": [
+        "te.want.pos",
+        "te.want.neg"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.be",
+      "title": "Be somewhere",
+      "grid": "affirmative",
+      "rule": "place + lo + unnaanu / unnaavu / unnaaru / unnaadu / undhi",
+      "explanation": "The same endings as the verbs: -aanu I, -aavu you, -aaru you (respectful) / they, -aadu he; she / it: undhi.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.be.loc",
+        "te.be.neg"
+      ],
+      "contrasts": [],
+      "validation": "tutor"
     }
   ],
   "cells": [
@@ -225,6 +475,18 @@
           "rom": "Chesthunnaanu",
           "te": "చేస్తున్నాను",
           "itemId": "w0qvpmgb0yztg"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusthunnaanu",
+          "te": "చూస్తున్నాను",
+          "itemId": "w1m32xms13prz"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thintunnaanu",
+          "te": "తింటున్నాను",
+          "itemId": "w1rugt2l03qty"
         }
       ]
     },
@@ -247,6 +509,16 @@
           "rom": "Chesthunnaamu",
           "te": "చేస్తున్నాము",
           "itemId": "w1io46ht0r9p3"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusthunnaamu",
+          "te": "చూస్తున్నాము"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thintunnaamu",
+          "te": "తింటున్నాము"
         }
       ]
     },
@@ -269,6 +541,16 @@
           "rom": "Chesthunnaavu",
           "te": "చేస్తున్నావు",
           "itemId": "w130vwu20r6lf"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusthunnaavu",
+          "te": "చూస్తున్నావు"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thintunnaavu",
+          "te": "తింటున్నావు"
         }
       ]
     },
@@ -291,6 +573,16 @@
           "rom": "Chesthunnaaru",
           "te": "చేస్తున్నారు",
           "itemId": "w0me15sj0uiow"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusthunnaaru",
+          "te": "చూస్తున్నారు"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thintunnaaru",
+          "te": "తింటున్నారు"
         }
       ]
     },
@@ -313,6 +605,16 @@
           "rom": "Chesthunnaadu",
           "te": "చేస్తున్నాడు",
           "itemId": "w0niof6u1b6hd"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusthunnaadu",
+          "te": "చూస్తున్నాడు"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thintunnaadu",
+          "te": "తింటున్నాడు"
         }
       ]
     },
@@ -335,6 +637,16 @@
           "rom": "Chesthondi",
           "te": "చేస్తోంది",
           "itemId": "w152sg8g12q7m"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusthondi",
+          "te": "చూస్తోంది"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thintondi",
+          "te": "తింటోంది"
         }
       ]
     },
@@ -357,6 +669,16 @@
           "rom": "Chesthunnaaru",
           "te": "చేస్తున్నారు",
           "itemId": "w0me15sj0uiow"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusthunnaaru",
+          "te": "చూస్తున్నారు"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thintunnaaru",
+          "te": "తింటున్నారు"
         }
       ]
     },
@@ -379,6 +701,18 @@
           "rom": "Chesaanu",
           "te": "చేశాను",
           "itemId": "w1oflq5i1np5c"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusaanu",
+          "te": "చూసాను",
+          "itemId": "w1phap971a7sl"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thinnaanu",
+          "te": "తిన్నాను",
+          "itemId": "w1b0lodt1y2w5"
         }
       ]
     },
@@ -401,6 +735,16 @@
           "rom": "Chesaamu",
           "te": "చేశాము",
           "itemId": "w0h4hzmk033s0"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusaamu",
+          "te": "చూసాము"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thinnaamu",
+          "te": "తిన్నాము"
         }
       ]
     },
@@ -423,6 +767,16 @@
           "rom": "Chesaavu",
           "te": "చేశావు",
           "itemId": "w0889akf05aw1"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusaavu",
+          "te": "చూసావు"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thinnaavu",
+          "te": "తిన్నావు"
         }
       ]
     },
@@ -445,6 +799,16 @@
           "rom": "Chesaaru",
           "te": "చేశారు",
           "itemId": "w0bkcr8e020rc"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusaaru",
+          "te": "చూసారు"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thinnaaru",
+          "te": "తిన్నారు"
         }
       ]
     },
@@ -467,6 +831,16 @@
           "rom": "Chesaadu",
           "te": "చేశాడు",
           "itemId": "w1rqo6230ktl7"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusaadu",
+          "te": "చూసాడు"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thinnaadu",
+          "te": "తిన్నాడు"
         }
       ]
     },
@@ -489,6 +863,16 @@
           "rom": "Chesindi",
           "te": "చేసింది",
           "itemId": "w16cluc90yfrq"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusindi",
+          "te": "చూసింది"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thinnadi",
+          "te": "తిన్నది"
         }
       ]
     },
@@ -511,6 +895,16 @@
           "rom": "Chesaaru",
           "te": "చేశారు",
           "itemId": "w0bkcr8e020rc"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusaaru",
+          "te": "చూసారు"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thinnaaru",
+          "te": "తిన్నారు"
         }
       ]
     },
@@ -533,6 +927,18 @@
           "rom": "Chesthaanu",
           "te": "చేస్తాను",
           "itemId": "w1vvydo702255"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusthaanu",
+          "te": "చూస్తాను",
+          "itemId": "w1um278o0yuge"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thintaanu",
+          "te": "తింటాను",
+          "itemId": "w0h4txu91eb7g"
         }
       ]
     },
@@ -555,6 +961,16 @@
           "rom": "Chesthaamu",
           "te": "చేస్తాము",
           "itemId": "w0baiu050ghvv"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusthaamu",
+          "te": "చూస్తాము"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thintaamu",
+          "te": "తింటాము"
         }
       ]
     },
@@ -577,6 +993,16 @@
           "rom": "Chesthaavu",
           "te": "చేస్తావు",
           "itemId": "w04ok1f207l5h"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusthaavu",
+          "te": "చూస్తావు"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thintaavu",
+          "te": "తింటావు"
         }
       ]
     },
@@ -599,6 +1025,16 @@
           "rom": "Chesthaaru",
           "te": "చేస్తారు",
           "itemId": "w01dxn9r0o808"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusthaaru",
+          "te": "చూస్తారు"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thintaaru",
+          "te": "తింటారు"
         }
       ]
     },
@@ -621,6 +1057,16 @@
           "rom": "Chesthaadu",
           "te": "చేస్తాడు",
           "itemId": "w0k6rj2a05f6c"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusthaadu",
+          "te": "చూస్తాడు"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thintaadu",
+          "te": "తింటాడు"
         }
       ]
     },
@@ -643,6 +1089,16 @@
           "rom": "Chesthundi",
           "te": "చేస్తుంది",
           "itemId": "w03kcgae03h2p"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusthundi",
+          "te": "చూస్తుంది"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thintundi",
+          "te": "తింటుంది"
         }
       ]
     },
@@ -665,6 +1121,16 @@
           "rom": "Chesthaaru",
           "te": "చేస్తారు",
           "itemId": "w01dxn9r0o808"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chusthaaru",
+          "te": "చూస్తారు"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thintaaru",
+          "te": "తింటారు"
         }
       ]
     },
@@ -686,6 +1152,16 @@
           "rom": "Cheyatledu",
           "te": "చేయట్లేదు",
           "itemId": "w0qnd6jo0cr67"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chudatledu",
+          "te": "చూడట్లేదు"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thinatledu",
+          "te": "తినట్లేదు"
         }
       ]
     },
@@ -707,6 +1183,16 @@
           "rom": "Cheyaledu",
           "te": "చేయలేదు",
           "itemId": "w0faakmw10qfh"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chudaledu",
+          "te": "చూడలేదు"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thinaledu",
+          "te": "తినలేదు"
         }
       ]
     },
@@ -729,6 +1215,16 @@
           "rom": "Cheyanu",
           "te": "చేయను",
           "itemId": "w07sjuml1gexc"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chudanu",
+          "te": "చూడను"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thinanu",
+          "te": "తినను"
         }
       ]
     },
@@ -751,6 +1247,16 @@
           "rom": "Cheyamu",
           "te": "చేయము",
           "itemId": "w1sfy5nj1uuo2"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chudamu",
+          "te": "చూడము"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thinamu",
+          "te": "తినము"
         }
       ]
     },
@@ -773,6 +1279,16 @@
           "rom": "Cheyavu",
           "te": "చేయవు",
           "itemId": "w02bi9z0149r2"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chudavu",
+          "te": "చూడవు"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thinavu",
+          "te": "తినవు"
         }
       ]
     },
@@ -795,6 +1311,16 @@
           "rom": "Cheyaru",
           "te": "చేయరు",
           "itemId": "w0l59wd11kwlt"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chudaru",
+          "te": "చూడరు"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thinaru",
+          "te": "తినరు"
         }
       ]
     },
@@ -817,6 +1343,16 @@
           "rom": "Cheyadu",
           "te": "చేయడు",
           "itemId": "w04gzpvs1jsg8"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chudadu",
+          "te": "చూడడు"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thinadu",
+          "te": "తినడు"
         }
       ]
     },
@@ -839,6 +1375,16 @@
           "rom": "Cheyadhu",
           "te": "చేయదు",
           "itemId": "w0fkmz4n18osz"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chudadhu",
+          "te": "చూడదు"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thinadhu",
+          "te": "తినదు"
         }
       ]
     },
@@ -861,6 +1407,16 @@
           "rom": "Cheyaru",
           "te": "చేయరు",
           "itemId": "w0l59wd11kwlt"
+        },
+        {
+          "verb": "watch",
+          "rom": "Chudaru",
+          "te": "చూడరు"
+        },
+        {
+          "verb": "eat",
+          "rom": "Thinaru",
+          "te": "తినరు"
         }
       ]
     },
@@ -1041,6 +1597,477 @@
           "rom": "Vaallu",
           "te": "వాళ్ళు",
           "itemId": "w1q3uk5t1wh5n"
+        }
+      ]
+    },
+    {
+      "id": "te.like.q",
+      "constructionId": "te.like.q",
+      "label": "Do you like / want?",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Ishtamaa",
+          "te": "ఇష్టమా"
+        },
+        {
+          "verb": "",
+          "rom": "Kaavaalaa",
+          "te": "కావాలా"
+        }
+      ]
+    },
+    {
+      "id": "te.experiencer",
+      "constructionId": "te.experiencer",
+      "label": "Who likes: me, you",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Naaku",
+          "te": "నాకు",
+          "itemId": "w1alwj7y1rkap"
+        },
+        {
+          "verb": "",
+          "rom": "Neeku",
+          "te": "నీకు",
+          "itemId": "w1gnkheo04ycs"
+        },
+        {
+          "verb": "",
+          "rom": "Meeku",
+          "te": "మీకు",
+          "itemId": "w0hcscte03eyo"
+        }
+      ]
+    },
+    {
+      "id": "te.experiencer.other",
+      "constructionId": "te.experiencer.other",
+      "label": "Who likes: someone else",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Athaniki",
+          "te": "అతనికి",
+          "itemId": "w1p86wcy1suez"
+        },
+        {
+          "verb": "",
+          "rom": "Aameki",
+          "te": "ఆమెకి",
+          "itemId": "w10nrj381ejw1"
+        },
+        {
+          "verb": "",
+          "rom": "Vaallaki",
+          "te": "వాళ్ళకి",
+          "itemId": "w12uxpbq0a267"
+        }
+      ]
+    },
+    {
+      "id": "te.poss",
+      "constructionId": "te.poss",
+      "label": "My, our",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Naa",
+          "te": "నా",
+          "itemId": "w0doeijw1d9ho"
+        },
+        {
+          "verb": "",
+          "rom": "Mana",
+          "te": "మన",
+          "itemId": "w07jkfuo1h5qd"
+        }
+      ]
+    },
+    {
+      "id": "te.case.in",
+      "constructionId": "te.case.in",
+      "label": "In a place",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Lo",
+          "te": "లో"
+        }
+      ]
+    },
+    {
+      "id": "te.no.kaadhu",
+      "constructionId": "te.no.kaadhu",
+      "label": "Kaadhu: that's not so",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Kaadhu",
+          "te": "కాదు",
+          "itemId": "w1fpwjpk0st9e"
+        }
+      ]
+    },
+    {
+      "id": "te.q.tag",
+      "constructionId": "te.q.tag",
+      "label": "…kadha? (isn't it?)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Kadha",
+          "te": "కదా",
+          "itemId": "w0nj666h1qsr6"
+        }
+      ]
+    },
+    {
+      "id": "te.no.choice",
+      "constructionId": "te.no.choice",
+      "label": "Which no",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Ledu",
+          "te": "లేదు",
+          "itemId": "w103hijg0lqxy"
+        },
+        {
+          "verb": "",
+          "rom": "Kaadhu",
+          "te": "కాదు",
+          "itemId": "w1fpwjpk0st9e"
+        },
+        {
+          "verb": "",
+          "rom": "Vaddhu",
+          "te": "వద్దు",
+          "itemId": "w03zh4p50ohef"
+        }
+      ]
+    },
+    {
+      "id": "te.verb.watch",
+      "constructionId": "te.verb.watch",
+      "label": "Watch (chudatam)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Chusthunnaanu",
+          "te": "చూస్తున్నాను",
+          "itemId": "w1m32xms13prz"
+        },
+        {
+          "verb": "",
+          "rom": "Chusaanu",
+          "te": "చూసాను",
+          "itemId": "w1phap971a7sl"
+        },
+        {
+          "verb": "",
+          "rom": "Chusthaanu",
+          "te": "చూస్తాను",
+          "itemId": "w1um278o0yuge"
+        },
+        {
+          "verb": "",
+          "rom": "Chudaledu",
+          "te": "చూడలేదు"
+        }
+      ]
+    },
+    {
+      "id": "te.verb.eat",
+      "constructionId": "te.verb.eat",
+      "label": "Eat (thinatam)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Thintunnaanu",
+          "te": "తింటున్నాను",
+          "itemId": "w1rugt2l03qty"
+        },
+        {
+          "verb": "",
+          "rom": "Thinnaanu",
+          "te": "తిన్నాను",
+          "itemId": "w1b0lodt1y2w5"
+        },
+        {
+          "verb": "",
+          "rom": "Thintaanu",
+          "te": "తింటాను",
+          "itemId": "w0h4txu91eb7g"
+        },
+        {
+          "verb": "",
+          "rom": "Thinaledu",
+          "te": "తినలేదు"
+        }
+      ]
+    },
+    {
+      "id": "te.ref.thanu",
+      "constructionId": "te.ref.thanu",
+      "label": "Thanu: he or she",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Velthaadu",
+          "te": "వెళ్తాడు",
+          "itemId": "w10o8hm10ku0u"
+        },
+        {
+          "verb": "",
+          "rom": "Velthundi",
+          "te": "వెళ్తుంది",
+          "itemId": "w0ukyn0z14r4w"
+        }
+      ]
+    },
+    {
+      "id": "te.register.respect3",
+      "constructionId": "te.register.respect3",
+      "label": "Respectful he / she",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Velthaaru",
+          "te": "వెళ్తారు",
+          "itemId": "w11sbukc0jpfs"
+        },
+        {
+          "verb": "",
+          "rom": "Chesthaaru",
+          "te": "చేస్తారు",
+          "itemId": "w01dxn9r0o808"
+        }
+      ]
+    },
+    {
+      "id": "te.q.wh",
+      "constructionId": "te.q.wh",
+      "label": "Question words: no -aa",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Ela",
+          "te": "ఎలా",
+          "itemId": "w1cf17800742v"
+        },
+        {
+          "verb": "",
+          "rom": "Eppudu",
+          "te": "ఎప్పుడు",
+          "itemId": "w0nd66s6158f3"
+        },
+        {
+          "verb": "",
+          "rom": "Ekkadiki",
+          "te": "ఎక్కడికి",
+          "itemId": "w0xtjeo50s0st"
+        }
+      ]
+    },
+    {
+      "id": "te.demo.thing",
+      "constructionId": "te.demo.thing",
+      "label": "This, that, which",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Idhi",
+          "te": "ఇది",
+          "itemId": "w0996yyo1yxqx"
+        },
+        {
+          "verb": "",
+          "rom": "Adhi",
+          "te": "అది",
+          "itemId": "w1s0y1l20jgni"
+        },
+        {
+          "verb": "",
+          "rom": "Edi",
+          "te": "ఏది",
+          "itemId": "w17cpelk0c7ns"
+        }
+      ]
+    },
+    {
+      "id": "te.adv.ga",
+      "constructionId": "te.adv.ga",
+      "label": "-ga: how",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Ga",
+          "te": "గా"
+        }
+      ]
+    },
+    {
+      "id": "te.feel",
+      "constructionId": "te.feel",
+      "label": "How you feel",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Aakali",
+          "te": "ఆకలి",
+          "itemId": "w0vencew1u9nx"
+        },
+        {
+          "verb": "",
+          "rom": "Chali",
+          "te": "చలి",
+          "itemId": "w0b3xllz0yqm0"
+        },
+        {
+          "verb": "",
+          "rom": "Undhi",
+          "te": "ఉంది",
+          "itemId": "w1wjf6uy1gv50"
+        }
+      ]
+    },
+    {
+      "id": "te.like.pos",
+      "constructionId": "te.like",
+      "label": "like (ishtam)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Ishtam",
+          "te": "ఇష్టం",
+          "itemId": "w1v4t3z61whdf"
+        }
+      ]
+    },
+    {
+      "id": "te.like.neg",
+      "constructionId": "te.like",
+      "label": "don't like (ishtam ledu)",
+      "polarity": "neg",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Ledu",
+          "te": "లేదు",
+          "itemId": "w103hijg0lqxy"
+        }
+      ]
+    },
+    {
+      "id": "te.want.pos",
+      "constructionId": "te.want",
+      "label": "want (kaavaali)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Kaavaali",
+          "te": "కావాలి",
+          "itemId": "w1s9da3900ght"
+        }
+      ]
+    },
+    {
+      "id": "te.want.neg",
+      "constructionId": "te.want",
+      "label": "don't want (vaddhu)",
+      "polarity": "neg",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Vaddhu",
+          "te": "వద్దు",
+          "itemId": "w03zh4p50ohef"
+        }
+      ]
+    },
+    {
+      "id": "te.be.loc",
+      "constructionId": "te.be",
+      "label": "am / is somewhere (unnaanu…)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Unnaanu",
+          "te": "ఉన్నాను",
+          "itemId": "w1uclwd303ooh"
+        },
+        {
+          "verb": "",
+          "rom": "Unnaavu",
+          "te": "ఉన్నావు"
+        },
+        {
+          "verb": "",
+          "rom": "Unnaaru",
+          "te": "ఉన్నారు"
+        },
+        {
+          "verb": "",
+          "rom": "Unnaadu",
+          "te": "ఉన్నాడు"
+        },
+        {
+          "verb": "",
+          "rom": "Undhi",
+          "te": "ఉంది",
+          "itemId": "w1wjf6uy1gv50"
+        }
+      ]
+    },
+    {
+      "id": "te.be.neg",
+      "constructionId": "te.be",
+      "label": "isn't there (lenu…)",
+      "polarity": "neg",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Lenu",
+          "te": "లేను",
+          "itemId": "w0lnqsmm0g4c9"
+        },
+        {
+          "verb": "",
+          "rom": "Levu",
+          "te": "లేవు"
+        },
+        {
+          "verb": "",
+          "rom": "Leru",
+          "te": "లేరు"
+        },
+        {
+          "verb": "",
+          "rom": "Ledu",
+          "te": "లేదు",
+          "itemId": "w103hijg0lqxy"
         }
       ]
     }

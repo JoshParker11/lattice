@@ -27,7 +27,9 @@ describe('the daily loop', () => {
   })
 
   it("waits for another device's sync instead of planning from this device's copy", async () => {
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    // The retry plans with the clock's own time, so pin the clock to the test's day.
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] })
+    vi.setSystemTime(T0 + 86_400_000)
     try {
       const other = passGate(freshState(), 'te.l01.u01', T0)
       for (const [t, text] of Object.entries(serialize(other))) await drive.write(tabPath(t as Tab), text)

@@ -593,6 +593,13 @@ table.atlas thead th { text-align: center; }
 .pmap-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.25rem; }
 .pmap-group { display: grid; grid-template-columns: 5.5rem 1fr; align-items: center; gap: 0.5rem; }
 .pmap-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.pmap-lesson { display: flex; flex-direction: column; gap: 0.6rem; }
+.pmap-other { border-top: 1px solid var(--border); padding-top: 0.6rem; }
+.pmap-other summary { cursor: pointer; list-style: none; }
+.pmap-other summary::-webkit-details-marker { display: none; }
+.pmap-other summary .section-title::before { content: '▸ '; color: var(--muted); }
+.pmap-other[open] summary .section-title::before { content: '▾ '; }
+.pmap-other[open] summary { margin-bottom: 0.6rem; }
 .pmap-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .unit-chip {
   --p: 0; position: relative; width: 2.3rem; height: 2.3rem; border-radius: 10px; display: grid; place-items: center;

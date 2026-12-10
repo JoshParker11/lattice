@@ -1,12 +1,28 @@
 {
-  "revision": "lesson01-r1",
+  "revision": "lesson02-r1",
   "lexicon": {
+    "aakali": {
+      "te": "ఆకలి",
+      "validation": "tutor"
+    },
     "aame": {
       "te": "ఆమె",
       "validation": "tutor"
     },
     "aameki": {
       "te": "ఆమెకి",
+      "validation": "tutor"
+    },
+    "adhi": {
+      "te": "అది",
+      "validation": "tutor"
+    },
+    "ala": {
+      "te": "అలా",
+      "validation": "tutor"
+    },
+    "appudu": {
+      "te": "అప్పుడు",
       "validation": "tutor"
     },
     "athaniki": {
@@ -19,6 +35,18 @@
     },
     "avunu": {
       "te": "అవును",
+      "validation": "tutor"
+    },
+    "baagunnaanu": {
+      "te": "బాగున్నాను",
+      "validation": "draft"
+    },
+    "chaala": {
+      "te": "చాలా",
+      "validation": "tutor"
+    },
+    "chali": {
+      "te": "చలి",
       "validation": "tutor"
     },
     "chesaadaa": {
@@ -201,8 +229,200 @@
       "te": "చేయవు",
       "validation": "tutor"
     },
+    "chudadhu": {
+      "te": "చూడదు",
+      "validation": "draft"
+    },
+    "chudadu": {
+      "te": "చూడడు",
+      "validation": "draft"
+    },
+    "chudaledu": {
+      "te": "చూడలేదు",
+      "validation": "draft"
+    },
+    "chudamu": {
+      "te": "చూడము",
+      "validation": "draft"
+    },
+    "chudanu": {
+      "te": "చూడను",
+      "validation": "draft"
+    },
+    "chudaru": {
+      "te": "చూడరు",
+      "validation": "draft"
+    },
+    "chudatam": {
+      "te": "చూడటం",
+      "validation": "tutor"
+    },
+    "chudatledu": {
+      "te": "చూడట్లేదు",
+      "validation": "draft"
+    },
+    "chudavu": {
+      "te": "చూడవు",
+      "validation": "draft"
+    },
+    "chusaadaa": {
+      "te": "చూసాడా",
+      "validation": "draft"
+    },
+    "chusaadu": {
+      "te": "చూసాడు",
+      "validation": "draft"
+    },
+    "chusaamaa": {
+      "te": "చూసామా",
+      "validation": "draft"
+    },
+    "chusaamu": {
+      "te": "చూసాము",
+      "validation": "draft"
+    },
+    "chusaanaa": {
+      "te": "చూసానా",
+      "validation": "draft"
+    },
+    "chusaanu": {
+      "te": "చూసాను",
+      "validation": "tutor"
+    },
+    "chusaaraa": {
+      "te": "చూసారా",
+      "validation": "draft"
+    },
+    "chusaaru": {
+      "te": "చూసారు",
+      "validation": "draft"
+    },
+    "chusaavaa": {
+      "te": "చూసావా",
+      "validation": "draft"
+    },
+    "chusaavu": {
+      "te": "చూసావు",
+      "validation": "draft"
+    },
+    "chusindaa": {
+      "te": "చూసిందా",
+      "validation": "draft"
+    },
+    "chusindi": {
+      "te": "చూసింది",
+      "validation": "draft"
+    },
+    "chusthaadaa": {
+      "te": "చూస్తాడా",
+      "validation": "draft"
+    },
+    "chusthaadu": {
+      "te": "చూస్తాడు",
+      "validation": "draft"
+    },
+    "chusthaamaa": {
+      "te": "చూస్తామా",
+      "validation": "draft"
+    },
+    "chusthaamu": {
+      "te": "చూస్తాము",
+      "validation": "draft"
+    },
+    "chusthaanaa": {
+      "te": "చూస్తానా",
+      "validation": "draft"
+    },
+    "chusthaanu": {
+      "te": "చూస్తాను",
+      "validation": "tutor"
+    },
+    "chusthaaraa": {
+      "te": "చూస్తారా",
+      "validation": "draft"
+    },
+    "chusthaaru": {
+      "te": "చూస్తారు",
+      "validation": "draft"
+    },
+    "chusthaavaa": {
+      "te": "చూస్తావా",
+      "validation": "draft"
+    },
+    "chusthaavu": {
+      "te": "చూస్తావు",
+      "validation": "draft"
+    },
+    "chusthondaa": {
+      "te": "చూస్తోందా",
+      "validation": "draft"
+    },
+    "chusthondi": {
+      "te": "చూస్తోంది",
+      "validation": "draft"
+    },
+    "chusthundaa": {
+      "te": "చూస్తుందా",
+      "validation": "draft"
+    },
+    "chusthundi": {
+      "te": "చూస్తుంది",
+      "validation": "draft"
+    },
+    "chusthunnaadaa": {
+      "te": "చూస్తున్నాడా",
+      "validation": "draft"
+    },
+    "chusthunnaadu": {
+      "te": "చూస్తున్నాడు",
+      "validation": "draft"
+    },
+    "chusthunnaamaa": {
+      "te": "చూస్తున్నామా",
+      "validation": "draft"
+    },
+    "chusthunnaamu": {
+      "te": "చూస్తున్నాము",
+      "validation": "draft"
+    },
+    "chusthunnaanaa": {
+      "te": "చూస్తున్నానా",
+      "validation": "draft"
+    },
+    "chusthunnaanu": {
+      "te": "చూస్తున్నాను",
+      "validation": "tutor"
+    },
+    "chusthunnaaraa": {
+      "te": "చూస్తున్నారా",
+      "validation": "draft"
+    },
+    "chusthunnaaru": {
+      "te": "చూస్తున్నారు",
+      "validation": "draft"
+    },
+    "chusthunnaavaa": {
+      "te": "చూస్తున్నావా",
+      "validation": "draft"
+    },
+    "chusthunnaavu": {
+      "te": "చూస్తున్నావు",
+      "validation": "draft"
+    },
+    "coffee": {
+      "te": "కాఫీ",
+      "validation": "draft"
+    },
     "dallas": {
       "te": "డాలస్",
+      "validation": "tutor"
+    },
+    "delhi": {
+      "te": "ఢిల్లీ",
+      "validation": "tutor"
+    },
+    "edi": {
+      "te": "ఏది",
       "validation": "tutor"
     },
     "eeme": {
@@ -213,8 +433,16 @@
       "te": "ఈమెకి",
       "validation": "tutor"
     },
+    "ekkada": {
+      "te": "ఎక్కడ",
+      "validation": "draft"
+    },
     "ekkadiki": {
       "te": "ఎక్కడికి",
+      "validation": "tutor"
+    },
+    "ela": {
+      "te": "ఎలా",
       "validation": "tutor"
     },
     "emi": {
@@ -225,12 +453,36 @@
       "te": "ఎప్పుడు",
       "validation": "tutor"
     },
+    "fast": {
+      "te": "ఫాస్ట్",
+      "validation": "draft"
+    },
+    "flight": {
+      "te": "ఫ్లైట్",
+      "validation": "tutor"
+    },
+    "friend": {
+      "te": "ఫ్రెండ్",
+      "validation": "draft"
+    },
+    "ga": {
+      "te": "గా",
+      "validation": "tutor"
+    },
     "gym": {
       "te": "జిమ్",
       "validation": "tutor"
     },
     "help": {
       "te": "హెల్ప్",
+      "validation": "tutor"
+    },
+    "idhi": {
+      "te": "ఇది",
+      "validation": "tutor"
+    },
+    "ila": {
+      "te": "ఇలా",
       "validation": "tutor"
     },
     "intiki": {
@@ -241,12 +493,36 @@
       "te": "ఇప్పుడు",
       "validation": "tutor"
     },
+    "ishtam": {
+      "te": "ఇష్టం",
+      "validation": "tutor"
+    },
+    "ishtamaa": {
+      "te": "ఇష్టమా",
+      "validation": "draft"
+    },
     "ithaniki": {
       "te": "ఇతనికి",
       "validation": "tutor"
     },
     "ithanu": {
       "te": "ఇతను",
+      "validation": "tutor"
+    },
+    "kaadhu": {
+      "te": "కాదు",
+      "validation": "tutor"
+    },
+    "kaavaalaa": {
+      "te": "కావాలా",
+      "validation": "draft"
+    },
+    "kaavaali": {
+      "te": "కావాలి",
+      "validation": "tutor"
+    },
+    "kadha": {
+      "te": "కదా",
       "validation": "tutor"
     },
     "ki": {
@@ -257,8 +533,36 @@
       "te": "లేదు",
       "validation": "tutor"
     },
+    "lemu": {
+      "te": "లేము",
+      "validation": "draft"
+    },
+    "lenu": {
+      "te": "లేను",
+      "validation": "tutor"
+    },
+    "leru": {
+      "te": "లేరు",
+      "validation": "draft"
+    },
+    "levu": {
+      "te": "లేవు",
+      "validation": "draft"
+    },
+    "lo": {
+      "te": "లో",
+      "validation": "tutor"
+    },
     "maaku": {
       "te": "మాకు",
+      "validation": "tutor"
+    },
+    "mall": {
+      "te": "మాల్",
+      "validation": "tutor"
+    },
+    "mana": {
+      "te": "మన",
       "validation": "tutor"
     },
     "manaku": {
@@ -285,6 +589,14 @@
       "te": "మెసేజ్",
       "validation": "tutor"
     },
+    "movies": {
+      "te": "మూవీస్",
+      "validation": "tutor"
+    },
+    "naa": {
+      "te": "నా",
+      "validation": "tutor"
+    },
     "naaku": {
       "te": "నాకు",
       "validation": "tutor"
@@ -295,6 +607,10 @@
     },
     "nenu": {
       "te": "నేను",
+      "validation": "tutor"
+    },
+    "next": {
+      "te": "నెక్స్ట్",
       "validation": "tutor"
     },
     "ninna": {
@@ -309,6 +625,14 @@
       "te": "ఆఫీస్",
       "validation": "tutor"
     },
+    "oka": {
+      "te": "ఒక",
+      "validation": "tutor"
+    },
+    "okati": {
+      "te": "ఒకటి",
+      "validation": "tutor"
+    },
     "park": {
       "te": "పార్క్",
       "validation": "tutor"
@@ -316,6 +640,18 @@
     "phone": {
       "te": "ఫోన్",
       "validation": "tutor"
+    },
+    "pizza": {
+      "te": "పిజ్జా",
+      "validation": "tutor"
+    },
+    "priya": {
+      "te": "ప్రియ",
+      "validation": "draft"
+    },
+    "ravi": {
+      "te": "రవి",
+      "validation": "draft"
     },
     "repu": {
       "te": "రేపు",
@@ -329,12 +665,244 @@
       "te": "తను",
       "validation": "tutor"
     },
+    "thinadhu": {
+      "te": "తినదు",
+      "validation": "draft"
+    },
+    "thinadu": {
+      "te": "తినడు",
+      "validation": "draft"
+    },
+    "thinaledu": {
+      "te": "తినలేదు",
+      "validation": "draft"
+    },
+    "thinamu": {
+      "te": "తినము",
+      "validation": "draft"
+    },
+    "thinanu": {
+      "te": "తినను",
+      "validation": "draft"
+    },
+    "thinaru": {
+      "te": "తినరు",
+      "validation": "draft"
+    },
+    "thinatam": {
+      "te": "తినటం",
+      "validation": "tutor"
+    },
+    "thinatledu": {
+      "te": "తినట్లేదు",
+      "validation": "draft"
+    },
+    "thinavu": {
+      "te": "తినవు",
+      "validation": "draft"
+    },
+    "thinnaadaa": {
+      "te": "తిన్నాడా",
+      "validation": "draft"
+    },
+    "thinnaadu": {
+      "te": "తిన్నాడు",
+      "validation": "draft"
+    },
+    "thinnaamaa": {
+      "te": "తిన్నామా",
+      "validation": "draft"
+    },
+    "thinnaamu": {
+      "te": "తిన్నాము",
+      "validation": "draft"
+    },
+    "thinnaanaa": {
+      "te": "తిన్నానా",
+      "validation": "draft"
+    },
+    "thinnaanu": {
+      "te": "తిన్నాను",
+      "validation": "tutor"
+    },
+    "thinnaaraa": {
+      "te": "తిన్నారా",
+      "validation": "draft"
+    },
+    "thinnaaru": {
+      "te": "తిన్నారు",
+      "validation": "draft"
+    },
+    "thinnaavaa": {
+      "te": "తిన్నావా",
+      "validation": "tutor"
+    },
+    "thinnaavu": {
+      "te": "తిన్నావు",
+      "validation": "tutor"
+    },
+    "thinnadaa": {
+      "te": "తిన్నదా",
+      "validation": "draft"
+    },
+    "thinnadi": {
+      "te": "తిన్నది",
+      "validation": "draft"
+    },
+    "thintaadaa": {
+      "te": "తింటాడా",
+      "validation": "draft"
+    },
+    "thintaadu": {
+      "te": "తింటాడు",
+      "validation": "draft"
+    },
+    "thintaamaa": {
+      "te": "తింటామా",
+      "validation": "draft"
+    },
+    "thintaamu": {
+      "te": "తింటాము",
+      "validation": "draft"
+    },
+    "thintaanaa": {
+      "te": "తింటానా",
+      "validation": "draft"
+    },
+    "thintaanu": {
+      "te": "తింటాను",
+      "validation": "tutor"
+    },
+    "thintaaraa": {
+      "te": "తింటారా",
+      "validation": "draft"
+    },
+    "thintaaru": {
+      "te": "తింటారు",
+      "validation": "draft"
+    },
+    "thintaavaa": {
+      "te": "తింటావా",
+      "validation": "draft"
+    },
+    "thintaavu": {
+      "te": "తింటావు",
+      "validation": "draft"
+    },
+    "thintondaa": {
+      "te": "తింటోందా",
+      "validation": "draft"
+    },
+    "thintondi": {
+      "te": "తింటోంది",
+      "validation": "draft"
+    },
+    "thintundaa": {
+      "te": "తింటుందా",
+      "validation": "draft"
+    },
+    "thintundi": {
+      "te": "తింటుంది",
+      "validation": "draft"
+    },
+    "thintunnaadaa": {
+      "te": "తింటున్నాడా",
+      "validation": "draft"
+    },
+    "thintunnaadu": {
+      "te": "తింటున్నాడు",
+      "validation": "draft"
+    },
+    "thintunnaamaa": {
+      "te": "తింటున్నామా",
+      "validation": "draft"
+    },
+    "thintunnaamu": {
+      "te": "తింటున్నాము",
+      "validation": "draft"
+    },
+    "thintunnaanaa": {
+      "te": "తింటున్నానా",
+      "validation": "draft"
+    },
+    "thintunnaanu": {
+      "te": "తింటున్నాను",
+      "validation": "tutor"
+    },
+    "thintunnaaraa": {
+      "te": "తింటున్నారా",
+      "validation": "draft"
+    },
+    "thintunnaaru": {
+      "te": "తింటున్నారు",
+      "validation": "draft"
+    },
+    "thintunnaavaa": {
+      "te": "తింటున్నావా",
+      "validation": "draft"
+    },
+    "thintunnaavu": {
+      "te": "తింటున్నావు",
+      "validation": "draft"
+    },
+    "undhaa": {
+      "te": "ఉందా",
+      "validation": "draft"
+    },
+    "undhi": {
+      "te": "ఉంది",
+      "validation": "tutor"
+    },
+    "unnaadaa": {
+      "te": "ఉన్నాడా",
+      "validation": "draft"
+    },
+    "unnaadu": {
+      "te": "ఉన్నాడు",
+      "validation": "draft"
+    },
+    "unnaamaa": {
+      "te": "ఉన్నామా",
+      "validation": "draft"
+    },
+    "unnaamu": {
+      "te": "ఉన్నాము",
+      "validation": "draft"
+    },
+    "unnaanaa": {
+      "te": "ఉన్నానా",
+      "validation": "draft"
+    },
+    "unnaanu": {
+      "te": "ఉన్నాను",
+      "validation": "tutor"
+    },
+    "unnaaraa": {
+      "te": "ఉన్నారా",
+      "validation": "draft"
+    },
+    "unnaaru": {
+      "te": "ఉన్నారు",
+      "validation": "draft"
+    },
+    "unnaavaa": {
+      "te": "ఉన్నావా",
+      "validation": "draft"
+    },
+    "unnaavu": {
+      "te": "ఉన్నావు",
+      "validation": "tutor"
+    },
     "vaallaki": {
       "te": "వాళ్ళకి",
       "validation": "tutor"
     },
     "vaallu": {
       "te": "వాళ్ళు",
+      "validation": "tutor"
+    },
+    "vaddhu": {
+      "te": "వద్దు",
       "validation": "tutor"
     },
     "vanta": {
@@ -527,6 +1095,10 @@
     },
     "velthunnaavu": {
       "te": "వెళ్తున్నావు",
+      "validation": "tutor"
+    },
+    "week": {
+      "te": "వీక్",
       "validation": "tutor"
     }
   },
@@ -1406,6 +1978,1039 @@
       "tense": "future",
       "neg": true,
       "question": false
+    },
+    "chusthunnaanu": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.progressive.1sg"
+      ],
+      "person": "1sg",
+      "tense": "progressive",
+      "neg": false,
+      "question": false
+    },
+    "chusthunnaanaa": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.progressive.1sg"
+      ],
+      "person": "1sg",
+      "tense": "progressive",
+      "neg": false,
+      "question": true
+    },
+    "chusthunnaamu": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.progressive.1pl"
+      ],
+      "person": "1pl",
+      "tense": "progressive",
+      "neg": false,
+      "question": false
+    },
+    "chusthunnaamaa": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.progressive.1pl"
+      ],
+      "person": "1pl",
+      "tense": "progressive",
+      "neg": false,
+      "question": true
+    },
+    "chusthunnaavu": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.progressive.2sg"
+      ],
+      "person": "2sg",
+      "tense": "progressive",
+      "neg": false,
+      "question": false
+    },
+    "chusthunnaavaa": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.progressive.2sg"
+      ],
+      "person": "2sg",
+      "tense": "progressive",
+      "neg": false,
+      "question": true
+    },
+    "chusthunnaaru": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.progressive.2resp",
+        "te.form.progressive.3pl"
+      ],
+      "tense": "progressive",
+      "neg": false,
+      "question": false
+    },
+    "chusthunnaaraa": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.progressive.2resp",
+        "te.form.progressive.3pl"
+      ],
+      "tense": "progressive",
+      "neg": false,
+      "question": true
+    },
+    "chusthunnaadu": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.progressive.3m"
+      ],
+      "person": "3m",
+      "tense": "progressive",
+      "neg": false,
+      "question": false
+    },
+    "chusthunnaadaa": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.progressive.3m"
+      ],
+      "person": "3m",
+      "tense": "progressive",
+      "neg": false,
+      "question": true
+    },
+    "chusthondi": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.progressive.3f"
+      ],
+      "person": "3f",
+      "tense": "progressive",
+      "neg": false,
+      "question": false
+    },
+    "chusthondaa": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.progressive.3f"
+      ],
+      "person": "3f",
+      "tense": "progressive",
+      "neg": false,
+      "question": true
+    },
+    "chudatledu": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.neg.progressive"
+      ],
+      "tense": "progressive",
+      "neg": true,
+      "question": false
+    },
+    "chusaanu": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.past.1sg"
+      ],
+      "person": "1sg",
+      "tense": "past",
+      "neg": false,
+      "question": false
+    },
+    "chusaanaa": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.past.1sg"
+      ],
+      "person": "1sg",
+      "tense": "past",
+      "neg": false,
+      "question": true
+    },
+    "chusaamu": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.past.1pl"
+      ],
+      "person": "1pl",
+      "tense": "past",
+      "neg": false,
+      "question": false
+    },
+    "chusaamaa": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.past.1pl"
+      ],
+      "person": "1pl",
+      "tense": "past",
+      "neg": false,
+      "question": true
+    },
+    "chusaavu": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.past.2sg"
+      ],
+      "person": "2sg",
+      "tense": "past",
+      "neg": false,
+      "question": false
+    },
+    "chusaavaa": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.past.2sg"
+      ],
+      "person": "2sg",
+      "tense": "past",
+      "neg": false,
+      "question": true
+    },
+    "chusaaru": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.past.2resp",
+        "te.form.past.3pl"
+      ],
+      "tense": "past",
+      "neg": false,
+      "question": false
+    },
+    "chusaaraa": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.past.2resp",
+        "te.form.past.3pl"
+      ],
+      "tense": "past",
+      "neg": false,
+      "question": true
+    },
+    "chusaadu": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.past.3m"
+      ],
+      "person": "3m",
+      "tense": "past",
+      "neg": false,
+      "question": false
+    },
+    "chusaadaa": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.past.3m"
+      ],
+      "person": "3m",
+      "tense": "past",
+      "neg": false,
+      "question": true
+    },
+    "chusindi": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.past.3f"
+      ],
+      "person": "3f",
+      "tense": "past",
+      "neg": false,
+      "question": false
+    },
+    "chusindaa": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.past.3f"
+      ],
+      "person": "3f",
+      "tense": "past",
+      "neg": false,
+      "question": true
+    },
+    "chudaledu": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.neg.past"
+      ],
+      "tense": "past",
+      "neg": true,
+      "question": false
+    },
+    "chusthaanu": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.future.1sg"
+      ],
+      "person": "1sg",
+      "tense": "future",
+      "neg": false,
+      "question": false
+    },
+    "chusthaanaa": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.future.1sg"
+      ],
+      "person": "1sg",
+      "tense": "future",
+      "neg": false,
+      "question": true
+    },
+    "chusthaamu": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.future.1pl"
+      ],
+      "person": "1pl",
+      "tense": "future",
+      "neg": false,
+      "question": false
+    },
+    "chusthaamaa": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.future.1pl"
+      ],
+      "person": "1pl",
+      "tense": "future",
+      "neg": false,
+      "question": true
+    },
+    "chusthaavu": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.future.2sg"
+      ],
+      "person": "2sg",
+      "tense": "future",
+      "neg": false,
+      "question": false
+    },
+    "chusthaavaa": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.future.2sg"
+      ],
+      "person": "2sg",
+      "tense": "future",
+      "neg": false,
+      "question": true
+    },
+    "chusthaaru": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.future.2resp",
+        "te.form.future.3pl"
+      ],
+      "tense": "future",
+      "neg": false,
+      "question": false
+    },
+    "chusthaaraa": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.future.2resp",
+        "te.form.future.3pl"
+      ],
+      "tense": "future",
+      "neg": false,
+      "question": true
+    },
+    "chusthaadu": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.future.3m"
+      ],
+      "person": "3m",
+      "tense": "future",
+      "neg": false,
+      "question": false
+    },
+    "chusthaadaa": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.future.3m"
+      ],
+      "person": "3m",
+      "tense": "future",
+      "neg": false,
+      "question": true
+    },
+    "chusthundi": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.future.3f"
+      ],
+      "person": "3f",
+      "tense": "future",
+      "neg": false,
+      "question": false
+    },
+    "chusthundaa": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.form.future.3f"
+      ],
+      "person": "3f",
+      "tense": "future",
+      "neg": false,
+      "question": true
+    },
+    "chudanu": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.neg.future.1sg"
+      ],
+      "person": "1sg",
+      "tense": "future",
+      "neg": true,
+      "question": false
+    },
+    "chudamu": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.neg.future.1pl"
+      ],
+      "person": "1pl",
+      "tense": "future",
+      "neg": true,
+      "question": false
+    },
+    "chudavu": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.neg.future.2sg"
+      ],
+      "person": "2sg",
+      "tense": "future",
+      "neg": true,
+      "question": false
+    },
+    "chudaru": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.neg.future.2resp",
+        "te.neg.future.3pl"
+      ],
+      "tense": "future",
+      "neg": true,
+      "question": false
+    },
+    "chudadu": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.neg.future.3m"
+      ],
+      "person": "3m",
+      "tense": "future",
+      "neg": true,
+      "question": false
+    },
+    "chudadhu": {
+      "lexemeId": "te.lex.watch",
+      "cellIds": [
+        "te.neg.future.3f"
+      ],
+      "person": "3f",
+      "tense": "future",
+      "neg": true,
+      "question": false
+    },
+    "thintunnaanu": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.progressive.1sg"
+      ],
+      "person": "1sg",
+      "tense": "progressive",
+      "neg": false,
+      "question": false
+    },
+    "thintunnaanaa": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.progressive.1sg"
+      ],
+      "person": "1sg",
+      "tense": "progressive",
+      "neg": false,
+      "question": true
+    },
+    "thintunnaamu": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.progressive.1pl"
+      ],
+      "person": "1pl",
+      "tense": "progressive",
+      "neg": false,
+      "question": false
+    },
+    "thintunnaamaa": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.progressive.1pl"
+      ],
+      "person": "1pl",
+      "tense": "progressive",
+      "neg": false,
+      "question": true
+    },
+    "thintunnaavu": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.progressive.2sg"
+      ],
+      "person": "2sg",
+      "tense": "progressive",
+      "neg": false,
+      "question": false
+    },
+    "thintunnaavaa": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.progressive.2sg"
+      ],
+      "person": "2sg",
+      "tense": "progressive",
+      "neg": false,
+      "question": true
+    },
+    "thintunnaaru": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.progressive.2resp",
+        "te.form.progressive.3pl"
+      ],
+      "tense": "progressive",
+      "neg": false,
+      "question": false
+    },
+    "thintunnaaraa": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.progressive.2resp",
+        "te.form.progressive.3pl"
+      ],
+      "tense": "progressive",
+      "neg": false,
+      "question": true
+    },
+    "thintunnaadu": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.progressive.3m"
+      ],
+      "person": "3m",
+      "tense": "progressive",
+      "neg": false,
+      "question": false
+    },
+    "thintunnaadaa": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.progressive.3m"
+      ],
+      "person": "3m",
+      "tense": "progressive",
+      "neg": false,
+      "question": true
+    },
+    "thintondi": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.progressive.3f"
+      ],
+      "person": "3f",
+      "tense": "progressive",
+      "neg": false,
+      "question": false
+    },
+    "thintondaa": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.progressive.3f"
+      ],
+      "person": "3f",
+      "tense": "progressive",
+      "neg": false,
+      "question": true
+    },
+    "thinatledu": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.neg.progressive"
+      ],
+      "tense": "progressive",
+      "neg": true,
+      "question": false
+    },
+    "thinnaanu": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.past.1sg"
+      ],
+      "person": "1sg",
+      "tense": "past",
+      "neg": false,
+      "question": false
+    },
+    "thinnaanaa": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.past.1sg"
+      ],
+      "person": "1sg",
+      "tense": "past",
+      "neg": false,
+      "question": true
+    },
+    "thinnaamu": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.past.1pl"
+      ],
+      "person": "1pl",
+      "tense": "past",
+      "neg": false,
+      "question": false
+    },
+    "thinnaamaa": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.past.1pl"
+      ],
+      "person": "1pl",
+      "tense": "past",
+      "neg": false,
+      "question": true
+    },
+    "thinnaavu": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.past.2sg"
+      ],
+      "person": "2sg",
+      "tense": "past",
+      "neg": false,
+      "question": false
+    },
+    "thinnaavaa": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.past.2sg"
+      ],
+      "person": "2sg",
+      "tense": "past",
+      "neg": false,
+      "question": true
+    },
+    "thinnaaru": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.past.2resp",
+        "te.form.past.3pl"
+      ],
+      "tense": "past",
+      "neg": false,
+      "question": false
+    },
+    "thinnaaraa": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.past.2resp",
+        "te.form.past.3pl"
+      ],
+      "tense": "past",
+      "neg": false,
+      "question": true
+    },
+    "thinnaadu": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.past.3m"
+      ],
+      "person": "3m",
+      "tense": "past",
+      "neg": false,
+      "question": false
+    },
+    "thinnaadaa": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.past.3m"
+      ],
+      "person": "3m",
+      "tense": "past",
+      "neg": false,
+      "question": true
+    },
+    "thinnadi": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.past.3f"
+      ],
+      "person": "3f",
+      "tense": "past",
+      "neg": false,
+      "question": false
+    },
+    "thinnadaa": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.past.3f"
+      ],
+      "person": "3f",
+      "tense": "past",
+      "neg": false,
+      "question": true
+    },
+    "thinaledu": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.neg.past"
+      ],
+      "tense": "past",
+      "neg": true,
+      "question": false
+    },
+    "thintaanu": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.future.1sg"
+      ],
+      "person": "1sg",
+      "tense": "future",
+      "neg": false,
+      "question": false
+    },
+    "thintaanaa": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.future.1sg"
+      ],
+      "person": "1sg",
+      "tense": "future",
+      "neg": false,
+      "question": true
+    },
+    "thintaamu": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.future.1pl"
+      ],
+      "person": "1pl",
+      "tense": "future",
+      "neg": false,
+      "question": false
+    },
+    "thintaamaa": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.future.1pl"
+      ],
+      "person": "1pl",
+      "tense": "future",
+      "neg": false,
+      "question": true
+    },
+    "thintaavu": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.future.2sg"
+      ],
+      "person": "2sg",
+      "tense": "future",
+      "neg": false,
+      "question": false
+    },
+    "thintaavaa": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.future.2sg"
+      ],
+      "person": "2sg",
+      "tense": "future",
+      "neg": false,
+      "question": true
+    },
+    "thintaaru": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.future.2resp",
+        "te.form.future.3pl"
+      ],
+      "tense": "future",
+      "neg": false,
+      "question": false
+    },
+    "thintaaraa": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.future.2resp",
+        "te.form.future.3pl"
+      ],
+      "tense": "future",
+      "neg": false,
+      "question": true
+    },
+    "thintaadu": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.future.3m"
+      ],
+      "person": "3m",
+      "tense": "future",
+      "neg": false,
+      "question": false
+    },
+    "thintaadaa": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.future.3m"
+      ],
+      "person": "3m",
+      "tense": "future",
+      "neg": false,
+      "question": true
+    },
+    "thintundi": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.future.3f"
+      ],
+      "person": "3f",
+      "tense": "future",
+      "neg": false,
+      "question": false
+    },
+    "thintundaa": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.form.future.3f"
+      ],
+      "person": "3f",
+      "tense": "future",
+      "neg": false,
+      "question": true
+    },
+    "thinanu": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.neg.future.1sg"
+      ],
+      "person": "1sg",
+      "tense": "future",
+      "neg": true,
+      "question": false
+    },
+    "thinamu": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.neg.future.1pl"
+      ],
+      "person": "1pl",
+      "tense": "future",
+      "neg": true,
+      "question": false
+    },
+    "thinavu": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.neg.future.2sg"
+      ],
+      "person": "2sg",
+      "tense": "future",
+      "neg": true,
+      "question": false
+    },
+    "thinaru": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.neg.future.2resp",
+        "te.neg.future.3pl"
+      ],
+      "tense": "future",
+      "neg": true,
+      "question": false
+    },
+    "thinadu": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.neg.future.3m"
+      ],
+      "person": "3m",
+      "tense": "future",
+      "neg": true,
+      "question": false
+    },
+    "thinadhu": {
+      "lexemeId": "te.lex.eat",
+      "cellIds": [
+        "te.neg.future.3f"
+      ],
+      "person": "3f",
+      "tense": "future",
+      "neg": true,
+      "question": false
+    },
+    "unnaanu": {
+      "lexemeId": "te.lex.be",
+      "cellIds": [
+        "te.be.loc"
+      ],
+      "person": "1sg",
+      "tense": "progressive",
+      "neg": false,
+      "question": false
+    },
+    "unnaamu": {
+      "lexemeId": "te.lex.be",
+      "cellIds": [
+        "te.be.loc"
+      ],
+      "person": "1pl",
+      "tense": "progressive",
+      "neg": false,
+      "question": false
+    },
+    "unnaavu": {
+      "lexemeId": "te.lex.be",
+      "cellIds": [
+        "te.be.loc"
+      ],
+      "person": "2sg",
+      "tense": "progressive",
+      "neg": false,
+      "question": false
+    },
+    "unnaaru": {
+      "lexemeId": "te.lex.be",
+      "cellIds": [
+        "te.be.loc"
+      ],
+      "tense": "progressive",
+      "neg": false,
+      "question": false
+    },
+    "unnaadu": {
+      "lexemeId": "te.lex.be",
+      "cellIds": [
+        "te.be.loc"
+      ],
+      "person": "3m",
+      "tense": "progressive",
+      "neg": false,
+      "question": false
+    },
+    "undhi": {
+      "lexemeId": "te.lex.be",
+      "cellIds": [
+        "te.be.loc"
+      ],
+      "person": "3f",
+      "tense": "progressive",
+      "neg": false,
+      "question": false
+    },
+    "lenu": {
+      "lexemeId": "te.lex.be",
+      "cellIds": [
+        "te.be.neg"
+      ],
+      "person": "1sg",
+      "tense": "progressive",
+      "neg": true,
+      "question": false
+    },
+    "lemu": {
+      "lexemeId": "te.lex.be",
+      "cellIds": [
+        "te.be.neg"
+      ],
+      "person": "1pl",
+      "tense": "progressive",
+      "neg": true,
+      "question": false
+    },
+    "levu": {
+      "lexemeId": "te.lex.be",
+      "cellIds": [
+        "te.be.neg"
+      ],
+      "person": "2sg",
+      "tense": "progressive",
+      "neg": true,
+      "question": false
+    },
+    "leru": {
+      "lexemeId": "te.lex.be",
+      "cellIds": [
+        "te.be.neg"
+      ],
+      "tense": "progressive",
+      "neg": true,
+      "question": false
+    },
+    "unnaanaa": {
+      "lexemeId": "te.lex.be",
+      "cellIds": [
+        "te.be.loc"
+      ],
+      "person": "1sg",
+      "tense": "progressive",
+      "neg": false,
+      "question": true
+    },
+    "unnaamaa": {
+      "lexemeId": "te.lex.be",
+      "cellIds": [
+        "te.be.loc"
+      ],
+      "person": "1pl",
+      "tense": "progressive",
+      "neg": false,
+      "question": true
+    },
+    "unnaavaa": {
+      "lexemeId": "te.lex.be",
+      "cellIds": [
+        "te.be.loc"
+      ],
+      "person": "2sg",
+      "tense": "progressive",
+      "neg": false,
+      "question": true
+    },
+    "unnaaraa": {
+      "lexemeId": "te.lex.be",
+      "cellIds": [
+        "te.be.loc"
+      ],
+      "tense": "progressive",
+      "neg": false,
+      "question": true
+    },
+    "unnaadaa": {
+      "lexemeId": "te.lex.be",
+      "cellIds": [
+        "te.be.loc"
+      ],
+      "person": "3m",
+      "tense": "progressive",
+      "neg": false,
+      "question": true
+    },
+    "undhaa": {
+      "lexemeId": "te.lex.be",
+      "cellIds": [
+        "te.be.loc"
+      ],
+      "person": "3f",
+      "tense": "progressive",
+      "neg": false,
+      "question": true
     }
   }
 }

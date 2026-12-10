@@ -7,7 +7,7 @@ of what you can actually do.
 It runs on one learning engine:
 
 - **A curriculum, not a pile of cards.** Lesson 1 from the tutor (93 study entries, 96 sentences)
-  is split into 19 small units (0–14, with 11, 12 and 13 split). Each unit teaches one contrast,
+  is split into 19 small units (0–14, with 11, 12 and 13 split), and Lesson 2 into 12 more (2.1–2.12). Each unit teaches one contrast,
   starts at most 6 words and 4 sentences, and opens the next unit only when an unrehearsed check
   shows you can use it.
 - **One shared memory.** Flashcards, grammar drills, listening questions and speaking sessions

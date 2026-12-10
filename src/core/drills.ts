@@ -18,13 +18,22 @@ const TELUGU = /[\u0C00-\u0C7F]/
 export function answerTokens(answer: string, cur: Curriculum): string[] {
   const back = new Map(Object.entries(cur.lexicon).map(([rom, v]) => [v.te, rom]))
   const raw = answer.replace(/[.,!?;:"'“”‘’।]/g, ' ').trim().split(/\s+/).filter(Boolean)
-  const toks = raw.map((t) => (TELUGU.test(t) ? (back.get(t) ?? t) : t.toLowerCase()))
+  // Romanized d / dh are written both ways (ledu, undhi): accept either when only one word fits.
+  const byD = new Map<string, string | null>()
+  for (const rom of Object.keys(cur.lexicon)) {
+    const k = rom.replace(/dh/g, 'd')
+    byD.set(k, byD.has(k) ? null : rom)
+  }
+  const spell = (t: string) => (cur.lexicon[t] ? t : (byD.get(t.replace(/dh/g, 'd')) ?? t))
+  const toks = raw.map((t) => (TELUGU.test(t) ? (back.get(t) ?? t) : spell(t.toLowerCase())))
   const out: string[] = []
   for (let i = 0; i < toks.length; i++) {
     if (toks[i] === 'inti' && toks[i + 1] === 'ki') {
       out.push('intiki')
       i++
-    } else if (/^(office|park|gym|dallas)ki$/.test(toks[i])) out.push(toks[i].slice(0, -2), 'ki')
+    } else if (/^(office|park|gym|dallas|delhi|mall|ravi|priya)(ki|lo)$/.test(toks[i])) out.push(toks[i].slice(0, -2), toks[i].slice(-2))
+    else if (/^(aakali|chali|fast)ga$/.test(toks[i])) out.push(toks[i].slice(0, -2), 'ga')
+    else if (TELUGU.test(toks[i]) && /(కి|లో|గా)$/.test(toks[i]) && back.has(toks[i].slice(0, -2))) out.push(back.get(toks[i].slice(0, -2))!, back.get(toks[i].slice(-2)) ?? toks[i].slice(-2))
     else out.push(toks[i])
   }
   return out
@@ -37,6 +46,9 @@ function editDistance(a: string, b: string): number {
     for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
   return d[a.length][b.length]
 }
+
+const FLIPS = ['ledu', 'kaadhu', 'vaddhu', 'kadha']
+const CASES = ['ki', 'lo', 'ga']
 
 const shortVowels = (s: string) => s.replace(/aa/g, 'a').replace(/ee/g, 'e').replace(/oo/g, 'o').replace(/ii/g, 'i').replace(/uu/g, 'u')
 
@@ -84,6 +96,11 @@ export function checkAnswer(p: Probe, answer: string | number, cur: Curriculum):
   if (pronouns.length) {
     return { outcome: 'incorrect', errorTags: ['person_agreement'], note: `${pronouns[0]} doesn't match ${c.verb}; expected ${c.required.find((t) => isPronoun(t, cur)) ?? c.optional[0] ?? ''}`.trim() }
   }
+  // Words that flip the meaning (not, isn't it?) or swap the case (in vs to) are errors, not extras.
+  const flip = toks.find((t) => FLIPS.includes(t) && !allowed.has(t))
+  if (flip) return { outcome: 'incorrect', errorTags: [flip === 'kadha' ? 'question_formation' : 'polarity'], note: `${flip} changes the meaning here.` }
+  const swapped = CASES.find((k) => c.required.includes(k) && !toks.includes(k) && toks.some((t) => CASES.includes(t) && !allowed.has(t)))
+  if (swapped) return { outcome: 'incorrect', errorTags: ['case_marker'], note: `-${swapped} here: ${swapped === 'lo' ? 'in / at' : swapped === 'ki' ? 'to' : 'how'}.` }
   const missing = c.required.filter((t) => !toks.includes(t))
   if (missing.some((t) => isPronoun(t, cur))) return { outcome: 'partial', errorTags: ['meaning'], note: `Say who: ${missing.filter((t) => isPronoun(t, cur)).join(', ')} (the ending alone is ambiguous here).` }
   if (missing.length) return { outcome: 'correct', errorTags: ['lexeme_recall'], note: `Grammar right. Missing word: ${missing.join(' ')}.` }
