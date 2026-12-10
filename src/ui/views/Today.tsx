@@ -9,7 +9,7 @@ import { today, updateSettings } from '../../state/store'
 import { Bar, plural, Seg, Stat } from '../kit'
 import { href } from '../router'
 import { calendar, daySummaries, streakOf, useToday } from '../useToday'
-import Vine, { nextMilestone } from '../Vine'
+import ProgressMap, { nextMilestone } from '../ProgressMap'
 import { formInventory } from '../../core/forms'
 import GateCard, { openGateUnit } from '../GateCard'
 
@@ -90,7 +90,7 @@ export default function Today() {
           <Stat n={words.recognized.length} label="words recognized" hint="Headwords: go, I, now… however many forms of each you know" />
           <Stat n={cellsUsable} label="endings usable" hint="Grammar endings you produce unaided (see Progress for the atlas)" />
         </div>
-        <Vine known={forms.productive.length} coming={forms.met.length - forms.productive.length} noun="forms you can use" />
+        <ProgressMap m={m} todayUnits={packet.unitIds} formsUsable={forms.productive.length} formsRecognized={forms.recognized.length} formsMet={forms.met.length} />
         <span className="muted small">
           Met {plural(forms.met.length, 'form')} of {plural(new Set(forms.met.map((k) => formInventory(CURRICULUM).get(k)!.lexemeId)).size, 'word')} · a form is a word as you'd say it: velthunnaanu and velthunnaavu are two forms of "go" ·{' '}
           <a href={href('progress')}>progress</a>

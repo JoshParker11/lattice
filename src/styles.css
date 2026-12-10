@@ -348,24 +348,8 @@ i.cal-key.today { background: transparent; outline: 2px solid var(--accent); out
 
 .hero-of { font-size: 1.4rem; font-weight: 550; color: var(--faint); letter-spacing: -0.01em; margin-left: 0.15rem; }
 
-/* Known-words vine */
-.vine { width: 100%; height: auto; display: block; color: var(--good); overflow: visible; }
-.vine .trellis line { stroke: var(--border); stroke-width: 1; opacity: 0.6; }
-.vine .stem { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: vine-grow 1.4s ease-out both; }
-.vine .stem.ghost { stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 2 5; animation: none; }
-.vine .leaf path { fill: currentColor; opacity: 0.85; }
-.vine .leaf.grow { transform-origin: 0 0; animation: leaf-grow 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
-.vine .bud { fill: var(--warn); opacity: 0.75; }
-.vine .tip { fill: currentColor; }
-.vine .petal { fill: var(--accent); opacity: 0.85; }
-.vine .flower-eye { fill: var(--warn); }
-.vine .flower-label { fill: var(--muted); font-size: 10px; font-weight: 600; font-family: var(--font); }
-.vine .sway { transform-origin: 96px 60px; animation: sway 7s ease-in-out infinite; }
-@keyframes vine-grow { from { stroke-dashoffset: 1; } }
-@keyframes leaf-grow { from { transform: scale(0); } }
 @keyframes sway { 50% { transform: rotate(0.6deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .vine .stem, .vine .leaf.grow, .vine .sway { animation: none; }
 }
 
 /* ── Shadowing ─────────────────────────────────────────── */
@@ -603,3 +587,46 @@ table.atlas thead th { text-align: center; }
 .speak-answer { padding-top: 0.75rem; border-top: 1px dashed var(--border); }
 .speak-parts { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.3rem; }
 @media (max-width: 640px) { .speak-cue { font-size: 1.1rem; } }
+
+/* Progress map: units by topic, the current unit's check, word forms */
+.pmap { display: flex; flex-direction: column; gap: 0.85rem; }
+.pmap-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.25rem; }
+.pmap-group { display: grid; grid-template-columns: 5.5rem 1fr; align-items: center; gap: 0.5rem; }
+.pmap-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.pmap-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.unit-chip {
+  --p: 0; position: relative; width: 2.3rem; height: 2.3rem; border-radius: 10px; display: grid; place-items: center;
+  font-size: 0.8rem; font-weight: 700; text-decoration: none; color: var(--faint); border: 1.5px dashed var(--border);
+}
+.unit-chip.passed { background: var(--good); border: 1.5px solid var(--good); color: var(--bg, #fff); }
+.unit-chip.open { border: 1.5px solid var(--accent); color: var(--accent); border-style: solid; }
+.unit-chip.current {
+  border: none; color: var(--text, inherit);
+  background: conic-gradient(var(--accent) calc(var(--p) * 360deg), var(--accent-soft) 0);
+}
+.unit-chip.current::before { content: ''; position: absolute; inset: 3px; border-radius: 7px; background: var(--surface); }
+.unit-chip.current { isolation: isolate; }
+.unit-chip.current::before { z-index: -1; }
+.pmap-now { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem 1rem; padding: 0.6rem 0.8rem; border-radius: 10px; background: var(--accent-soft); font-size: 0.92rem; }
+.pmap-steps { display: inline-flex; align-items: center; gap: 0.25rem; }
+.pmap-steps i { width: 1.4rem; height: 0.45rem; border-radius: 99px; background: var(--border); }
+.pmap-steps i.on { background: var(--accent); }
+.pmap-steps .small { margin-left: 0.35rem; }
+.pmap-forms { display: flex; flex-direction: column; gap: 0.35rem; }
+.forms-bar { position: relative; height: 0.7rem; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.forms-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; }
+.forms-bar .met, .forms-key .met { background: color-mix(in srgb, var(--faint) 45%, transparent); }
+.forms-bar .rec, .forms-key .rec { background: color-mix(in srgb, var(--good) 40%, var(--surface-2)); }
+.forms-bar .use, .forms-key .use { background: var(--good); }
+.forms-key { display: flex; gap: 0.9rem; }
+.forms-key span { display: inline-flex; align-items: center; gap: 0.3rem; }
+.forms-key i { width: 0.65rem; height: 0.65rem; border-radius: 3px; display: inline-block; }
+.unit-key { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
+.unit-key span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.unit-key .unit-chip { width: 0.9rem; height: 0.9rem; border-radius: 4px; }
+.unit-key .unit-chip.current::before { inset: 2px; border-radius: 2px; }
+@media (max-width: 640px) {
+  .pmap-groups { grid-template-columns: 1fr; gap: 0.4rem; }
+  .unit-chip { width: 2.15rem; height: 2.15rem; }
+  .pmap-group { grid-template-columns: 5.2rem 1fr; }
+}
