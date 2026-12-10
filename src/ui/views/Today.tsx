@@ -103,7 +103,7 @@ export default function Today() {
 
       <div className="card stack mission" style={{ gap: '0.75rem' }}>
         <div className="spread">
-          <span className="section-title">Today's mission</span>
+          <span className="section-title">{unit ? `Unit ${unit.code} · ` : ''}Today's mission</span>
           <span className="muted small">
             {work.complete ? 'All required work done ✓' : `~${work.remainingMinutes} min left`} · {packet.budgetMinutes} min day
             {packet.mode !== 'full' && <span className="pill learning" style={{ marginLeft: 6 }}>{packet.mode === 'maintenance' ? 'review day' : 'lighter day'}</span>}

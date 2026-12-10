@@ -1,5 +1,6 @@
-// Flashcard scheduler, unchanged from Lattice: SM-2 / Anki-style with learning steps, four
-// grades and an ease factor per card. Construction (grammar) scheduling is separate (mastery.ts).
+// Flashcard scheduler: SM-2 / Anki-style with learning steps, four grades and an ease factor per
+// card. One change from Lattice: Easy on a card's first showing graduates to 1 day, not 4.
+// Construction (grammar) scheduling is separate (mastery.ts).
 
 import type { Card, Direction, Grade, Item, ItemStatus } from './types'
 
@@ -10,6 +11,8 @@ export const LEARNING_STEPS_MIN = [1, 5, 15]
 export const RELEARNING_STEPS_MIN = [10]
 const GRADUATING_INTERVAL = 1
 const EASY_INTERVAL = 4
+/** Easy on a card's very first showing: you've only just met the word, so see it again tomorrow. */
+const FIRST_SIGHT_EASY_INTERVAL = 1
 const START_EASE = 2.5
 const MIN_EASE = 1.3
 /** Interval (days) at which a card counts as mature (the legacy "known" line). */
@@ -60,7 +63,7 @@ export function schedule(card: Card, grade: Grade, now = Date.now(), rand: () =>
         Object.assign(c, { state: 'review', step: 0, interval: ivl, due: addDays(now, ivl) })
       }
     } else {
-      const ivl = c.state === 'relearning' ? Math.max(1, c.interval) + 1 : EASY_INTERVAL
+      const ivl = c.state === 'relearning' ? Math.max(1, c.interval) + 1 : card.reps === 0 ? FIRST_SIGHT_EASY_INTERVAL : EASY_INTERVAL
       Object.assign(c, { state: 'review', step: 0, interval: ivl, due: addDays(now, ivl) })
     }
     return c
