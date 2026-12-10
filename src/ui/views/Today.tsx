@@ -49,7 +49,7 @@ export default function Today() {
   const { s, m, packet, work, rec, units } = t
   const own = units.filter((u) => !packet.bonus?.unitIds.includes(u.id))
   const unit = own.filter((u) => u.gate).at(-1) ?? own.at(-1)
-  const bonusUnit = units.find((u) => packet.bonus?.unitIds.includes(u.id))
+  const bonusUnit = units.find((u) => u.id === packet.bonus?.unitIds.at(-1))
   const tasks = work.objectives.filter((o) => !o.bonus)
   const bonusTasks = work.objectives.filter((o) => o.bonus)
   const bonusLeft = bonusTasks.filter((o) => !o.done).reduce((a, o) => a + o.minutes, 0)

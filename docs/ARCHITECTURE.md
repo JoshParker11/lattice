@@ -81,11 +81,12 @@ assisted or unclear attempts keep the interval.
 **Packet**: created once per study date (learner's time zone) and reused on every reload. It
 contains the units, new cards (≤6 lexical, ≤4 sentences; halved when review >35% of the budget or
 >20% recent misses; none above 50%), teaching scope, due constructions, repair targets, input
-clips and shadowing set. A gate passed early with light review adds the next unit as revision 2
-(at most two gated units a day) as an optional **bonus**: `packet.bonus` lists its teaching,
-cards and clips, the day's own objectives stay as they were, and bonus objectives are never
+clips and shadowing set. A gate passed early adds the next unit as a new revision, an optional
+**bonus**, with no daily limit: pass the bonus unit and the one after it opens too.
+`packet.bonus` lists every unit opened that way and its teaching, cards and clips; Today shows
+the newest one. The day's own objectives stay as they were, and bonus objectives are never
 required. Skipped, the unit is simply the next day's. A replan (time budget) keeps the day's own
-units and re-derives the bonus. Missed days are never caught up.
+units and re-derives the bonus chain. Missed days are never caught up.
 
 ## Speaking sessions
 

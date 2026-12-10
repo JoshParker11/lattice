@@ -12,7 +12,7 @@ import { isDue } from './srs'
 import { DAY, localDate } from './time'
 import type { Allocation, Curriculum, LearnerState, Packet, Unit } from './types'
 
-export const CAPS = { lexical: 6, sentences: 4, unitsPerDay: 2 }
+export const CAPS = { lexical: 6, sentences: 4 }
 const DEFAULT_MS = { word: 9_000, sentence: 16_000 }
 
 export function allocation(budget: number): Allocation {
@@ -118,18 +118,26 @@ export function ensurePacket(o: PlanOptions): { packet: Packet; created: boolean
     const revision = (packetsFor(o.state, date).at(-1)?.revision ?? 0) + 1
     const base = planPacket(o, date, revision, [])
     base.reasons = [`Updated today's plan: Unit ${stale.code} was already passed, but the earlier plan was made on a device that hadn't synced yet.`, ...base.reasons]
-    const next = extensionUnit(o, base)
-    return { packet: next ? withBonus(o, base, next, revision) : base, created: true }
+    return { packet: extend(o, base, revision), created: true }
   }
   if (existing && !o.replan) {
-    const next = extensionUnit(o, existing)
-    return next ? { packet: withBonus(o, existing, next, existing.revision + 1), created: true } : { packet: existing, created: false }
+    const packet = extend(o, existing, existing.revision + 1)
+    return packet === existing ? { packet: existing, created: false } : { packet, created: true }
   }
   // A replan changes the budget, not the day's own units (A3); an earned bonus is re-derived.
   const revision = (packetsFor(o.state, date).at(-1)?.revision ?? 0) + 1
   const base = planPacket(o, date, revision, existing ? existing.unitIds.filter((id) => !existing.bonus?.unitIds.includes(id)) : [])
-  const next = extensionUnit(o, base)
-  return { packet: next ? withBonus(o, base, next, revision) : base, created: true }
+  return { packet: extend(o, base, revision), created: true }
+}
+
+/** Opens bonus units one after another while each latest one is passed today. */
+function extend(o: PlanOptions, p: Packet, revision: number): Packet {
+  for (let k = 0; k < 50; k++) {
+    const next = extensionUnit(o, p)
+    if (!next) break
+    p = withBonus(o, p, next, revision)
+  }
+  return p
 }
 
 /**
@@ -243,15 +251,13 @@ function planPacket(o: PlanOptions, date: string, revision: number, pinnedUnits:
 }
 
 /**
- * Same-day extension: the day's unit passed today with
- * reviews light, so the next unit may open as an optional bonus. One per day.
+ * Same-day extension: the day's latest unit passed today, so the next unit opens as an optional
+ * bonus. No daily limit: pass that one too and the one after opens.
  */
 function extensionUnit(o: PlanOptions, p: Packet): Unit | null {
-  if (p.mode !== 'full' || p.bonus || p.budgetMinutes <= 15 || p.unitIds.filter((id) => o.cur.units.find((u) => u.id === id)?.gate).length >= CAPS.unitsPerDay) return null
   const primary = o.cur.units.find((u) => u.id === p.primaryUnitId)
   const st = primary && o.mastery.units[primary.id]
   if (!primary || !st?.passedAt || localDate(st.passedAt, o.timeZone) !== p.localDate) return null
-  if (estimateReviewMinutes(o.state, dueCardIds(o.state, o.now, o.cur)) > 0.35 * p.budgetMinutes || recentFailureRate(o.state, o.timeZone) > 0.2) return null
   const next = nextAfter(o.cur, o.mastery, primary)
   return next && o.mastery.units[next.id]?.available ? next : null
 }
@@ -261,7 +267,7 @@ const heardInputs = (s: LearnerState) => new Set(Object.values(s.events).filter(
 const bonusReason = (passed: Unit | undefined, next: Unit) =>
   `You passed ${passed ? `Unit ${passed.code}` : "today's unit"} early, so Unit ${next.code} is open if you want more. Skip it and it's tomorrow's unit.`
 
-/** The day's own plan, unchanged, plus the next unit's teaching, cards and dialogues as a bonus. */
+/** The day's own plan, unchanged, plus the next unit's teaching, cards and dialogues as a bonus (added to any earlier bonus). */
 function withBonus(o: PlanOptions, base: Packet, next: Unit, revision: number): Packet {
   const { cur, state: s, mastery: m } = o
   const fresh = next.newItemIds.filter((id) => !started(s, id) && !s.items[id]?.suspended && !base.newItemIds.includes(id))
@@ -281,7 +287,13 @@ function withBonus(o: PlanOptions, base: Packet, next: Unit, revision: number): 
     inputIds: [...base.inputIds, ...inputIds],
     dueCardIds: dueCardIds(s, o.now, cur, [...base.unitIds, next.id]),
     teachingAuthorized: [...new Set([...base.teachingAuthorized, ...intro])],
-    bonus: { unitIds: [next.id], teachTargetIds, newItemIds, inputIds, reason: bonusReason(cur.units.find((u) => u.id === base.primaryUnitId), next) },
+    bonus: {
+      unitIds: [...(base.bonus?.unitIds ?? []), next.id],
+      teachTargetIds: [...(base.bonus?.teachTargetIds ?? []), ...teachTargetIds],
+      newItemIds: [...(base.bonus?.newItemIds ?? []), ...newItemIds],
+      inputIds: [...(base.bonus?.inputIds ?? []), ...inputIds],
+      reason: bonusReason(cur.units.find((u) => u.id === base.primaryUnitId), next),
+    },
     createdAt: new Date(o.now).toISOString(),
     status: 'active',
   }
@@ -432,9 +444,18 @@ export function workState(p: Packet, s: LearnerState, m: Mastery, cur: Curriculu
     })
   }
   if (b) {
-    const extra = unitWork({ units: unitsOf(b.unitIds), teach: b.teachTargetIds, items: b.newItemIds, inputs: b.inputIds, review: [] }, true)
+    // The bonus shows the latest opened unit; earlier bonus units today are already passed.
+    const latest = unitsOf(b.unitIds.slice(-1))
+    const of = (xs: string[], pick: (u: Unit) => string[]) => xs.filter((x) => latest.some((u) => pick(u).includes(x)))
+    const extra = unitWork(
+      {
+        units: latest, teach: of(b.teachTargetIds, (u) => [...u.introduceLexemes, ...u.introduceTargets]),
+        items: of(b.newItemIds, (u) => u.newItemIds), inputs: of(b.inputIds, (u) => u.inputIds), review: [],
+      },
+      true,
+    )
     // A speaking session started after the bonus opened covers its dialogue and sentences too.
-    const spokeBonus = spoke.filter((e) => b.unitIds.some((u) => sessionUnits(e).includes(u)))
+    const spokeBonus = spoke.filter((e) => latest.some((u) => sessionUnits(e).includes(u.id)))
     objectives.push(...extra.learn, ...extra.listen, ...extra.drill, {
       id: 'bonus-speak', kind: 'speak', title: 'Speak it', detail: 'A speaking session with the new unit', minutes: 10,
       done: spokeBonus.length > 0, progress: [Math.min(spokeBonus.length, 1), 1], route: 'speak', required: false, bonus: true,
@@ -455,7 +476,7 @@ export function recommend(w: WorkState, p: Packet, m: Mastery, cur: Curriculum, 
   const urgent = dueCardIds(s, now, cur).some((id) => ['learning', 'relearning'].includes(s.cards[id]?.state))
   const label = (t: string) => cur.cells[t]?.label ?? cur.lexemes[t]?.rom ?? t
   const w0 = m.weaknesses.find((x) => p.repairTargetIds.includes(x.targetId))
-  const bonusUnit = cur.units.find((u) => u.id === p.bonus?.unitIds[0])
+  const bonusUnit = cur.units.find((u) => u.id === p.bonus?.unitIds.at(-1))
   const steps: [Objective | undefined, string][] = [
     [by('repair'), w0 ? `Practise ${label(w0.targetId)}: it slipped${w0.quote ? ` (“${w0.quote}”)` : ''}. One short repair keeps it from sticking.` : 'One short repair before new material.'],
     [urgent ? by('review') : undefined, 'Some cards are mid-learning and due now; a quick pass keeps them from slipping.'],

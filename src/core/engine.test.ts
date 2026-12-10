@@ -227,6 +227,26 @@ describe('planning', () => {
     expect(r3.packet.bonus?.unitIds).toEqual(['te.l01.u02'])
   })
 
+  it('every unit passed early opens the next one, with no daily limit', () => {
+    const r1 = plan()
+    const s = r1.s
+    s.events['orient'] = { id: 'orient', at: new Date(T0).toISOString(), type: 'introduced', unitId: 'te.l01.u00', source: 'app' }
+    passGate(s, 'te.l01.u01', T0 + HOUR)
+    expect(plan(s, T0 + 2 * HOUR).packet.bonus?.unitIds).toEqual(['te.l01.u02'])
+    passGate(s, 'te.l01.u02', T0 + 3 * HOUR)
+    expect(plan(s, T0 + 3.5 * HOUR).packet.bonus?.unitIds).toEqual(['te.l01.u02', 'te.l01.u03'])
+    passGate(s, 'te.l01.u03', T0 + 4 * HOUR)
+    const now = T0 + 5 * HOUR
+    const r = plan(s, now)
+    expect(r.packet.bonus?.unitIds).toEqual(['te.l01.u02', 'te.l01.u03', 'te.l01.u04'])
+    expect(r.packet.primaryUnitId).toBe('te.l01.u04')
+    // The bonus card shows the newest unit's work only.
+    const w = workState(r.packet, s, mastery(s, now), cur, now, TZ)
+    const check = w.objectives.find((o) => o.id === 'bonus-check')!
+    expect(check.done).toBe(false)
+    expect(check.progress).toEqual([0, 1])
+  })
+
   it('a blocked cell (3 failing sessions) opens an independent branch instead of stalling', () => {
     const s = freshState()
     s.events['orient'] = { id: 'orient', at: new Date(T0).toISOString(), type: 'introduced', unitId: 'te.l01.u00', source: 'app' }
