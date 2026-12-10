@@ -60,7 +60,7 @@ export default function GateCard({ unit, status, actions = true }: { unit: Unit;
         <b>To pass Unit {unit.code}</b>
         <span className="muted small">{parts.filter(Boolean).length} of 4 done</span>
       </div>
-      <p className="muted small">Counts answers you type without hints, in Practise, the check or with Muse. Hints and “I said it aloud” don't count.</p>
+      <p className="muted small">Counts answers you type without hints, in Practise or the check. Hints, “I said it aloud” and speaking sessions (you mark those yourself) don't count.</p>
       <Row ok={g.recognition.ok} title="Understand it" sub={`Meaning or listening: ${g.recognition.need} of your last ${g.recognition.window} right`}>
         <Dots w={g.recognition} />
       </Row>

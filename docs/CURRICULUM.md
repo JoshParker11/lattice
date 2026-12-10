@@ -59,7 +59,7 @@ attached to the old one.
    leaves the review list.
 
 The weekly `Reports/tutor-handoff.md` lists recurring errors with your own quotes, the draft forms
-you actually used, and Muse's flagged forms: a ready agenda for the lesson.
+you actually used: a ready agenda for the lesson.
 
 ## Later: rolling content generation
 

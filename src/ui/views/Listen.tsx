@@ -57,7 +57,7 @@ function Player({ assetId }: { assetId: string }) {
       <div className="row">
         <button className="btn primary big" disabled={playing} onClick={() => void play()}>▶ {playing ? 'Playing…' : 'Listen'}</button>
         <button className="btn" disabled={playing} onClick={() => void play(0.65)}>Slower</button>
-        {!hasVoice() && <span className="faint small">No Telugu voice on this device: read the script aloud, or have Muse read it.</span>}
+        {!hasVoice() && <span className="faint small">No Telugu voice on this device: read the script aloud.</span>}
       </div>
       <div className="row">
         <Seg value={showTe ? 'on' : 'off'} options={[['off', 'Telugu hidden'], ['on', 'Show Telugu']]} onChange={(v) => setShowTe(v === 'on')} />
@@ -95,7 +95,7 @@ function Player({ assetId }: { assetId: string }) {
       {allDone && (
         <div className="row">
           <span className="good">Done. It comes back as a familiar replay later.</span>
-          <a className="btn" href={href('speak')}>Talk about it with Muse</a>
+          <a className="btn" href={href('speak')}>Speak it: role-play this</a>
         </div>
       )}
     </div>

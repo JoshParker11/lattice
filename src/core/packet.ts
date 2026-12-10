@@ -7,6 +7,7 @@ import { currentUnit, focusTargets, freshEligible, heldBack, isPassed, nextAfter
 import { isCorrect, isIndependent } from './evidence'
 import { seededRandom, shuffled } from './ids'
 import type { Mastery } from './mastery'
+import { sessionUnits } from './speaking'
 import { isDue } from './srs'
 import { DAY, localDate } from './time'
 import type { Allocation, Curriculum, LearnerState, Packet, Unit } from './types'
@@ -310,7 +311,7 @@ export function upgradeLegacyBonus(packets: Record<string, Packet>, cur: Curricu
   return out
 }
 
-// ── Work state: what's left today, satisfied by any activity (app or Muse) ─────────────────
+// ── Work state: what's left today, satisfied by any activity ─────────────────────────────
 
 export type ObjectiveKind = 'repair' | 'review' | 'teach' | 'cards' | 'practice' | 'check' | 'listen' | 'speak' | 'shadow'
 
@@ -418,11 +419,10 @@ export function workState(p: Packet, s: LearnerState, m: Mastery, cur: Curriculu
     false,
   )
   objectives.push(...own.learn, ...own.drill, ...own.listen)
-  const slots = Object.values(s.slots).filter((x) => x.studyDate === p.localDate && x.kind !== 'maintenance')
-  const spoke = slots.filter((x) => x.status === 'imported' && x.response?.completion !== null)
+  const spoke = Object.values(s.events).filter((e) => e.type === 'spoke' && localDate(e.at, timeZone) === p.localDate)
   objectives.push({
-    id: 'speak', kind: 'speak', title: 'Talk with Muse', detail: spoke.length ? `${spoke.length} session${spoke.length > 1 ? 's' : ''} done` : `${slots.filter((x) => x.status === 'ready').length} ready`,
-    minutes: p.allocation.muse, done: spoke.length > 0, progress: [Math.min(spoke.length, 1), 1], route: 'speak', required: true,
+    id: 'speak', kind: 'speak', title: 'Speaking session', detail: spoke.length ? `${spoke.length} session${spoke.length > 1 ? 's' : ''} done` : 'Say it, role-play, answer questions',
+    minutes: Math.min(15, p.allocation.muse), done: spoke.length > 0, progress: [Math.min(spoke.length, 1), 1], route: 'speak', required: true,
   })
   if (p.shadowIds.length) {
     const target = p.shadowIds.length * 3
@@ -433,7 +433,12 @@ export function workState(p: Packet, s: LearnerState, m: Mastery, cur: Curriculu
   }
   if (b) {
     const extra = unitWork({ units: unitsOf(b.unitIds), teach: b.teachTargetIds, items: b.newItemIds, inputs: b.inputIds, review: [] }, true)
-    objectives.push(...extra.learn, ...extra.listen, ...extra.drill)
+    // A speaking session started after the bonus opened covers its dialogue and sentences too.
+    const spokeBonus = spoke.filter((e) => b.unitIds.some((u) => sessionUnits(e).includes(u)))
+    objectives.push(...extra.learn, ...extra.listen, ...extra.drill, {
+      id: 'bonus-speak', kind: 'speak', title: 'Speak it', detail: 'A speaking session with the new unit', minutes: 10,
+      done: spokeBonus.length > 0, progress: [Math.min(spokeBonus.length, 1), 1], route: 'speak', required: false, bonus: true,
+    })
   }
   const remainingMinutes = objectives.filter((x) => !x.done && x.required).reduce((a, x) => a + x.minutes, 0)
   return { objectives, remainingMinutes, complete: objectives.filter((x) => x.required).every((x) => x.done) }
@@ -459,14 +464,14 @@ export function recommend(w: WorkState, p: Packet, m: Mastery, cur: Curriculum, 
     [by('cards'), "Start today's few new cards while the pattern is fresh."],
     [by('practice'), 'Use the new endings on fresh sentences until they come without hints.'],
     [by('listen'), 'Hear the pattern in a short real exchange.'],
-    [by('speak'), 'Talk it through with Muse: say "Let\'s continue my Telugu".'],
+    [by('speak'), 'Say it out loud: a short speaking session with today\'s sentences and dialogue.'],
     [by('check'), 'An unrehearsed check decides whether the next unit opens.'],
     [w.objectives.find((o) => o.bonus && !o.done), `Optional bonus: Unit ${bonusUnit?.code ?? ''} is open early. Keep going now, or stop here and it's tomorrow's unit.`],
     [by('shadow'), 'Shadow a few sentences at natural pace.'],
   ]
   const hit = steps.find(([o]) => o)
   if (hit) return { objective: hit[0]!, reason: hit[1] }
-  return { objective: null, reason: 'Everything required today is done. Optional: talk with Muse or practise ahead.' }
+  return { objective: null, reason: 'Everything required today is done. Optional: another speaking session, free shadowing or a Practise round.' }
 }
 
 /** The 10-minute minimum day: urgent cards, two oral questions, one familiar clip. */

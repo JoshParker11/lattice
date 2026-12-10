@@ -3,9 +3,9 @@ import { CURRICULUM, targetLabel } from '../../core/content'
 import { isPassed, nextAfter } from '../../core/curriculum'
 import { levelRank } from '../../core/mastery'
 import type { Objective } from '../../core/packet'
-import { reconcile, replanToday, useLoopStatus } from '../../io/orchestrator'
+import { replanToday, useLoopStatus } from '../../io/orchestrator'
 import { connectGoogle, usesGoogle } from '../connect'
-import { resolveCredits, today, updateSettings } from '../../state/store'
+import { today, updateSettings } from '../../state/store'
 import { Bar, plural, Seg, Stat } from '../kit'
 import { href } from '../router'
 import { calendar, daySummaries, streakOf, useToday } from '../useToday'
@@ -14,7 +14,7 @@ import { formInventory } from '../../core/forms'
 import GateCard, { openGateUnit } from '../GateCard'
 
 const ACTION: Record<Objective['kind'], string> = {
-  repair: 'Repair', review: 'Review', teach: 'Learn', cards: 'Start', practice: 'Practise', check: 'Check', listen: 'Listen', speak: 'Talk', shadow: 'Shadow',
+  repair: 'Repair', review: 'Review', teach: 'Learn', cards: 'Start', practice: 'Practise', check: 'Check', listen: 'Listen', speak: 'Speak', shadow: 'Shadow',
 }
 
 function Task({ o, n }: { o: Objective; n: number }) {
@@ -64,10 +64,6 @@ export default function Today() {
   const aim = openGateUnit(units, m)
   const aimStatus = aim ? m.units[aim.id] : undefined
   const aimStarted = !!aimStatus?.gate && (aimStatus.taught || aimStatus.gate.recognition.n + aimStatus.gate.production.n + aimStatus.gate.transfer.n > 0)
-  const pendingCredits = Object.values(s.credits).filter((c) => c.status === 'pending')
-  const slotsToday = Object.values(s.slots).filter((x) => x.studyDate === t.date && x.kind !== 'maintenance' && x.status !== 'cancelled')
-  const ready = slotsToday.filter((x) => x.status === 'ready').length
-  const attention = Object.values(s.slots).filter((x) => x.status === 'needs_attention' || (x.status === 'imported' && x.problems.length)).length
   const minimum = s.settings.minimumDay === today()
   const weak = m.weaknesses.filter((w) => CURRICULUM.cells[w.targetId]).slice(0, 2)
   const r = rec.objective
@@ -163,41 +159,12 @@ export default function Today() {
         </div>
       </div>
 
-      <div className="card stack" style={{ gap: '0.5rem' }}>
-        <div className="spread">
-          <h3>Muse</h3>
-          <span className="muted small">
-            {loop.state === 'offline' ? (usesGoogle() ? 'not connected to Google Drive' : 'data folder offline') : loop.lastRun ? `checked ${new Date(loop.lastRun).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : ''}
-          </span>
+      {loop.state === 'offline' && usesGoogle() && (
+        <div className="notice small row" style={{ justifyContent: 'space-between' }}>
+          <span>Not connected to Google Drive: study continues on this device. Connect so your progress syncs.</span>
+          <button className="btn small primary" onClick={() => void connectGoogle()}>Connect</button>
         </div>
-        {loop.state === 'offline' && usesGoogle() && (
-          <div className="notice small row" style={{ justifyContent: 'space-between' }}>
-            <span>Connect Google Drive so Muse can find today's sessions and your progress syncs.</span>
-            <button className="btn small primary" onClick={() => void connectGoogle()}>Connect</button>
-          </div>
-        )}
-        <p className="small">
-          {ready
-            ? `${plural(ready, 'voice session')} ready. Open Muse and say “Let's continue my Telugu.” Results come back here on their own.`
-            : slotsToday.length
-              ? 'Today\'s sessions are used. Opening Lattice prepares another; untracked chat with familiar words is always fine.'
-              : 'Preparing today\'s sessions…'}
-        </p>
-        {attention > 0 && <a className="notice err small" href={href('speak')}>{plural(attention, 'result needs', 'results need')} a look →</a>}
-        {pendingCredits.length > 0 && (
-          <div className="notice row" style={{ justifyContent: 'space-between' }}>
-            <span className="small">Muse heard {plural(pendingCredits.length, 'due card')} answered unaided. Count them as reviews?</span>
-            <span className="row" style={{ gap: '0.4rem' }}>
-              <button className="btn primary" onClick={() => resolveCredits(pendingCredits.map((c) => c.key), true)}>Apply</button>
-              <button className="btn ghost" onClick={() => resolveCredits(pendingCredits.map((c) => c.key), false)}>Not now</button>
-            </span>
-          </div>
-        )}
-        <div className="row">
-          <a className="btn" href={href('speak')}>Sessions & results</a>
-          <button className="btn ghost" onClick={() => void reconcile('manual')}>Check for results</button>
-        </div>
-      </div>
+      )}
 
       <div className="card stack" style={{ gap: '0.6rem' }}>
         <div className="spread">
@@ -214,7 +181,7 @@ export default function Today() {
           </div>
           <div className="cal" role="img" aria-label={`Study calendar, last 12 weeks. ${cal.streak.total} days studied.`}>
             {cal.cells.map((c) => (
-              <i key={c.date} className={`l${c.level} ${c.future ? 'future' : ''} ${c.date === t.date ? 'today' : ''}`} title={c.summary?.studied ? `${c.date}: ${Math.round(c.summary.minutes)} min, ${c.summary.reviews} reviews, ${c.summary.muse} Muse` : c.date} />
+              <i key={c.date} className={`l${c.level} ${c.future ? 'future' : ''} ${c.date === t.date ? 'today' : ''}`} title={c.summary?.studied ? `${c.date}: ${Math.round(c.summary.minutes)} min, ${c.summary.reviews} reviews, ${c.summary.speak} speaking` : c.date} />
             ))}
           </div>
         </div>

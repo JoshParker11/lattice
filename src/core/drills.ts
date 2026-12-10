@@ -1,5 +1,5 @@
-// The grammar lab: picking prompts and checking typed answers. The checker gives
-// the same diagnostic error tags Muse uses, so app and voice evidence mean the same thing.
+// The grammar lab: picking prompts and checking typed answers, with diagnostic error tags
+// (person agreement, case marker, word recall…) so mistakes can be repaired by kind.
 
 import { focusTargets, probesFor } from './curriculum'
 import { seededRandom, shuffled } from './ids'

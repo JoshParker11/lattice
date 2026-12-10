@@ -171,7 +171,6 @@ export default function Learn() {
             >
               {u.gate ? (u === pending.at(-1) && unstarted.length ? `Got it: start today's ${unstarted.length} cards` : 'Got it') : 'Got it, next'}
             </button>
-            {u.gate && <span className="faint small">Muse can teach this instead; either way it counts once.</span>}
           </div>
         </div>
       ))}

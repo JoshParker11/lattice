@@ -177,12 +177,12 @@ function milestones(m: Mastery) {
   const rec = m.words.recognized.length
   const exchange = Object.values(s.evidence).some((e) => e.skill === 'interaction' && e.first && e.assistance === 'none' && e.outcome === 'correct' && e.confidence === 'high')
   const contrast = isPassed(m.units['te.l01.u06'])
-  const chat = Object.values(s.slots).some((x) => x.status === 'imported' && (x.response?.minutes ?? 0) >= 5)
+  const spoke = Object.values(s.events).some((e) => e.type === 'spoke') || Object.values(s.slots).some((x) => x.status === 'imported')
   return [
     ['First 5 words recognized', rec >= 5],
     ['First independent exchange (asked or answered, no model)', exchange],
     ['10 words recognized', rec >= 10],
-    ['First 5-minute guided chat with Muse', chat],
+    ['First speaking session', spoke],
     ['25 words recognized', rec >= 25],
     ['First time contrast: now vs yesterday', contrast],
     ['50 words recognized', rec >= 50],

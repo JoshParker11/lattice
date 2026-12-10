@@ -597,3 +597,9 @@ table.atlas thead th { text-align: center; }
 .form-group { display: grid; grid-template-columns: 11rem 1fr; gap: 0.5rem; align-items: baseline; }
 .form-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 @media (max-width: 640px) { .form-group { grid-template-columns: 1fr; gap: 0.25rem; } }
+
+/* Speaking sessions */
+.speak-cue { font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
+.speak-answer { padding-top: 0.75rem; border-top: 1px dashed var(--border); }
+.speak-parts { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.3rem; }
+@media (max-width: 640px) { .speak-cue { font-size: 1.1rem; } }

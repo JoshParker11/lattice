@@ -42,26 +42,6 @@ export default function Settings() {
       </div>
 
       <div className="card stack">
-        <h2>Muse</h2>
-        <label className="field">
-          Voice sessions prepared per day
-          <Seg value={st.slotsPerDay} options={[1, 2, 3, 4, 5, 6].map((n) => [n, String(n)] as [number, string])} onChange={(v) => set({ slotsPerDay: v })} />
-        </label>
-        <label className="check">
-          <input type="checkbox" checked={st.maintenanceSlot} onChange={(e) => set({ maintenanceSlot: e.target.checked })} />
-          Also prepare a maintenance session for tomorrow (familiar language only), in case Lattice isn't opened
-        </label>
-        <label className="field">
-          Spoken review credit
-          <Seg value={st.spokenCredit} options={[['off', 'Off'], ['confirm', 'Ask me'], ['auto', 'Automatic']]} onChange={(v) => set({ spokenCredit: v })} />
-        </label>
-        <span className="muted small">
-          When Muse asks a due flashcard aloud and you answer it first time, unaided and clearly, Lattice can count it as a Good review (once per due card). “Ask me” shows one Apply button on Today.
-          Muse never changes your cards itself.
-        </span>
-      </div>
-
-      <div className="card stack">
         <h2>Display</h2>
         <label className="check"><input type="checkbox" checked={st.showScript} onChange={(e) => updateSettings({ showScript: e.target.checked })} />Show Telugu script</label>
         <label className="check"><input type="checkbox" checked={st.showRomanOnFront} onChange={(e) => updateSettings({ showRomanOnFront: e.target.checked })} />Show romanization on the front of Telugu → English cards</label>
@@ -74,7 +54,7 @@ export default function Settings() {
         {google ? (
           <>
             <p className="small">
-              Lattice keeps a shared copy of your progress (the Language Hub) and Muse's session files in a <b>Lattice</b> folder in your Google Drive. It can only see
+              Lattice keeps a shared copy of your progress (the Language Hub) in a <b>Lattice</b> folder in your Google Drive. It can only see
               files it created there, nothing else in your Drive.{' '}
               {folderUrl && (
                 <a href={folderUrl} target="_blank" rel="noreferrer">
@@ -96,7 +76,7 @@ export default function Settings() {
           </>
         ) : (
           <p className="small">
-            Lattice keeps a shared copy of your progress and Muse's session files in one local folder:{' '}
+            Lattice keeps a shared copy of your progress in one local folder:{' '}
             <span className="mono">{loop.location || 'not reachable'}</span>
           </p>
         )}

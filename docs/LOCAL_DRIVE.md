@@ -21,46 +21,6 @@ folder and can't escape it; writes are atomic; file contents are never interpret
 
 ## Files
 
-### `Speaking/CURRENT.json` (app writes, Muse reads)
-
-```json
-{
-  "lattice": "voice-discovery/1",
-  "revision": 7,
-  "packetId": "te-l01-u01-2026-12-08-r1",
-  "studyDate": "2026-12-08",
-  "timeZone": "America/Los_Angeles",
-  "publishedAt": "…",
-  "snapshotRevision": "learner-rev-42-118",
-  "rules": "Speaking/RULES-v3.md",
-  "slots": [
-    { "sessionId": "…", "sequence": 1, "kind": "daily-guided", "studyDate": "2026-12-08",
-      "promptPath": "Speaking/packets/…/slots/1-xxxxxxxx/prompt.md",
-      "responsePath": "Speaking/packets/…/slots/1-xxxxxxxx/response.json",
-      "status": "ready", "teachingAllowed": true }
-  ]
-}
-```
-
-Only slots whose prompt and stub both exist are listed. Muse must check each `response.json`
-`status` itself; the manifest's status can be a little behind.
-
-### `prompt.md` (app writes, Muse reads)
-
-Self-contained: front matter (session identity and `contractHash`), the pinned rules, the session
-(band, budget, scenario, modes, teaching scope, earlier sessions to read), target keys (v1… words,
-g1… grammar), allowed words and grammar in script and romanization, the plan, the input dialogue,
-the planned probes with accepted answers, due flashcards (r1…), weak spots with the last quote, and
-the result format.
-
-### `response.json` (app creates empty, Muse fills, app reads)
-
-`speaking-response/3`: identity fields (never changed), `status` (`empty` → `final`),
-`completion`, `endedAt`, `minutes`, `phasesCompleted`, `observations[]`, `introducedKeys`,
-`untestedKeys`, `candidateWords`, `rubric` (0–3 or null), `summary`, `nextTime`, `issues`,
-`automation`. Limits: 128 KB, 200 observations. The full field list and enums are in every
-prompt's section 10.
-
 ### `Language Hub/*.csv` (app only)
 
 One CSV per tab of the progress sheet; columns and merge rules are in the folder's `README.md`

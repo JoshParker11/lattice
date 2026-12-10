@@ -8,18 +8,16 @@ How Lattice's design maps to the code, and the decisions behind it.
  tutor corpus ──► npm run content ──► approved curriculum (content/curriculum/te)
                                              │
         ┌────────────── daily loop (src/io/orchestrator.ts) ───────────────┐
-        │ sync hub → import Muse results → pin packet → publish slots →    │
-        │ reports → write hub          (launch, focus, 20–60 s timer,      │
-        │                               date rollover, after local work)   │
+        │ sync hub → pin packet → reports → write hub                      │
+        │                  (launch, focus, 60 s timer, date rollover,      │
+        │                   after local work)                              │
         └──────┬───────────────────────────────────────────▲───────────────┘
-               │ packet + prompts                          │ evidence
-        desk activities (Learn, Review, Practise, Listen)  │
-               │                                           │
-        Speaking/CURRENT.json ──► Muse (immediate loop) ──► response.json
+               │ packet                                    │ evidence
+        activities (Learn, Review, Practise, Listen, Speak) ┘
 ```
 
-- **Immediate loop (Muse):** runs the conversation from a frozen, self-contained prompt; adapts
-  turn by turn; writes observations only.
+- **Immediate loop (activities):** each screen works from the pinned packet and records
+  evidence as you go.
 - **Daily loop (Lattice):** deterministic. Owns mastery, scheduling, unlocks, rewards and what may
   be taught. No LLM call is needed.
 - **Curriculum loop:** today a build script over the tutor's corpus. A content worker that
@@ -29,23 +27,22 @@ How Lattice's design maps to the code, and the decisions behind it.
 
 | Module | Responsibility |
 |---|---|
-| `core/types.ts` | Data model: items/cards (unchanged), curriculum, evidence, packets, Muse contracts |
+| `core/types.ts` | Data model: items/cards (unchanged), curriculum, evidence, packets (Muse types kept only to read old data) |
 | `core/content.ts`, `contentCheck.ts` | Load the curriculum; validate graph, references and scope leaks |
 | `core/evidence.ts` | Evidence rules, union-by-id with conflict detection |
 | `core/mastery.ts` | Pure reducer: target states, construction ladder, word counts, gates, capabilities, band |
 | `core/curriculum.ts` | Current unit, eligibility (`freshEligible`), probe selection |
 | `core/packet.ts` | Pinned daily packet, budgets, extensions, work objectives, recommendation, minimum day |
 | `core/drills.ts` | Grammar-lab prompt sets, typed-answer checking with error diagnosis |
-| `core/speakingV3.ts` | Session request (contract), hash, prompt compiler, response stub |
-| `core/museImport.ts` | Strict response validation, evidence mapping, spoken review credit |
-| `core/voiceSlots.ts` | Slot provisioning and the `CURRENT.json` discovery manifest |
+| `core/speaking.ts` | Speaking sessions: warm-up, say it, role-play, your turn; self-marked evidence |
+| `core/tutorBrief.ts` | The copyable brief for practising with an outside AI tutor |
 | `core/reports.ts` | Weekly report and tutor handoff |
 | `io/drive.ts` | `DriveAdapter`, and the local folder and in-memory implementations |
 | `io/googleDrive.ts`, `io/google.ts` | The Google Drive implementation; Google sign-in (`drive.file`) |
 | `io/pickDrive.ts` | Local folder when its server answers, Google Drive otherwise |
 | `io/legacy.ts` | One-time carry-over of the earlier version's cards and review log |
 | `io/hub.ts` | Language Hub CSV tabs and merge rules |
-| `io/orchestrator.ts` | The single-flight daily loop; import, publish, poll |
+| `io/orchestrator.ts` | The single-flight daily loop: sync, plan, reports |
 | `state/store.ts` | IndexedDB store; every learning mutation is one atomic state change |
 
 Everything in `core/` is pure: state, content and a clock in, results out. Random choices are
@@ -56,7 +53,7 @@ seeded by packet/session ID, so a reload never changes the day's material.
 **Evidence** (`Evidence`): one observation of one target (headword or grammar cell) with skill
 (recognition, production, transfer, interaction), modality (text, audio, speech), outcome,
 assistance (none → repeat → rephrase → choice → cue → model), novelty, confidence, source and
-trust (`planned` probe, Muse's own `dynamic` prompt, or `self`-graded). Only the first attempt
+trust (`planned` probe, `dynamic` prompt, or `self`-graded). Only the first attempt
 per (session, prompt, target, skill) is scored; later attempts are practice. IDs are stable
 (`session:observation:target`), so re-imports are no-ops.
 
@@ -90,32 +87,23 @@ cards and clips, the day's own objectives stay as they were, and bonus objective
 required. Skipped, the unit is simply the next day's. A replan (time budget) keeps the day's own
 units and re-derives the bonus. Missed days are never caught up.
 
-## Muse protocol
+## Speaking sessions
 
-1. The loop provisions slots: 3 for today (1 daily-guided, 2 flexible; 1–6 configurable), one
-   more each time all are used, plus a maintenance slot for tomorrow (familiar language only).
-2. Each slot gets a frozen `speaking-request/3` contract with unique planned probes (held-out
-   checks are never reused across slots or already-answered prompts), sampled due flashcards bound
-   to their exact card revision, and its SHA-256 hash.
-3. Files are written in order: `prompt.md` (pinned rules + everything Muse needs), then
-   `response.json` **create-only**, then `CURRENT.json`. A missing file is republished only for
-   unused slots.
-4. Results are polled on launch, focus, a 20 s timer on Speak (60 s elsewhere), and on demand.
-   Validation is strict (identity, hash, enums, bounds, quotes required for graded observations).
-   Novelty comes from the frozen plan; Muse's own prompts are dynamic (lower trust). A receipt
-   with the response digest makes re-imports no-ops; a result edited after import is flagged and
-   ignored. Stale slots (earlier study date) still import evidence, but no teaching and no review
-   credit.
-5. Spoken review credit (Settings: off / ask me / automatic): a due card asked as a planned probe,
-   answered first time, unaided, with clear audio, on the same card revision earns one Good review,
-   once per due revision. Missed answers leave the card due; nothing ever applies Again.
+`core/speaking.ts` builds a session from the packet's units (a bonus unit included) and a little
+review from earlier units, weak spots first: two warm-up lines to repeat (not marked), about six
+practice-tier sentences to say (held-out checks are never used), the unit's dialogue as a
+role-play (the part you play alternates between sessions), and two questions to answer. Prompts
+already said in earlier sessions are chosen last. Each marked turn records `self`-trust speech
+evidence (source `speak`) for its targets; the session's end records a `spoke` event, which ticks
+the day's speaking task (and the bonus one when the session covered the bonus unit). Earlier Muse
+data stays readable in the hub; nothing new is written to `Speaking/`.
 
 ## Sync (Language Hub)
 
-Cards: latest review wins (unchanged). Evidence, events, logs, receipts, credits: union by ID;
+Cards: latest review wins (unchanged). Evidence, events, logs (and old Muse receipts and credits): union by ID;
 same ID with a different payload is a conflict shown in Settings, never an overwrite. The earliest
-introduction wins. Packets: one canonical packet per (date, revision), the earliest. Slot status
-never moves backwards. A lock file prevents two windows publishing at once.
+introduction wins. Packets: one canonical packet per (date, revision), the earliest. A lock file
+prevents two windows writing at once.
 
 ## Decisions and deviations
 
@@ -125,10 +113,10 @@ never moves backwards. A lock file prevents two windows publishing at once.
 - **Self-graded evidence** (flashcards, "I said it aloud") counts toward word metrics but never
   toward a unit gate. A card's very first answer is exposure, not evidence.
 - **Meaning checks during teaching** are recorded with assistance `model`: practice, not recall.
-- **Paths instead of folder renames.** Slot folders keep their names; status lives in the hub and
-  the manifest (renaming folders would be cosmetic).
-- **The browser is the only writer.** There is no always-on worker; the maintenance
-  slot covers a day the app isn't opened. An always-on worker is described in
+- **Speaking is in the app, not an outside voice agent.** Keeping an external tutor on a lesson
+  plan through shared files proved unreliable; cue → say → reveal → self-mark is dependable and
+  fast. Free conversation with any AI tutor stays available through a copyable brief.
+- **The browser is the only writer.** There is no always-on worker. An always-on worker is described in
   GOOGLE_DRIVE.md as a later option.
 - **Thresholds are heuristics** (gate sizes, 0.35/0.5 load ratios, ladder steps); they are constants in `core/` and should be tuned from real use.
 
@@ -138,10 +126,10 @@ never moves backwards. A lock file prevents two windows publishing at once.
 |---|---|
 | Zero state, fresh bypass, due isolation, missed days, backlog, same-day speed, blocked branch | `core/engine.test.ts` › planning |
 | Assisted recall, corrected error, listening, ASR, partial mastery, out-of-order, milestone lapse, ladder, lexeme counts | `core/engine.test.ts` › mastery |
-| Session contract, malformed/mismatched results, paste, novelty, dynamic trust, spoken credit, stale, digest | `core/muse.test.ts` |
-| Answer checking and error tags | `core/muse.test.ts` › answer checking |
-| Cold start, reopening, results imported once, changed results, offline, slot top-up, missing files | `io/loop.test.ts` › the daily loop |
-| Two-device merge, duplicate import, credit precedence | `io/loop.test.ts` › hub merge |
+| Speaking sessions: parts, role alternation, fresh prompts, self-marked evidence, daily and bonus tasks | `core/speaking.test.ts` |
+| Answer checking and error tags | `core/drills.test.ts` |
+| Cold start, reopening, offline, planning from synced data, lock retry | `io/loop.test.ts` › the daily loop |
+| Two-device merge | `io/loop.test.ts` › hub merge |
 | Path escape, create-only stubs, locks | `server/localDrive.test.ts` |
 | Google Drive: tags, renames, adopted folders, create-only across devices, locks, the loop end to end | `io/googleDrive.test.ts` |
 | Carrying over the earlier version's progress | `io/legacy.test.ts` |

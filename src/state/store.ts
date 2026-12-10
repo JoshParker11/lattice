@@ -6,20 +6,16 @@ import { useMemo, useSyncExternalStore } from 'react'
 import { contentItems, CURRICULUM } from '../core/content'
 import { evidenceId, introducedEvents, unionById } from '../core/evidence'
 import { computeMastery, type Mastery } from '../core/mastery'
-import type { ImportPlan } from '../core/museImport'
 import { upgradeLegacyBonus } from '../core/packet'
-import { cardRevision, deriveStatus, isDue, newCard, schedule } from '../core/srs'
+import { deriveStatus, newCard, schedule } from '../core/srs'
 import { deviceTimeZone, localDate } from '../core/time'
 import {
-  DIRECTIONS, type Card, type Evidence, type Grade, type LearnerState, type LearningEvent, type Packet, type ReviewLog, type SessionResponse, type SpokenCredit, type VoiceSlot,
+  DIRECTIONS, type Card, type Evidence, type Grade, type LearnerState, type LearningEvent, type Packet, type ReviewLog,
 } from '../core/types'
 import { idbGet, idbSet } from '../io/idb'
 
 export interface Settings {
   budgetMinutes: number
-  slotsPerDay: number
-  maintenanceSlot: boolean
-  spokenCredit: 'off' | 'confirm' | 'auto'
   showScript: boolean
   showRomanOnFront: boolean
   autoplay: boolean
@@ -39,15 +35,11 @@ export interface AppState extends LearnerState {
   shadowTotals: Record<string, number>
   dirty: boolean
   lastSync: string
-  manifestRevision: number
   conflicts: { kind: string; id: string; detail: string; at: string }[]
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   budgetMinutes: 90,
-  slotsPerDay: 3,
-  maintenanceSlot: true,
-  spokenCredit: 'confirm',
   showScript: true,
   showRomanOnFront: true,
   autoplay: true,
@@ -61,7 +53,7 @@ const KEY = 'state-v3'
 export function emptyState(): AppState {
   return {
     version: 3, items: {}, cards: {}, log: [], days: {}, evidence: {}, events: {}, packets: {}, slots: {}, receipts: {}, credits: {}, explore: [],
-    settings: DEFAULT_SETTINGS, shadowReps: { date: '', reps: {} }, shadowTotals: {}, dirty: false, lastSync: '', manifestRevision: 0, conflicts: [],
+    settings: DEFAULT_SETTINGS, shadowReps: { date: '', reps: {} }, shadowTotals: {}, dirty: false, lastSync: '', conflicts: [],
   }
 }
 
@@ -281,76 +273,6 @@ export function putPacket(p: Packet) {
   for (const x of Object.values(packets)) if (x.localDate === p.localDate && x.packetId !== p.packetId && x.status === 'active') packets[x.packetId] = { ...x, status: 'superseded' }
   packets[p.packetId] = p
   set({ ...state, packets }, { dirty: true, now: true })
-}
-
-export function putSlot(slot: VoiceSlot) {
-  set({ ...state, slots: { ...state.slots, [slot.sessionId]: { ...slot, updated: new Date().toISOString() } } }, { dirty: true, now: true })
-}
-
-export function patchSlot(sessionId: string, patch: Partial<VoiceSlot>, dirty = true) {
-  const x = state.slots[sessionId]
-  if (!x) return
-  set({ ...state, slots: { ...state.slots, [sessionId]: { ...x, ...patch, updated: new Date().toISOString() } } }, { dirty, now: true })
-}
-
-export function bumpManifest(): number {
-  const revision = state.manifestRevision + 1
-  set({ ...state, manifestRevision: revision })
-  return revision
-}
-
-/**
- * Commits a Muse result in one step: evidence, introductions, review credits, receipt and slot
- * status. Spoken credits in "auto" mode are applied to the cards here too, exactly once.
- */
-export function applyImport(slot: VoiceSlot, response: SessionResponse, plan: ImportPlan, now = Date.now()) {
-  if (state.receipts[slot.sessionId]) return
-  const ev = unionById(state.evidence, plan.evidence)
-  const events = { ...state.events }
-  for (const e of plan.events) if (!events[e.id] || e.at < events[e.id].at) events[e.id] = e
-  const credits = { ...state.credits }
-  for (const c of plan.credits) if (!credits[c.key]) credits[c.key] = c
-  const iso = new Date(now).toISOString()
-  let next: AppState = {
-    ...state, evidence: ev.merged, events, credits,
-    receipts: { ...state.receipts, [slot.sessionId]: { sessionId: slot.sessionId, digest: plan.digest, importedAt: iso, evidenceIds: plan.evidence.map((e) => e.id), stale: plan.stale, problems: [] } },
-    slots: { ...state.slots, [slot.sessionId]: { ...slot, status: 'imported', response, importedAt: iso, problems: [], updated: iso } },
-    conflicts: [...state.conflicts, ...ev.conflicts.map((c) => ({ kind: 'evidence', id: c.id, detail: 'an observation already existed with different content', at: iso }))],
-  }
-  next = applyCreditsTo(next, plan.credits.filter((c) => c.status === 'applied').map((c) => c.key), now)
-  set(next, { dirty: true, now: true })
-}
-
-function applyCreditsTo(s: AppState, keys: string[], now: number): AppState {
-  let cards = s.cards
-  const credits = { ...s.credits }
-  const log = [...s.log]
-  const touched: string[] = []
-  for (const key of keys) {
-    const c = credits[key]
-    if (!c) continue
-    const card = cards[c.cardId]
-    if (!card || cardRevision(card) !== c.cardRevision || !isDue(card, now) || log.some((l) => l.mode === 'muse' && l.id === `${c.cardId}@muse:${c.cardRevision}`)) {
-      credits[key] = { ...c, status: 'skipped', reason: 'the card changed or is no longer due' }
-      continue
-    }
-    const after = schedule(card, c.grade, now)
-    cards = { ...cards, [c.cardId]: after }
-    log.push({ id: `${c.cardId}@muse:${c.cardRevision}`, ts: new Date(now).toISOString(), cardId: c.cardId, itemId: card.itemId, direction: card.direction, grade: c.grade, stateBefore: card.state, intervalBefore: card.interval, intervalAfter: after.interval, ms: 0, mode: 'muse' })
-    credits[key] = { ...c, status: 'applied' }
-    touched.push(card.itemId)
-  }
-  return { ...s, cards, credits, log, items: withStatus(s, cards, touched) }
-}
-
-/** The learner's one tap in "confirm" mode: apply (or decline) pending spoken review credit. */
-export function resolveCredits(keys: string[], apply: boolean, now = Date.now()) {
-  if (apply) set(applyCreditsTo(state, keys, now), { dirty: true, now: true })
-  else {
-    const credits = { ...state.credits }
-    for (const k of keys) if (credits[k]?.status === 'pending') credits[k] = { ...credits[k], status: 'declined' as SpokenCredit['status'] }
-    set({ ...state, credits }, { dirty: true, now: true })
-  }
 }
 
 export function noteConflicts(cs: { kind: string; id: string; detail: string }[]) {

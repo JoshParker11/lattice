@@ -47,7 +47,6 @@ function Icon({ name }: { name: string }) {
 function SyncPill() {
   const loop = useLoopStatus()
   const dirty = useStore((s) => s.dirty)
-  const ready = useStore((s) => Object.values(s.slots).filter((x) => x.status === 'ready' && x.kind !== 'maintenance').length)
   const auth = useAuth()
   if (loop.state === 'offline' && usesGoogle()) {
     // One tap signs in again (Google skips the consent screen after the first time).
@@ -62,9 +61,9 @@ function SyncPill() {
     loop.state === 'working' ? ['busy', 'Syncing…']
     : loop.state === 'offline' ? ['err', 'Offline']
     : loop.state === 'error' ? ['err', 'Sync problem']
-    : [ready ? 'ok' : '', ready ? `Muse: ${ready} ready` : dirty ? 'Changes pending' : 'Synced']
+    : ['ok', dirty ? 'Changes pending' : 'Synced']
   return (
-    <a className="sync-pill" href={href(loop.state === 'idle' ? 'speak' : 'settings')} title={loop.message || 'Data folder and Muse sessions'}>
+    <a className="sync-pill" href={href('settings')} title={loop.message || 'Sync and data folder'}>
       <span className={`dot ${cls}`} />
       {label}
     </a>
@@ -74,7 +73,7 @@ function SyncPill() {
 export default function App() {
   const route = useRoute()
   const [section = '', ...rest] = route
-  useLoop(section === 'speak')
+  useLoop(false)
   const key = route.join('/')
   useEffect(() => {
     window.scrollTo(0, 0)

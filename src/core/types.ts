@@ -313,7 +313,8 @@ export interface Curriculum {
 export type Modality = 'text' | 'audio' | 'speech'
 export type Outcome = 'correct' | 'partial' | 'incorrect' | 'unknown'
 export type Assistance = 'none' | 'repeat' | 'rephrase' | 'choice' | 'cue' | 'model'
-export type EvidenceSource = 'card' | 'drill' | 'muse' | 'tutor' | 'self' | 'input'
+/** muse = from earlier Muse voice sessions (no longer produced); speak = the app's speaking sessions. */
+export type EvidenceSource = 'card' | 'drill' | 'muse' | 'tutor' | 'self' | 'input' | 'speak'
 
 export const ERROR_TAGS = [
   'lexeme_recall',
@@ -365,6 +366,8 @@ export type LearningEventType =
   | 'tutor-flag'
   | 'override'
   | 'listened'
+  /** A speaking session finished (detail: JSON with its units and marks). */
+  | 'spoke'
   | 'milestone'
   | 'correction'
 

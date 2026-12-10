@@ -50,15 +50,14 @@ export function weeklyReport(cur: Curriculum, s: LearnerState, weekStart: string
   const shadow = days.reduce((a, d) => a + d.shadow, 0)
   const freeShadow = days.reduce((a, d) => a + (d.freeShadow ?? 0), 0)
   const freeShadowMin = Math.round(days.reduce((a, d) => a + (d.freeShadowSeconds ?? 0), 0) / 60)
-  const muse = Object.values(s.slots).filter((x) => x.status === 'imported' && x.importedAt && f.inWeek(x.importedAt))
-  const museMin = muse.reduce((a, x) => a + (x.response?.minutes ?? 0), 0)
+  const spoke = Object.values(s.events).filter((e) => e.type === 'spoke' && f.inWeek(e.at)).length
   const due = Object.values(s.cards).filter((c) => c.state !== 'new' && Date.parse(c.due) <= now).length
   const w = (k: 'met' | 'recognized' | 'productive' | 'retained') => `${f.end.words[k].length} (${delta(f.start.words[k], f.end.words[k]) >= 0 ? '+' : ''}${delta(f.start.words[k], f.end.words[k])})`
   const fragile = Object.values(f.end.targets).filter((t) => t.fragile && cur.cells[t.id])
   const adjust =
     due > 60 ? 'Review load is high: keep new material light until the due pile is under an hour.'
     : topTags[0] && topTags[0][1] >= 3 ? `Most misses were ${topTags[0][0].replace(/_/g, ' ')}: one short repair a day on it.`
-    : transfer.length === 0 ? 'No new-sentence successes yet: do the independent check in Practice, or ask Muse for a check.'
+    : transfer.length === 0 ? 'No new-sentence successes yet: do the independent check in Practise.'
     : 'Keep the same rhythm.'
   return [
     `# Week of ${f.from}`,
@@ -90,7 +89,7 @@ export function weeklyReport(cur: Curriculum, s: LearnerState, weekStart: string
     '',
     '## Time',
     '',
-    `- Flashcards ~${cardMin} min · drills ${drills} answers · listening ${listenMin} min · Muse ${muse.length} session${muse.length === 1 ? '' : 's'} (~${museMin} min)`,
+    `- Flashcards ~${cardMin} min · drills ${drills} answers · listening ${listenMin} min · speaking ${spoke} session${spoke === 1 ? '' : 's'}`,
     `- Due now: ${due} cards`,
     '',
     '## One adjustment',

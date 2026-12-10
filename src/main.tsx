@@ -10,7 +10,7 @@ import './styles.css'
 
 // Load saved progress and the shipped lessons, carry over the earlier version's cards once, choose
 // where the shared files live (local folder or Google Drive), then render. The daily loop (sync, then
-// today's plan, Muse results, voice slots) runs in the background; offline, today is planned locally.
+// today's plan, reports) runs in the background; offline, today is planned locally.
 void initStore()
   .catch((e) => console.error('Could not load saved progress:', e))
   .then(() => importLegacyProgress().catch((e) => console.warn('Earlier progress not carried over:', e)))

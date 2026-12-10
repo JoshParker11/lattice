@@ -28,7 +28,8 @@ export interface DaySummary {
   date: string
   reviews: number
   drills: number
-  muse: number
+  /** Speaking sessions (the app's, and earlier Muse sessions). */
+  speak: number
   minutes: number
   studied: boolean
 }
@@ -36,7 +37,7 @@ export interface DaySummary {
 export function daySummaries(s: AppState): Map<string, DaySummary> {
   const tz = timeZone(s)
   const out = new Map<string, DaySummary>()
-  const row = (d: string) => out.get(d) ?? out.set(d, { date: d, reviews: 0, drills: 0, muse: 0, minutes: 0, studied: false }).get(d)!
+  const row = (d: string) => out.get(d) ?? out.set(d, { date: d, reviews: 0, drills: 0, speak: 0, minutes: 0, studied: false }).get(d)!
   for (const l of s.log) {
     const r = row(localDate(l.ts, tz))
     r.reviews++
@@ -45,11 +46,16 @@ export function daySummaries(s: AppState): Map<string, DaySummary> {
   for (const e of Object.values(s.evidence)) if (e.source === 'drill' && e.first) row(localDate(e.at, tz)).drills++
   for (const x of Object.values(s.slots)) if (x.status === 'imported' && x.importedAt) {
     const r = row(localDate(x.importedAt, tz))
-    r.muse++
+    r.speak++
     r.minutes += x.response?.minutes ?? 10
   }
-  for (const d of Object.values(s.days)) row(d.date).minutes += d.listenSeconds / 60 + d.shadow * 0.15
-  for (const r of out.values()) r.studied = r.reviews + r.drills + r.muse > 0 || r.minutes >= 2
+  for (const e of Object.values(s.events)) if (e.type === 'spoke') {
+    const r = row(localDate(e.at, tz))
+    r.speak++
+    r.minutes += 10
+  }
+  for (const d of Object.values(s.days)) row(d.date).minutes += d.listenSeconds / 60 + d.shadow * 0.15 + (d.freeShadowSeconds ?? 0) / 60
+  for (const r of out.values()) r.studied = r.reviews + r.drills + r.speak > 0 || r.minutes >= 2
   return out
 }
 

@@ -18,27 +18,25 @@ The local folder is used whenever its file server answers; otherwise Google Driv
 ```
 My Drive/Lattice/
   Language Hub/*.csv                 your progress, one CSV per tab (io/hub.ts)
-  Speaking/CURRENT.json              which Muse sessions are ready (Muse reads this)
-  Speaking/RULES-v3.md, TODAY.md
-  Speaking/packets/<plan>/slots/<n>/prompt.md, response.json
   Reports/this-week.md, tutor-handoff.md, week-YYYY-MM-DD.md
   .locks/                            advisory sync locks (ignore)
 ```
 
 The layout is the same as the local folder's. If you used the earlier version of Lattice, its files
 (the "Lattice — Language Hub" sheet, Audio/, Sets/, Game/, Speaking/RULES.md and Speaking/tasks/)
-stay where they are and are no longer used; delete them whenever you like.
+stay where they are and are no longer used; delete them whenever you like. The same goes for the
+`Speaking/` folder from the Muse sessions: speaking now happens inside the app.
 
 ## Signing in
 
 - **Scope** `drive.file` only: Lattice can see and change only files it created. The client ID in
   `src/config.ts` is public by design; there is no client secret, and none may ever ship in the
   build or a prompt.
-- **Connect** from the sync pill, the Muse card on Today, or Settings › Google Drive. The sign-in
+- **Connect** from the sync pill, the banner on Today, or Settings › Google Drive. The sign-in
   is saved on the device until Google expires it (about an hour); after that the pill says
   **Tap to reconnect**, and one tap signs in again without the consent screen.
 - **Signed out, nothing stops.** Study continues on the device; the loop shows "not connected"
-  and publishes, imports and syncs as soon as you reconnect.
+  and syncs as soon as you reconnect.
 
 ## How files are found
 
@@ -46,23 +44,10 @@ stay where they are and are no longer used; delete them whenever you like.
   path), so any browser finds the same file again, and renaming or moving it in Drive breaks
   nothing. The Lattice folder itself is tagged `latticeFolder=root`.
 - A folder of the same name that the app made earlier (such as the earlier version's `Speaking/`)
-  is adopted rather than duplicated, so Muse never sees two `Speaking` folders.
-- Path → ID lookups are cached in IndexedDB. A file deleted in Drive is looked up again; a
-  missing prompt or stub for an unused session is published again by the loop.
-- `response.json` is created **create-only**: if it exists (on any device), it is never
-  overwritten.
+  is adopted rather than duplicated.
+- Path → ID lookups are cached in IndexedDB. A file deleted in Drive is looked up again.
 - `lock`/`unlock` write `.locks/<name>.json` (owner and expiry). Drive has no real locks; this is
-  advisory, like the local folder's, and keeps two open windows from publishing at once.
-
-## Muse's access
-
-Muse reaches the same files through its own Google Drive access on your account. It must **edit
-`response.json` in place**. Because of the `drive.file` scope, a file Muse *creates* (for example
-a new `response.json` next to a deleted one) is invisible to Lattice. If Muse's Drive connector
-can't edit files, use **Copy prompt** / **Paste result** on the Speak page: same checks, same
-result.
-
-Run the smoke test in [MUSE_SETUP.md](MUSE_SETUP.md) once before relying on it.
+  advisory, like the local folder's, and keeps two open windows from syncing at once.
 
 ## Progress from the earlier version
 
@@ -84,13 +69,9 @@ carried over.
 
 ## Release checklist
 
-- [ ] Connect, open Today: the Lattice folder gets Language Hub/, Speaking/ and Reports/.
-- [ ] Muse reads `CURRENT.json`, the prompt and the stub; writes a final result; Lattice imports
-      it once; a second check is a no-op.
-- [ ] Token expiry mid-day: local study continues; one tap reconnects and resumes publishing and
-      import.
-- [ ] Two devices: evidence unions, no duplicate receipt or review credit.
-- [ ] Paste fallback still imports identically.
+- [ ] Connect, open Today: the Lattice folder gets Language Hub/ and Reports/.
+- [ ] Token expiry mid-day: local study continues; one tap reconnects and resumes syncing.
+- [ ] Two devices: evidence unions; both plan the same day.
 - [ ] Phone layout.
 
 ## Later options

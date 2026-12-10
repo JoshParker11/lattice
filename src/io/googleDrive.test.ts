@@ -3,7 +3,6 @@
 // multipart uploads, media updates and downloads). Then the whole daily loop on top of it.
 
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { DiscoveryManifest, SessionResponse } from '../core/types'
 import { _setState, applyContent, emptyState, getState, updateSettings } from '../state/store'
 import { T0 } from '../test/fixtures'
 import { idbSet } from './idb'
@@ -230,7 +229,7 @@ describe('the Google Drive adapter', () => {
 })
 
 describe('the daily loop on Google Drive', () => {
-  it('publishes the hub, prompts and the manifest; a Muse result written in Drive is imported once', async () => {
+  it('syncs the hub to Drive, writes each file once, and reuses it on the next run', async () => {
     const { reconcile, setDrive } = await import('./orchestrator')
     _setState(emptyState())
     applyContent()
@@ -238,24 +237,13 @@ describe('the daily loop on Google Drive', () => {
     const d = new GoogleDrive()
     setDrive(d)
     await reconcile('startup', T0)
-
-    const mf = JSON.parse((await d.read('Speaking/CURRENT.json'))!) as DiscoveryManifest
-    expect(mf.slots.length).toBeGreaterThanOrEqual(3)
     expect(await d.read('Language Hub/learning_packets.csv')).toContain(Object.values(getState().packets)[0].packetId)
-    expect(await d.read(mf.slots[0].promptPath)).toContain('# Telugu with Muse')
-
-    // Muse, on the same account, edits response.json in place.
-    const slot = mf.slots[0]
-    const stub = JSON.parse((await d.read(slot.responsePath))!) as SessionResponse
-    await d.write(slot.responsePath, JSON.stringify({ ...stub, status: 'final', completion: 'complete', endedAt: new Date(T0 + 3_600_000).toISOString(), minutes: 10, observations: [], summary: 'ok' }))
     await reconcile('foreground', T0 + 3_700_000)
-    expect(getState().slots[slot.sessionId].status).toBe('imported')
-    const receipts = Object.keys(getState().receipts).length
-    await reconcile('foreground', T0 + 3_800_000)
-    expect(Object.keys(getState().receipts).length).toBe(receipts)
-    // No file was written twice under the same path.
+    expect(Object.values(getState().packets)).toHaveLength(1)
+    // No file was written twice under the same path, and no Muse session files.
     const paths = [...files.values()].filter((f) => !f.trashed && f.mimeType !== FOLDER).map(pathOf)
     expect(new Set(paths).size).toBe(paths.length)
+    expect(paths.some((p) => p.startsWith('Speaking/'))).toBe(false)
   })
 
   it('signed out, the drive is unavailable and the loop works offline', async () => {

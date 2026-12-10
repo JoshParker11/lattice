@@ -417,10 +417,11 @@ function bandOf(ev: Evidence[], timeZone?: string): Band {
   const unaided = listen.filter((e) => e.assistance === 'none')
   const days = new Set(unaided.map((e) => localDate(e.at, timeZone)))
   const rate = listen.length ? unaided.filter(isCorrect).length / listen.length : 0
-  const spoke = ev.some((e) => e.first && isIndependent(e) && isCorrect(e) && productionLike(e.skill) && e.source === 'muse')
+  const spoken = (e: Evidence) => e.source === 'muse' || e.source === 'speak'
+  const spoke = ev.some((e) => e.first && isIndependent(e) && isCorrect(e) && productionLike(e.skill) && spoken(e))
   if (listen.length < 10 || days.size < 2 || rate < 0.8 || !spoke) return 'B0'
   const museSessions = new Map<string, Evidence[]>()
-  for (const e of ev) if (e.source === 'muse' && e.first && isClear(e)) museSessions.set(e.sessionId, [...(museSessions.get(e.sessionId) ?? []), e])
+  for (const e of ev) if (spoken(e) && e.first && isClear(e)) museSessions.set(e.sessionId, [...(museSessions.get(e.sessionId) ?? []), e])
   const strong = [...museSessions.values()].filter((xs) => xs.length >= 5 && xs.filter((e) => e.assistance === 'none' && isCorrect(e)).length / xs.length >= 0.7)
   return strong.length >= 3 ? 'B2' : 'B1'
 }

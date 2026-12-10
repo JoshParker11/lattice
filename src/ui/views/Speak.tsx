@@ -1,182 +1,275 @@
-import { useMemo, useState } from 'react'
-import { targetLabel } from '../../core/content'
-import { RULES_V3 } from '../../core/rules'
-import { compilePrompt, emptyResponse } from '../../core/speakingV3'
-import type { VoiceSlot } from '../../core/types'
-import { importText, reconcile, useLoopStatus, visibleSlots } from '../../io/orchestrator'
-import { resolveCredits, today, useStore } from '../../state/store'
-import { plural } from '../kit'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { CURRICULUM } from '../../core/content'
+import { buildSession, PART_LABEL, sessionEvent, sessionsOn, turnEvidence, type SpeakMark, type SpeakSession, type SpeakTurn } from '../../core/speaking'
+import { localDate } from '../../core/time'
+import { tutorBrief } from '../../core/tutorBrief'
+import { hasVoice, say, sayAll } from '../../io/audio'
+import { getState, recordLearning, timeZone, useStore } from '../../state/store'
+import { Bar, plural, Te } from '../kit'
+import { href } from '../router'
+import { useToday } from '../useToday'
 
-const STATUS: Record<VoiceSlot['status'], [string, string]> = {
-  preparing: ['Preparing', 'new'],
-  ready: ['Ready', 'review'],
-  received: ['Result received', 'learning'],
-  needs_attention: ['Needs attention', 'suspended'],
-  imported: ['Imported', 'mature'],
-  cancelled: ['Cancelled', 'suspended'],
-  stale: ['Earlier day, unused', 'new'],
-}
-const KIND: Record<VoiceSlot['kind'], string> = { 'daily-guided': 'Daily guided session', flexible: 'Flexible session', maintenance: 'Maintenance (familiar language only)' }
+const MARKS: [SpeakMark, string, string][] = [
+  ['right', 'Got it', 'primary'],
+  ['close', 'Close', ''],
+  ['missed', 'Missed', 'ghost'],
+]
 
-function copyText(slot: VoiceSlot) {
-  return [
-    compilePrompt(slot.request, slot.contractHash, RULES_V3),
-    '---',
-    "No file access this time: when we finish, reply with this JSON filled in (status \"final\"), and nothing else, so I can paste it into Lattice.",
-    '```json',
-    JSON.stringify(emptyResponse(slot.request, slot.contractHash), null, 2),
-    '```',
-  ].join('\n')
-}
-
-function Result({ slot }: { slot: VoiceSlot }) {
-  const r = slot.response
-  const all = useStore((s) => s.credits)
-  const credits = useMemo(() => Object.values(all).filter((c) => c.sessionId === slot.sessionId), [all, slot.sessionId])
-  if (!r) return null
-  const label = (key: string) => {
-    const t = slot.request.targets[key]
-    const due = slot.request.automation.dueReviews.find((d) => d.probeId === key)
-    return t ? targetLabel(t.id) : due ? `review: ${due.prompt}` : key
-  }
+function Bubble({ rom, te, en, who, showText }: { rom: string; te: string; en?: string; who?: string; showText: boolean }) {
   return (
-    <div className="stack" style={{ gap: '0.6rem' }}>
-      <p>{r.summary || 'No summary.'}</p>
-      <span className="muted small">
-        {r.completion} · {r.minutes ?? '?'} min · phases: {r.phasesCompleted.join(', ') || 'none'}
-        {r.automation?.modeUsed ? ` · mode: ${r.automation.modeUsed}` : ''}
-      </span>
-      {r.observations.length > 0 && (
-        <table className="grid">
-          <thead>
-            <tr><th>Target</th><th>You said</th><th>Result</th><th>Help</th></tr>
-          </thead>
-          <tbody>
-            {r.observations.map((o) => (
-              <tr key={o.id}>
-                <td>{label(o.targetKey)}<div className="e">{o.skill}{o.novel ? ' · new sentence' : ''}</div></td>
-                <td>{o.quote ? `“${o.quote}”` : <span className="faint">—</span>}{o.expected && o.outcome !== 'correct' ? <div className="e">→ {o.expected}</div> : null}</td>
-                <td className={o.outcome === 'correct' ? 'good' : o.outcome === 'incorrect' ? 'bad' : 'muted'}>
-                  {o.outcome}{o.confidence === 'low' ? ' (unclear audio)' : ''}{o.errorTags.length ? <div className="e">{o.errorTags.join(', ')}</div> : null}
-                </td>
-                <td className="muted">{o.assistance}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-      {r.nextTime && <p className="small"><b>Next time:</b> {r.nextTime}</p>}
-      {r.issues.length > 0 && <p className="small muted">Flagged for your tutor: {r.issues.join(' · ')}</p>}
-      {r.candidateWords.length > 0 && <p className="small muted">Words you asked about (not scored): {r.candidateWords.map((w) => `${w.rom} (${w.en})`).join(', ')}</p>}
-      {credits.length > 0 && (
-        <div className="stack small" style={{ gap: '0.2rem' }}>
-          <b>Flashcard reviews from this session</b>
-          {credits.map((c) => (
-            <span key={c.key} className="muted">{c.cardId.split(':')[1] === 'recognize' ? 'Recognize' : 'Produce'} · {c.status}{c.reason ? `: ${c.reason}` : ''}</span>
-          ))}
-        </div>
-      )}
+    <div className={`bubble ${who === 'you' ? 'B' : 'A'}`}>
+      {who && <span className="who">{who}</span>}
+      {showText ? <Te rom={rom} te={te} /> : <span className="row" style={{ gap: '0.4rem' }}><button className="say" onClick={() => void say(te || rom)} aria-label="Play">▶</button><span className="faint">listen</span></span>}
+      {showText && en && <span className="e">{en}</span>}
     </div>
   )
 }
 
-function SlotCard({ slot }: { slot: VoiceSlot }) {
-  const [view, setView] = useState<'' | 'prompt' | 'paste'>('')
-  const [pasted, setPasted] = useState('')
-  const [msg, setMsg] = useState('')
-  const [copied, setCopied] = useState(false)
-  const [label, tone] = STATUS[slot.status]
-  const targets = Object.values(slot.request.targets)
-  const teach = targets.filter((t) => t.role === 'teach')
-  const repair = targets.filter((t) => t.role === 'repair')
-  const open = slot.status !== 'imported'
+function Turn({ turn, n, total, showText, onMark }: { turn: SpeakTurn; n: number; total: number; showText: boolean; onMark: (m: SpeakMark) => void }) {
+  const autoplay = useStore((s) => s.settings.autoplay)
+  const [revealed, setRevealed] = useState(turn.kind === 'repeat')
+  const heard = turn.context.map((l) => l.te || l.rom)
+  const answer = turn.answer.te || turn.answer.rom
+  const playContext = () => (heard.length ? sayAll(heard, 500) : Promise.resolve())
+
+  useEffect(() => {
+    if (!autoplay) return
+    if (turn.kind === 'repeat') void say(answer)
+    else void playContext()
+  }, [turn.id])
+
+  const reveal = () => {
+    setRevealed(true)
+    if (autoplay) void say(answer)
+  }
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey) return
+      if (!revealed && (e.key === ' ' || e.key === 'Enter')) {
+        e.preventDefault()
+        reveal()
+      } else if (revealed && turn.kind === 'repeat' && (e.key === ' ' || e.key === 'Enter')) {
+        e.preventDefault()
+        onMark('right')
+      } else if (revealed && turn.kind !== 'repeat' && ['1', '2', '3'].includes(e.key)) onMark(MARKS[Number(e.key) - 1][0])
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [revealed, turn.id])
+
+  const unit = CURRICULUM.units.find((u) => u.id === turn.unitId)
   return (
-    <div className={`card stack ${slot.status === 'ready' ? 'speak-open' : ''}`} style={{ gap: '0.6rem' }}>
+    <div className="stack" style={{ gap: '1rem' }}>
       <div className="spread">
-        <div className="stack" style={{ gap: '0.1rem' }}>
-          <b>Session {slot.sequence} · {KIND[slot.kind]}</b>
-          <span className="muted small">{slot.studyDate}{slot.studyDate > today() ? ' (tomorrow)' : ''} · about {slot.request.budget.minutes} min · band {slot.request.budget.band}</span>
-        </div>
-        <span className={`pill ${tone}`}>{label}</span>
+        <span className="section-title">{PART_LABEL[turn.kind]}{unit?.gate ? ` · Unit ${unit.code}` : ''}</span>
+        <span className="muted small">{n} of {total}</span>
       </div>
-      {open && (
-        <span className="small">
-          {teach.length > 0 && <>Teaches <b>{teach.map((t) => targetLabel(t.id)).join(', ')}</b>. </>}
-          {repair.length > 0 && <>Repairs {repair.map((t) => targetLabel(t.id)).join(', ')}. </>}
-          {plural(slot.request.probes.length, 'planned check')}{slot.request.automation.dueReviews.length ? `, ${plural(slot.request.automation.dueReviews.length, 'due card')} to ask aloud` : ''}.
-        </span>
-      )}
-      {slot.problems.length > 0 && (
-        <div className="notice err small">
-          {slot.problems.slice(0, 5).map((p) => <div key={p}>{p}</div>)}
-          {slot.status === 'needs_attention' && <div style={{ marginTop: '0.3rem' }}>Ask Muse to fix response.json, or paste a corrected result below.</div>}
+      <Bar value={n - 1} max={total} />
+      {turn.scene && (
+        <div className="notice small">
+          <b>{turn.scene.title}.</b> {turn.scene.context} You're speaker {turn.scene.you}; the app plays the other part.
         </div>
       )}
-      {slot.status === 'imported' && <Result slot={slot} />}
-      {open && (
-        <div className="row">
-          <button className="btn" onClick={() => { void navigator.clipboard.writeText(copyText(slot)); setCopied(true); setTimeout(() => setCopied(false), 2000) }}>{copied ? 'Copied ✓' : 'Copy prompt'}</button>
-          <button className="btn ghost" onClick={() => setView(view === 'prompt' ? '' : 'prompt')}>{view === 'prompt' ? 'Hide prompt' : 'View prompt'}</button>
-          <button className="btn ghost" onClick={() => setView(view === 'paste' ? '' : 'paste')}>Paste result</button>
-        </div>
-      )}
-      {view === 'prompt' && <pre className="prompt-md">{compilePrompt(slot.request, slot.contractHash, RULES_V3)}</pre>}
-      {view === 'paste' && (
-        <div className="stack" style={{ gap: '0.4rem' }}>
-          <textarea className="input mono" rows={8} value={pasted} onChange={(e) => setPasted(e.target.value)} placeholder="Paste Muse's JSON reply here (code fences are fine)" />
-          <div className="row">
-            <button className="btn primary" disabled={!pasted.trim()} onClick={async () => {
-              const out = await importText(slot, pasted)
-              setMsg(out === 'imported' ? 'Imported.' : out === 'empty' ? 'That is still the empty form.' : out === 'duplicate' ? 'Already imported.' : 'Not imported: see the problems above.')
-              if (out === 'imported') void reconcile('paste')
-            }}>Import</button>
-            {msg && <span className="small">{msg}</span>}
+      <div className="card stack speak-card" style={{ gap: '0.9rem' }}>
+        {turn.context.length > 0 && (
+          <div className="convo">
+            {turn.context.map((l, k) => (
+              <Bubble key={k} rom={l.rom} te={l.te} en={turn.kind === 'say' ? '' : l.en} who={l.speaker ?? (turn.kind === 'say' ? 'change this' : undefined)} showText={showText || turn.kind === 'say'} />
+            ))}
           </div>
+        )}
+        <div className="speak-cue">{turn.cue}</div>
+        {!revealed && <p className="faint small" style={{ margin: 0 }}>Say your answer out loud first, then reveal it.</p>}
+        {revealed && (
+          <div className="stack speak-answer" style={{ gap: '0.35rem' }}>
+            <Te rom={turn.answer.rom} te={turn.answer.te} big />
+            {turn.answer.en && <span className="muted">{turn.answer.en}</span>}
+            {turn.also.length > 0 && <span className="faint small">Also right: {turn.also.join(' · ')}</span>}
+            {turn.open && <span className="faint small">One possible answer: yours is right if it answers the question with the right ending.</span>}
+          </div>
+        )}
+      </div>
+      <div className="row" style={{ justifyContent: 'center' }}>
+        {heard.length > 0 && <button className="btn" onClick={() => void playContext()}>▶ Hear it again</button>}
+        {revealed && <button className="btn" onClick={() => void say(answer)}>▶ Answer</button>}
+        {revealed && <button className="btn" onClick={() => void say(answer, 0.6)}>Slower</button>}
+      </div>
+      <div className="row" style={{ justifyContent: 'center' }}>
+        {!revealed && <button className="btn primary big" onClick={reveal}>Show answer</button>}
+        {revealed && turn.kind === 'repeat' && <button className="btn primary big" onClick={() => onMark('right')}>Next</button>}
+        {revealed && turn.kind !== 'repeat' && MARKS.map(([m, label, cls]) => (
+          <button key={m} className={`btn big ${cls}`} onClick={() => onMark(m)}>{label}</button>
+        ))}
+      </div>
+      {revealed && turn.kind !== 'repeat' && <p className="faint small" style={{ textAlign: 'center', margin: 0 }}>Close = right idea, a small slip (an ending, a sound).</p>}
+    </div>
+  )
+}
+
+function Results({ session, marks, onAgain }: { session: SpeakSession; marks: Record<string, SpeakMark>; onAgain: () => void }) {
+  const scored = session.turns.filter((t) => t.kind !== 'repeat')
+  const count = (m: SpeakMark) => scored.filter((t) => marks[t.id] === m).length
+  const toWork = scored.filter((t) => marks[t.id] && marks[t.id] !== 'right')
+  return (
+    <div className="stack" style={{ gap: '1rem' }}>
+      <div className="card stack" style={{ gap: '0.35rem' }}>
+        <h2 style={{ margin: 0 }}>✓ Session done</h2>
+        <p className="muted" style={{ margin: 0 }}>{count('right')} got it · {count('close')} close · {count('missed')} missed</p>
+      </div>
+      {toWork.length > 0 && (
+        <div className="card stack" style={{ gap: '0.6rem' }}>
+          <h3>Worth another go</h3>
+          {toWork.map((t) => (
+            <div key={t.id} className="stack" style={{ gap: '0.15rem' }}>
+              <span className="small muted">{t.cue}</span>
+              <Te rom={t.answer.rom} te={t.answer.te} />
+            </div>
+          ))}
+          <span className="faint small">These come back first in your next session. Typing them in Practise counts toward the unit's check.</span>
         </div>
       )}
-      <span className="faint small mono">{slot.promptPath}</span>
+      <div className="row">
+        <button className="btn primary" onClick={onAgain}>Another session</button>
+        <a className="btn" href={href('practice')}>Practise (typed)</a>
+        <a className="btn ghost" href={href('')}>Back to Today</a>
+      </div>
     </div>
+  )
+}
+
+function Brief() {
+  const t = useToday()
+  const [copied, setCopied] = useState(false)
+  const text = useMemo(() => (t ? tutorBrief(CURRICULUM, t.m, t.packet) : ''), [t?.m, t?.packet])
+  return (
+    <details className="card">
+      <summary>Practise with another AI tutor (optional)</summary>
+      <div className="stack" style={{ gap: '0.6rem', marginTop: '0.75rem' }}>
+        <p className="small muted" style={{ margin: 0 }}>
+          For free conversation, paste this brief into Muse or any AI chat. It lists only the words and endings you've learned, so the tutor stays at your level.
+          Nothing comes back into Lattice: it's extra practice.
+        </p>
+        <div className="row">
+          <button
+            className="btn primary"
+            onClick={() => {
+              void navigator.clipboard.writeText(text).then(() => {
+                setCopied(true)
+                setTimeout(() => setCopied(false), 2000)
+              })
+            }}
+          >
+            {copied ? 'Copied ✓' : 'Copy the brief'}
+          </button>
+        </div>
+        <pre className="prompt-md">{text}</pre>
+      </div>
+    </details>
   )
 }
 
 export default function Speak() {
-  const loop = useLoopStatus()
-  useStore((s) => s.slots)
-  const slots = visibleSlots()
-  const credits = useStore((s) => s.credits)
-  const pending = useMemo(() => Object.values(credits).filter((c) => c.status === 'pending'), [credits])
-  const todays = slots.filter((x) => x.studyDate === today() && x.kind !== 'maintenance')
+  const t = useToday()
+  const [session, setSession] = useState<SpeakSession | null>(null)
+  const [i, setI] = useState(0)
+  const [marks, setMarks] = useState<Record<string, SpeakMark>>({})
+  const [finished, setFinished] = useState(false)
+  const [showText, setShowText] = useState(true)
+  const [seed, setSeed] = useState(() => Date.now().toString(36))
+  const answered = useRef(new Set<string>())
+  const events = useStore((s) => s.events)
+  const tz = timeZone()
+  const done = useMemo(() => (t ? sessionsOn(getState(), t.date, (iso) => localDate(iso, tz)) : []), [events, t?.date])
+
+  if (!t) return <p className="muted">Getting today ready…</p>
+
+  const start = () => {
+    const s = buildSession({ cur: CURRICULUM, state: getState(), mastery: t.m, packet: t.packet, seed: `${t.date}:${seed}`, index: done.length })
+    setSeed(Date.now().toString(36))
+    answered.current = new Set()
+    setSession(s)
+    setI(0)
+    setMarks({})
+    setFinished(false)
+    window.scrollTo(0, 0)
+  }
+
+  const mark = (m: SpeakMark) => {
+    if (!session) return
+    const turn = session.turns[i]
+    const at = new Date().toISOString()
+    const ev = turnEvidence(session, turn, m, at, !answered.current.has(turn.promptId))
+    answered.current.add(turn.promptId)
+    const next = { ...marks, [turn.id]: m }
+    setMarks(next)
+    if (i + 1 < session.turns.length) {
+      recordLearning(ev)
+      setI(i + 1)
+    } else {
+      const scored = session.turns.filter((x) => x.kind !== 'repeat')
+      const n = (k: SpeakMark) => scored.filter((x) => next[x.id] === k).length
+      recordLearning(ev, [sessionEvent(session, { right: n('right'), close: n('close'), missed: n('missed') }, at)])
+      setFinished(true)
+    }
+  }
+
+  if (session && finished) return <Results session={session} marks={marks} onAgain={start} />
+
+  if (session) {
+    const turn = session.turns[i]
+    return (
+      <div className="stack" style={{ gap: '1rem' }}>
+        <div className="spread">
+          <h1>Speak</h1>
+          <label className="row small muted" style={{ gap: '0.35rem' }}>
+            <input type="checkbox" checked={!showText} onChange={(e) => setShowText(!e.target.checked)} /> Listen only
+          </label>
+        </div>
+        <Turn key={turn.id} turn={turn} n={i + 1} total={session.turns.length} showText={showText} onMark={mark} />
+        <button className="btn ghost small" style={{ alignSelf: 'flex-start' }} onClick={() => setSession(null)}>End session</button>
+      </div>
+    )
+  }
+
+  // The same seed as Start, so the preview describes the session you'll get.
+  const preview = buildSession({ cur: CURRICULUM, state: getState(), mastery: t.m, packet: t.packet, seed: `${t.date}:${seed}`, index: done.length })
+  const parts = (['repeat', 'say', 'roleplay', 'respond'] as const).map((k) => [k, preview.turns.filter((x) => x.kind === k)] as const).filter(([, xs]) => xs.length)
+  const scene = preview.turns.find((x) => x.scene)?.scene
+  const units = preview.unitIds.map((id) => CURRICULUM.units.find((u) => u.id === id)).filter((u) => u?.gate)
+  const bonus = t.packet.bonus?.unitIds ?? []
   return (
     <div className="stack" style={{ gap: '1.25rem' }}>
-      <h1>Speak with Muse</h1>
-      <div className="card stack" style={{ gap: '0.6rem' }}>
-        <p>
-          Open Muse and say <b>“Let's continue my Telugu.”</b> Muse reads <code>Speaking/CURRENT.json</code> in your Lattice folder, takes the next unused session, and writes its
-          observations back. You can talk several times a day; each session continues from the last.
-        </p>
-        <p className="muted small">
-          Also: “quick review”, “just talk”, “teach me the next thing”, “tell me a story”, “check me”, “slow down”, “what does that mean?”, “switch to English”, “finish and save”.
-        </p>
-        <div className="row small">
-          <span className="muted">Folder: <span className="mono">{loop.location || 'not connected'}</span></span>
-          <span className="muted">{loop.lastRun ? `checked ${new Date(loop.lastRun).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : ''}</span>
-          <button className="btn" onClick={() => void reconcile('manual')} disabled={loop.state === 'working'}>{loop.state === 'working' ? 'Checking…' : 'Check for Muse results'}</button>
+      <h1>Speak</h1>
+      <div className="card stack" style={{ gap: '0.75rem' }}>
+        <div className="spread">
+          <span className="section-title">{done.length ? 'Another speaking session' : "Today's speaking session"}</span>
+          <span className="muted small">~{Math.max(5, Math.round(preview.turns.length * 0.9))} min</span>
         </div>
-        {loop.state === 'offline' && <div className="notice err small">{loop.message}</div>}
-        {loop.state === 'error' && <div className="notice err small">{loop.message}</div>}
-        {todays.length > 0 && todays.every((x) => x.status === 'imported') && <div className="notice small">Today's sessions are used. Another one is prepared each time Lattice is opened; untracked chat with familiar words is always fine.</div>}
+        <h2 style={{ margin: 0 }}>
+          {units.map((u) => `Unit ${u!.code}${bonus.includes(u!.id) ? ' (bonus)' : ''}`).join(' + ') || 'Review'}
+          {units.at(-1) ? `: ${units.at(-1)!.title}` : ''}
+        </h2>
+        <ol className="speak-parts">
+          {parts.map(([k, xs]) => (
+            <li key={k}>
+              <b>{PART_LABEL[k]}</b>{' '}
+              <span className="muted">
+                {k === 'repeat' ? 'hear a line and say it back' : k === 'say' ? `${plural(xs.length, 'sentence')} to say in Telugu` : k === 'roleplay' ? `${scene?.title ?? 'a dialogue'}: you play one part` : `${plural(xs.length, 'question')} to answer`}
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p className="small muted" style={{ margin: 0 }}>
+          Say each answer out loud, then reveal it and mark yourself. These count toward words and forms you can use; a unit's check still needs typed answers.
+          {done.length > 0 ? ' Another session brings back what you missed, then new sentences, and switches your role-play part.' : ''}
+        </p>
+        {!hasVoice() && <span className="notice small">No Telugu voice on this device: the lines will show as text only.</span>}
+        <div className="row">
+          <button className="btn primary big" onClick={start}>{done.length ? 'Start another' : 'Start'}</button>
+          {done.length > 0 && <span className="good small">✓ {plural(done.length, 'session')} done today</span>}
+        </div>
       </div>
-      {pending.length > 0 && (
-        <div className="notice row" style={{ justifyContent: 'space-between' }}>
-          <span className="small">{plural(pending.length, 'due card')} answered unaided with Muse. Count them as Good reviews?</span>
-          <span className="row" style={{ gap: '0.4rem' }}>
-            <button className="btn primary" onClick={() => resolveCredits(pending.map((c) => c.key), true)}>Apply</button>
-            <button className="btn ghost" onClick={() => resolveCredits(pending.map((c) => c.key), false)}>Not now</button>
-          </span>
-        </div>
-      )}
-      {slots.length === 0 && <p className="muted">Preparing sessions…</p>}
-      {slots.map((x) => <SlotCard key={x.sessionId} slot={x} />)}
+      <Brief />
     </div>
   )
 }
