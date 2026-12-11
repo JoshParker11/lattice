@@ -25,6 +25,8 @@ export interface Settings {
   timeZone: string
   /** The date the learner chose the 10-minute minimum day. */
   minimumDay: string
+  /** Practice mixes related forms once each is learned (interleaving). */
+  interleave: boolean
 }
 
 export interface AppState extends LearnerState {
@@ -46,6 +48,7 @@ export const DEFAULT_SETTINGS: Settings = {
   voice: '',
   timeZone: '',
   minimumDay: '',
+  interleave: true,
 }
 
 const KEY = 'state-v3'

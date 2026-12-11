@@ -6,6 +6,7 @@
 import { currentUnit, focusTargets, freshEligible, heldBack, isPassed, nextAfter } from './curriculum'
 import { isCorrect, isIndependent } from './evidence'
 import { seededRandom, shuffled } from './ids'
+import { planInterleave } from './interleave'
 import type { Mastery } from './mastery'
 import { sessionUnits } from './speaking'
 import { isDue } from './srs'
@@ -245,6 +246,8 @@ function planPacket(o: PlanOptions, date: string, revision: number, pinnedUnits:
     shadowIds,
     teachingAuthorized: [...new Set([...teachTargetIds, ...units.flatMap((u) => [...u.introduceLexemes, ...u.introduceTargets])])],
     reasons,
+    // What practice mixes today, pinned so the day stays stable; its minutes come out of grammar practice.
+    ...(Object.keys(cur.contrasts ?? {}).length && { interleave: planInterleave(cur, s, m, units, mode, alloc.grammar, `${date}|${revision}`, now) }),
     createdAt: new Date(now).toISOString(),
     status: 'active',
   }
@@ -391,10 +394,11 @@ export function workState(p: Packet, s: LearnerState, m: Mastery, cur: Curriculu
       })
     }
     if (gated.length && p.mode !== 'maintenance') {
-      const drills = evToday.filter((e) => e.source === 'drill' && e.first && (focus.includes(e.targetId) || sc.review.includes(e.targetId)))
+      // Answers, not target rows: one answer scoring two forms is still one drill.
+      const drills = [...new Set(evToday.filter((e) => e.source === 'drill' && e.first && (focus.includes(e.targetId) || sc.review.includes(e.targetId))).map((e) => e.attemptId ?? e.id))]
       const target = 8
       drill.push({
-        id: id('practice'), kind: 'practice', title: 'Practise and transform', detail: bonus ? 'Short drills on the new endings' : "Short drills on today's endings",
+        id: id('practice'), kind: 'practice', title: 'Practise and transform', detail: bonus ? 'Short drills on the new endings' : p.interleave?.reason ?? "Short drills on today's endings",
         minutes: Math.max(5, p.allocation.grammar - 5), done: drills.length >= target || gated.every((u) => isPassed(m.units[u.id])), progress: [Math.min(drills.length, target), target], route: 'practice', required: !bonus, ...extra,
       })
       const open = gated.filter((u) => !isPassed(m.units[u.id]))

@@ -306,6 +306,74 @@ export interface Curriculum {
   lexicon: Record<string, { te: string; validation: Validation }>
   /** Romanized surface form → the lexeme and cells it realises (for answer checking and annotation). */
   forms: Record<string, { lexemeId: string; cellIds: string[]; person?: Person; tense?: Tense; neg?: boolean; question?: boolean }>
+  /** Alternatives to choose between in mixed practice (empty when the content has none). */
+  contrasts: Record<string, ContrastSpec>
+  /** Per practice probe: what it needs, what it asks for, and whether it names the answer's category. */
+  practice: Record<string, ProbePracticeMeta>
+}
+
+// ── Interleaving: contrasts and mixed practice ───────────────────────────────────────────
+
+/** One alternative of a contrast, by meaning (features of the sentence), not spelling. */
+export interface ContrastMember {
+  id: string
+  label: string
+  when: Record<string, string>
+  /** Targets that must all be taught before this member can be mixed. */
+  requires: string[]
+}
+
+export interface ContrastSpec {
+  id: string
+  dimension: string
+  /** Plain words for the choice, e.g. "yesterday, now or tomorrow". */
+  label: string
+  members: ContrastMember[]
+  /** Shown after an answer or while studying, never before a mixed prompt. */
+  explanation: string
+  priority: number
+  /** Features held constant in a matched pair. */
+  matchOn: string[]
+  validation: Validation
+}
+
+export interface ProbePracticeMeta {
+  /** Every taught target the prompt, given line and Telugu options use (all required). */
+  requires: string[]
+  /** Glossed words the unit supplies; never treated as known. */
+  supportedLexemes?: string[]
+  features: Record<string, string>
+  /** Contrast id → the member this prompt asks for. */
+  members: Record<string, string>
+  /** Per option (aligned with `options`): contrast id → member, where the option's meaning is known. */
+  optionMembers?: Record<string, string>[]
+  /** cued: the prompt names the change (make it negative); uncued: meaning only; contextual: a situation or question. */
+  selection: 'cued' | 'uncued' | 'contextual'
+  /** Normalized sentence, for exposure and novelty. */
+  signature: string
+}
+
+/** How a practice round was put together, recorded on each answer. */
+export type PracticeContext = 'targeted' | 'contrast' | 'mixed' | 'review'
+
+export interface ContrastObservation {
+  contrastId: string
+  expectedMemberId: string
+  /** Absent when the answer doesn't show which alternative was meant (ambiguous, missing, unparseable). */
+  observedMemberId?: string
+  result: 'correct' | 'confused' | 'unknown'
+  cue: ProbePracticeMeta['selection']
+}
+
+/** The day's mixing plan, pinned on the packet (time comes out of grammar practice, never added). */
+export interface InterleavePlan {
+  version: 1
+  policyRevision: string
+  contrastIds: string[]
+  focusTargetIds: string[]
+  seed: string
+  minutes: number
+  reason: string
 }
 
 // ── Learner evidence (append-only, union-merged by id) ──────────────────────────────────
@@ -357,6 +425,12 @@ export interface Evidence {
   /** Prompt shape (translate, transform, answer, listen…; conversation for Muse's own prompts). */
   shape?: string
   quote?: string
+  /** One per answer (session, prompt, attempt): several target rows from one answer share it. */
+  attemptId?: string
+  /** How the round was put together (targeted, contrast, mixed, review). */
+  ctx?: PracticeContext
+  /** Contrast diagnostics for the answer, on one row per attempt only. */
+  diag?: ContrastObservation[]
 }
 
 export type LearningEventType =
@@ -444,6 +518,8 @@ export interface Packet {
    * day's own work look unfinished. Skipped, it simply becomes the next day's unit.
    */
   bonus?: { unitIds: string[]; teachTargetIds: string[]; newItemIds: string[]; inputIds: string[]; reason: string }
+  /** Mixed practice planned for the day (absent on older plans and when mixing is off). */
+  interleave?: InterleavePlan
   createdAt: string
   status: 'active' | 'superseded'
 }

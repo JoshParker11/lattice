@@ -2707,16 +2707,16 @@
       "skill": "recognition",
       "shape": "listen",
       "prompt": "Listen. What does it mean?",
-      "givenRom": "Neeku coffee ishtam ledu.",
-      "givenTe": "నీకు కాఫీ ఇష్టం లేదు.",
+      "givenRom": "Meeku coffee ishtam ledu.",
+      "givenTe": "మీకు కాఫీ ఇష్టం లేదు.",
       "expected": [
         "You don't like coffee."
       ],
       "options": [
-        "I don't like coffee.",
-        "You don't like coffee.",
         "We don't like coffee.",
-        "You like coffee."
+        "You don't like coffee.",
+        "You like coffee.",
+        "I don't like coffee."
       ],
       "answer": 1,
       "en": "You don't like coffee.",

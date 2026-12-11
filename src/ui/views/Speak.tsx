@@ -140,7 +140,7 @@ function Results({ session, marks, onAgain }: { session: SpeakSession; marks: Re
 function Brief() {
   const t = useToday()
   const [copied, setCopied] = useState(false)
-  const text = useMemo(() => (t ? tutorBrief(CURRICULUM, t.m, t.packet) : ''), [t?.m, t?.packet])
+  const text = useMemo(() => (t ? tutorBrief(CURRICULUM, t.m, t.packet, getState()) : ''), [t?.m, t?.packet])
   return (
     <details className="card">
       <summary>Practise with another AI tutor (optional)</summary>

@@ -11,6 +11,7 @@
 import { focusTargets } from './curriculum'
 import { formInventory } from './forms'
 import { seededRandom, shuffled } from './ids'
+import { attemptsOf, contrastState, eligiblePracticeProbes, limitStreaks, taughtSet } from './interleave'
 import type { Mastery } from './mastery'
 import type { Curriculum, DialogueLine, Evidence, InputAsset, LearningEvent, LearnerState, Packet, Probe, Skill, Unit } from './types'
 
@@ -142,7 +143,23 @@ export function buildSession(o: BuildOptions): SpeakSession {
   const older = fresh(Object.values(cur.probes).filter((x) => sayable(x) && earlier.some((u) => u.id === x.unitId)))
     .sort((a, b) => Number(!a.targetIds.some((t) => weak.has(t))) - Number(!b.targetIds.some((t) => weak.has(t))))
   const reviewN = Math.min(2, older.length)
-  for (const x of [...mine.slice(0, 6 - reviewN), ...older.slice(0, reviewN)]) {
+  // Mixed: once two alternatives of today's contrast come without help, a pair of them joins (one
+  // of each, uncued), and the say-it turns come in an unpredictable order rather than in blocks.
+  const mixed: Probe[] = []
+  const cid = p.interleave?.contrastIds[0]
+  const c = cid ? cur.contrasts[cid] : undefined
+  if (c) {
+    const st = contrastState(c, taughtSet(cur, m), attemptsOf(cur, s.evidence))
+    const pool = fresh(eligiblePracticeProbes(cur, m).filter((x) => sayable(x) && cur.practice?.[x.id]?.selection !== 'cued'))
+    for (const mb of st.acquired.production.slice(0, 3)) {
+      const x = pool.find((y) => cur.practice?.[y.id]?.members[c.id] === mb && !mixed.includes(y))
+      if (x && mixed.length < 2) mixed.push(x)
+    }
+    if (mixed.length < 2) mixed.length = 0
+  }
+  const picks = [...mine.filter((x) => !mixed.includes(x)).slice(0, 6 - reviewN - mixed.length), ...older.filter((x) => !mixed.includes(x)).slice(0, reviewN), ...mixed]
+  const sayOrder = mixed.length ? limitStreaks(shuffled(picks, rand), (x) => (c && cur.practice?.[x.id]?.members[c.id]) || x.unitId, rand) : picks
+  for (const x of sayOrder) {
     const given = x.givenRom ? [{ rom: x.givenRom, te: x.givenTe ?? '', en: '' }] : []
     turns.push({
       id: `say:${x.id}`, kind: 'say', unitId: x.unitId, cue: x.prompt, context: given,

@@ -19,10 +19,11 @@ describe('answer checking', () => {
     expect(checkAnswer(probe, base.replace('velthunnaanu', 'velthunnanu'), cur).note).toMatch(/Vowel length/)
   })
 
-  it('keeps grammar credit when only a noun is missing (vocabulary gap)', () => {
+  it('keeps grammar credit when only a noun is missing, but the whole message is partial', () => {
     const r = checkAnswer(probe, 'Nenu velthunnaanu', cur)
-    expect(r.outcome).toBe('correct')
+    expect(r.outcome).toBe('partial')
     expect(r.errorTags).toContain('lexeme_recall')
+    for (const t of probe.targetIds) if (cur.cells[t]) expect(r.targets?.[t]).toBe('correct')
   })
 })
 

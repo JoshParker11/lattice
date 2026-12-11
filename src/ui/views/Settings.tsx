@@ -45,6 +45,7 @@ export default function Settings() {
         <h2>Display</h2>
         <label className="check"><input type="checkbox" checked={st.showScript} onChange={(e) => updateSettings({ showScript: e.target.checked })} />Show Telugu script</label>
         <label className="check"><input type="checkbox" checked={st.showRomanOnFront} onChange={(e) => updateSettings({ showRomanOnFront: e.target.checked })} />Show romanization on the front of Telugu → English cards</label>
+        <label className="check"><input type="checkbox" checked={st.interleave !== false} onChange={(e) => updateSettings({ interleave: e.target.checked })} />Mix related forms in practice once each is learned (past with present, you with you-respectful, …)</label>
         <label className="check"><input type="checkbox" checked={st.autoplay} onChange={(e) => updateSettings({ autoplay: e.target.checked })} />Play audio automatically</label>
         <VoicePicker value={st.voice} />
       </div>

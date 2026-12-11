@@ -193,7 +193,7 @@ export interface MasteryInput {
 
 export function computeMastery({ cur, evidence, events, cards, items, asOf, timeZone, packets, explore }: MasteryInput): Mastery {
   const asOfIso = new Date(asOf).toISOString()
-  const ev = evidence.filter((e) => e.at <= asOfIso).sort(byTime)
+  const ev = withExposure(cur, evidence.filter((e) => e.at <= asOfIso).sort(byTime), cards, items, asOfIso)
   const intro = new Map<string, string>()
   for (const e of events) if (e.type === 'introduced' && e.targetId && e.at <= asOfIso) {
     const had = intro.get(e.targetId)
@@ -332,13 +332,57 @@ function wordCounts(cur: Curriculum, targets: Record<string, TargetState>, raw: 
   return out
 }
 
+/**
+ * "New sentence" means new to you: an answer recorded with an attempt id (the current practice
+ * screen) stops counting as novel once you've answered, studied or heard that sentence before.
+ * Older rows keep their recorded flag, so nothing already earned is taken back.
+ */
+export function withExposure(cur: Curriculum, ev: Evidence[], cards: MasteryInput['cards'], items: MasteryInput['items'], asOfIso: string): Evidence[] {
+  if (!ev.some((e) => e.attemptId && e.novel)) return ev
+  const sig = (rom: string) => rom.toLowerCase().replace(/[.,!?]/g, '').replace(/\s+/g, ' ').trim()
+  // Studied sentence cards, with when they were first reviewed.
+  const cardSeen = new Map<string, string>()
+  for (const c of Object.values(cards)) {
+    if (c.state === 'new' || !c.lastReview || c.lastReview > asOfIso) continue
+    // Only the latest review is kept: one before the answer proves the sentence was seen.
+    const rom = items[c.itemId]?.rom
+    if (rom) cardSeen.set(sig(rom), c.lastReview)
+  }
+  const seen = new Map<string, string>()
+  return ev.map((e) => {
+    const p = cur.probes[e.promptId]
+    const s = cur.practice?.[e.promptId]?.signature ?? (p?.expected[0] ? sig(p.expected[0]) : '')
+    const before = s ? seen.get(s) : undefined
+    const out = e.attemptId && e.novel && s && ((before && before !== e.attemptId) || (cardSeen.get(s) ?? '\uffff') < e.at) ? { ...e, novel: false } : e
+    if (s && !seen.has(s)) seen.set(s, e.attemptId ?? e.id)
+    return out
+  })
+}
+
+/** One row per answer for windows that count answers: a prompt scoring two cells is one try, wrong if any part was. */
+function perAttempt(rows: Evidence[]): Evidence[] {
+  const out: Evidence[] = []
+  const at = new Map<string, number>()
+  for (const e of rows) {
+    if (!e.attemptId) {
+      out.push(e)
+      continue
+    }
+    const k = at.get(e.attemptId)
+    if (k === undefined) at.set(e.attemptId, out.push(e) - 1)
+    else if (isCorrect(out[k]) && !isCorrect(e)) out[k] = e
+  }
+  return out
+}
+
 /** Gate: cluster samples + every mandatory cell covered, with no unresolved error. */
 export function evaluateGate(u: Unit, sample: Evidence[], cur: Curriculum): GateDetail {
   const g = u.gate!
   const cells = new Set(g.cellIds)
   const trials = sample.filter((e) => cells.has(e.targetId) && isIndependent(e) && isGateGrade(e))
-  const rec = trials.filter((e) => e.skill === 'recognition').slice(-g.recognition.window)
-  const prodAll = trials.filter((e) => productionLike(e.skill))
+  const answers = perAttempt(trials)
+  const rec = answers.filter((e) => e.skill === 'recognition').slice(-g.recognition.window)
+  const prodAll = answers.filter((e) => productionLike(e.skill))
   const prod = prodAll.slice(-g.production.window)
   const novel = prodAll.filter((e) => e.novel || e.skill === 'transfer').slice(-g.transfer.window)
   const shapes = new Set(prod.map((e) => e.shape ?? e.promptId.split('.')[0])).size

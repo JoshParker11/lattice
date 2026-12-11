@@ -65,7 +65,7 @@ export const UNITS2: UnitDef[] = [
       say('Neeku pizza ishtam ledu.', "You don't like pizza.", ['te.like.neg'], { ...H, hint: 'you, informal' }),
       say('Maaku coffee ishtam.', 'We like coffee.', ['te.like.pos'], { ...H, hint: 'we, not you' }),
       change('Manaku pizza ishtam.', 'Manaku pizza ishtam ledu.', 'Make it negative:', "We don't like pizza.", ['te.like.neg'], 'holdout'),
-      mean('Neeku coffee ishtam ledu.', ["You don't like coffee.", 'You like coffee.', "I don't like coffee.", "We don't like coffee."], ['te.like.neg'], { listen: true, ...H }),
+      mean('Meeku coffee ishtam ledu.', ["You don't like coffee.", 'You like coffee.', "I don't like coffee.", "We don't like coffee."], ['te.like.neg'], { listen: true, ...H }),
     ],
     capabilities: [{ id: 'cap.like', text: 'I can say what I like and don\'t like', requires: LIKE, skill: 'production' }],
   },

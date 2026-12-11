@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { CURRICULUM, targetLabel } from '../../core/content'
 
 import GateCard, { openGateUnit } from '../GateCard'
-import { checkAnswer, drillSet, retestFor, type AnswerResult, type DrillMode } from '../../core/drills'
-import type { Assistance, Evidence, Probe } from '../../core/types'
+import { checkAnswer, drillRound, observeContrasts, retestFor, type AnswerResult, type DrillMode } from '../../core/drills'
+import { interleavedRetest, type Round } from '../../core/interleave'
+import type { Assistance, ContrastObservation, Evidence, PracticeContext, Probe } from '../../core/types'
 import { hasVoice, say } from '../../io/audio'
 import { getState, recordLearning, useMastery } from '../../state/store'
 import { Bar, Seg, Te } from '../kit'
@@ -23,6 +24,36 @@ interface Done {
   assistance: Assistance
   answer: string
   self?: boolean
+  diag?: ContrastObservation[]
+}
+
+/** A round in progress, kept for this tab so leaving and coming back resumes it. */
+interface Saved {
+  key: string
+  session: string
+  ids: string[]
+  ctx: Record<string, PracticeContext>
+  contrastIds: string[]
+  reason: string
+  i: number
+  done: { id: string; result: AnswerResult; assistance: Assistance; answer: string; self?: boolean; diag?: ContrastObservation[] }[]
+}
+const SAVE_KEY = 'lattice-practice-round'
+function loadSaved(key: string): Saved | null {
+  try {
+    const x = JSON.parse(sessionStorage.getItem(SAVE_KEY) ?? 'null') as Saved | null
+    return x && x.key === key && x.i < x.ids.length && x.ids.every((id) => CURRICULUM.probes[id]) ? x : null
+  } catch {
+    return null
+  }
+}
+const save = (x: Saved | null) => {
+  try {
+    if (x) sessionStorage.setItem(SAVE_KEY, JSON.stringify(x))
+    else sessionStorage.removeItem(SAVE_KEY)
+  } catch {
+    /* private mode: rounds just don't resume */
+  }
 }
 
 function hintText(p: Probe, rung: number): string {
@@ -45,14 +76,22 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
   const mode: DrillMode = routeMode === 'check' ? 'check' : routeMode === 'repair' ? 'repair' : routeMode === 'gate' ? 'gate' : 'practice'
   const gateUnit = mode === 'gate' ? CURRICULUM.units.find((u) => u.id === unitId) : undefined
   const [round, setRound] = useState(0)
-  const session = useMemo(() => `drill:${mode}:${Date.now().toString(36)}:${round}`, [mode, round])
-  const initial = useMemo(() => {
-    if (!t) return []
-    const answered = new Set(Object.values(getState().evidence).map((e) => e.promptId))
-    return drillSet({ cur: CURRICULUM, units: gateUnit ? [gateUnit] : t.units.filter((u) => u.gate), packet: t.packet, mastery: m, answered, mode, seed: session, targets: target ? [target] : undefined })
+  const saveKey = `${t?.packet.packetId ?? ''}|${mode}|${target ?? ''}|${gateUnit?.id ?? ''}`
+  const resumed = useMemo(() => (round === 0 && t ? loadSaved(saveKey) : null), [saveKey, round, t?.packet.packetId])
+  const session = useMemo(() => resumed?.session ?? `drill:${mode}:${Date.now().toString(36)}:${round}`, [mode, round, resumed])
+  const plan: Round = useMemo(() => {
+    if (!t) return { probes: [], ctx: {}, contrastIds: [], reason: '' }
+    if (resumed) return { probes: resumed.ids.map((id) => CURRICULUM.probes[id]), ctx: resumed.ctx, contrastIds: resumed.contrastIds, reason: resumed.reason }
+    const st = getState()
+    const answered = new Set(Object.values(st.evidence).map((e) => e.promptId))
+    return drillRound({
+      cur: CURRICULUM, units: gateUnit ? [gateUnit] : t.units.filter((u) => u.gate), packet: t.packet, mastery: m, answered, mode, seed: session,
+      targets: target ? [target] : undefined, state: st, now: Date.now(), interleave: st.settings.interleave !== false,
+    })
     // Built once per round.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [t?.packet.packetId, mode, target, session, gateUnit?.id])
+  const initial = plan.probes
   const [queue, setQueue] = useState<Probe[]>([])
   const [i, setI] = useState(0)
   const [done, setDone] = useState<Done[]>([])
@@ -63,13 +102,25 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
   const attempts = useRef(new Map<string, number>())
   const used = useRef(new Set<string>())
   const shownAt = useRef(Date.now())
+  const ctx = useRef<Record<string, PracticeContext>>({})
+  const retests = useRef(0)
 
   useEffect(() => {
     setQueue(initial)
-    setI(0)
-    setDone([])
+    setI(resumed?.i ?? 0)
+    setDone((resumed?.done ?? []).map((d) => ({ ...d, probe: CURRICULUM.probes[d.id] })))
+    ctx.current = { ...plan.ctx }
+    retests.current = 0
     initial.forEach((p) => used.current.add(p.id))
   }, [initial])
+
+  // Keep the round resumable (this tab only) until it's finished.
+  useEffect(() => {
+    if (!queue.length || mode === 'check') return
+    if (i >= queue.length) return save(null)
+    save({ key: saveKey, session, ids: queue.map((x) => x.id), ctx: ctx.current, contrastIds: plan.contrastIds, reason: plan.reason, i: result ? i + 1 : i,
+      done: done.map((d) => ({ id: d.probe.id, result: d.result, assistance: d.assistance, answer: d.answer, self: d.self, diag: d.diag })) })
+  }, [queue, i, done, result])
 
   const p = queue[i]
   const listenFirst = p?.shape === 'listen' && hasVoice()
@@ -88,23 +139,38 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
   const aim = gateUnit ?? openGateUnit(t.units, m)
   const hints = mode !== 'check'
 
-  const record = (probe: Probe, r: AnswerResult, assistance: Assistance, given: string, self = false) => {
+  const record = (probe: Probe, r: AnswerResult, assistance: Assistance, given: string, self = false, raw?: string | number) => {
     const n = (attempts.current.get(probe.id) ?? 0) + 1
     attempts.current.set(probe.id, n)
     const at = new Date().toISOString()
-    const evs: Evidence[] = probe.targetIds.map((tid) => ({
-      id: `${session}:${probe.id}:${tid}:${n}`, sessionId: session, promptId: probe.id, targetId: tid,
-      skill: probe.shape === 'listen' ? 'recognition' : probe.skill, modality: probe.shape === 'listen' && hasVoice() ? 'audio' : self ? 'speech' : 'text',
-      outcome: r.outcome, assistance, novel: probe.novel, errorTags: r.outcome === 'correct' ? [] : r.errorTags, confidence: 'high', at, source: 'drill',
-      trust: self ? 'self' : 'planned', first: n === 1, shape: probe.shape, ...(given && { quote: given.slice(0, 200) }),
-    }))
+    const attemptId = `${session}:${probe.id}:${n}`
+    const pc = ctx.current[probe.id]
+    // Which alternative was chosen, once per answer (on its first row), never for self-checks.
+    const diag = !self && raw !== undefined ? observeContrasts(CURRICULUM, probe, raw, r, Object.keys(CURRICULUM.practice?.[probe.id]?.members ?? {})) : []
+    const evs: Evidence[] = probe.targetIds.map((tid, k) => {
+      const outcome = r.targets?.[tid] ?? r.outcome
+      return {
+        id: `${session}:${probe.id}:${tid}:${n}`, sessionId: session, promptId: probe.id, targetId: tid,
+        skill: probe.shape === 'listen' ? 'recognition' : probe.skill, modality: probe.shape === 'listen' && hasVoice() ? 'audio' : self ? 'speech' : 'text',
+        outcome, assistance, novel: probe.novel, errorTags: outcome === 'correct' ? [] : r.errorTags, confidence: 'high', at, source: 'drill',
+        trust: self ? 'self' : 'planned', first: n === 1, shape: probe.shape, ...(given && { quote: given.slice(0, 200) }),
+        attemptId, ...(pc && { ctx: pc }), ...(k === 0 && diag.length && { diag }),
+      }
+    })
     recordLearning(evs)
-    setDone((d) => [...d, { probe, result: r, assistance, answer: given, self }])
+    setDone((d) => [...d, { probe, result: r, assistance, answer: given, self, diag }])
     // A miss comes back later in the round as a different sentence (never the same prompt).
     if (r.outcome !== 'correct' && mode !== 'check' && n === 1 && unit) {
-      const again = retestFor(CURRICULUM, unit, probe, used.current)
+      // Mixed rounds (they come with a reason line) retest at most twice, with a new example or a matched rival.
+      const mixing = !!plan.reason
+      const sigs = new Set([...used.current].map((id) => CURRICULUM.practice?.[id]?.signature ?? id))
+      const again = mixing
+        ? retests.current < 2 ? interleavedRetest(CURRICULUM, m, probe, used.current, sigs) : null
+        : retestFor(CURRICULUM, unit, probe, used.current)
       if (again) {
+        retests.current++
         used.current.add(again.id)
+        ctx.current[again.id] = pc ?? 'targeted'
         setQueue((q) => [...q.slice(0, i + 4), again, ...q.slice(i + 4)])
       }
     }
@@ -114,7 +180,7 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
     if (!p || result) return
     const r = checkAnswer(p, given, CURRICULUM)
     const assistance = rung < 0 ? 'none' : RUNGS[Math.min(rung, RUNGS.length - 1)].a
-    record(p, r, assistance, typeof given === 'number' ? (p.options?.[given] ?? '') : given)
+    record(p, r, assistance, typeof given === 'number' ? (p.options?.[given] ?? '') : given, false, given)
     setResult(r)
     if (mode === 'check') next()
   }
@@ -131,6 +197,7 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
         />
       </div>
       {target && <span className="pill">Focus: {targetLabel(target)}</span>}
+      {mode === 'practice' && plan.reason && <p className="muted small">{plan.reason}</p>}
       {mode === 'check' && <p className="muted small">New sentences you haven't practised: no hints, results at the end. Type each answer; each sentence can be used once.</p>}
       {mode === 'gate' && gateUnit && <p className="muted small">Aimed at what Unit {gateUnit.code} still needs. Type your answers without hints so they count.</p>}
       {mode === 'repair' && <p className="muted small">{t.packet.repairTargetIds.map((x) => `${targetLabel(x)}: ${CURRICULUM.constructions[CURRICULUM.cells[x]?.constructionId]?.rule ?? ''}`).join(' · ')}</p>}
@@ -170,6 +237,7 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
         {header}
         <div className="card stack" style={{ gap: '0.9rem' }}>
           <h2>{firsts.filter(counts).length} of {firsts.length} right without help</h2>
+          {plan.reason && <MixSummary done={firsts} contrastIds={plan.contrastIds} />}
           {groups.map(({ unit: gu, items }) => (
             <div key={gu?.id ?? 'other'} className="stack" style={{ gap: '0.4rem' }}>
               {groups.length > 1 && (
@@ -190,7 +258,7 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
           ))}
           {aim && <GateCard unit={aim} status={m.units[aim.id]} />}
           <div className="row">
-            <button className="btn" onClick={() => setRound((r) => r + 1)}>Another round</button>
+            <button className="btn" onClick={() => { save(null); setRound((r) => r + 1) }}>Another round</button>
             <a className="btn ghost" href={href('')}>Back to Today</a>
           </div>
         </div>
@@ -204,7 +272,8 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
       {header}
       <div className="card stack drill" style={{ gap: '0.9rem' }}>
         <div className="spread small muted">
-          <span>{p.shape === 'listen' ? 'Listening' : p.options ? 'Meaning' : p.shape === 'transform' ? 'Transform' : p.skill === 'transfer' ? 'New sentence' : 'Say it'} · {p.targetIds.every((x) => CURRICULUM.lexemes[x]) ? 'word' : p.targetIds.map((x) => targetLabel(x)).join(', ')}</span>
+          {/* The form being tested shows only after answering: naming it first would do the choosing. */}
+          <span>{p.shape === 'listen' ? 'Listening' : p.options ? 'Meaning' : p.shape === 'transform' ? 'Transform' : p.skill === 'transfer' ? 'New sentence' : 'Say it'}{p.targetIds.every((x) => CURRICULUM.lexemes[x]) ? ' · word' : result ? ` · ${p.targetIds.map((x) => targetLabel(x)).join(', ')}` : ''}</span>
           <span>{i + 1} / {queue.length}</span>
         </div>
         <h2 className="prompt">{p.prompt}</h2>
@@ -251,6 +320,7 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
         {result && mode !== 'check' && (
           <div className={`notice ${result.outcome === 'correct' ? 'ok' : 'err'}`}>
             <b>{result.outcome === 'correct' ? 'Right.' : result.outcome === 'partial' ? 'Almost.' : 'Not quite.'}</b> {result.note}
+            {contrastNote(done.at(-1)?.diag)}
             {!p.options && (
               <div style={{ marginTop: '0.4rem' }}>
                 <Te rom={p.expected[0]} te={p.expectedTe} /> <span className="small">{p.en}</span>
@@ -266,5 +336,53 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
         )}
       </div>
     </div>
+  )
+}
+
+/** After a miss on a contrast: what was chosen, what was needed, and how to tell them apart. */
+function contrastNote(diag?: ContrastObservation[]) {
+  const o = diag?.find((x) => x.result === 'confused')
+  if (!o) return null
+  const c = CURRICULUM.contrasts[o.contrastId]
+  const label = (id?: string) => c?.members.find((x) => x.id === id)?.label ?? id
+  return (
+    <div className="small" style={{ marginTop: '0.3rem' }}>
+      You chose <b>{label(o.observedMemberId)}</b>; this needed <b>{label(o.expectedMemberId)}</b>. {c?.explanation}
+    </div>
+  )
+}
+
+/** How each mixed choice went this round (only choices the answers showed). */
+function MixSummary({ done, contrastIds }: { done: Done[]; contrastIds: string[] }) {
+  const rows = new Map<string, { right: number; n: number; mixups: Map<string, number> }>()
+  for (const d of done) {
+    if (d.self || d.assistance !== 'none') continue
+    for (const o of d.diag ?? []) {
+      if (o.result === 'unknown' || (contrastIds.length && !contrastIds.includes(o.contrastId))) continue
+      const r = rows.get(o.contrastId) ?? { right: 0, n: 0, mixups: new Map() }
+      r.n++
+      if (o.result === 'correct') r.right++
+      else {
+        const k = `${o.expectedMemberId}>${o.observedMemberId}`
+        r.mixups.set(k, (r.mixups.get(k) ?? 0) + 1)
+      }
+      rows.set(o.contrastId, r)
+    }
+  }
+  if (!rows.size) return null
+  return (
+    <ul className="plain stack small" style={{ gap: '0.25rem' }}>
+      {[...rows].map(([cid, r]) => {
+        const c = CURRICULUM.contrasts[cid]
+        const label = (id: string) => c?.members.find((x) => x.id === id)?.label ?? id
+        const top = [...r.mixups].sort((a, b) => b[1] - a[1])[0]
+        return (
+          <li key={cid}>
+            <b>{c?.label}</b>: {r.right} of {r.n} chosen right
+            {top && <span className="muted"> · mixed up {label(top[0].split('>')[1])} for {label(top[0].split('>')[0])}{top[1] > 1 ? ` ${top[1]}×` : ''}</span>}
+          </li>
+        )
+      })}
+    </ul>
   )
 }

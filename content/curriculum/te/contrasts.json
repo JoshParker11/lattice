@@ -1,0 +1,786 @@
+{
+  "revision": "lesson02-r1",
+  "contrasts": [
+    {
+      "id": "te.contrast.time",
+      "dimension": "tense_aspect",
+      "label": "yesterday, now or tomorrow",
+      "priority": 3,
+      "matchOn": [
+        "verb",
+        "person"
+      ],
+      "validation": "draft",
+      "explanation": "Now: -unn- (velthunnaanu). Yesterday: the past stem (vellaanu, chesaanu). Tomorrow or habit: -th- (velthaanu).",
+      "members": [
+        {
+          "id": "progressive",
+          "label": "now",
+          "when": {
+            "tense": "progressive",
+            "polarity": "pos"
+          },
+          "requires": [
+            "te.form.progressive.1sg"
+          ]
+        },
+        {
+          "id": "past",
+          "label": "yesterday",
+          "when": {
+            "tense": "past",
+            "polarity": "pos"
+          },
+          "requires": [
+            "te.form.past.1sg"
+          ]
+        },
+        {
+          "id": "future",
+          "label": "tomorrow / habit",
+          "when": {
+            "tense": "future",
+            "polarity": "pos"
+          },
+          "requires": [
+            "te.form.future.1sg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "te.contrast.person",
+      "dimension": "agreement",
+      "label": "who is doing it",
+      "priority": 2,
+      "matchOn": [
+        "tense",
+        "verb"
+      ],
+      "validation": "draft",
+      "explanation": "The ending says who: -aanu I, -aavu you, -aaru you (respectful) or they, -aadu he, -undi / -ondi she, -aamu we.",
+      "members": [
+        {
+          "id": "1sg",
+          "label": "I",
+          "when": {
+            "person": "1sg",
+            "polarity": "pos"
+          },
+          "requires": [
+            "te.form.progressive.1sg"
+          ]
+        },
+        {
+          "id": "2sg",
+          "label": "you (informal)",
+          "when": {
+            "person": "2sg",
+            "polarity": "pos"
+          },
+          "requires": [
+            "te.form.progressive.2sg"
+          ]
+        },
+        {
+          "id": "2resp",
+          "label": "you (respectful)",
+          "when": {
+            "person": "2resp",
+            "polarity": "pos"
+          },
+          "requires": [
+            "te.form.progressive.2resp"
+          ]
+        },
+        {
+          "id": "3m",
+          "label": "he",
+          "when": {
+            "person": "3m",
+            "polarity": "pos"
+          },
+          "requires": [
+            "te.form.progressive.3m"
+          ]
+        },
+        {
+          "id": "3f",
+          "label": "she",
+          "when": {
+            "person": "3f",
+            "polarity": "pos"
+          },
+          "requires": [
+            "te.form.progressive.3f"
+          ]
+        },
+        {
+          "id": "1pl",
+          "label": "we",
+          "when": {
+            "person": "1pl",
+            "polarity": "pos"
+          },
+          "requires": [
+            "te.form.progressive.1pl"
+          ]
+        },
+        {
+          "id": "3pl",
+          "label": "they",
+          "when": {
+            "person": "3pl",
+            "polarity": "pos"
+          },
+          "requires": [
+            "te.form.progressive.3pl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "te.contrast.you.register",
+      "dimension": "register",
+      "label": "a friend or an elder",
+      "priority": 2,
+      "matchOn": [
+        "tense",
+        "verb"
+      ],
+      "validation": "draft",
+      "explanation": "Nuvvu … -aavu for a friend; Meeru … -aaru for an elder or someone you respect.",
+      "members": [
+        {
+          "id": "informal",
+          "label": "friend: nuvvu",
+          "when": {
+            "register": "informal"
+          },
+          "requires": [
+            "te.form.progressive.2sg"
+          ]
+        },
+        {
+          "id": "respectful",
+          "label": "elder: meeru",
+          "when": {
+            "register": "respectful"
+          },
+          "requires": [
+            "te.form.progressive.2resp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "te.contrast.question.intent",
+      "dimension": "question",
+      "label": "saying or asking",
+      "priority": 1,
+      "matchOn": [
+        "tense",
+        "person",
+        "verb"
+      ],
+      "validation": "draft",
+      "explanation": "A yes/no question adds -aa to the verb (velthunnaavaa?); a statement doesn't.",
+      "members": [
+        {
+          "id": "statement",
+          "label": "telling",
+          "when": {
+            "qtype": "statement"
+          },
+          "requires": []
+        },
+        {
+          "id": "yesno",
+          "label": "asking yes/no",
+          "when": {
+            "qtype": "yesno"
+          },
+          "requires": [
+            "te.q.yesno"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "te.contrast.we.inclusion",
+      "dimension": "reference",
+      "label": "we with or without you",
+      "priority": 1,
+      "matchOn": [
+        "tense",
+        "verb"
+      ],
+      "validation": "draft",
+      "explanation": "Manamu includes the listener; Memu doesn't. The verb ending is the same.",
+      "members": [
+        {
+          "id": "inclusive",
+          "label": "we, you and me",
+          "when": {
+            "inclusion": "inclusive"
+          },
+          "requires": [
+            "te.pronoun.inclusive"
+          ]
+        },
+        {
+          "id": "exclusive",
+          "label": "we, not you",
+          "when": {
+            "inclusion": "exclusive"
+          },
+          "requires": [
+            "te.form.progressive.1pl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "te.contrast.progressive.polarity",
+      "dimension": "polarity",
+      "label": "doing it now or not",
+      "priority": 2,
+      "matchOn": [
+        "verb"
+      ],
+      "validation": "draft",
+      "explanation": "Not now: -tledu for everyone (vellatledu), instead of the person ending.",
+      "members": [
+        {
+          "id": "pos",
+          "label": "is doing",
+          "when": {
+            "tense": "progressive",
+            "polarity": "pos"
+          },
+          "requires": [
+            "te.form.progressive.1sg"
+          ]
+        },
+        {
+          "id": "neg",
+          "label": "isn't doing",
+          "when": {
+            "tense": "progressive",
+            "polarity": "neg"
+          },
+          "requires": [
+            "te.neg.progressive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "te.contrast.past.polarity",
+      "dimension": "polarity",
+      "label": "did it or didn't",
+      "priority": 2,
+      "matchOn": [
+        "verb"
+      ],
+      "validation": "draft",
+      "explanation": "Didn't: -ledu for everyone (vellaledu), instead of the person ending.",
+      "members": [
+        {
+          "id": "pos",
+          "label": "did",
+          "when": {
+            "tense": "past",
+            "polarity": "pos"
+          },
+          "requires": [
+            "te.form.past.1sg"
+          ]
+        },
+        {
+          "id": "neg",
+          "label": "didn't",
+          "when": {
+            "tense": "past",
+            "polarity": "neg"
+          },
+          "requires": [
+            "te.neg.past"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "te.contrast.future.polarity",
+      "dimension": "polarity",
+      "label": "will or won't",
+      "priority": 2,
+      "matchOn": [
+        "verb",
+        "person"
+      ],
+      "validation": "draft",
+      "explanation": "Won't keeps the person ending on a short stem: vellanu (I won't go) vs velthaanu (I will go).",
+      "members": [
+        {
+          "id": "pos",
+          "label": "will",
+          "when": {
+            "tense": "future",
+            "polarity": "pos"
+          },
+          "requires": [
+            "te.form.future.1sg"
+          ]
+        },
+        {
+          "id": "neg",
+          "label": "won't",
+          "when": {
+            "tense": "future",
+            "polarity": "neg"
+          },
+          "requires": [
+            "te.neg.future.1sg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "te.contrast.recipient.destination",
+      "dimension": "case",
+      "label": "to a place or to a person",
+      "priority": 1,
+      "matchOn": [
+        "tense"
+      ],
+      "validation": "draft",
+      "explanation": "-ki after a place is where you go (office ki); -ku / -ki on a person is who it's for (naaku, athaniki).",
+      "members": [
+        {
+          "id": "destination",
+          "label": "to a place",
+          "when": {
+            "case": "destination"
+          },
+          "requires": [
+            "te.case.destination"
+          ]
+        },
+        {
+          "id": "recipient",
+          "label": "for a person",
+          "when": {
+            "case": "recipient"
+          },
+          "requires": [
+            "te.case.recipient"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "te.contrast.proximal",
+      "dimension": "reference",
+      "label": "this person or that person",
+      "priority": 1,
+      "matchOn": [
+        "tense",
+        "verb"
+      ],
+      "validation": "draft",
+      "explanation": "i- is near (ithanu, eeme, veellu); a- is over there (athanu, aame, vaallu).",
+      "members": [
+        {
+          "id": "near",
+          "label": "this one",
+          "when": {
+            "near": "near"
+          },
+          "requires": [
+            "te.ref.proximal"
+          ]
+        },
+        {
+          "id": "far",
+          "label": "that one",
+          "when": {
+            "near": "far"
+          },
+          "requires": [
+            "te.form.progressive.3m"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "te.contrast.preference.desire",
+      "dimension": "predicate",
+      "label": "like or want",
+      "priority": 2,
+      "matchOn": [],
+      "validation": "draft",
+      "explanation": "Ishtam is like, kaavaali is want. Not liking adds ledu (ishtam ledu); not wanting is its own word, vaddhu.",
+      "members": [
+        {
+          "id": "like",
+          "label": "like",
+          "when": {
+            "pred": "like",
+            "polarity": "pos"
+          },
+          "requires": [
+            "te.like.pos"
+          ]
+        },
+        {
+          "id": "dislike",
+          "label": "don't like",
+          "when": {
+            "pred": "like",
+            "polarity": "neg"
+          },
+          "requires": [
+            "te.like.neg"
+          ]
+        },
+        {
+          "id": "want",
+          "label": "want",
+          "when": {
+            "pred": "want",
+            "polarity": "pos"
+          },
+          "requires": [
+            "te.want.pos"
+          ]
+        },
+        {
+          "id": "notwant",
+          "label": "don't want",
+          "when": {
+            "pred": "want",
+            "polarity": "neg"
+          },
+          "requires": [
+            "te.want.neg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "te.contrast.place.direction",
+      "dimension": "case",
+      "label": "at a place or going to it",
+      "priority": 2,
+      "matchOn": [],
+      "validation": "draft",
+      "explanation": "-lo is in or at (office lo unnaanu); -ki is to (office ki velthunnaanu).",
+      "members": [
+        {
+          "id": "at",
+          "label": "at",
+          "when": {
+            "place": "at"
+          },
+          "requires": [
+            "te.case.in"
+          ]
+        },
+        {
+          "id": "to",
+          "label": "going to",
+          "when": {
+            "place": "to"
+          },
+          "requires": [
+            "te.case.destination"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "te.contrast.absence.event",
+      "dimension": "polarity",
+      "label": "isn't there or didn't go",
+      "priority": 2,
+      "matchOn": [],
+      "validation": "draft",
+      "explanation": "Lenu / ledu with -lo: isn't there (Delhi lo lenu). Vellaledu with -ki: didn't go (Delhi ki vellaledu).",
+      "members": [
+        {
+          "id": "absent",
+          "label": "isn't there",
+          "when": {
+            "absence": "absent"
+          },
+          "requires": [
+            "te.be.neg"
+          ]
+        },
+        {
+          "id": "didnt",
+          "label": "didn't go",
+          "when": {
+            "absence": "didnt"
+          },
+          "requires": [
+            "te.neg.past"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "te.contrast.negation.choice",
+      "dimension": "polarity",
+      "label": "which no",
+      "priority": 2,
+      "matchOn": [],
+      "validation": "draft",
+      "explanation": "Ledu: isn't there, doesn't happen. Kaadhu: that's not so. Vaddhu: don't want.",
+      "members": [
+        {
+          "id": "ledu",
+          "label": "ledu",
+          "when": {
+            "negkind": "ledu"
+          },
+          "requires": [
+            "te.be.neg"
+          ]
+        },
+        {
+          "id": "kaadhu",
+          "label": "kaadhu",
+          "when": {
+            "negkind": "kaadhu"
+          },
+          "requires": [
+            "te.no.kaadhu"
+          ]
+        },
+        {
+          "id": "vaddhu",
+          "label": "vaddhu",
+          "when": {
+            "negkind": "vaddhu"
+          },
+          "requires": [
+            "te.want.neg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "te.contrast.lexical.verb",
+      "dimension": "lexical",
+      "label": "which verb",
+      "priority": 1,
+      "matchOn": [
+        "tense",
+        "person"
+      ],
+      "validation": "draft",
+      "explanation": "Same endings, different verbs: vell- (go), ches- (do), chus- (watch), thin- (eat).",
+      "members": [
+        {
+          "id": "go",
+          "label": "go",
+          "when": {
+            "verb": "go"
+          },
+          "requires": [
+            "te.lex.go"
+          ]
+        },
+        {
+          "id": "do",
+          "label": "do",
+          "when": {
+            "verb": "do"
+          },
+          "requires": [
+            "te.lex.do"
+          ]
+        },
+        {
+          "id": "watch",
+          "label": "watch",
+          "when": {
+            "verb": "watch"
+          },
+          "requires": [
+            "te.verb.watch"
+          ]
+        },
+        {
+          "id": "eat",
+          "label": "eat",
+          "when": {
+            "verb": "eat"
+          },
+          "requires": [
+            "te.verb.eat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "te.contrast.respect.third",
+      "dimension": "register",
+      "label": "he or she, plain or respectful",
+      "priority": 1,
+      "matchOn": [
+        "tense",
+        "verb"
+      ],
+      "validation": "draft",
+      "explanation": "Thanu takes the he- or she-ending; for a respected he or she, use -aaru (Aame velthaaru).",
+      "members": [
+        {
+          "id": "plain",
+          "label": "plain",
+          "when": {
+            "ref3": "plain"
+          },
+          "requires": [
+            "te.form.progressive.3m"
+          ]
+        },
+        {
+          "id": "thanu",
+          "label": "thanu",
+          "when": {
+            "ref3": "thanu"
+          },
+          "requires": [
+            "te.ref.thanu"
+          ]
+        },
+        {
+          "id": "respect",
+          "label": "respectful",
+          "when": {
+            "ref3": "respect"
+          },
+          "requires": [
+            "te.register.respect3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "te.contrast.question.wh",
+      "dimension": "question",
+      "label": "which kind of question",
+      "priority": 2,
+      "matchOn": [],
+      "validation": "draft",
+      "explanation": "Yes/no adds -aa; with a question word (ela, eppudu, ekkadiki) the verb keeps its ending; …kadha? checks a fact.",
+      "members": [
+        {
+          "id": "yesno",
+          "label": "yes/no",
+          "when": {
+            "qtype": "yesno"
+          },
+          "requires": [
+            "te.q.yesno"
+          ]
+        },
+        {
+          "id": "wh",
+          "label": "question word",
+          "when": {
+            "qtype": "wh"
+          },
+          "requires": [
+            "te.q.wh"
+          ]
+        },
+        {
+          "id": "tag",
+          "label": "kadha?",
+          "when": {
+            "qtype": "tag"
+          },
+          "requires": [
+            "te.q.tag"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "te.contrast.demonstratives",
+      "dimension": "reference",
+      "label": "this, that or which",
+      "priority": 1,
+      "matchOn": [],
+      "validation": "draft",
+      "explanation": "Idhi is this, adhi is that, edi is which.",
+      "members": [
+        {
+          "id": "this",
+          "label": "this",
+          "when": {
+            "demo": "this"
+          },
+          "requires": [
+            "te.demo.thing"
+          ]
+        },
+        {
+          "id": "that",
+          "label": "that",
+          "when": {
+            "demo": "that"
+          },
+          "requires": [
+            "te.demo.thing"
+          ]
+        },
+        {
+          "id": "which",
+          "label": "which",
+          "when": {
+            "demo": "which"
+          },
+          "requires": [
+            "te.demo.thing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "te.contrast.feeling.action",
+      "dimension": "predicate",
+      "label": "how you feel or how it's done",
+      "priority": 1,
+      "matchOn": [],
+      "validation": "draft",
+      "explanation": "Naaku aakali ga undhi: how you feel (the \"to me\" shape). Fast ga velthunnaadu: how it's done.",
+      "members": [
+        {
+          "id": "feel",
+          "label": "feeling",
+          "when": {
+            "manner": "feel"
+          },
+          "requires": [
+            "te.feel"
+          ]
+        },
+        {
+          "id": "how",
+          "label": "how",
+          "when": {
+            "manner": "how"
+          },
+          "requires": [
+            "te.adv.ga"
+          ]
+        }
+      ]
+    }
+  ]
+}

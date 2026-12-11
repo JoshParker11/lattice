@@ -3,13 +3,17 @@
 
 import { focusTargets, probesFor } from './curriculum'
 import { seededRandom, shuffled } from './ids'
+import { interleavedRound, type Round } from './interleave'
 import type { Mastery } from './mastery'
-import type { Curriculum, Packet, Probe, Unit } from './types'
+import type { ContrastObservation, Curriculum, LearnerState, Outcome, Packet, Probe, Unit } from './types'
 
 export interface AnswerResult {
+  /** The whole message: a missing word that carries meaning makes it partial, even with the grammar right. */
   outcome: 'correct' | 'partial' | 'incorrect'
   errorTags: string[]
   note: string
+  /** Per scored target, where the answer shows it (the verb form can be right in a wrong message). */
+  targets?: Record<string, Outcome>
 }
 
 const TELUGU = /[\u0C00-\u0C7F]/
@@ -53,6 +57,31 @@ const CASES = ['ki', 'lo', 'ga']
 const shortVowels = (s: string) => s.replace(/aa/g, 'a').replace(/ee/g, 'e').replace(/oo/g, 'o').replace(/ii/g, 'i').replace(/uu/g, 'u')
 
 export function checkAnswer(p: Probe, answer: string | number, cur: Curriculum): AnswerResult {
+  const r = checkWhole(p, answer, cur)
+  return { ...r, targets: targetOutcomes(p, r, answer, cur) }
+}
+
+/** Each target's outcome, credited only where the answer shows it. */
+function targetOutcomes(p: Probe, r: AnswerResult, answer: string | number, cur: Curriculum): Record<string, Outcome> {
+  const out: Record<string, Outcome> = {}
+  const c = p.check
+  if (r.outcome === 'correct' || !c || typeof answer !== 'string') {
+    for (const t of p.targetIds) out[t] = r.outcome
+    return out
+  }
+  const toks = answerTokens(answer, cur)
+  const verbCells = new Set(cur.forms[c.verb]?.cellIds ?? [])
+  const verbOk = toks.includes(c.verb) && !r.errorTags.includes('person_agreement')
+  const said = (lexemeId: string) => (cur.lexemes[lexemeId]?.forms ?? []).some((f) => toks.includes(f.rom.toLowerCase())) || toks.includes(cur.lexemes[lexemeId]?.rom.toLowerCase() ?? '')
+  for (const t of p.targetIds) {
+    if (verbCells.has(t)) out[t] = verbOk ? 'correct' : 'incorrect'
+    else if (cur.lexemes[t] && !cur.cells[t]) out[t] = said(t) ? 'correct' : 'incorrect'
+    else out[t] = r.outcome === 'partial' && r.errorTags.includes('lexeme_recall') ? 'correct' : r.outcome
+  }
+  return out
+}
+
+function checkWhole(p: Probe, answer: string | number, cur: Curriculum): AnswerResult {
   if (p.options) {
     const ok = answer === p.answer
     return { outcome: ok ? 'correct' : 'incorrect', errorTags: ok ? [] : ['meaning'], note: ok ? '' : `It was: ${p.options[p.answer ?? 0]}` }
@@ -103,8 +132,97 @@ export function checkAnswer(p: Probe, answer: string | number, cur: Curriculum):
   if (swapped) return { outcome: 'incorrect', errorTags: ['case_marker'], note: `-${swapped} here: ${swapped === 'lo' ? 'in / at' : swapped === 'ki' ? 'to' : 'how'}.` }
   const missing = c.required.filter((t) => !toks.includes(t))
   if (missing.some((t) => isPronoun(t, cur))) return { outcome: 'partial', errorTags: ['meaning'], note: `Say who: ${missing.filter((t) => isPronoun(t, cur)).join(', ')} (the ending alone is ambiguous here).` }
-  if (missing.length) return { outcome: 'correct', errorTags: ['lexeme_recall'], note: `Grammar right. Missing word: ${missing.join(' ')}.` }
+  if (missing.length) return { outcome: 'partial', errorTags: ['lexeme_recall'], note: `Grammar right. Missing word: ${missing.join(' ')}.` }
   return { outcome: 'correct', errorTags: [], note: '' }
+}
+
+// ── Which alternative an answer chose (for contrast diagnostics) ─────────────────────────
+
+const PRONOUN_PERSON: Record<string, string> = {
+  nenu: '1sg', memu: '1pl', manamu: '1pl', nuvvu: '2sg', meeru: '2resp', athanu: '3m', ithanu: '3m', aame: '3f', eeme: '3f', vaallu: '3pl', veellu: '3pl',
+}
+const VERB_OF: Record<string, string> = { 'te.lex.go': 'go', 'te.lex.do': 'do', 'te.lex.watch': 'watch', 'te.lex.eat': 'eat' }
+const WH = ['ekkadiki', 'ekkada', 'eppudu', 'emi', 'ela', 'edi']
+const PLACE_WORDS = ['office', 'park', 'gym', 'dallas', 'delhi', 'mall']
+
+/** Features of a typed answer, as far as its words show them (unknown ones are left out). */
+export function answerFeatures(answer: string, cur: Curriculum): Record<string, string> {
+  const toks = answerTokens(answer, cur)
+  const f: Record<string, string> = {}
+  const vt = [...toks].reverse().find((t) => cur.forms[t])
+  const form = vt ? cur.forms[vt] : undefined
+  const verb = form ? VERB_OF[form.lexemeId] : undefined
+  const isBe = form?.lexemeId === 'te.lex.be'
+  if (verb) f.verb = verb
+  if (verb && form?.tense) f.tense = form.tense
+  const subj = toks.find((t) => PRONOUN_PERSON[t])
+  const cellPerson = (p: string) => !!form?.cellIds.some((c) => c.endsWith(`.${p}`))
+  if (form?.person) f.person = form.person
+  else if (subj && cellPerson(PRONOUN_PERSON[subj])) f.person = PRONOUN_PERSON[subj]
+  else if (form && !subj) {
+    const ps = ['1sg', '1pl', '2sg', '2resp', '3m', '3f', '3pl'].filter(cellPerson)
+    if (ps.length === 1) f.person = ps[0]
+  }
+  const like = toks.some((t) => t === 'ishtam' || t === 'ishtamaa')
+  const want = toks.some((t) => t === 'kaavaali' || t === 'kaavaalaa' || t === 'vaddhu')
+  const feel = toks.includes('ga') && toks.some((t) => t === 'undhi' || t === 'undhaa' || t === 'ledu')
+  const pred = like ? 'like' : want ? 'want' : feel ? 'feel' : isBe ? 'be' : ''
+  if (pred) f.pred = pred
+  const kinds = new Set<string>()
+  if (toks.includes('kaadhu')) kinds.add('kaadhu')
+  if (toks.includes('vaddhu')) kinds.add('vaddhu')
+  if (toks.includes('ledu') || form?.neg) kinds.add('ledu')
+  const neg = kinds.size > 0
+  if (verb || pred || toks.includes('kaadhu')) f.polarity = neg ? 'neg' : 'pos'
+  if (kinds.size === 1) f.negkind = [...kinds][0]
+  f.qtype = toks.includes('kadha') ? 'tag' : toks.some((t) => WH.includes(t)) ? 'wh' : form?.question || toks.some((t) => /aa$/.test(t) && (t === 'ishtamaa' || t === 'kaavaalaa' || t === 'undhaa')) ? 'yesno' : 'statement'
+  if (f.person === '2sg' && subj === 'nuvvu') f.register = 'informal'
+  if (f.person === '2resp' && subj === 'meeru') f.register = 'respectful'
+  if (toks.some((t) => t === 'manamu' || t === 'manaku')) f.inclusion = 'inclusive'
+  else if (toks.some((t) => t === 'memu' || t === 'maaku')) f.inclusion = 'exclusive'
+  if (toks.some((t) => ['ithanu', 'eeme', 'veellu'].includes(t))) f.near = 'near'
+  else if (toks.some((t) => ['athanu', 'aame', 'vaallu'].includes(t))) f.near = 'far'
+  const kiAfterPlace = toks.some((t, i) => t === 'ki' && PLACE_WORDS.includes(toks[i - 1])) || toks.includes('intiki')
+  if (toks.includes('lo')) f.place = 'at'
+  else if (kiAfterPlace) f.place = 'to'
+  if (kiAfterPlace) f.case = 'destination'
+  if (toks.includes('thanu') && verb) f.ref3 = 'thanu'
+  else if (subj && (subj === 'athanu' || subj === 'aame') && form?.cellIds.some((c) => c.endsWith('.3pl'))) f.ref3 = 'respect'
+  else if ((f.person === '3m' || f.person === '3f') && verb) f.ref3 = 'plain'
+  if (toks.includes('idhi')) f.demo = 'this'
+  else if (toks.includes('adhi')) f.demo = 'that'
+  else if (toks.includes('edi')) f.demo = 'which'
+  if (feel) f.manner = 'feel'
+  else if (toks.includes('ga')) f.manner = 'how'
+  if (isBe && form?.neg) f.absence = 'absent'
+  else if (verb === 'go' && form?.neg && form.tense === 'past') f.absence = 'didnt'
+  return f
+}
+
+/**
+ * For each contrast the prompt belongs to (among `contrastIds`): the alternative expected and the
+ * one the answer chose, only when the answer shows it unambiguously. Never guesses: a dropped
+ * subject with -aaru (you, respectful, or they) stays unknown.
+ */
+export function observeContrasts(cur: Curriculum, p: Probe, answer: string | number, r: AnswerResult, contrastIds: string[]): ContrastObservation[] {
+  const meta = cur.practice?.[p.id]
+  if (!meta) return []
+  const out: ContrastObservation[] = []
+  const typed = typeof answer === 'string' ? answerFeatures(answer, cur) : null
+  for (const cid of contrastIds) {
+    const expected = meta.members[cid]
+    const c = cur.contrasts[cid]
+    if (!expected || !c) continue
+    let observed: string | undefined
+    if (typeof answer === 'number') observed = answer === p.answer ? expected : meta.optionMembers?.[answer]?.[cid]
+    else if (r.outcome === 'correct') observed = expected
+    else if (typed) {
+      const fits = c.members.filter((mb) => Object.entries(mb.when).every(([k, v]) => typed[k] === v))
+      observed = fits.length === 1 ? fits[0].id : undefined
+    }
+    out.push({ contrastId: cid, expectedMemberId: expected, ...(observed && { observedMemberId: observed }), result: !observed ? 'unknown' : observed === expected ? 'correct' : 'confused', cue: meta.selection })
+  }
+  return out
 }
 
 function isPronoun(t: string, cur: Curriculum): boolean {
@@ -120,8 +238,38 @@ export type DrillMode = 'practice' | 'check' | 'repair' | 'gate'
  *   repair:   practice prompts on weak cells only (≈3 each).
  *   gate:     practice prompts aimed at what the last unit's gate still lacks (≈4).
  */
-export function drillSet(o: { cur: Curriculum; units: Unit[]; packet: Packet; mastery: Mastery; answered: Set<string>; mode: DrillMode; seed: string; targets?: string[] }): Probe[] {
+export interface DrillOptions {
+  cur: Curriculum
+  units: Unit[]
+  packet: Packet
+  mastery: Mastery
+  answered: Set<string>
+  mode: DrillMode
+  seed: string
+  targets?: string[]
+  /** With the learner's evidence, practice rounds mix related forms (interleaving). */
+  state?: Pick<LearnerState, 'evidence'>
+  now?: number
+  /** Turn mixing off (Settings): plain practice, as before. */
+  interleave?: boolean
+}
+
+/** A drill round with how it was put together (mixed practice when it applies). */
+export function drillRound(o: DrillOptions): Round {
+  const last = o.units.at(-1)
+  if (o.mode === 'practice' && !o.targets && o.state && o.interleave !== false && last) {
+    const words = wordQuestions(o.cur, last, o.mastery, seededRandom(`${o.seed}|words`), 2)
+    const r = interleavedRound({ cur: o.cur, units: o.units, packet: o.packet, mastery: o.mastery, state: o.state, answered: o.answered, seed: o.seed, now: o.now ?? Date.now(), words })
+    if (r.probes.length) return r
+  }
+  const probes = drillSet({ ...o, state: undefined })
+  const ctx = Object.fromEntries(probes.map((x) => [x.id, o.mode === 'check' ? 'review' : o.mode === 'practice' ? 'mixed' : 'targeted'] as const))
+  return { probes, ctx, contrastIds: [], reason: '' }
+}
+
+export function drillSet(o: DrillOptions): Probe[] {
   const { cur, units, packet: p, mode } = o
+  if (o.state && mode === 'practice' && !o.targets && o.interleave !== false) return drillRound(o).probes
   const last = units.at(-1)
   if (!last) return []
   const rand = seededRandom(o.seed)

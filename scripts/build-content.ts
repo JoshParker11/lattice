@@ -7,13 +7,14 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { itemIdFor, seededRandom, shuffled } from '../src/core/ids'
-import type { Capability, ContentItem, InputAsset, ItemAnnotation, ModelLine, Probe, TeachCard, Unit } from '../src/core/types'
+import type { Capability, ContentItem, InputAsset, ItemAnnotation, ModelLine, Probe, ProbePracticeMeta, TeachCard, Unit } from '../src/core/types'
 import { CELLS, CONSTRUCTIONS, FORM_INDEX, LEXEMES, lexemeOfWord } from './content/catalog'
 import { DIALOGUES as DIALOGUES1 } from './content/dialogues'
+import { CONTRASTS, practiceMetaFor } from './content/contrasts'
 import { compose } from './content/frames'
 import { DIALOGUES2, UNITS2 } from './content/lesson2'
 import { analyze, BE, CORPORA, corpus, FORMS, isDraftLine, lexicon, PERSON_LABEL, PERSONS, ROOT, scriptOf, SURVIVAL, TENSES, TRANSCRIBED } from './content/lexicon'
-import { generateProbes, norm } from './content/probes'
+import { generateProbes, norm, OPTION_ROMS } from './content/probes'
 import { UNITS as UNITS1 } from './content/units'
 
 const REVISIONS = ['lesson01-r1', 'lesson02-r1']
@@ -75,6 +76,7 @@ for (const s of SURVIVAL) introducedBy.set(s.id, 0)
 const models: Record<string, ModelLine> = {}
 const modelItems: ContentItem[] = []
 const probes: Record<string, Probe> = {}
+const practice: Record<string, ProbePracticeMeta> = {}
 const inputs: Record<string, InputAsset> = {}
 const capabilities: Record<string, Capability> = {}
 const units: Unit[] = []
@@ -170,6 +172,7 @@ UNITS.forEach((u, i) => {
   })
   for (const p of gen) {
     probes[p.id] = p
+    practice[p.id] = practiceMetaFor(p, OPTION_ROMS.get(p.id), ignorable, (t) => supported.has(t) && !((introducedBy.get(t) ?? 99) <= i))
     use(i, p.targetIds)
     if (p.check || p.givenTe)
       for (const line of [p.givenRom, p.check ? p.expected[0] : undefined]) if (line) {
@@ -257,6 +260,8 @@ const REVISION = REVISIONS.at(-1)!
 const survivalIds = SURVIVAL.map((s) => s.id)
 const lex = Object.fromEntries([...lexicon].sort(([a], [b]) => a.localeCompare(b)))
 write('content/curriculum/te/lexemes.json', { revision: REVISION, lexemes: Object.values(LEXEMES), survivalIds })
+write('content/curriculum/te/contrasts.json', { revision: REVISION, contrasts: CONTRASTS })
+write('content/curriculum/te/practice.json', { revision: REVISION, practice })
 write('content/curriculum/te/constructions.json', { revision: REVISION, constructions: Object.values(CONSTRUCTIONS), cells: Object.values(CELLS) })
 write('content/curriculum/te/input.json', { revision: REVISION, inputs: Object.values(inputs) })
 write('content/curriculum/te/lexicon.json', { revision: REVISION, lexicon: lex, forms: FORM_INDEX })

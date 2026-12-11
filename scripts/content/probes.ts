@@ -10,6 +10,9 @@ import { compose, type Composed, type Frame } from './frames'
 import { analyze, BE, FORMS, lexicon, PERSONS, scriptOf, SUBJECTS, TENSES, tokensOf } from './lexicon'
 import type { ExtraProbe, UnitDef } from './units'
 
+/** Probe id → the Telugu behind each English option (aligned with `options`), for diagnostics. */
+export const OPTION_ROMS = new Map<string, string[]>()
+
 export const norm = (rom: string) => rom.toLowerCase().replace(/[.,!?]/g, '').replace(/\s+/g, ' ').trim()
 
 export interface ProbeContext {
@@ -91,27 +94,32 @@ export function generateProbes(ctx: ProbeContext): Probe[] {
   }
 
   /** Minimal-pair English distractors: other people (this unit's contrasts first), another time, the other polarity. */
-  function distractors(c: Composed): string[] {
+  function distractorLines(c: Composed): { en: string; rom: string }[] {
     const f = c.frame
     const p = SUBJECTS[f.s].person
-    const alts: string[] = []
+    const alts: { en: string; rom: string }[] = []
     const inUnit = (s: string) => unit.targets.includes(cellOf(f.tense, SUBJECTS[s].person, !!f.neg))
     const others = subjectsFor()
       .filter((s) => SUBJECTS[s].person !== p && SUBJECTS[s].en !== SUBJECTS[f.s].en && cellKnown(f.tense, SUBJECTS[s].person, !!f.neg))
       .sort((a, b) => Number(inUnit(b)) - Number(inUnit(a)))
-    for (const s of others.slice(0, 2)) alts.push(tryCompose({ ...f, s })?.en ?? '')
+    const add = (x: Composed | null) => alts.push({ en: x?.en ?? '', rom: x?.rom ?? '' })
+    for (const s of others.slice(0, 2)) add(tryCompose({ ...f, s }))
     const otherTense = TENSES.find((t) => t !== f.tense && cellKnown(t, p, !!f.neg))
-    if (otherTense) alts.push(tryCompose({ ...f, tense: otherTense, t: timeFor(otherTense)[0] })?.en ?? '')
-    if (cellKnown(f.tense, p, !f.neg)) alts.push(tryCompose({ ...f, neg: !f.neg })?.en ?? '')
-    return [...new Set(alts.filter((a) => a && a !== c.en))].slice(-3)
+    if (otherTense) add(tryCompose({ ...f, tense: otherTense, t: timeFor(otherTense)[0] }))
+    if (cellKnown(f.tense, p, !f.neg)) add(tryCompose({ ...f, neg: !f.neg }))
+    const seenEn = new Set<string>()
+    return alts.filter((a) => a.en && a.en !== c.en && !seenEn.has(a.en) && !!seenEn.add(a.en)).slice(-3)
   }
 
   function choiceProbe(c: Composed, shape: 'meaning' | 'listen', tier: 'practice' | 'holdout', targets: string[], rand: () => number): Probe | null {
-    const wrong = distractors(c)
+    const lines = distractorLines(c)
+    const wrong = lines.map((x) => x.en)
     if (!wrong.length) return null
     const options = shuffled([c.en, ...wrong.slice(0, 3)], rand)
+    const id = nextId()
+    OPTION_ROMS.set(id, options.map((o) => (o === c.en ? c.rom : lines.find((x) => x.en === o)!.rom)))
     return {
-      id: nextId(), unitId: ctx.unitId, targetIds: targets, skill: 'recognition', shape,
+      id, unitId: ctx.unitId, targetIds: targets, skill: 'recognition', shape,
       prompt: shape === 'listen' ? 'Listen. What does it mean?' : 'What does it mean?',
       givenRom: c.rom, givenTe: c.te, expected: [c.en], options, answer: options.indexOf(c.en), en: c.en,
       novel: !ctx.seen.has(norm(c.rom)), tier, validation: lineValidation([c.rom], ctx.corpusRoms),

@@ -2,18 +2,20 @@
 // Pure data: no learner state here.
 
 import constructionsJson from '../../content/curriculum/te/constructions.json'
+import contrastsJson from '../../content/curriculum/te/contrasts.json'
 import inputJson from '../../content/curriculum/te/input.json'
 import lesson1Json from '../../content/curriculum/te/lesson-01.json'
 import lesson2Json from '../../content/curriculum/te/lesson-02.json'
 import lexemesJson from '../../content/curriculum/te/lexemes.json'
 import lexiconJson from '../../content/curriculum/te/lexicon.json'
+import practiceJson from '../../content/curriculum/te/practice.json'
 import annotations1Json from '../../content/sets/telugu-lesson-1-week-1-study-set/annotations.json'
 import corpus1Json from '../../content/sets/telugu-lesson-1-week-1-study-set/set.json'
 import annotations2Json from '../../content/sets/telugu-lesson-2-study-set/annotations.json'
 import corpus2Json from '../../content/sets/telugu-lesson-2-study-set/set.json'
 import models1Json from '../../content/sets/lattice-lesson-1-models/set.json'
 import models2Json from '../../content/sets/lattice-lesson-2-models/set.json'
-import type { Capability, Cell, Construction, ContentSet, Curriculum, InputAsset, Item, ItemAnnotation, Lexeme, ModelLine, Probe, Unit } from './types'
+import type { Capability, Cell, Construction, ContentSet, ContrastSpec, Curriculum, InputAsset, Item, ItemAnnotation, Lexeme, ModelLine, Probe, ProbePracticeMeta, Unit } from './types'
 
 const byId = <T extends { id: string }>(xs: T[]) => Object.fromEntries(xs.map((x) => [x.id, x]))
 
@@ -49,6 +51,8 @@ export function buildCurriculum(): Curriculum {
     annotations,
     lexicon: lex.lexicon,
     forms: lex.forms,
+    contrasts: byId((contrastsJson as unknown as { contrasts: ContrastSpec[] }).contrasts),
+    practice: (practiceJson as unknown as { practice: Record<string, ProbePracticeMeta> }).practice,
   }
 }
 

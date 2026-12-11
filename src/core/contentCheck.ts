@@ -126,6 +126,25 @@ export function checkCurriculum(cur: Curriculum, sets: ContentSet[]): CheckResul
   }
   if (Object.values(cur.lexicon).some((x) => /thinu|thinaki/i.test(JSON.stringify(x))) || cur.lexicon.thinu) errors.push('Thinu/Thinaki must not be taught until the tutor confirms it')
 
+  // Contrasts and practice metadata: references exist, options line up, holdouts stay out of practice.
+  for (const c of Object.values(cur.contrasts ?? {})) {
+    if (c.members.length < 2) errors.push(`Contrast ${c.id} needs two or more members`)
+    for (const mb of c.members) for (const t of mb.requires) if (!targetExists(t)) errors.push(`Contrast ${c.id}.${mb.id} requires unknown ${t}`)
+  }
+  const holdoutSigs = new Set(Object.entries(cur.practice ?? {}).filter(([id]) => cur.probes[id]?.tier === 'holdout').map(([, m]) => m.signature))
+  for (const [id, meta] of Object.entries(cur.practice ?? {})) {
+    const p = cur.probes[id]
+    if (!p) {
+      errors.push(`Practice metadata for missing probe ${id}`)
+      continue
+    }
+    for (const t of meta.requires) if (!targetExists(t)) errors.push(`Probe ${id} requires unknown ${t}`)
+    for (const [cid, mid] of Object.entries(meta.members)) if (!cur.contrasts[cid]?.members.some((x) => x.id === mid)) errors.push(`Probe ${id} names unknown member ${cid}.${mid}`)
+    if (meta.optionMembers && meta.optionMembers.length !== (p.options?.length ?? 0)) errors.push(`Probe ${id} option metadata doesn't line up with its options`)
+    if (p.tier === 'practice' && p.check && holdoutSigs.has(meta.signature)) warnings.push(`Practice probe ${id} repeats a held-out sentence (${meta.signature}); mixed practice skips it`)
+  }
+  for (const p of Object.values(cur.probes)) if (cur.practice && !cur.practice[p.id]) warnings.push(`Probe ${p.id} has no practice metadata (ordinary practice only)`)
+
   const sentences = sets.flatMap((s) => s.items).filter((i) => i.kind === 'sentence')
   const placed = new Set(cur.units.flatMap((u) => u.practicePool))
   for (const s of sentences) if (s.validation !== 'draft' && !placed.has(s.id)) warnings.push(`Corpus sentence not in any unit's pool: ${s.rom}`)
@@ -143,6 +162,7 @@ export function checkCurriculum(cur: Curriculum, sets: ContentSet[]): CheckResul
       holdouts: probes.filter((p) => p.tier === 'holdout').length,
       dialogues: Object.keys(cur.inputs).length,
       draftProbes: probes.filter((p) => p.validation === 'draft').length,
+      contrasts: Object.keys(cur.contrasts ?? {}).length,
     },
   }
 }

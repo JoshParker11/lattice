@@ -3,6 +3,7 @@ import { CURRICULUM } from '../../core/content'
 import { isPassed } from '../../core/curriculum'
 import { computeMastery, levelRank, type Level, type Mastery, type TargetState } from '../../core/mastery'
 import { formInventory } from '../../core/forms'
+import { activeContrasts, attemptsOf, confusionProfiles, contrastState, taughtSet, topConfusions } from '../../core/interleave'
 import { weeklyReport } from '../../core/reports'
 import { addDays, DAY, localDate, weekStart } from '../../core/time'
 import type { Cell, Person, Tense } from '../../core/types'
@@ -301,11 +302,56 @@ export default function Progress() {
         </div>
         <span className="faint small">Draft content: {drafts} draft prompts built from your tutor's words await a tutor check (content/curriculum/te/REVIEW.md).</span>
       </div>
+      <Mixing m={m} />
       <details className="card">
         <summary>This week's report</summary>
         <pre className="prompt-md" style={{ marginTop: '0.75rem' }}>{report}</pre>
         <p className="faint small">Also written to Reports/this-week.md and Reports/tutor-handoff.md in your Lattice folder.</p>
       </details>
     </div>
+  )
+}
+
+const MIX_STAGE = { model: 'not taught yet', targeted: 'learning on its own', contrast: 'mixing with one other', mixed: 'mixed freely' } as const
+
+/** Which related forms practice mixes, and how choosing between them is going (a schedule, not a grade). */
+function Mixing({ m }: { m: Mastery }) {
+  const s = useStore((x) => x)
+  const rows = useMemo(() => {
+    const taught = taughtSet(CURRICULUM, m)
+    const attempts = attemptsOf(CURRICULUM, s.evidence)
+    return activeContrasts(CURRICULUM, taught).map((c) => contrastState(c, taught, attempts))
+  }, [m, s.evidence])
+  const mixups = useMemo(() => topConfusions(CURRICULUM, confusionProfiles(CURRICULUM, s, Date.now()), 3), [s])
+  if (!rows.length) return null
+  return (
+    <details className="card">
+      <summary>Mixing related forms</summary>
+      <p className="muted small" style={{ marginTop: '0.5rem' }}>
+        Each form is practised on its own until it comes without help (4 of your last 5), then mixed with one other, then mixed freely once you choose right 8 times in 10. This only decides what practice shows; it never locks a unit.
+      </p>
+      <ul className="plain stack small" style={{ gap: '0.4rem' }}>
+        {rows.map((r) => (
+          <li key={r.contrast.id}>
+            <b>{r.contrast.label}</b>
+            {r.ready.production ? <span className="pill mature" style={{ marginLeft: '0.4rem' }}>choosing well</span> : null}
+            <div className="muted">
+              {r.members.map((id) => {
+                const mb = r.contrast.members.find((x) => x.id === id)
+                return `${mb?.label}: ${MIX_STAGE[r.stage[id]?.production ?? 'model']}`
+              }).join(' · ')}
+            </div>
+          </li>
+        ))}
+      </ul>
+      {mixups.length > 0 && (
+        <>
+          <span className="section-title">Most common mix-ups (30 days)</span>
+          <ul className="plain small">
+            {mixups.map((x, k) => <li key={k}>{x.contrast.label}: said {x.observed.label} for {x.expected.label} ({x.count} of {x.of})</li>)}
+          </ul>
+        </>
+      )}
+    </details>
   )
 }

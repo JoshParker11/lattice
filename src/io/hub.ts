@@ -25,7 +25,7 @@ const H = {
   cards: ['id', 'itemId', 'direction', 'state', 'due', 'interval', 'ease', 'reps', 'lapses', 'step', 'lastReview'],
   log: ['id', 'ts', 'cardId', 'itemId', 'direction', 'grade', 'stateBefore', 'intervalBefore', 'intervalAfter', 'ms', 'mode'],
   days: ['date', 'shadow', 'listenSeconds', 'freeShadow', 'freeShadowSeconds', 'updated'],
-  learning_evidence: ['id', 'at', 'sessionId', 'promptId', 'targetId', 'skill', 'modality', 'outcome', 'assistance', 'novel', 'first', 'confidence', 'source', 'trust', 'shape', 'errorTags', 'quote'],
+  learning_evidence: ['id', 'at', 'sessionId', 'promptId', 'targetId', 'skill', 'modality', 'outcome', 'assistance', 'novel', 'first', 'confidence', 'source', 'trust', 'shape', 'errorTags', 'quote', 'attemptId', 'ctx', 'diag'],
   learning_events: ['id', 'at', 'type', 'targetId', 'unitId', 'detail', 'source', 'sessionId'],
   learning_packets: ['packetId', 'localDate', 'revision', 'status', 'primaryUnitId', 'mode', 'createdAt', 'json'],
   agent: ['sessionId', 'packetId', 'studyDate', 'sequence', 'kind', 'status', 'promptPath', 'responsePath', 'contractHash', 'createdAt', 'updated', 'importedAt', 'problems', 'request', 'response'],
@@ -86,6 +86,7 @@ export function parse(tabs: Partial<Record<Tab, string | null>>): HubSnapshot {
       id: r.id, at: r.at, sessionId: r.sessionId, promptId: r.promptId, targetId: r.targetId, skill: r.skill as Evidence['skill'], modality: r.modality as Evidence['modality'],
       outcome: r.outcome as Evidence['outcome'], assistance: r.assistance as Evidence['assistance'], novel: bool(r.novel), first: bool(r.first), confidence: r.confidence as Evidence['confidence'],
       source: r.source as Evidence['source'], trust: r.trust as Evidence['trust'], ...(r.shape && { shape: r.shape }), errorTags: json<string[]>(r.errorTags, []), ...(r.quote && { quote: r.quote }),
+      ...(r.attemptId && { attemptId: r.attemptId }), ...(r.ctx && { ctx: r.ctx as Evidence['ctx'] }), ...(r.diag && { diag: json<NonNullable<Evidence['diag']>>(r.diag, []) }),
     })),
     events: rows('learning_events').map((r) => ({
       id: r.id, at: r.at, type: r.type as LearningEvent['type'], source: r.source as LearningEvent['source'],

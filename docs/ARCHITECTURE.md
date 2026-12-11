@@ -33,7 +33,8 @@ How Lattice's design maps to the code, and the decisions behind it.
 | `core/mastery.ts` | Pure reducer: target states, construction ladder, word counts, gates, capabilities, band |
 | `core/curriculum.ts` | Current unit, eligibility (`freshEligible`), probe selection |
 | `core/packet.ts` | Pinned daily packet, budgets, extensions, work objectives, recommendation, minimum day |
-| `core/drills.ts` | Grammar-lab prompt sets, typed-answer checking with error diagnosis |
+| `core/drills.ts` | Grammar-lab prompt sets, typed-answer checking with error diagnosis, which alternative an answer chose |
+| `core/interleave.ts` | Mixed practice: eligibility, readiness, confusion profile, ranking, rounds, the day's mixing plan |
 | `core/speaking.ts` | Speaking sessions: warm-up, say it, role-play, your turn; self-marked evidence |
 | `core/tutorBrief.ts` | The copyable brief for practising with an outside AI tutor |
 | `core/reports.ts` | Weekly report and tutor handoff |
@@ -88,6 +89,57 @@ the newest one. The day's own objectives stay as they were, and bonus objectives
 required. Skipped, the unit is simply the next day's. A replan (time budget) keeps the day's own
 units and re-derives the bonus chain. Missed days are never caught up.
 
+## Mixed practice (interleaving)
+
+Practice mixes related forms so that answering means choosing the form, not only producing one the
+prompt already named. `content/curriculum/te/contrasts.json` lists the choices (time, person, you
+vs you-respectful, ledu / kaadhu / vaddhu, -lo vs -ki, …), each alternative with the targets it
+needs. `practice.json` describes every prompt: everything it needs taught (prompt, given line and
+Telugu options, not only the scored targets), its features, which alternative it shows for each
+choice, what each option would be, whether the prompt names the change (`cued`), and its
+normalized sentence (`signature`). Both are generated; a new lesson adds alternatives through
+content alone.
+
+Per alternative and skill (recognition and production separately), the stage is a scheduling
+policy, never a gate:
+
+| Stage | When | What practice does |
+|---|---|---|
+| targeted | taught, not yet acquired | drills it on its own with familiar words |
+| contrast | acquired: 4 of the last 5 different sentences right, unaided | mixes it with one acquired rival, a matched pair first |
+| mixed | choosing is reliable: 80% of the last 10 different uncued answers in mixed rounds, with 3+ tries and 2+ right for each alternative | mixes it widely with older material |
+
+A round of 10 after acquisition: 2 targeted, 4 two-way contrast, 2 earlier material, 2 words;
+before it, the new forms take the round. Contrasts are ranked by
+`.35 weakness + .25 due + .20 today's focus + .15 neglect + .05 usefulness`, at most two per
+round. After the matched pair the order is unpredictable, with no more than two in a row on one
+alternative. A miss brings back a different eligible sentence (at most two per round). Rounds
+resume after leaving the page (this tab). Maintenance days mix only familiar forms. Settings can
+turn mixing off; practice then works as before.
+
+Only taught material is eligible, from units you have reached, and never a held-out sentence.
+Before answering, the prompt doesn't show which form is tested; afterwards, a mix-up shows what
+was chosen and how to tell the two apart.
+
+Each answer records an `attemptId`, the round's context (`ctx`), and, on its first row only,
+`diag`: for each choice the prompt belongs to, the alternative expected and the one the answer
+showed. An answer that doesn't show it (a dropped subject with -aaru: you-respectful or they)
+is `unknown`, never a guessed mix-up. The **confusion profile** is a projection of these, never
+stored, with error rates smoothed as (wrong + 1) / (tries + 2). Hinted and self-marked answers
+never count.
+
+The whole message and each target are scored separately: a missing word that carries meaning
+makes the message partial while the grammar row stays right, and a wrong place with the right
+tense keeps the tense right. For rows with an `attemptId`, gate windows count answers, not rows
+(one answer scoring two cells is one try), and a sentence stops counting as new once answered,
+studied on a card, or seen before. Older rows keep their recorded meaning, so no unit re-locks.
+
+The packet pins the day's plan (`interleave`: policy revision, contrasts, focus targets, seed,
+minutes, reason); older packets without it still work. Speaking adds a mixed pair once two
+alternatives come without help; the tutor brief asks for mixing by meaning, not grammar names,
+and lists frequent mix-ups; the weekly report and tutor handoff list them too; Progress shows each
+choice's stage.
+
 ## Speaking sessions
 
 `core/speaking.ts` builds a session from the packet's units (a bonus unit included) and a little
@@ -119,7 +171,7 @@ prevents two windows writing at once.
   fast. Free conversation with any AI tutor stays available through a copyable brief.
 - **The browser is the only writer.** There is no always-on worker. An always-on worker is described in
   GOOGLE_DRIVE.md as a later option.
-- **Thresholds are heuristics** (gate sizes, 0.35/0.5 load ratios, ladder steps); they are constants in `core/` and should be tuned from real use.
+- **Thresholds are heuristics** (gate sizes, 0.35/0.5 load ratios, ladder steps, mixing readiness and weights in `core/interleave.ts`); they are constants in `core/` and should be tuned from real use.
 
 ## Tests (`npm test`)
 
@@ -129,6 +181,7 @@ prevents two windows writing at once.
 | Assisted recall, corrected error, listening, ASR, partial mastery, out-of-order, milestone lapse, ladder, lexeme counts | `core/engine.test.ts` › mastery |
 | Speaking sessions: parts, role alternation, fresh prompts, self-marked evidence, daily and bonus tasks | `core/speaking.test.ts` |
 | Answer checking and error tags | `core/drills.test.ts` |
+| Mixed practice: eligibility, readiness, diagnostics, ambiguity, answer counting, novelty, rounds, retests, maintenance, sync, speaking | `core/interleave.test.ts` |
 | Cold start, reopening, offline, planning from synced data, lock retry | `io/loop.test.ts` › the daily loop |
 | Two-device merge | `io/loop.test.ts` › hub merge |
 | Path escape, create-only stubs, locks | `server/localDrive.test.ts` |

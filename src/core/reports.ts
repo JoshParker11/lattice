@@ -2,6 +2,7 @@
 // data only. Written to the learner's private Reports/ folder; shared only if the learner chooses.
 
 import { isCorrect, isIndependent } from './evidence'
+import { confusionProfiles, topConfusions } from './interleave'
 import { computeMastery, type Mastery } from './mastery'
 import { addDays, localDate } from './time'
 import type { Curriculum, LearnerState } from './types'
@@ -44,7 +45,8 @@ export function weeklyReport(cur: Curriculum, s: LearnerState, weekStart: string
   for (const e of ev) if (e.first && e.outcome === 'incorrect') for (const t of e.errorTags) tags[t] = (tags[t] ?? 0) + 1
   const topTags = Object.entries(tags).sort((a, b) => b[1] - a[1]).slice(0, 3)
   const cardMin = Math.round(s.log.filter((l) => f.inWeek(l.ts)).reduce((a, l) => a + Math.min(l.ms, 60_000), 0) / 60_000)
-  const drills = ev.filter((e) => e.source === 'drill' && e.first).length
+  const drills = new Set(ev.filter((e) => e.source === 'drill' && e.first).map((e) => e.attemptId ?? e.id)).size
+  const mixups = mixupLines(cur, s, now, 7)
   const days = Object.values(s.days).filter((d) => d.date >= f.from && d.date <= f.to)
   const listenMin = Math.round(days.reduce((a, d) => a + d.listenSeconds, 0) / 60)
   const shadow = days.reduce((a, d) => a + d.shadow, 0)
@@ -87,6 +89,7 @@ export function weeklyReport(cur: Curriculum, s: LearnerState, weekStart: string
     '',
     ...(topTags.length ? topTags.map(([t, n]) => `- ${t.replace(/_/g, ' ')}: ${n}`) : ['- none']),
     '',
+    ...(mixups.length ? ['## Mix-ups in mixed practice', '', ...mixups, ''] : []),
     '## Time',
     '',
     `- Flashcards ~${cardMin} min · drills ${drills} answers · listening ${listenMin} min · speaking ${spoke} session${spoke === 1 ? '' : 's'}`,
@@ -113,6 +116,7 @@ export function tutorHandoff(cur: Curriculum, s: LearnerState, now: number, tz: 
   const usedDraft = new Set(ev.map((e) => e.promptId).filter((id) => cur.probes[id]?.validation === 'draft'))
   const draftLines = [...usedDraft].map((id) => cur.probes[id]).filter((p) => p.check).slice(0, 8)
   const next = cur.units.filter((u) => !f.end.units[u.id]?.passedAt && f.end.units[u.id]?.available).slice(0, 2)
+  const handoffMix = mixupLines(cur, s, now, 14)
   return [
     '# Tutor handoff',
     '',
@@ -128,6 +132,7 @@ export function tutorHandoff(cur: Curriculum, s: LearnerState, now: number, tz: 
       ? persistent.map(([t, xs]) => `- **${label(cur, t)}** (${xs.length} misses, ${new Set(xs.map((x) => x.sessionId)).size} sessions): ${xs.filter((x) => x.quote).slice(-2).map((x) => `“${x.quote}”`).join(', ') || 'no quotes'}${xs[0].errorTags.length ? `; ${xs[0].errorTags.join(', ')}` : ''}`)
       : ['- none repeated across sessions']),
     '',
+    ...(handoffMix.length ? ['## Forms the learner mixes up', '', ...handoffMix, '', 'Mixing these in conversation (by meaning, not by naming the form) is the most useful practice.', ''] : []),
     '## Please check these draft forms',
     '',
     ...(draftLines.length ? draftLines.map((p) => `- ${p.expectedTe ?? ''} (${p.expected[0]}): ${p.en ?? ''}`) : ['- none used this week']),
@@ -143,4 +148,11 @@ export function tutorHandoff(cur: Curriculum, s: LearnerState, now: number, tz: 
     ...(next.length ? next.map((u) => `- ${u.title}: ${u.goal}`) : ['- Every lesson so far is complete: ready for the next block of new material.']),
     '',
   ].join('\n')
+}
+
+/** Which alternative was said instead of which, from first unaided answers only (never ambiguous ones). */
+function mixupLines(cur: Curriculum, s: LearnerState, now: number, days: number): string[] {
+  return topConfusions(cur, confusionProfiles(cur, s, now, days), 3)
+    .filter((x) => x.count >= 2)
+    .map((x) => `- ${x.contrast.label}: said ${x.observed.label} for ${x.expected.label} ${x.count} of ${x.of} times`)
 }
