@@ -82,7 +82,7 @@ export default function App() {
   let view
   switch (section) {
     case 'learn':
-      view = <Learn />
+      view = <Learn unitId={rest[0] === 'unit' ? rest[1] : undefined} />
       break
     case 'practice':
       view = <Practice key={key} mode={rest[0] === 'focus' ? 'practice' : rest[0]} target={rest[0] === 'focus' ? rest[1] : undefined} unitId={rest[0] === 'gate' ? rest[1] : undefined} />

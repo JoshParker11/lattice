@@ -44,7 +44,7 @@ function Chip({ u, state, parts, st }: { u: Unit; state: ChipState; parts: numbe
     state === 'passed' ? (st?.confirmedAt ? 'passed' : 'passed, confirmed by a quick check tomorrow') : state === 'locked' ? 'not open yet' : `${parts} of 4 check parts done`
   }`
   return (
-    <a className={`unit-chip ${state}`} href={state === 'locked' ? undefined : href('learn')} title={title} aria-label={title} style={state === 'current' ? ({ '--p': parts / 4 } as React.CSSProperties) : undefined}>
+    <a className={`unit-chip ${state}`} href={state === 'locked' ? undefined : state === 'current' ? href('learn') : href('learn', 'unit', u.id)} title={title} aria-label={title} style={state === 'current' ? ({ '--p': parts / 4 } as React.CSSProperties) : undefined}>
       {u.code.replace(/^\d+\./, '')}
     </a>
   )
@@ -96,27 +96,8 @@ export default function ProgressMap({ m, todayUnits, formsUsable, formsRecognize
   const scale = Math.max(next, formsMet)
   const pct = (n: number) => `${Math.min(100, (n / scale) * 100)}%`
 
-  return (
-    <div className="pmap">
-      {lessons.map((l) =>
-        l.n === focus ? (
-          <div key={l.n} className="pmap-lesson">
-            <div className="spread">
-              <span className="section-title">Lesson {l.n}</span>
-              <span className="muted small">{l.passed} of {l.us.length} units passed</span>
-            </div>
-            {groupList(l.us)}
-          </div>
-        ) : (
-          <details key={l.n} className="pmap-lesson pmap-other">
-            <summary className="spread">
-              <span className="section-title">Lesson {l.n}</span>
-              <span className="muted small">{l.passed === l.us.length ? 'all passed' : l.passed ? `${l.passed} of ${l.us.length} units passed` : `${l.us.length} units ahead`}</span>
-            </summary>
-            {groupList(l.us)}
-          </details>
-        ),
-      )}
+  const keyAndNow = (
+    <>
       <div className="unit-key small muted">
         <span><i className="unit-chip passed" />passed</span>
         <span><i className="unit-chip current" style={{ '--p': 0.5 } as React.CSSProperties} />in progress</span>
@@ -135,6 +116,31 @@ export default function ProgressMap({ m, todayUnits, formsUsable, formsRecognize
           </div>
         )
       })}
+    </>
+  )
+
+  return (
+    <div className="pmap">
+      {lessons.map((l) =>
+        l.n === focus ? (
+          <div key={l.n} className="pmap-lesson">
+            <div className="spread">
+              <span className="section-title">Lesson {l.n}</span>
+              <span className="muted small">{l.passed} of {l.us.length} units passed</span>
+            </div>
+            {groupList(l.us)}
+            {keyAndNow}
+          </div>
+        ) : (
+          <details key={l.n} className="pmap-lesson pmap-other">
+            <summary className="spread">
+              <span className="section-title">Lesson {l.n}</span>
+              <span className="muted small">{l.passed === l.us.length ? 'all passed' : l.passed ? `${l.passed} of ${l.us.length} units passed` : `${l.us.length} units ahead`}</span>
+            </summary>
+            {groupList(l.us)}
+          </details>
+        ),
+      )}
       <div className="pmap-forms">
         <div className="spread small">
           <span className="muted">Word forms</span>

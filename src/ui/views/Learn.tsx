@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CURRICULUM } from '../../core/content'
+import { CURRICULUM, contentItems } from '../../core/content'
 import { introducedEvents } from '../../core/evidence'
 import type { Probe, Unit } from '../../core/types'
 import { getState, recordLearning, startCards, useMastery } from '../../state/store'
@@ -99,7 +99,77 @@ function RuleCard({ unit, open = true }: { unit: Unit; open?: boolean }) {
   )
 }
 
-export default function Learn() {
+/** Any unit you've reached, to look back at: its rule, examples, words and dialogues. */
+function UnitPage({ unitId }: { unitId: string }) {
+  const m = useMastery()
+  const u = CURRICULUM.units.find((x) => x.id === unitId)
+  const [items] = useState(() => contentItems())
+  if (!u) return <p className="muted">That unit doesn't exist. <a href={href('learn')}>Back to Learn</a></p>
+  const st = m.units[u.id]
+  const status = st?.passedAt ? 'Passed' : st?.available ? 'Open' : 'Not open yet'
+  const examples = u.modelIds.map((id) => CURRICULUM.models[id]).filter(Boolean)
+  const more = examples.filter((e) => !u.teach?.exampleIds.includes(e.id))
+  const words = u.newItemIds.map((id) => items[id]).filter(Boolean)
+  const shownRoms = new Set(examples.map((e) => e.rom.toLowerCase()))
+  const cards = words.filter((w) => !shownRoms.has(w.rom.toLowerCase()))
+  const dialogues = u.inputIds.map((id) => CURRICULUM.inputs[id]).filter(Boolean)
+  return (
+    <div className="stack" style={{ gap: '1.25rem' }}>
+      <div className="spread">
+        <a className="btn ghost" href={href('learn')}>← Today's lesson</a>
+        <a className="btn ghost" href={href('progress')}>Progress</a>
+      </div>
+      <div className="card stack" style={{ gap: '1rem' }}>
+        <div className="stack" style={{ gap: '0.2rem' }}>
+          <div className="spread">
+            <span className="section-title">{u.gate ? `Unit ${u.code}` : 'Start here'}</span>
+            <span className="muted small">{status}</span>
+          </div>
+          <h2>{u.title}</h2>
+          <p className="muted small">{u.goal}</p>
+        </div>
+        {u.teach ? <RuleCard unit={u} /> : <p className="muted">{u.mission}</p>}
+        {more.length > 0 && (
+          <div className="stack" style={{ gap: '0.5rem' }}>
+            <span className="section-title">{u.teach ? 'More model sentences' : 'Model sentences'}</span>
+            {more.map((e) => (
+              <div key={e.id} className="example">
+                <Te rom={e.rom} te={e.te} />
+                <span className="muted small">{e.en}</span>
+              </div>
+            ))}
+          </div>
+        )}
+        {cards.length > 0 && (
+          <div className="stack" style={{ gap: '0.5rem' }}>
+            <span className="section-title">Words and sentences it starts</span>
+            {cards.map((w) => (
+              <div key={w.id} className="example">
+                <Te rom={w.rom} te={w.target} />
+                <span className="muted small">{w.en}</span>
+              </div>
+            ))}
+          </div>
+        )}
+        {dialogues.length > 0 && (
+          <div className="stack" style={{ gap: '0.4rem' }}>
+            <span className="section-title">Dialogues</span>
+            <div className="row">
+              {dialogues.map((d) => <a key={d.id} className="btn" href={href('listen', 'clip', d.id)}>{d.title}</a>)}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export default function Learn({ unitId }: { unitId?: string }) {
+  if (unitId) return <UnitPage key={unitId} unitId={unitId} />
+  return <TodayLearn />
+}
+
+function TodayLearn() {
   const t = useToday()
   const m = useMastery()
   const [session] = useState(() => `teach:${Date.now().toString(36)}`)
@@ -180,7 +250,7 @@ export default function Learn() {
           <div className="stack" style={{ gap: '1.25rem', marginTop: '1rem' }}>
             {learned.map((u) => (
               <div key={u.id} className="stack" style={{ gap: '0.4rem' }}>
-                <b>Unit {u.code}: {u.title}</b>
+                <a href={href('learn', 'unit', u.id)}><b>Unit {u.code}: {u.title}</b></a>
                 <RuleCard unit={u} open={false} />
               </div>
             ))}
