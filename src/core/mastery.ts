@@ -376,14 +376,45 @@ function perAttempt(rows: Evidence[]): Evidence[] {
 }
 
 /** Gate: cluster samples + every mandatory cell covered, with no unresolved error. */
+interface GateSupply {
+  /** Kinds of typed prompt (translate, transform, answer…) the content has for the gate cells. */
+  shapes: number
+  /** Most independent answers the content can ever supply (practice prompts repeat; holdouts don't). */
+  production: number
+  recognition: number
+}
+
+const supplies = new WeakMap<Curriculum, Map<string, GateSupply>>()
+
+/** What the curriculum can actually ask about a unit's gate cells, so a gate never needs more. */
+export function gateSupply(u: Unit, cur: Curriculum): GateSupply {
+  let byUnit = supplies.get(cur)
+  if (!byUnit) supplies.set(cur, (byUnit = new Map()))
+  const known = byUnit.get(u.id)
+  if (known) return known
+  const cells = new Set(u.gate?.cellIds ?? [])
+  const mine = Object.values(cur.probes).filter((p) => p.targetIds.some((t) => cells.has(t)))
+  const most = (ps: typeof mine) => (ps.some((p) => p.tier === 'practice') ? Infinity : ps.length)
+  const prod = mine.filter((p) => productionLike(p.skill))
+  const out = { shapes: new Set(prod.map((p) => p.shape)).size, production: most(prod), recognition: most(mine.filter((p) => p.skill === 'recognition')) }
+  byUnit.set(u.id, out)
+  return out
+}
+
+/** A window of `w` needing `k`, shrunk to the answers available (same proportion, rounded up). */
+const fit = (w: number, k: number, available: number) => (available >= w ? [w, k] : [Math.max(1, available), Math.max(1, Math.ceil((k * Math.max(1, available)) / w))])
+
 export function evaluateGate(u: Unit, sample: Evidence[], cur: Curriculum): GateDetail {
   const g = u.gate!
   const cells = new Set(g.cellIds)
   const trials = sample.filter((e) => cells.has(e.targetId) && isIndependent(e) && isGateGrade(e))
   const answers = perAttempt(trials)
-  const rec = answers.filter((e) => e.skill === 'recognition').slice(-g.recognition.window)
+  const supply = gateSupply(u, cur)
+  const [recWin, recNeed] = fit(g.recognition.window, g.recognition.correct, supply.recognition)
+  const [prodWin, prodNeed] = fit(g.production.window, g.production.correct, supply.production)
+  const rec = answers.filter((e) => e.skill === 'recognition').slice(-recWin)
   const prodAll = answers.filter((e) => productionLike(e.skill))
-  const prod = prodAll.slice(-g.production.window)
+  const prod = prodAll.slice(-prodWin)
   const novel = prodAll.filter((e) => e.novel || e.skill === 'transfer').slice(-g.transfer.window)
   const shapes = new Set(prod.map((e) => e.shape ?? e.promptId.split('.')[0])).size
   const cellRows = g.cellIds.map((id) => {
@@ -391,9 +422,10 @@ export function evaluateGate(u: Unit, sample: Evidence[], cur: Curriculum): Gate
     const contrast = mine.some((e) => e.novel || e.shape === 'transform' || e.shape === 'contrast' || e.skill === 'transfer')
     return { id, success: mine.some(isCorrect), unresolved: mine.length > 0 && !isCorrect(mine.at(-1)!), covered: contrast }
   })
-  const recW = windowOf(rec, g.recognition.window, g.recognition.correct)
-  const prodW = windowOf(prod, g.production.window, g.production.correct)
-  const needShapes = Math.min(g.production.shapes, 2)
+  const recW = windowOf(rec, recWin, recNeed)
+  const prodW = windowOf(prod, prodWin, prodNeed)
+  // Never ask for more kinds of prompt than the content has for these cells (some units only translate).
+  const needShapes = Math.min(g.production.shapes, 2, Math.max(1, supply.shapes))
   const prodOk = prodW.ok && shapes >= needShapes
   const plannedTransfer = novel.some((e) => isCorrect(e) && e.trust === 'planned')
   const transW = windowOf(novel, Math.min(g.transfer.window, 3), g.transfer.correct)

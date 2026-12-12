@@ -4,6 +4,7 @@ import { checkCurriculum } from './contentCheck'
 import { currentUnit, freshEligible, heldBack } from './curriculum'
 import { activePacket, dueCardIds, ensurePacket, shadowLibrary, workState } from './packet'
 import { drillSet } from './drills'
+import { evaluateGate, gateSupply } from './mastery'
 import { DAY, HOUR } from './time'
 import { _setState, addFreeShadowRep, addShadowRep, emptyState, getState } from '../state/store'
 import { add, cur, ev, freshState, intro, mastery, passGate, start, T0, TZ } from '../test/fixtures'
@@ -31,6 +32,40 @@ describe('content', () => {
     expect(go.forms.length).toBeGreaterThan(25)
     expect(go.countable).toBe(true)
     expect(Object.values(cur.lexemes).filter((l) => l.kind === 'morpheme' || l.loanword).every((l) => !l.countable)).toBe(true)
+  })
+})
+
+describe('unit gates', () => {
+  it('every gated unit can be passed with the prompts the content actually has', () => {
+    const stuck: string[] = []
+    for (const u of cur.units.filter((x) => x.gate)) {
+      const cells = new Set(u.gate!.cellIds)
+      const mine = Object.values(cur.probes).filter((p) => p.targetIds.some((t) => cells.has(t)))
+      // Practice prompts come round again on other days; holdouts are used once. Kinds of prompt alternate.
+      const practice = mine.filter((p) => p.tier === 'practice')
+      const pool = [...practice, ...practice, ...practice, ...mine.filter((p) => p.tier === 'holdout')]
+      const byShape = new Map<string, typeof pool>()
+      for (const p of pool) byShape.set(p.shape, [...(byShape.get(p.shape) ?? []), p])
+      const asked: typeof pool = []
+      while ([...byShape.values()].some((xs) => xs.length)) for (const xs of byShape.values()) if (xs.length) asked.push(xs.shift()!)
+      const rows = asked.flatMap((p, k) =>
+        p.targetIds.filter((t) => cells.has(t)).map((t) =>
+          ev(t, { promptId: p.id, sessionId: `s${k}`, attemptId: `s${k}:${p.id}`, skill: p.skill, shape: p.shape, novel: p.novel, at: T0 + k * HOUR }),
+        ),
+      )
+      // Passing is permanent, so the gate only has to be met at some point along the way.
+      const met = rows.some((_, i) => evaluateGate(u, rows.slice(0, i + 1), cur).met)
+      if (!met) stuck.push(`${u.code} ${u.title}: ${evaluateGate(u, rows, cur).missing.join('; ')}`)
+    }
+    expect(stuck).toEqual([])
+  })
+
+  it('a unit with only translate prompts and few typed ones asks for no more than it has', () => {
+    const u = cur.units.find((x) => x.gate && gateSupply(x, cur).shapes === 1)!
+    expect(u).toBeTruthy()
+    const t = u.gate!.cellIds[0]
+    const rows = Array.from({ length: 5 }, (_, k) => ev(t, { promptId: `p${k}`, attemptId: `a${k}`, at: T0 + k * HOUR }))
+    expect(evaluateGate(u, rows, cur).production.ok).toBe(true)
   })
 })
 
