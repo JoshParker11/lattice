@@ -80,14 +80,36 @@ from its first valid attempt; unaided success advances, unaided failure resets t
 assisted or unclear attempts keep the interval.
 
 **Packet**: created once per study date (learner's time zone) and reused on every reload. It
-contains the units, new cards (≤6 lexical, ≤4 sentences; halved when review >35% of the budget or
+contains the units, new cards (≤6 words or chunks; halved when review >35% of the budget or
 >20% recent misses; none above 50%), teaching scope, due constructions, repair targets, input
-clips and shadowing set. A gate passed early adds the next unit as a new revision, an optional
+clips and shadowing set. Sentences are never cards (`SENTENCE_FLASHCARDS = false` in
+`core/packet.ts`): each unit's sentences show on its Learn page as models and come back as
+practice prompts, dialogues, shadowing and speaking turns. Old sentence cards keep their history
+but are no longer scheduled. A gate passed early adds the next unit as a new revision, an optional
 **bonus**, with no daily limit: pass the bonus unit and the one after it opens too.
 `packet.bonus` lists every unit opened that way and its teaching, cards and clips; Today shows
-the newest one. The day's own objectives stay as they were, and bonus objectives are never
-required. Skipped, the unit is simply the next day's. A replan (time budget) keeps the day's own
-units and re-derives the bonus chain. Missed days are never caught up.
+the newest one. The day's own objectives stay as they were. A bonus unit adds only what is new
+about it (learn, its words, listening, its check): its drills join the day's mixed practice
+rounds and the speaking session includes it, so there is one practice and one speaking task a
+day. From the third new unit in a day (`MANY_UNITS_A_DAY`) the bonus note suggests stopping; it
+is never a limit. Bonus objectives are never required. Skipped, the unit is simply the next
+day's. A replan (time budget) keeps the day's own units and re-derives the bonus chain. Missed
+days are never caught up.
+
+**Flashcards** (`core/srs.ts`): SM-2 with learning steps of 1 and 10 minutes (two correct recalls
+on a card's first day; relearning 10 minutes). A session's queue is shuffled with a seed (the
+date, direction and mode, so a reload keeps it) and the two sides of a word are kept at least
+`SIBLING_GAP` (8) cards apart, or as far apart as a short queue allows (`orderQueue`,
+`spaceSiblings`). A missed card returns after 5 others, one still in its learning steps after
+max(8, half the rest), never next to its other side (`insertSpaced`). A sync that hands back the
+same plan doesn't restart the queue; a different `packetId` (replan, bonus) does.
+
+**Answer checking** (`core/drills.ts`): spelling of romanized Telugu doesn't count. Before
+judging, each typed word that is not a real word in the curriculum is read as the nearest real
+word within a small edit distance (0 for 1–3 letters, 1 for 4–6, 2 for longer), preferring the
+words the prompt expects; the feedback says how it was read. A typed word that is itself a real
+word is never changed, so vellaanu (I went) vs vellanu (I won't go), thinnaanu vs thinanu and
+person endings stay real errors.
 
 ## Mixed practice (interleaving)
 
@@ -148,7 +170,7 @@ practice-tier sentences to say (held-out checks are never used), the unit's dial
 role-play (the part you play alternates between sessions), and two questions to answer. Prompts
 already said in earlier sessions are chosen last. Each marked turn records `self`-trust speech
 evidence (source `speak`) for its targets; the session's end records a `spoke` event, which ticks
-the day's speaking task (and the bonus one when the session covered the bonus unit). Earlier Muse
+the day's speaking task (there is no separate bonus speaking task). Earlier Muse
 data stays readable in the hub; nothing new is written to `Speaking/`.
 
 ## Sync (Language Hub)
@@ -161,8 +183,12 @@ prevents two windows writing at once.
 ## Decisions and deviations
 
 - **Single repo, fresh app.** The 3D game, islands, prototype and old quest line are gone; corpus
-  item IDs and the SM-2 scheduler are unchanged, so the earlier version's cards and review log
-  carry over by ID (`io/legacy.ts`). The earlier version is kept as the `v1-before-muse` tag.
+  item IDs and the SM-2 scheduler are unchanged (except the shorter learning steps), so the
+  earlier version's cards and review log carry over by ID (`io/legacy.ts`). The earlier version
+  is kept as the `v1-before-muse` tag.
+- **Words on cards, sentences in use.** Cards are for words and chunks; sentences are met new in
+  practice, listening and speaking. The reasoning, sources and every tunable are in
+  [METHODOLOGY.md](METHODOLOGY.md).
 - **Self-graded evidence** (flashcards, "I said it aloud") counts toward word metrics but never
   toward a unit gate. A card's very first answer is exposure, not evidence.
 - **Meaning checks during teaching** are recorded with assistance `model`: practice, not recall.
@@ -180,7 +206,8 @@ prevents two windows writing at once.
 | Zero state, fresh bypass, due isolation, missed days, backlog, same-day speed, blocked branch | `core/engine.test.ts` › planning |
 | Assisted recall, corrected error, listening, ASR, partial mastery, out-of-order, milestone lapse, ladder, lexeme counts | `core/engine.test.ts` › mastery |
 | Speaking sessions: parts, role alternation, fresh prompts, self-marked evidence, daily and bonus tasks | `core/speaking.test.ts` |
-| Answer checking and error tags | `core/drills.test.ts` |
+| Answer checking and error tags, forgiving romanization | `core/drills.test.ts` |
+| Flashcard learning steps, shuffled review order, sibling spacing, requeue | `core/srs.test.ts` |
 | Mixed practice: eligibility, readiness, diagnostics, ambiguity, answer counting, novelty, rounds, retests, maintenance, sync, speaking | `core/interleave.test.ts` |
 | Cold start, reopening, offline, planning from synced data, lock retry | `io/loop.test.ts` › the daily loop |
 | Two-device merge | `io/loop.test.ts` › hub merge |

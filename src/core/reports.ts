@@ -4,6 +4,7 @@
 import { isCorrect, isIndependent } from './evidence'
 import { confusionProfiles, topConfusions } from './interleave'
 import { computeMastery, type Mastery } from './mastery'
+import { isFlashcardItem } from './packet'
 import { addDays, localDate } from './time'
 import type { Curriculum, LearnerState } from './types'
 
@@ -53,7 +54,7 @@ export function weeklyReport(cur: Curriculum, s: LearnerState, weekStart: string
   const freeShadow = days.reduce((a, d) => a + (d.freeShadow ?? 0), 0)
   const freeShadowMin = Math.round(days.reduce((a, d) => a + (d.freeShadowSeconds ?? 0), 0) / 60)
   const spoke = Object.values(s.events).filter((e) => e.type === 'spoke' && f.inWeek(e.at)).length
-  const due = Object.values(s.cards).filter((c) => c.state !== 'new' && Date.parse(c.due) <= now).length
+  const due = Object.values(s.cards).filter((c) => c.state !== 'new' && Date.parse(c.due) <= now && isFlashcardItem(cur, s, c.itemId)).length
   const w = (k: 'met' | 'recognized' | 'productive' | 'retained') => `${f.end.words[k].length} (${delta(f.start.words[k], f.end.words[k]) >= 0 ? '+' : ''}${delta(f.start.words[k], f.end.words[k])})`
   const fragile = Object.values(f.end.targets).filter((t) => t.fragile && cur.cells[t.id])
   const adjust =

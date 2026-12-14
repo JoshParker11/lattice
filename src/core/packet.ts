@@ -8,13 +8,25 @@ import { isCorrect, isIndependent } from './evidence'
 import { seededRandom, shuffled } from './ids'
 import { planInterleave } from './interleave'
 import type { Mastery } from './mastery'
-import { sessionUnits } from './speaking'
 import { isDue } from './srs'
 import { DAY, localDate } from './time'
 import type { Allocation, Curriculum, LearnerState, Packet, Unit } from './types'
 
 export const CAPS = { lexical: 6, sentences: 4 }
 const DEFAULT_MS = { word: 9_000, sentence: 16_000 }
+
+/**
+ * Flashcards hold words and fixed chunks only. Whole sentences are met as models, dialogues,
+ * shadowing, speaking turns and practice prompts, where they are new each time, instead of being
+ * memorized as cards (history on old sentence cards is kept; they are just no longer scheduled).
+ * Set to true to bring sentence cards back.
+ */
+export const SENTENCE_FLASHCARDS = false
+
+const lexical = (cur: Curriculum, s: Pick<LearnerState, 'items'>, id: string) => s.items[id]?.kind === 'word' || cur.annotations[id]?.role === 'chunk'
+
+/** Whether an item is studied as a flashcard (see SENTENCE_FLASHCARDS). */
+export const isFlashcardItem = (cur: Curriculum, s: Pick<LearnerState, 'items'>, id: string) => SENTENCE_FLASHCARDS || lexical(cur, s, id)
 
 export function allocation(budget: number): Allocation {
   if (budget <= 15) return { review: Math.round(budget * 0.5), grammar: 0, fresh: 0, input: Math.round(budget * 0.2), muse: Math.round(budget * 0.3), wrap: 0 }
@@ -29,7 +41,7 @@ export function allocation(budget: number): Allocation {
 export const dueCardIds = (s: LearnerState, now: number, cur: Curriculum, extraUnitIds: string[] = []) => {
   const held = heldBack(cur, Object.values(s.packets), s.explore, extraUnitIds)
   return Object.values(s.cards)
-    .filter((c) => isDue(c, now) && !s.items[c.itemId]?.suspended && !held(c.itemId))
+    .filter((c) => isDue(c, now) && !s.items[c.itemId]?.suspended && !held(c.itemId) && isFlashcardItem(cur, s, c.itemId))
     .sort((a, b) => a.due.localeCompare(b.due))
     .map((c) => c.id)
 }
@@ -82,27 +94,23 @@ export function activePacket(s: LearnerState, date: string): Packet | null {
 
 const started = (s: LearnerState, itemId: string) => Object.values(s.cards).some((c) => c.itemId === itemId && c.state !== 'new')
 /**
- * Sentences for free shadowing: every sentence you've started from units you've reached, least
- * shadowed first, then most recent unit first. Never a sentence no lesson has reached.
+ * Sentences for free shadowing: the sentences of units you've reached (they're shown on the unit's
+ * Learn page), least shadowed first, then most recent unit first. Never a sentence no lesson has reached.
  */
 export function shadowLibrary(cur: Curriculum, s: LearnerState, totals: Record<string, number> = {}): { id: string; unitId: string }[] {
-  const reached = new Set(Object.values(s.packets).flatMap((p) => p.unitIds))
-  // Like the daily task: a day plan's new sentences count once planned, before their cards start.
-  const planned = new Set(Object.values(s.packets).filter((p) => p.status !== 'superseded').flatMap((p) => p.newItemIds))
+  const reached = new Set(Object.values(s.packets).filter((p) => p.status !== 'superseded').flatMap((p) => p.unitIds))
   const seen = new Set<string>()
   const out: { id: string; unitId: string; order: number }[] = []
   for (const u of cur.units) {
     if (!reached.has(u.id)) continue
     for (const id of [...u.newItemIds, ...u.practicePool]) {
-      if (seen.has(id) || s.items[id]?.kind !== 'sentence' || !(started(s, id) || planned.has(id))) continue
+      if (seen.has(id) || s.items[id]?.kind !== 'sentence') continue
       seen.add(id)
       out.push({ id, unitId: u.id, order: u.order })
     }
   }
   return out.sort((a, b) => (totals[a.id] ?? 0) - (totals[b.id] ?? 0) || b.order - a.order).map(({ id, unitId }) => ({ id, unitId }))
 }
-
-const lexical = (cur: Curriculum, s: LearnerState, id: string) => s.items[id]?.kind === 'word' || cur.annotations[id]?.role === 'chunk'
 
 /**
  * Today's packet: reuse the pinned one, or plan it. Returns `{ packet, created }`; the caller
@@ -186,7 +194,7 @@ function planPacket(o: PlanOptions, date: string, revision: number, pinnedUnits:
     if (inScope) for (const id of u.newItemIds) if (!started(s, id) && !candidates.includes(id) && !s.items[id]?.suspended) candidates.push(id)
   }
   const capL = mode === 'full' ? CAPS.lexical : mode === 'reduced' ? Math.ceil(CAPS.lexical / 2) : 0
-  const capS = mode === 'full' ? CAPS.sentences : mode === 'reduced' ? Math.ceil(CAPS.sentences / 2) : 0
+  const capS = !SENTENCE_FLASHCARDS ? 0 : mode === 'full' ? CAPS.sentences : mode === 'reduced' ? Math.ceil(CAPS.sentences / 2) : 0
   const lex = candidates.filter((id) => lexical(cur, s, id)).slice(0, capL)
   const sen = candidates.filter((id) => !lexical(cur, s, id)).slice(0, capS)
   const newItemIds = [...lex, ...sen]
@@ -210,11 +218,11 @@ function planPacket(o: PlanOptions, date: string, revision: number, pinnedUnits:
   const inputIds = [...fresh.slice(0, 2), ...cumulative.slice(0, 1)]
   if (!inputIds.length && familiar.length) inputIds.push(familiar[0])
 
-  // Shadowing: started sentences from today's and recent units, most recently added first.
+  // Shadowing: sentences of today's and recent units, newest unit first (shown on each unit's Learn page).
   const shadowPool = cur.units
     .filter((u) => u.order <= (units.at(-1)?.order ?? 0))
     .flatMap((u) => [...u.newItemIds, ...u.practicePool])
-    .filter((id) => s.items[id]?.kind === 'sentence' && (started(s, id) || newItemIds.includes(id)))
+    .filter((id) => s.items[id]?.kind === 'sentence')
   const shadowIds = [...new Set(shadowPool.reverse())].slice(0, 4)
 
   const primaryUnit = units.at(-1)
@@ -267,14 +275,20 @@ function extensionUnit(o: PlanOptions, p: Packet): Unit | null {
 
 const heardInputs = (s: LearnerState) => new Set(Object.values(s.events).filter((e) => e.type === 'listened').map((e) => e.targetId))
 
-const bonusReason = (passed: Unit | undefined, next: Unit) =>
-  `You passed ${passed ? `Unit ${passed.code}` : "today's unit"} early, so Unit ${next.code} is open if you want more. Skip it and it's tomorrow's unit.`
+const bonusReason = (passed: Unit | undefined, next: Unit, openedToday = 1) =>
+  `You passed ${passed ? `Unit ${passed.code}` : "today's unit"} early, so Unit ${next.code} is open if you want more. Skip it and it's tomorrow's unit.` +
+  (openedToday >= MANY_UNITS_A_DAY - 1
+    ? ` That makes ${openedToday + 1} new units today: new patterns spread over days last longer, and tomorrow's mixed practice brings today's back.`
+    : '')
+
+/** From this many new units in one day, the bonus suggests stopping (a nudge, never a limit). */
+export const MANY_UNITS_A_DAY = 3
 
 /** The day's own plan, unchanged, plus the next unit's teaching, cards and dialogues as a bonus (added to any earlier bonus). */
 function withBonus(o: PlanOptions, base: Packet, next: Unit, revision: number): Packet {
   const { cur, state: s, mastery: m } = o
   const fresh = next.newItemIds.filter((id) => !started(s, id) && !s.items[id]?.suspended && !base.newItemIds.includes(id))
-  const newItemIds = [...fresh.filter((id) => lexical(cur, s, id)).slice(0, CAPS.lexical), ...fresh.filter((id) => !lexical(cur, s, id)).slice(0, CAPS.sentences)]
+  const newItemIds = [...fresh.filter((id) => lexical(cur, s, id)).slice(0, CAPS.lexical), ...(SENTENCE_FLASHCARDS ? fresh.filter((id) => !lexical(cur, s, id)).slice(0, CAPS.sentences) : [])]
   const intro = [...next.introduceLexemes, ...next.introduceTargets]
   const teachTargetIds = intro.filter((t) => !m.targets[t]?.introducedAt && !base.teachTargetIds.includes(t))
   const heard = heardInputs(s)
@@ -295,7 +309,7 @@ function withBonus(o: PlanOptions, base: Packet, next: Unit, revision: number): 
       teachTargetIds: [...(base.bonus?.teachTargetIds ?? []), ...teachTargetIds],
       newItemIds: [...(base.bonus?.newItemIds ?? []), ...newItemIds],
       inputIds: [...(base.bonus?.inputIds ?? []), ...inputIds],
-      reason: bonusReason(cur.units.find((u) => u.id === base.primaryUnitId), next),
+      reason: bonusReason(cur.units.find((u) => u.id === base.primaryUnitId), next, (base.bonus?.unitIds.length ?? 0) + 1),
     },
     createdAt: new Date(o.now).toISOString(),
     status: 'active',
@@ -385,22 +399,26 @@ export function workState(p: Packet, s: LearnerState, m: Mastery, cur: Curriculu
         minutes: p.allocation.grammar > 0 ? Math.min(10, p.allocation.grammar) : 5, done: taught.length === sc.teach.length, progress: [taught.length, sc.teach.length], route: 'learn', required: !bonus, ...extra,
       })
     }
-    const fresh = sc.items.filter((x) => freshEligible(x, p))
+    const fresh = sc.items.filter((x) => freshEligible(x, p) && isFlashcardItem(cur, s, x))
     if (fresh.length) {
       const st = fresh.filter((x) => started(s, x))
       learn.push({
-        id: id('cards'), kind: 'cards', title: bonus ? 'Its new words and sentences' : "Today's new words and sentences", detail: `${fresh.length - st.length} to start`,
+        id: id('cards'), kind: 'cards', title: bonus ? 'Its new words' : "Today's new words", detail: `${fresh.length - st.length} to start`,
         minutes: p.allocation.fresh || 5, done: st.length === fresh.length, progress: [st.length, fresh.length], route: 'review/new', required: !bonus, ...extra,
       })
     }
     if (gated.length && p.mode !== 'maintenance') {
-      // Answers, not target rows: one answer scoring two forms is still one drill.
-      const drills = [...new Set(evToday.filter((e) => e.source === 'drill' && e.first && (focus.includes(e.targetId) || sc.review.includes(e.targetId))).map((e) => e.attemptId ?? e.id))]
-      const target = 8
-      drill.push({
-        id: id('practice'), kind: 'practice', title: 'Practise and transform', detail: bonus ? 'Short drills on the new endings' : p.interleave?.reason ?? "Short drills on today's endings",
-        minutes: Math.max(5, p.allocation.grammar - 5), done: drills.length >= target || gated.every((u) => isPassed(m.units[u.id])), progress: [Math.min(drills.length, target), target], route: 'practice', required: !bonus, ...extra,
-      })
+      // One practice task a day. A bonus unit opens only once the day's unit has passed, and its
+      // drills come in the same mixed rounds; what it still needs shows on its check.
+      if (!bonus) {
+        // Answers, not target rows: one answer scoring two forms is still one drill.
+        const drills = [...new Set(evToday.filter((e) => e.source === 'drill' && e.first && (focus.includes(e.targetId) || sc.review.includes(e.targetId))).map((e) => e.attemptId ?? e.id))]
+        const target = 8
+        drill.push({
+          id: id('practice'), kind: 'practice', title: 'Practise and transform', detail: p.interleave?.reason ?? "Short drills on today's endings",
+          minutes: Math.max(5, p.allocation.grammar - 5), done: drills.length >= target || gated.every((u) => isPassed(m.units[u.id])), progress: [Math.min(drills.length, target), target], route: 'practice', required: true,
+        })
+      }
       const open = gated.filter((u) => !isPassed(m.units[u.id]))
       const missing = open.flatMap((u) => m.units[u.id]?.gate?.missing ?? [])
       drill.push({
@@ -448,7 +466,9 @@ export function workState(p: Packet, s: LearnerState, m: Mastery, cur: Curriculu
     })
   }
   if (b) {
-    // The bonus shows the latest opened unit; earlier bonus units today are already passed.
+    // The bonus shows the latest opened unit; earlier bonus units today are already passed. It adds
+    // only what is new about it (the pattern, its words, its dialogue and its check): its drills mix
+    // into the day's practice rounds and speaking sessions include it, so neither is a second task.
     const latest = unitsOf(b.unitIds.slice(-1))
     const of = (xs: string[], pick: (u: Unit) => string[]) => xs.filter((x) => latest.some((u) => pick(u).includes(x)))
     const extra = unitWork(
@@ -458,12 +478,7 @@ export function workState(p: Packet, s: LearnerState, m: Mastery, cur: Curriculu
       },
       true,
     )
-    // A speaking session started after the bonus opened covers its dialogue and sentences too.
-    const spokeBonus = spoke.filter((e) => latest.some((u) => sessionUnits(e).includes(u.id)))
-    objectives.push(...extra.learn, ...extra.listen, ...extra.drill, {
-      id: 'bonus-speak', kind: 'speak', title: 'Speak it', detail: 'A speaking session with the new unit', minutes: 10,
-      done: spokeBonus.length > 0, progress: [Math.min(spokeBonus.length, 1), 1], route: 'speak', required: false, bonus: true,
-    })
+    objectives.push(...extra.learn, ...extra.listen, ...extra.drill)
   }
   const remainingMinutes = objectives.filter((x) => !x.done && x.required).reduce((a, x) => a + x.minutes, 0)
   return { objectives, remainingMinutes, complete: objectives.filter((x) => x.required).every((x) => x.done) }

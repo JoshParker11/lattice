@@ -5,7 +5,8 @@ import { currentUnit, freshEligible, heldBack } from './curriculum'
 import { activePacket, dueCardIds, ensurePacket, shadowLibrary, workState } from './packet'
 import { drillSet } from './drills'
 import { evaluateGate, gateSupply } from './mastery'
-import { DAY, HOUR } from './time'
+import { weeklyReport } from './reports'
+import { DAY, HOUR, localDate } from './time'
 import { _setState, addFreeShadowRep, addShadowRep, emptyState, getState } from '../state/store'
 import { add, cur, ev, freshState, intro, mastery, passGate, start, T0, TZ } from '../test/fixtures'
 
@@ -184,14 +185,30 @@ describe('planning', () => {
     expect(r2.packet.packetId).toBe(r1.packet.packetId)
   })
 
-  it('fresh cards are only the packet\'s; cards you practise ahead stay reviewable', () => {
+  it('fresh cards are only the packet\'s; words you practise ahead stay reviewable', () => {
     const { s, packet } = plan()
-    const pastSentence = 's0yaurtm02mc9'
-    expect(freshEligible(pastSentence, packet)).toBe(false)
-    start(s, pastSentence, T0 - 3 * DAY)
-    s.explore = [pastSentence]
+    // "Nuvvu" (Unit 2), not in day one's plan.
+    const nuvvu = 'w0ysb5x51s1vj'
+    expect(freshEligible(nuvvu, packet)).toBe(false)
+    start(s, nuvvu, T0 - 3 * DAY)
+    s.explore = [nuvvu]
     const next = plan(s, T0 + 2 * DAY)
-    expect(next.packet.dueCardIds).toContain(`${pastSentence}:recognize`)
+    expect(next.packet.dueCardIds).toContain(`${nuvvu}:recognize`)
+  })
+
+  it('flashcards are words only: no sentence cards are planned, and old sentence cards are no longer due', () => {
+    const { s, packet } = plan()
+    expect(packet.newItemIds.length).toBeGreaterThan(0)
+    expect(packet.newItemIds.every((id) => s.items[id]?.kind === 'word' || cur.annotations[id]?.role === 'chunk')).toBe(true)
+    // A sentence card started in an earlier version (from a reached unit) keeps its history but isn't scheduled.
+    const sentence = cur.units.find((u) => u.id === 'te.l01.u01')!.newItemIds.find((id) => s.items[id]?.kind === 'sentence' && cur.annotations[id]?.role !== 'chunk')!
+    start(s, sentence, T0 - 3 * DAY)
+    expect(s.cards[`${sentence}:recognize`].state).not.toBe('new')
+    expect(dueCardIds(s, T0 + DAY, cur)).not.toContain(`${sentence}:recognize`)
+    // The weekly report's due count leaves them out too, so it doesn't grow with cards that never come back.
+    expect(weeklyReport(cur, s, localDate(new Date(T0).toISOString(), TZ), T0 + DAY, TZ)).toMatch(/Due now: 0 cards/)
+    const w = workState(packet, s, mastery(s), cur, T0, TZ)
+    expect(w.objectives.find((o) => o.kind === 'cards')?.title).toBe("Today's new words")
   })
 
   it('carried-over cards from units not reached yet are held back, then resume when the unit opens', () => {
@@ -268,8 +285,11 @@ describe('planning', () => {
     s.events['orient'] = { id: 'orient', at: new Date(T0).toISOString(), type: 'introduced', unitId: 'te.l01.u00', source: 'app' }
     passGate(s, 'te.l01.u01', T0 + HOUR)
     expect(plan(s, T0 + 2 * HOUR).packet.bonus?.unitIds).toEqual(['te.l01.u02'])
+    expect(plan(s, T0 + 2 * HOUR).packet.bonus?.reason).not.toMatch(/new units today/)
     passGate(s, 'te.l01.u02', T0 + 3 * HOUR)
     expect(plan(s, T0 + 3.5 * HOUR).packet.bonus?.unitIds).toEqual(['te.l01.u02', 'te.l01.u03'])
+    // A third new unit in a day comes with a nudge to spread new patterns over days (never a limit).
+    expect(plan(s, T0 + 3.5 * HOUR).packet.bonus?.reason).toMatch(/3 new units today/)
     passGate(s, 'te.l01.u03', T0 + 4 * HOUR)
     const now = T0 + 5 * HOUR
     const r = plan(s, now)
@@ -428,17 +448,16 @@ describe('free shadowing', () => {
     return [...u.newItemIds, ...u.practicePool].filter((id) => s.items[id]?.kind === 'sentence')
   }
 
-  it('offers started sentences from units you have reached, least shadowed first', () => {
+  it('offers the sentences of units you have reached, least shadowed first, with no flashcards needed', () => {
     const { s } = plan()
     const [a, b] = sentences('te.l01.u01', s)
     const [later] = sentences('te.l01.u02', s)
-    for (const id of [a, b, later]) start(s, id, T0)
-    const planned = new Set(Object.values(s.packets).flatMap((p) => p.newItemIds))
     const lib = shadowLibrary(cur, s, { [a]: 5 }).map((x) => x.id)
-    // Unit 2 hasn't been reached by any day plan; other sentences appear only once today's plan has them.
+    // Unit 2 hasn't been reached by any day plan; Unit 1's sentences are there without starting any card.
     expect(lib).not.toContain(later)
+    expect(lib).toContain(b)
     expect(lib.at(-1)).toBe(a)
-    expect(new Set(lib)).toEqual(new Set([a, b, ...sentences('te.l01.u01', s).filter((id) => planned.has(id))]))
+    expect(new Set(lib)).toEqual(new Set([...sentences('te.l01.u00', s), ...sentences('te.l01.u01', s)]))
   })
 
   it("free reps are effort only: they don't tick off the daily shadow task", () => {

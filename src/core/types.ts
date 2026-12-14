@@ -507,7 +507,7 @@ export interface Packet {
   repairTargetIds: string[]
   dueCardIds: string[]
   inputIds: string[]
-  /** 2–4 already-started sentences to shadow today (never unseen ones). */
+  /** 2–4 sentences to shadow today, from today's and earlier units (each is shown on its unit's Learn page). */
   shadowIds: string[]
   /** Everything Muse may teach today, across all slots. */
   teachingAuthorized: string[]

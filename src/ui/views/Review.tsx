@@ -1,25 +1,30 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { freshEligible, heldBack } from '../../core/curriculum'
 import { CURRICULUM } from '../../core/content'
-import { formatInterval, isDue, schedule } from '../../core/srs'
+import { isFlashcardItem } from '../../core/packet'
+import { formatInterval, insertSpaced, isDue, orderQueue, schedule } from '../../core/srs'
 import { GRADE_LABELS, type Grade, type Item } from '../../core/types'
 import { say } from '../../io/audio'
-import { answerCard, getState, markKnown, startCards, useStore } from '../../state/store'
+import { answerCard, getState, markKnown, startCards, today, useStore } from '../../state/store'
 import { Seg, SayButton } from '../kit'
 import { href } from '../router'
 import { useToday } from '../useToday'
 
 const REQUEUE_WITHIN_MS = 20 * 60_000
+/** A missed card comes back after a few other cards; one still in its learning steps waits longer (a longer gap makes the next recall count for more). */
+const AGAIN_AFTER = 5
+const LATER_AFTER = (left: number) => Math.max(8, Math.ceil(left / 2))
 type Dir = 'both' | 'recognize' | 'produce'
 
+/** Due cards, shuffled, with a word's two sides kept apart (see orderQueue). */
 function dueQueue(dir: Dir, only?: Set<string>): string[] {
   const s = getState()
   const now = Date.now()
   const held = heldBack(CURRICULUM, Object.values(s.packets), s.explore)
-  return Object.values(s.cards)
-    .filter((c) => isDue(c, now) && !s.items[c.itemId]?.suspended && !held(c.itemId) && (dir === 'both' || c.direction === dir) && (!only || only.has(c.itemId)))
-    .sort((a, b) => Number(b.state === 'learning' || b.state === 'relearning') - Number(a.state === 'learning' || a.state === 'relearning') || a.due.localeCompare(b.due))
+  const ids = Object.values(s.cards)
+    .filter((c) => isDue(c, now) && !s.items[c.itemId]?.suspended && !held(c.itemId) && isFlashcardItem(CURRICULUM, s, c.itemId) && (dir === 'both' || c.direction === dir) && (!only || only.has(c.itemId)))
     .map((c) => c.id)
+  return orderQueue(ids, `${today(now)}|${dir}|${only ? 'new' : 'all'}`)
 }
 
 function Details({ item }: { item: Item }) {
@@ -43,7 +48,7 @@ export default function Review({ mode }: { mode?: string }) {
   const showScript = useStore((s) => s.settings.showScript)
   const autoplay = useStore((s) => s.settings.autoplay)
   const packet = t?.packet
-  const unstarted = useMemo(() => (packet ? packet.newItemIds.filter((id) => freshEligible(id, packet) && Object.values(getState().cards).some((c) => c.itemId === id && c.state === 'new')) : []), [packet])
+  const unstarted = useMemo(() => (packet ? packet.newItemIds.filter((id) => freshEligible(id, packet) && isFlashcardItem(CURRICULUM, getState(), id) && Object.values(getState().cards).some((c) => c.itemId === id && c.state === 'new')) : []), [packet])
 
   const start = useCallback(() => {
     const only = mode === 'new' && packet ? new Set(packet.newItemIds) : undefined
@@ -51,7 +56,9 @@ export default function Review({ mode }: { mode?: string }) {
     setDone(0)
     setRevealed(false)
     shownAt.current = Date.now()
-  }, [dir, mode, packet])
+    // A sync hands back an equal plan as a new object: only a different plan (replan, bonus) restarts the queue.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dir, mode, packet?.packetId])
   useEffect(() => {
     start()
   }, [start])
@@ -72,9 +79,9 @@ export default function Review({ mode }: { mode?: string }) {
     (g: Grade) => {
       if (!card || !revealed) return
       setDone((d) => d + 1)
-      const rest = queue.slice(1)
+      let rest = queue.slice(1)
       const after = answerCard(card.id, g, Date.now() - shownAt.current)
-      if (Date.parse(after.due) - Date.now() < REQUEUE_WITHIN_MS) rest.splice(Math.min(rest.length, 4), 0, after.id)
+      if (Date.parse(after.due) - Date.now() < REQUEUE_WITHIN_MS) rest = insertSpaced(rest, after.id, g === 1 ? AGAIN_AFTER : LATER_AFTER(rest.length))
       setQueue(rest)
       setRevealed(false)
       shownAt.current = Date.now()

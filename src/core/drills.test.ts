@@ -11,12 +11,29 @@ describe('answer checking', () => {
     expect(checkAnswer(probe, probe.expectedTe!, cur).outcome).toBe('correct')
   })
 
-  it('diagnoses person, tense, polarity and vowel length', () => {
+  it('diagnoses person, tense and polarity', () => {
     const base = probe.expected[0].toLowerCase().replace(/[.?]/g, '')
     expect(checkAnswer(probe, base.replace('velthunnaanu', 'velthunnaaru'), cur).errorTags).toContain('person_agreement')
     expect(checkAnswer(probe, base.replace('velthunnaanu', 'vellaanu'), cur).errorTags).toContain('tense_aspect')
     expect(checkAnswer(probe, base.replace('velthunnaanu', 'vellatledu'), cur).errorTags).toContain('polarity')
-    expect(checkAnswer(probe, base.replace('velthunnaanu', 'velthunnanu'), cur).note).toMatch(/Vowel length/)
+  })
+
+  it("doesn't fail an answer for romanization spelling, and says how it read it", () => {
+    const base = probe.expected[0].toLowerCase().replace(/[.?]/g, '')
+    for (const typo of ['velthunnanu', 'velthunanu', 'veltunnaanu', 'velthunnaanuu']) {
+      const r = checkAnswer(probe, base.replace('velthunnaanu', typo), cur)
+      expect(r.outcome, typo).toBe('correct')
+      expect(r.note, typo).toMatch(new RegExp(`“${typo}” as velthunnaanu`))
+    }
+    // Misspelt nouns are read the same way.
+    expect(checkAnswer(probe, base.replace('intiki', 'intik'), cur).outcome).toBe('correct')
+  })
+
+  it('still marks a different real form as a mistake (long and short vowels change the meaning)', () => {
+    const went = Object.values(cur.probes).find((p) => p.check?.verb === 'vellaanu')!
+    const r = checkAnswer(went, went.expected[0].toLowerCase().replace(/[.?]/g, '').replace('vellaanu', 'vellanu'), cur)
+    expect(r.outcome).toBe('incorrect')
+    expect(r.errorTags.some((t) => ['tense_aspect', 'polarity'].includes(t))).toBe(true)
   })
 
   it('keeps grammar credit when only a noun is missing, but the whole message is partial', () => {

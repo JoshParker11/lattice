@@ -78,7 +78,7 @@ describe('speaking sessions', () => {
     expect(speak(s).done).toBe(true)
   })
 
-  it('an opened bonus unit is part of the next session, with its own optional task', () => {
+  it('an opened bonus unit is part of the next session; the day\'s one speaking task covers it', () => {
     const r1 = ensurePacket({ cur, state: freshState(), mastery: mastery(freshState(), T0), now: T0, timeZone: TZ, budgetMinutes: 90 })
     const s = freshState()
     s.packets[r1.packet.packetId] = r1.packet
@@ -92,6 +92,7 @@ describe('speaking sessions', () => {
     const e = sessionEvent(ses, { right: 1, close: 0, missed: 0 }, new Date(T0 + 3 * HOUR).toISOString())
     s.events[e.id] = e
     const w = workState(r2.packet, s, mastery(s, T0 + 3 * HOUR), cur, T0 + 3 * HOUR, TZ)
-    expect(w.objectives.find((o) => o.id === 'bonus-speak')?.done).toBe(true)
+    expect(w.objectives.find((o) => o.id === 'speak')?.done).toBe(true)
+    expect(w.objectives.some((o) => o.bonus && (o.kind === 'speak' || o.kind === 'practice'))).toBe(false)
   })
 })

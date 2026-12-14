@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { CURRICULUM, contentItems } from '../../core/content'
 import { introducedEvents } from '../../core/evidence'
-import type { Probe, Unit } from '../../core/types'
+import { isFlashcardItem } from '../../core/packet'
+import type { Item, Probe, Unit } from '../../core/types'
 import { getState, recordLearning, startCards, useMastery } from '../../state/store'
 import { Seg, Te } from '../kit'
 import { go, href } from '../router'
@@ -99,6 +100,21 @@ function RuleCard({ unit, open = true }: { unit: Unit; open?: boolean }) {
   )
 }
 
+/** A unit's sentences: listened to and read here, then met in practice, speaking and shadowing (not flashcards). */
+function UnitSentences({ items }: { items: Item[] }) {
+  return (
+    <div className="stack" style={{ gap: '0.5rem' }}>
+      <span className="section-title">Sentences you'll meet in practice and speaking</span>
+      {items.map((w) => (
+        <div key={w.id} className="example">
+          <Te rom={w.rom} te={w.target} />
+          <span className="muted small">{w.en}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 /** Any unit you've reached, to look back at: its rule, examples, words and dialogues. */
 function UnitPage({ unitId }: { unitId: string }) {
   const m = useMastery()
@@ -111,7 +127,8 @@ function UnitPage({ unitId }: { unitId: string }) {
   const more = examples.filter((e) => !u.teach?.exampleIds.includes(e.id))
   const words = u.newItemIds.map((id) => items[id]).filter(Boolean)
   const shownRoms = new Set(examples.map((e) => e.rom.toLowerCase()))
-  const cards = words.filter((w) => !shownRoms.has(w.rom.toLowerCase()))
+  const cards = words.filter((w) => !shownRoms.has(w.rom.toLowerCase()) && isFlashcardItem(CURRICULUM, { items }, w.id))
+  const sentences = words.filter((w) => !shownRoms.has(w.rom.toLowerCase()) && !isFlashcardItem(CURRICULUM, { items }, w.id))
   const dialogues = u.inputIds.map((id) => CURRICULUM.inputs[id]).filter(Boolean)
   return (
     <div className="stack" style={{ gap: '1.25rem' }}>
@@ -142,7 +159,7 @@ function UnitPage({ unitId }: { unitId: string }) {
         )}
         {cards.length > 0 && (
           <div className="stack" style={{ gap: '0.5rem' }}>
-            <span className="section-title">Words and sentences it starts</span>
+            <span className="section-title">Words it starts</span>
             {cards.map((w) => (
               <div key={w.id} className="example">
                 <Te rom={w.rom} te={w.target} />
@@ -151,6 +168,7 @@ function UnitPage({ unitId }: { unitId: string }) {
             ))}
           </div>
         )}
+        {sentences.length > 0 && <UnitSentences items={sentences} />}
         {dialogues.length > 0 && (
           <div className="stack" style={{ gap: '0.4rem' }}>
             <span className="section-title">Dialogues</span>
@@ -176,7 +194,12 @@ function TodayLearn() {
   if (!t) return <p className="muted">Getting today ready…</p>
   const { packet, units } = t
   const pending = units.filter((u) => (u.teach || !u.gate) && !m.units[u.id]?.taught)
-  const unstarted = packet.newItemIds.filter((id) => Object.values(getState().cards).some((c) => c.itemId === id && c.state === 'new'))
+  const st = getState()
+  const unstarted = packet.newItemIds.filter((id) => isFlashcardItem(CURRICULUM, st, id) && Object.values(st.cards).some((c) => c.itemId === id && c.state === 'new'))
+  const sentencesOf = (u: Unit) => {
+    const shown = new Set((u.teach?.exampleIds ?? []).map((id) => CURRICULUM.models[id]?.rom.toLowerCase()))
+    return u.newItemIds.map((id) => st.items[id]).filter((it): it is Item => !!it && !isFlashcardItem(CURRICULUM, st, it.id) && !shown.has(it.rom.toLowerCase()))
+  }
   const learned = CURRICULUM.units.filter((u) => u.teach && m.units[u.id]?.taught && u.gate)
 
   const finish = (u: Unit) => {
@@ -196,7 +219,7 @@ function TodayLearn() {
           <h2>Today's pattern is taught</h2>
           <p className="muted">Now use it: practise the transformations, then the independent check decides whether the next unit opens.</p>
           <div className="row">
-            {unstarted.length > 0 && <button className="btn primary" onClick={() => { startCards(unstarted); go('review', 'new') }}>Start today's {unstarted.length} cards</button>}
+            {unstarted.length > 0 && <button className="btn primary" onClick={() => { startCards(unstarted); go('review', 'new') }}>Start today's {unstarted.length} new words</button>}
             <a className={`btn ${unstarted.length ? '' : 'primary'}`} href={href('practice')}>Practise</a>
             <a className="btn ghost" href={href('listen')}>Listen</a>
           </div>
@@ -210,6 +233,7 @@ function TodayLearn() {
             <p className="muted small">{u.goal}</p>
           </div>
           <RuleCard unit={u} />
+          {u.gate && sentencesOf(u).length > 0 && <UnitSentences items={sentencesOf(u)} />}
           {!u.gate && (
             <div className="stack" style={{ gap: '0.5rem' }}>
               <span className="section-title">Survival phrases (always allowed)</span>
@@ -239,7 +263,7 @@ function TodayLearn() {
                 }
               }}
             >
-              {u.gate ? (u === pending.at(-1) && unstarted.length ? `Got it: start today's ${unstarted.length} cards` : 'Got it') : 'Got it, next'}
+              {u.gate ? (u === pending.at(-1) && unstarted.length ? `Got it: start today's ${unstarted.length} new words` : 'Got it') : 'Got it, next'}
             </button>
           </div>
         </div>

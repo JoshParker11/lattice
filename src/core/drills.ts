@@ -19,7 +19,16 @@ export interface AnswerResult {
 const TELUGU = /[\u0C00-\u0C7F]/
 
 /** Romanized tokens from typed input (Telugu script is mapped back through the verified lexicon). */
-export function answerTokens(answer: string, cur: Curriculum): string[] {
+export function answerTokens(answer: string, cur: Curriculum, prefer: string[] = []): string[] {
+  return readAnswer(answer, cur, prefer).tokens
+}
+
+/**
+ * Reads typed input as words: Telugu script through the verified lexicon, romanized words as typed,
+ * and a romanized word that isn't a real one as the nearest real word (see nearestWord). `fixes`
+ * lists those spelling readings ([typed, read as]) so feedback can mention them without failing them.
+ */
+export function readAnswer(answer: string, cur: Curriculum, prefer: string[] = []): { tokens: string[]; fixes: [string, string][] } {
   const back = new Map(Object.entries(cur.lexicon).map(([rom, v]) => [v.te, rom]))
   const raw = answer.replace(/[.,!?;:"'“”‘’।]/g, ' ').trim().split(/\s+/).filter(Boolean)
   // Romanized d / dh are written both ways (ledu, undhi): accept either when only one word fits.
@@ -40,8 +49,59 @@ export function answerTokens(answer: string, cur: Curriculum): string[] {
     else if (TELUGU.test(toks[i]) && /(కి|లో|గా)$/.test(toks[i]) && back.has(toks[i].slice(0, -2))) out.push(back.get(toks[i].slice(0, -2))!, back.get(toks[i].slice(-2)) ?? toks[i].slice(-2))
     else out.push(toks[i])
   }
-  return out
+  const known = vocabulary(cur)
+  const preferred = new Set(prefer.map((x) => x.toLowerCase()))
+  const fixes: [string, string][] = []
+  const tokens = out.map((t) => {
+    if (TELUGU.test(t) || known.has(t)) return t
+    const w = nearestWord(t, cur, preferred)
+    if (!w) return t
+    fixes.push([t, w])
+    return w
+  })
+  return { tokens, fixes }
 }
+
+// ── Forgiving romanization: spelling isn't what's being tested ───────────────────────────
+
+const vocabCache = new WeakMap<Curriculum, Set<string>>()
+/** Every romanized word the checker knows: the verified lexicon and every verb form. */
+function vocabulary(cur: Curriculum): Set<string> {
+  let v = vocabCache.get(cur)
+  if (!v) vocabCache.set(cur, (v = new Set([...Object.keys(cur.lexicon), ...Object.keys(cur.forms)].map((x) => x.toLowerCase()))))
+  return v
+}
+
+/** How many letters a typed word may be off (changed, added or dropped) and still be read as a real word. */
+export const spellingTolerance = (length: number) => (length <= 3 ? 0 : length <= 6 ? 1 : 2)
+
+/**
+ * The real word a misspelt romanized word was meant to be: the nearest known word within the
+ * tolerance. Equally near words go to the one the prompt expects (`prefer`); still tied, the word is
+ * left as typed. A word that is itself real is never changed, so typing a different real form
+ * (vellanu "I don't go" for vellaanu "I went", thinanu for thinnaanu) stays a grammar mistake.
+ */
+export function nearestWord(tok: string, cur: Curriculum, prefer: Set<string> = new Set()): string | null {
+  const tol = spellingTolerance(tok.length)
+  if (!tol) return null
+  let best = Infinity
+  let near: string[] = []
+  for (const w of vocabulary(cur)) {
+    if (Math.abs(w.length - tok.length) > tol) continue
+    const d = editDistance(tok, w)
+    if (d > tol || d > best) continue
+    if (d < best) {
+      best = d
+      near = []
+    }
+    near.push(w)
+  }
+  if (near.length === 1) return near[0]
+  const fav = near.filter((w) => prefer.has(w))
+  return fav.length === 1 ? fav[0] : null
+}
+
+const readAs = (fixes: [string, string][]) => (fixes.length ? `Read ${fixes.map(([a, b]) => `“${a}” as ${b}`).join(', ')}: spelling doesn't count against you.` : '')
 
 function editDistance(a: string, b: string): number {
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)])
@@ -69,7 +129,7 @@ function targetOutcomes(p: Probe, r: AnswerResult, answer: string | number, cur:
     for (const t of p.targetIds) out[t] = r.outcome
     return out
   }
-  const toks = answerTokens(answer, cur)
+  const toks = answerTokens(answer, cur, expectedWords(p))
   const verbCells = new Set(cur.forms[c.verb]?.cellIds ?? [])
   const verbOk = toks.includes(c.verb) && !r.errorTags.includes('person_agreement')
   const said = (lexemeId: string) => (cur.lexemes[lexemeId]?.forms ?? []).some((f) => toks.includes(f.rom.toLowerCase())) || toks.includes(cur.lexemes[lexemeId]?.rom.toLowerCase() ?? '')
@@ -88,7 +148,16 @@ function checkWhole(p: Probe, answer: string | number, cur: Curriculum): AnswerR
   }
   const c = p.check
   if (!c || typeof answer !== 'string') return { outcome: 'incorrect', errorTags: ['other'], note: '' }
-  const toks = answerTokens(answer, cur)
+  const { tokens: toks, fixes } = readAnswer(answer, cur, expectedWords(p))
+  const r = judge(c, toks, cur)
+  const spelling = readAs(fixes)
+  return spelling ? { ...r, note: [r.note, spelling].filter(Boolean).join(' ') } : r
+}
+
+/** The words a prompt's answer is made of: preferred when a misspelling is equally near two real words. */
+const expectedWords = (p: Probe) => (p.check ? [p.check.verb, ...p.check.required, ...p.check.optional] : [])
+
+function judge(c: NonNullable<Probe['check']>, toks: string[], cur: Curriculum): AnswerResult {
   if (!toks.length) return { outcome: 'incorrect', errorTags: ['lexeme_recall'], note: 'No answer.' }
   const want = cur.forms[c.verb]
   const verbs = toks.filter((t) => cur.forms[t])

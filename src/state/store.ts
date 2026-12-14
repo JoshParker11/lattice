@@ -6,7 +6,7 @@ import { useMemo, useSyncExternalStore } from 'react'
 import { contentItems, CURRICULUM } from '../core/content'
 import { evidenceId, introducedEvents, unionById } from '../core/evidence'
 import { computeMastery, type Mastery } from '../core/mastery'
-import { upgradeLegacyBonus } from '../core/packet'
+import { isFlashcardItem, upgradeLegacyBonus } from '../core/packet'
 import { deriveStatus, newCard, schedule } from '../core/srs'
 import { deviceTimeZone, localDate } from '../core/time'
 import {
@@ -197,11 +197,12 @@ export function answerCard(cardId: string, grade: Grade, ms: number, now = Date.
   return after
 }
 
-/** Starts cards (new → learning, due now) and records the introduction of their headwords. */
+/** Starts cards (new → learning, due now) and records the introduction of their headwords. Sentences aren't flashcards (see SENTENCE_FLASHCARDS). */
 export function startCards(itemIds: string[], explore = false, now = Date.now()) {
   const cards = { ...state.cards }
   const iso = new Date(now).toISOString()
   const events = { ...state.events }
+  itemIds = itemIds.filter((id) => isFlashcardItem(CURRICULUM, state, id))
   for (const id of itemIds) {
     if (!state.items[id]) continue
     for (const d of DIRECTIONS) {

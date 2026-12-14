@@ -8,8 +8,10 @@ It runs on one learning engine:
 
 - **A curriculum, not a pile of cards.** Lesson 1 from the tutor (93 study entries, 96 sentences)
   is split into 19 small units (0–14, with 11, 12 and 13 split), and Lesson 2 into 12 more (2.1–2.12). Each unit teaches one contrast,
-  starts at most 6 words and 4 sentences, and opens the next unit only when an unrehearsed check
-  shows you can use it.
+  starts at most 6 new words as flashcards (its sentences are met in practice, listening and
+  speaking, never memorized as cards), and opens the next unit only when an unrehearsed check
+  shows you can use it. See [docs/METHODOLOGY_SUMMARY.md](docs/METHODOLOGY_SUMMARY.md) for how
+  study is paced and why.
 - **One shared memory.** Flashcards, grammar drills, listening questions and speaking sessions
   all write the same kind of evidence. Whatever teaches or tests something counts once, wherever
   it happened.
@@ -27,8 +29,10 @@ your progress lives in a **Lattice** folder there, so every device sees the same
 
 1. **Today** shows one recommended action and why, the day's checklist (about 90 minutes by
    default; 60/120 or a 10-minute minimum day are one tap away).
-2. Do the desk work you want: **Learn** (rule card, examples), **Review** (flashcards),
-   **Practise** (typed transformations with a hint ladder, and the independent check),
+2. Do the desk work you want: **Learn** (rule card, examples), **Review** (word flashcards,
+   shuffled, with a word's two sides kept apart), **Practise** (typed transformations with a
+   hint ladder, and the independent check; romanized spelling slips are forgiven, wrong endings
+   are not),
    **Listen** (micro-dialogues, shadowing).
 3. **Speak**: a 10–15 minute session built from the day's units (an opened bonus unit
    included). A warm-up line to repeat, English cues to say in Telugu, a role-play of the unit's
@@ -100,8 +104,10 @@ src/core/                                  the engine: pure functions, no I/O
 src/io/                                    drive adapters (local, Google), sign-in, Language Hub sync, daily loop, audio
 src/state/                                 local store (IndexedDB)
 src/ui/                                    pages
-docs/                                      architecture, Google Drive, data formats, curriculum
+docs/                                      architecture, study method, Google Drive, data formats, curriculum
 ```
 
-How it fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Adding lessons:
+How it fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Why study works the way it
+does, with sources: [docs/METHODOLOGY.md](docs/METHODOLOGY.md) (short version:
+[docs/METHODOLOGY_SUMMARY.md](docs/METHODOLOGY_SUMMARY.md)). Adding lessons:
 [docs/CURRICULUM.md](docs/CURRICULUM.md).
