@@ -41,10 +41,10 @@ describe('unit gates', () => {
     const stuck: string[] = []
     for (const u of cur.units.filter((x) => x.gate)) {
       const cells = new Set(u.gate!.cellIds)
-      const mine = Object.values(cur.probes).filter((p) => p.targetIds.some((t) => cells.has(t)))
-      // Practice prompts come round again on other days; holdouts are used once. Kinds of prompt alternate.
-      const practice = mine.filter((p) => p.tier === 'practice')
-      const pool = [...practice, ...practice, ...practice, ...mine.filter((p) => p.tier === 'holdout')]
+      // Only the prompts this unit can be asked (its own and earlier units'), each answered once:
+      // the gate must not wait on one question coming round again and again. Kinds of prompt alternate.
+      const reachable = (p: (typeof cur.probes)[string]) => (cur.units.find((x) => x.id === p.unitId)?.order ?? Infinity) <= u.order
+      const pool = Object.values(cur.probes).filter((p) => p.targetIds.some((t) => cells.has(t)) && reachable(p))
       const byShape = new Map<string, typeof pool>()
       for (const p of pool) byShape.set(p.shape, [...(byShape.get(p.shape) ?? []), p])
       const asked: typeof pool = []
@@ -59,6 +59,14 @@ describe('unit gates', () => {
       if (!met) stuck.push(`${u.code} ${u.title}: ${evaluateGate(u, rows, cur).missing.join('; ')}`)
     }
     expect(stuck).toEqual([])
+  })
+
+  it('a unit with one meaning question needs it right once, not five times', () => {
+    const u = cur.units.find((x) => x.code === '12a')!
+    const q = Object.values(cur.probes).filter((p) => p.skill === 'recognition' && p.targetIds.includes(u.gate!.cellIds[0]) && p.unitId === u.id)
+    expect(q).toHaveLength(1)
+    const g = evaluateGate(u, [ev(u.gate!.cellIds[0], { promptId: q[0].id, attemptId: 'a', skill: 'recognition', shape: q[0].shape })], cur)
+    expect(g.recognition.ok).toBe(true)
   })
 
   it('a unit with only translate prompts and few typed ones asks for no more than it has', () => {
