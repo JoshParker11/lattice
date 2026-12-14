@@ -9,6 +9,7 @@ import { addDays, DAY, localDate, weekStart } from '../../core/time'
 import type { Cell, Person, Tense } from '../../core/types'
 import { getState, timeZone, today, useMastery, useStore } from '../../state/store'
 import { Seg, Te } from '../kit'
+import { downloadSnapshot } from '../snapshotFile'
 import { go, href } from '../router'
 
 const PERSONS: [Person, string][] = [['1sg', 'I'], ['1pl', 'We'], ['2sg', 'You (informal)'], ['2resp', 'You (respectful)'], ['3m', 'He'], ['3f', 'She'], ['3pl', 'They']]
@@ -303,6 +304,16 @@ export default function Progress() {
         <span className="faint small">Draft content: {drafts} draft prompts built from your tutor's words await a tutor check (content/curriculum/te/REVIEW.md).</span>
       </div>
       <Mixing m={m} />
+      <div className="card stack" style={{ gap: '0.5rem' }}>
+        <h2>Snapshot</h2>
+        <p className="muted small">
+          One file with where you are right now: every word and grammar form you've met and how well you know it, every sentence you've seen
+          and how familiar it is, your units, weak spots and mix-ups. Useful for a tutor, or for an AI writing material at your level.
+        </p>
+        <div className="row">
+          <button className="btn" onClick={() => downloadSnapshot(m)}>Download snapshot</button>
+        </div>
+      </div>
       <details className="card">
         <summary>This week's report</summary>
         <pre className="prompt-md" style={{ marginTop: '0.75rem' }}>{report}</pre>

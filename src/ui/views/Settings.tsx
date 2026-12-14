@@ -6,10 +6,12 @@ import { useAuth } from '../../io/google'
 import { GoogleDrive } from '../../io/googleDrive'
 import { getDrive, reconcile, replanToday, useLoopStatus } from '../../io/orchestrator'
 import { connectGoogle, disconnectGoogle, usesGoogle } from '../connect'
-import { exportJson, resetLocal, updateSettings, useStore, type Settings as S } from '../../state/store'
+import { exportJson, resetLocal, updateSettings, useMastery, useStore, type Settings as S } from '../../state/store'
 import { Seg } from '../kit'
+import { downloadSnapshot } from '../snapshotFile'
 
 export default function Settings() {
+  const m = useMastery()
   const st = useStore((s) => s.settings)
   const conflicts = useStore((s) => s.conflicts)
   const lastSync = useStore((s) => s.lastSync)
@@ -93,6 +95,7 @@ export default function Settings() {
             a.download = `lattice-export-${new Date().toISOString().slice(0, 10)}.json`
             a.click()
           }}>Export everything (JSON)</button>
+          <button className="btn ghost" onClick={() => downloadSnapshot(m)}>Download snapshot</button>
         </div>
         {conflicts.length > 0 && (
           <details>
