@@ -305,7 +305,7 @@ export type DrillMode = 'practice' | 'check' | 'repair' | 'gate'
  *   practice: today's focus + due constructions, practice tier, mixed shapes (≈10).
  *   check:    unanswered holdouts on today's gate cells: listening, production and transfer (≈6).
  *   repair:   practice prompts on weak cells only (≈3 each).
- *   gate:     practice prompts aimed at what the last unit's gate still lacks (≈4).
+ *   gate:     prompts aimed at what the last unit's gate still lacks, unanswered held-out sentences included (≈4).
  */
 export interface DrillOptions {
   cur: Curriculum
@@ -390,7 +390,9 @@ function gateSet(cur: Curriculum, u: Unit, m: Mastery, answered: Set<string>, ra
   const g = m.units[u.id]?.gate
   const cells = u.gate?.cellIds ?? []
   const weakCell = g?.cells.find((c) => !c.success || c.unresolved || !c.covered)?.id
-  const pool = probesFor(cur, u, cells, 'practice').filter((x) => x.targetIds.some((t) => cells.includes(t)))
+  // Unanswered held-out sentences join in: with no separate check, this is where new sentences come from.
+  const fresh = probesFor(cur, u, cells, 'holdout').filter((x) => !answered.has(x.id))
+  const pool = [...probesFor(cur, u, cells, 'practice'), ...fresh].filter((x) => x.targetIds.some((t) => cells.includes(t)))
   const typed = pool.filter((x) => !x.options && x.check)
   const byPart: Record<string, Probe[]> = {
     recognition: pool.filter((x) => x.options),

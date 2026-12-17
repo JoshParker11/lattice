@@ -383,7 +383,7 @@ describe('unit gate progress', () => {
     expect(g.production.recent).toEqual([false, true, true, true])
     expect(g.production.toGo).toBe(1)
     expect(g.nextPart).toBe('production')
-    expect(g.missing[0]).toBe('Type 1 more Telugu answer correctly, without hints')
+    expect(g.missing[0]).toBe('Get 1 more Telugu answer right, without hints')
     // One more typed answer passes it.
     add(s, ev(u.gate!.cellIds[0], { skill: 'production', at: now + 1000 }))
     expect(mastery(s, now + 2000).units[u.id].gate!.met).toBe(true)
@@ -401,7 +401,7 @@ describe('unit gate progress', () => {
     expect(g2.production.recent).toEqual([true, true, true, false, false])
     // Both misses have to leave the last five: four right answers in a row.
     expect(g2.production.toGo).toBe(4)
-    expect(g2.missing[0]).toBe('Type 4 more Telugu answers correctly, without hints')
+    expect(g2.missing[0]).toBe('Get 4 more Telugu answers right, without hints')
   })
 
   it('"what\'s left" practice picks typed prompts on the unit\'s new forms when saying it is what\'s missing', () => {
@@ -413,6 +413,29 @@ describe('unit gate progress', () => {
       expect(p.options).toBeUndefined()
       expect(p.targetIds.some((t) => u.gate!.cellIds.includes(t))).toBe(true)
     }
+  })
+
+  it('reveal-and-grade answers count toward passing, and can be the planned new sentence', () => {
+    const { s, u, now } = unit2()
+    // Two recall-graded answers: the first fills the window, the second pushes the old miss out.
+    add(s, ev(u.gate!.cellIds[0], { skill: 'production', trust: 'recall', modality: 'speech', at: now + 1000 }))
+    expect(mastery(s, now + 2000).units[u.id].gate!.met).toBe(true)
+    // Self-marked word cards and speaking still never count.
+    const { s: s2, u: u2, now: n2 } = unit2()
+    add(s2, ev(u2.gate!.cellIds[0], { skill: 'production', trust: 'self', at: n2 + 1000 }))
+    expect(mastery(s2, n2 + 2000).units[u2.id].gate!.met).toBe(false)
+  })
+
+  it('"what\'s left" rounds bring in held-out sentences not yet answered, never answered ones', () => {
+    const { s, u, now } = unit2()
+    const r = plan(s, now)
+    const cells = u.gate!.cellIds
+    const holds = Object.values(cur.probes).filter((p) => p.tier === 'holdout' && p.targetIds.some((t) => cells.includes(t)) && (cur.units.find((x) => x.id === p.unitId)?.order ?? Infinity) <= u.order)
+    expect(holds.length).toBeGreaterThan(0)
+    const pick = (answered: Set<string>) => new Set(Array.from({ length: 30 }, (_, k) => drillSet({ cur, units: [u], packet: r.packet, mastery: mastery(s, now), answered, mode: 'gate', seed: `s${k}` })).flat().map((p) => p.id))
+    expect(holds.some((h) => pick(new Set()).has(h.id))).toBe(true)
+    const all = new Set(holds.map((h) => h.id))
+    expect([...pick(all)].some((id) => all.has(id))).toBe(false)
   })
 })
 

@@ -27,6 +27,8 @@ export interface Settings {
   minimumDay: string
   /** Practice mixes related forms once each is learned (interleaving). */
   interleave: boolean
+  /** Practice asks for typed answers instead of reveal-and-grade recall. */
+  typeAnswers: boolean
 }
 
 export interface AppState extends LearnerState {
@@ -49,6 +51,7 @@ export const DEFAULT_SETTINGS: Settings = {
   timeZone: '',
   minimumDay: '',
   interleave: true,
+  typeAnswers: false,
 }
 
 const KEY = 'state-v3'

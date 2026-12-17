@@ -419,7 +419,8 @@ export interface Evidence {
   at: string
   source: EvidenceSource
   /** planned = a probe fixed in advance; dynamic = made up during a conversation; self = self-graded. */
-  trust: 'planned' | 'dynamic' | 'self'
+  /** planned: the app graded it. recall: you graded your own recall of a planned prompt in a drill (counts toward gates). self: flashcards and speaking, self-marked (never gates). */
+  trust: 'planned' | 'dynamic' | 'self' | 'recall'
   /** The first scored attempt for this (session, prompt, target, skill); later ones are practice. */
   first: boolean
   /** Prompt shape (translate, transform, answer, listen…; conversation for Muse's own prompts). */

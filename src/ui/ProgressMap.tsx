@@ -41,7 +41,7 @@ type ChipState = 'passed' | 'current' | 'open' | 'locked'
 
 function Chip({ u, state, parts, st }: { u: Unit; state: ChipState; parts: number; st?: UnitStatus }) {
   const title = `Unit ${u.code}: ${u.title} · ${
-    state === 'passed' ? (st?.confirmedAt ? 'passed' : 'passed, confirmed by a quick check tomorrow') : state === 'locked' ? 'not open yet' : `${parts} of 4 check parts done`
+    state === 'passed' ? (st?.confirmedAt ? 'passed' : 'passed; getting it right again tomorrow confirms it') : state === 'locked' ? 'not open yet' : `${parts} of 4 parts to pass done`
   }`
   return (
     <a className={`unit-chip ${state}`} href={state === 'locked' ? undefined : state === 'current' ? href('learn') : href('learn', 'unit', u.id)} title={title} aria-label={title} style={state === 'current' ? ({ '--p': parts / 4 } as React.CSSProperties) : undefined}>
@@ -117,9 +117,9 @@ export default function ProgressMap({ m, todayUnits, formsUsable, formsRecognize
         return (
           <div key={u.id} className="pmap-now">
             <span><b>Unit {u.code}</b> · {u.title}</span>
-            <span className="pmap-steps" aria-label={`${parts} of 4 check parts done`}>
+            <span className="pmap-steps" aria-label={`${parts} of 4 parts to pass done`}>
               {[0, 1, 2, 3].map((k) => <i key={k} className={k < parts ? 'on' : ''} />)}
-              <span className="muted small">{parts}/4 of the check</span>
+              <span className="muted small">{parts}/4 to pass</span>
             </span>
           </div>
         )

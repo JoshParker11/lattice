@@ -436,15 +436,15 @@ export function evaluateGate(u: Unit, sample: Evidence[], cur: Curriculum): Gate
   // Never ask for more kinds of prompt than the content has for these cells (some units only translate).
   const needShapes = Math.min(g.production.shapes, 2, Math.max(1, supply.shapes))
   const prodOk = prodW.ok && shapes >= needShapes
-  const plannedTransfer = novel.some((e) => isCorrect(e) && e.trust === 'planned')
+  const plannedTransfer = novel.some((e) => isCorrect(e) && (e.trust === 'planned' || e.trust === 'recall'))
   const transW = windowOf(novel, transWin, transNeed)
   const transOk = transW.ok && plannedTransfer
   const steps: [GatePart, string][] = []
   if (!recW.ok) steps.push(['recognition', `Get ${plural(recW.toGo, 'more meaning or listening question')} right`])
-  if (!prodW.ok) steps.push(['production', `Type ${plural(prodW.toGo, 'more Telugu answer')} correctly, without hints`])
-  else if (shapes < needShapes) steps.push(['production', 'Type a Telugu answer to a different kind of prompt (translate or transform)'])
+  if (!prodW.ok) steps.push(['production', `Get ${plural(prodW.toGo, 'more Telugu answer')} right, without hints`])
+  else if (shapes < needShapes) steps.push(['production', 'Answer a different kind of prompt in Telugu (translate or transform)'])
   if (!transW.ok) steps.push(['transfer', `Get ${plural(transW.toGo, 'more new sentence')} right`])
-  else if (!plannedTransfer) steps.push(['transfer', 'Get a new sentence right in Practise or the check'])
+  else if (!plannedTransfer) steps.push(['transfer', 'Get a new sentence right in Practise'])
   for (const c of cellRows) {
     const label = cur.cells[c.id]?.label ?? c.id
     if (!c.success) steps.push(['cells', `${label}: get one right`])

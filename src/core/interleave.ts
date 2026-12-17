@@ -100,7 +100,7 @@ export function attemptsOf(cur: Curriculum, evidence: Record<string, Evidence>):
   if (hit && hit.n === n) return hit.out
   const groups = new Map<string, Evidence[]>()
   for (const e of Object.values(evidence)) {
-    if (!e.first || e.source !== 'drill' || e.trust !== 'planned') continue
+    if (!e.first || e.source !== 'drill' || (e.trust !== 'planned' && e.trust !== 'recall')) continue
     const key = e.attemptId ?? `${e.sessionId}:${e.promptId}`
     groups.set(key, [...(groups.get(key) ?? []), e])
   }

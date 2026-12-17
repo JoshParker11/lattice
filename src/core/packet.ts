@@ -383,7 +383,7 @@ export function workState(p: Packet, s: LearnerState, m: Mastery, cur: Curriculu
   const without = (xs: string[], drop: string[] = []) => xs.filter((x) => !drop.includes(x))
   const unitsOf = (ids: string[]) => ids.map((id) => cur.units.find((u) => u.id === id)).filter((u): u is Unit => !!u)
 
-  // Teaching, new cards, drills, the check and listening for one set of units.
+  // Teaching, new cards, drills, the gate and listening for one set of units.
   const unitWork = (sc: Scope, bonus: boolean) => {
     const id = (x: string) => (bonus ? `bonus-${x}` : x)
     const extra = bonus ? { bonus: true } : {}
@@ -422,8 +422,8 @@ export function workState(p: Packet, s: LearnerState, m: Mastery, cur: Curriculu
       const open = gated.filter((u) => !isPassed(m.units[u.id]))
       const missing = open.flatMap((u) => m.units[u.id]?.gate?.missing ?? [])
       drill.push({
-        id: id('check'), kind: 'check', title: 'Independent check', detail: open.length ? (missing[0] ? `Still needed: ${missing[0]}` : 'Ready to check') : 'Passed',
-        minutes: 5, done: open.length === 0, progress: [gated.length - open.length, gated.length], route: 'practice/check', required: false, ...extra,
+        id: id('check'), kind: 'check', title: open[0] ? `Pass Unit ${open[0].code}` : 'Units passed', detail: open.length ? (missing[0] ? `Still needed: ${missing[0]}` : 'Almost there') : 'Passed',
+        minutes: 5, done: open.length === 0, progress: [gated.length - open.length, gated.length], route: open[0] ? `practice/gate/${open[0].id}` : 'practice', required: false, ...extra,
       })
     }
     if (sc.inputs.length) {
@@ -505,7 +505,7 @@ export function recommend(w: WorkState, p: Packet, m: Mastery, cur: Curriculum, 
     [by('practice'), 'Use the new endings on fresh sentences until they come without hints.'],
     [by('listen'), 'Hear the pattern in a short real exchange.'],
     [by('speak'), 'Say it out loud: a short speaking session with today\'s sentences and dialogue.'],
-    [by('check'), 'An unrehearsed check decides whether the next unit opens.'],
+    [by('check'), 'Reps on what the unit still needs; passing it opens the next one.'],
     [w.objectives.find((o) => o.bonus && !o.done), `Optional bonus: Unit ${bonusUnit?.code ?? ''} is open early. Keep going now, or stop here and it's tomorrow's unit.`],
     [by('shadow'), 'Shadow a few sentences at natural pace.'],
   ]

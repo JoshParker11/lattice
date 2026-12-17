@@ -14,7 +14,7 @@ import { formInventory } from '../../core/forms'
 import GateCard, { openGateUnit } from '../GateCard'
 
 const ACTION: Record<Objective['kind'], string> = {
-  repair: 'Repair', review: 'Review', teach: 'Learn', cards: 'Start', practice: 'Practise', check: 'Check', listen: 'Listen', speak: 'Speak', shadow: 'Shadow',
+  repair: 'Repair', review: 'Review', teach: 'Learn', cards: 'Start', practice: 'Practise', check: 'Practise', listen: 'Listen', speak: 'Speak', shadow: 'Shadow',
 }
 
 function Task({ o, n }: { o: Objective; n: number }) {
@@ -146,7 +146,7 @@ export default function Today() {
                 <b>Needs attention:</b> {weak.map((w) => `${targetLabel(w.targetId)}${w.quote ? ` (“${w.quote}”)` : ''}`).join(' · ')}
               </span>
             )}
-            {unitStatus?.passedAt && !unitStatus.confirmedAt && <span className="muted">Passed; a quick check tomorrow confirms it.</span>}
+            {unitStatus?.passedAt && !unitStatus.confirmedAt && <span className="muted">Passed; getting it right again in practice tomorrow confirms it.</span>}
             {next && !bonusUnit && <span className="muted">Next: {next.title}</span>}
           </div>
         )}

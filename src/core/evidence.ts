@@ -19,7 +19,7 @@ export const isClear = (e: Evidence) => e.outcome !== 'unknown' && e.confidence 
 /** An independent first attempt: no support and not a later retry. */
 export const isIndependent = (e: Evidence) => e.first && e.assistance === 'none' && isClear(e)
 export const isCorrect = (e: Evidence) => e.outcome === 'correct'
-/** Gate samples exclude self-graded evidence (flashcards, "I said it" checks). */
+/** Gate samples exclude self-marked evidence (flashcards, speaking); recall-graded drill answers count. */
 export const isGateGrade = (e: Evidence) => e.trust !== 'self'
 export const productionLike = (s: Skill) => s === 'production' || s === 'transfer' || s === 'interaction'
 
