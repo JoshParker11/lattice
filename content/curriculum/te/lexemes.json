@@ -1,5 +1,5 @@
 {
-  "revision": "lesson02-r1",
+  "revision": "lesson04-r1",
   "lexemes": [
     {
       "id": "te.lex.nenu",
@@ -469,6 +469,16 @@
           "rom": "Velladhu (she)",
           "te": "వెళ్ళదు",
           "itemId": "w1kgxb5z0mppy"
+        },
+        {
+          "rom": "Velli",
+          "te": "వెళ్ళి",
+          "itemId": "w11lci0n1gkml"
+        },
+        {
+          "rom": "Vellaali",
+          "te": "వెళ్ళాలి",
+          "itemId": "w0qi5llz1swm4"
         }
       ],
       "itemIds": [
@@ -498,7 +508,9 @@
         "w0pde3m40icms",
         "w1875q050yzhj",
         "w19da1x40xtd7",
-        "w1kgxb5z0mppy"
+        "w1kgxb5z0mppy",
+        "w11lci0n1gkml",
+        "w0qi5llz1swm4"
       ],
       "validation": "tutor"
     },
@@ -646,6 +658,21 @@
           "rom": "Cheyadhu (she)",
           "te": "చేయదు",
           "itemId": "w0fkmz4n18osz"
+        },
+        {
+          "rom": "Cheyyagalanu",
+          "te": "చెయ్యగలను",
+          "itemId": "w1pa0v011jnts"
+        },
+        {
+          "rom": "Cheyyachu",
+          "te": "చెయ్యచ్చు",
+          "itemId": "w1h18q6v0szr3"
+        },
+        {
+          "rom": "Cheyyaali",
+          "te": "చెయ్యాలి",
+          "itemId": "w0j29al817c4s"
         }
       ],
       "itemIds": [
@@ -675,7 +702,10 @@
         "w02bi9z0149r2",
         "w0l59wd11kwlt",
         "w04gzpvs1jsg8",
-        "w0fkmz4n18osz"
+        "w0fkmz4n18osz",
+        "w1pa0v011jnts",
+        "w1h18q6v0szr3",
+        "w0j29al817c4s"
       ],
       "validation": "tutor"
     },
@@ -1832,6 +1862,7984 @@
       "countable": true,
       "forms": [],
       "itemIds": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.sita",
+      "kind": "lexeme",
+      "rom": "Sita",
+      "te": "సీత",
+      "gloss": "Sita (a name)",
+      "pos": "name",
+      "topic": "people",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.kiran",
+      "kind": "lexeme",
+      "rom": "Kiran",
+      "te": "కిరణ్",
+      "gloss": "Kiran (a name)",
+      "pos": "name",
+      "topic": "people",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.anil",
+      "kind": "lexeme",
+      "rom": "Anil",
+      "te": "అనిల్",
+      "gloss": "Anil (a name)",
+      "pos": "name",
+      "topic": "people",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.lakshmi",
+      "kind": "lexeme",
+      "rom": "Lakshmi",
+      "te": "లక్ష్మి",
+      "gloss": "Lakshmi (a name)",
+      "pos": "name",
+      "topic": "people",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.ramu",
+      "kind": "lexeme",
+      "rom": "Ramu",
+      "te": "రాము",
+      "gloss": "Ramu (a name)",
+      "pos": "name",
+      "topic": "people",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.meedha",
+      "kind": "lexeme",
+      "rom": "Meedha",
+      "te": "మీద",
+      "gloss": "on, on top of",
+      "pos": "postposition",
+      "topic": "grammar",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0ra79iy0p4s5"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.kindha",
+      "kind": "lexeme",
+      "rom": "Kindha",
+      "te": "కింద",
+      "gloss": "under, below",
+      "pos": "postposition",
+      "topic": "grammar",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0f021z610hc3"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.lopala",
+      "kind": "lexeme",
+      "rom": "Lopala",
+      "te": "లోపల",
+      "gloss": "inside",
+      "pos": "postposition",
+      "topic": "grammar",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1k0zovx12vih"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.bayata",
+      "kind": "lexeme",
+      "rom": "Bayata",
+      "te": "బయట",
+      "gloss": "outside",
+      "pos": "postposition",
+      "topic": "grammar",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0dwjzic15sdg"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.daggara",
+      "kind": "lexeme",
+      "rom": "Daggara",
+      "te": "దగ్గర",
+      "gloss": "near; at (someone's place)",
+      "pos": "postposition",
+      "topic": "grammar",
+      "countable": true,
+      "forms": [
+        {
+          "rom": "Daggara",
+          "te": "దగ్గర",
+          "itemId": "w0ec7jh30iscz"
+        }
+      ],
+      "itemIds": [
+        "w0ec7jh30iscz"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.pakkana",
+      "kind": "lexeme",
+      "rom": "Pakkana",
+      "te": "పక్కన",
+      "gloss": "beside, next to",
+      "pos": "postposition",
+      "topic": "grammar",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w14b6xnz1jola"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.mundhu",
+      "kind": "lexeme",
+      "rom": "Mundhu",
+      "te": "ముందు",
+      "gloss": "in front of; before",
+      "pos": "postposition",
+      "topic": "grammar",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w16s14w20jdkn"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.venaka",
+      "kind": "lexeme",
+      "rom": "Venaka",
+      "te": "వెనక",
+      "gloss": "behind",
+      "pos": "postposition",
+      "topic": "grammar",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w00qlsv204j1x"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.tho",
+      "kind": "lexeme",
+      "rom": "Tho",
+      "te": "తో",
+      "gloss": "with",
+      "pos": "postposition",
+      "topic": "grammar",
+      "countable": true,
+      "forms": [
+        {
+          "rom": "Tho",
+          "te": "తో",
+          "itemId": "w0ajvk7b1ga71"
+        }
+      ],
+      "itemIds": [
+        "w0ajvk7b1ga71"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.kosam",
+      "kind": "lexeme",
+      "rom": "Kosam",
+      "te": "కోసం",
+      "gloss": "for (the sake of)",
+      "pos": "postposition",
+      "topic": "grammar",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0zet99408lph"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.gurinchi",
+      "kind": "lexeme",
+      "rom": "Gurinchi",
+      "te": "గురించి",
+      "gloss": "about",
+      "pos": "postposition",
+      "topic": "grammar",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0mgq3ww0ocd8"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.nunchi",
+      "kind": "lexeme",
+      "rom": "Nunchi",
+      "te": "నుంచి",
+      "gloss": "from",
+      "pos": "postposition",
+      "topic": "grammar",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1xvxa6q09njw"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.varaku",
+      "kind": "lexeme",
+      "rom": "Varaku",
+      "te": "వరకు",
+      "gloss": "until, up to",
+      "pos": "postposition",
+      "topic": "grammar",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0etnu1t05bko"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.tharvaatha",
+      "kind": "lexeme",
+      "rom": "Tharvaatha",
+      "te": "తర్వాత",
+      "gloss": "after; later",
+      "pos": "postposition",
+      "topic": "grammar",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w12aqqxe0ng3n"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.ani",
+      "kind": "lexeme",
+      "rom": "Ani",
+      "te": "అని",
+      "gloss": "that … (quotes what was said or thought)",
+      "pos": "particle",
+      "topic": "grammar",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1rym3pg0jhie"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.telugu",
+      "kind": "lexeme",
+      "rom": "Telugu",
+      "te": "తెలుగు",
+      "gloss": "Telugu (the language)",
+      "pos": "noun",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w16yldo50vn07"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.english",
+      "kind": "lexeme",
+      "rom": "English",
+      "te": "ఇంగ్లీష్",
+      "gloss": "English (the language)",
+      "pos": "noun",
+      "topic": "toolkit",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1xakit10r604"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.maata",
+      "kind": "lexeme",
+      "rom": "Maata",
+      "te": "మాట",
+      "gloss": "word",
+      "pos": "noun",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0tvktaf1lt1o"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.prashna",
+      "kind": "lexeme",
+      "rom": "Prashna",
+      "te": "ప్రశ్న",
+      "gloss": "question",
+      "pos": "noun",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w05g9gts18hvj"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.evaru",
+      "kind": "lexeme",
+      "rom": "Evaru",
+      "te": "ఎవరు",
+      "gloss": "who?",
+      "pos": "question word",
+      "topic": "questions",
+      "countable": true,
+      "forms": [
+        {
+          "rom": "Evaru",
+          "te": "ఎవరు",
+          "itemId": "w1leoif004su1"
+        }
+      ],
+      "itemIds": [
+        "w1leoif004su1"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.evari",
+      "kind": "lexeme",
+      "rom": "Evari",
+      "te": "ఎవరి",
+      "gloss": "whose?",
+      "pos": "question word",
+      "topic": "questions",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w19r57a60e8gj"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.evariki",
+      "kind": "lexeme",
+      "rom": "Evariki",
+      "te": "ఎవరికి",
+      "gloss": "to whom? for whom?",
+      "pos": "question word",
+      "topic": "questions",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0qkdzxm1vemc"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.endhuku",
+      "kind": "lexeme",
+      "rom": "Endhuku",
+      "te": "ఎందుకు",
+      "gloss": "why?",
+      "pos": "question word",
+      "topic": "questions",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w00vxg7516c8j"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.entha",
+      "kind": "lexeme",
+      "rom": "Entha",
+      "te": "ఎంత",
+      "gloss": "how much?",
+      "pos": "question word",
+      "topic": "questions",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0k0zzse1dtrz"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.enni",
+      "kind": "lexeme",
+      "rom": "Enni",
+      "te": "ఎన్ని",
+      "gloss": "how many?",
+      "pos": "question word",
+      "topic": "questions",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1p32u8m0e4wy"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.e",
+      "kind": "lexeme",
+      "rom": "E",
+      "te": "ఏ",
+      "gloss": "which? (before a noun: e bus?)",
+      "pos": "question word",
+      "topic": "questions",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w03mf4ez0fdg6"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.enti",
+      "kind": "lexeme",
+      "rom": "Enti",
+      "te": "ఏంటి",
+      "gloss": "what? (colloquial)",
+      "pos": "question word",
+      "topic": "questions",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1rjds211m4qm"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.ekkadi_nunchi",
+      "kind": "chunk",
+      "rom": "Ekkadi nunchi",
+      "te": "ఎక్కడి నుంచి",
+      "gloss": "from where?",
+      "pos": "question word",
+      "topic": "questions",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w088k75h0dv13"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.enni_gantalaki",
+      "kind": "chunk",
+      "rom": "Enni gantalaki",
+      "te": "ఎన్ని గంటలకి",
+      "gloss": "at what time?",
+      "pos": "question word",
+      "topic": "questions",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w00xto2201lgw"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.entha_sepu",
+      "kind": "chunk",
+      "rom": "Entha sepu",
+      "te": "ఎంత సేపు",
+      "gloss": "how long? (time)",
+      "pos": "question word",
+      "topic": "questions",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0uzluce06s7x"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.kaani",
+      "kind": "lexeme",
+      "rom": "Kaani",
+      "te": "కానీ",
+      "gloss": "but",
+      "pos": "conjunction",
+      "topic": "joining",
+      "countable": true,
+      "forms": [
+        {
+          "rom": "Kaani",
+          "te": "కానీ",
+          "itemId": "w1ewxotx0mz4k"
+        }
+      ],
+      "itemIds": [
+        "w1ewxotx0mz4k"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.kooda",
+      "kind": "lexeme",
+      "rom": "Kooda",
+      "te": "కూడా",
+      "gloss": "also, too; even",
+      "pos": "conjunction",
+      "topic": "joining",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1yy6kwq13ii2"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.ledha",
+      "kind": "lexeme",
+      "rom": "Ledha",
+      "te": "లేదా",
+      "gloss": "or",
+      "pos": "conjunction",
+      "topic": "joining",
+      "countable": true,
+      "forms": [
+        {
+          "rom": "Ledha",
+          "te": "లేదా",
+          "itemId": "w06yn8pd1evs8"
+        }
+      ],
+      "itemIds": [
+        "w06yn8pd1evs8"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.endhukante",
+      "kind": "lexeme",
+      "rom": "Endhukante",
+      "te": "ఎందుకంటే",
+      "gloss": "because",
+      "pos": "conjunction",
+      "topic": "joining",
+      "countable": true,
+      "forms": [
+        {
+          "rom": "Endhukante",
+          "te": "ఎందుకంటే",
+          "itemId": "w06svrna0hmwk"
+        }
+      ],
+      "itemIds": [
+        "w06svrna0hmwk"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.andhuke",
+      "kind": "lexeme",
+      "rom": "Andhuke",
+      "te": "అందుకే",
+      "gloss": "that's why",
+      "pos": "conjunction",
+      "topic": "joining",
+      "countable": true,
+      "forms": [
+        {
+          "rom": "Andhuke",
+          "te": "అందుకే",
+          "itemId": "w1x9h1ms1v3yo"
+        }
+      ],
+      "itemIds": [
+        "w1x9h1ms1v3yo"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.aithe",
+      "kind": "lexeme",
+      "rom": "Aithe",
+      "te": "అయితే",
+      "gloss": "then, in that case; so",
+      "pos": "conjunction",
+      "topic": "joining",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0j20l7u0e671"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.kabatti",
+      "kind": "lexeme",
+      "rom": "Kabatti",
+      "te": "కాబట్టి",
+      "gloss": "so, therefore",
+      "pos": "conjunction",
+      "topic": "joining",
+      "countable": true,
+      "forms": [
+        {
+          "rom": "Kabatti",
+          "te": "కాబట్టి",
+          "itemId": "w0i2v2vl075ct"
+        }
+      ],
+      "itemIds": [
+        "w0i2v2vl075ct"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.ledante",
+      "kind": "lexeme",
+      "rom": "Ledante",
+      "te": "లేదంటే",
+      "gloss": "otherwise",
+      "pos": "conjunction",
+      "topic": "joining",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w13riqyj1ym6s"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.mariyu",
+      "kind": "lexeme",
+      "rom": "Mariyu",
+      "te": "మరియు",
+      "gloss": "and (formal; written)",
+      "pos": "conjunction",
+      "topic": "joining",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1r8kf190ve1h"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.inka",
+      "kind": "lexeme",
+      "rom": "Inka",
+      "te": "ఇంకా",
+      "gloss": "and (also); still, yet; more",
+      "pos": "adverb",
+      "topic": "joining",
+      "countable": true,
+      "forms": [
+        {
+          "rom": "Inka",
+          "te": "ఇంకా",
+          "itemId": "w0kbhkf813fzt"
+        }
+      ],
+      "itemIds": [
+        "w0kbhkf813fzt"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.ika",
+      "kind": "lexeme",
+      "rom": "Ika",
+      "te": "ఇక",
+      "gloss": "now then; from now on",
+      "pos": "adverb",
+      "topic": "joining",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w12s1maq1izp1"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.malli",
+      "kind": "lexeme",
+      "rom": "Malli",
+      "te": "మళ్ళీ",
+      "gloss": "again",
+      "pos": "adverb",
+      "topic": "joining",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0x6fawf0z0q5"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.rendu",
+      "kind": "lexeme",
+      "rom": "Rendu",
+      "te": "రెండు",
+      "gloss": "two",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1otau3k05mwx"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.moodu",
+      "kind": "lexeme",
+      "rom": "Moodu",
+      "te": "మూడు",
+      "gloss": "three",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0dkyxz807cix"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.naalugu",
+      "kind": "lexeme",
+      "rom": "Naalugu",
+      "te": "నాలుగు",
+      "gloss": "four",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0oto4e1114a8"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.aidhu",
+      "kind": "lexeme",
+      "rom": "Aidhu",
+      "te": "ఐదు",
+      "gloss": "five",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1tolamf0q4e6"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.aaru",
+      "kind": "lexeme",
+      "rom": "Aaru",
+      "te": "ఆరు",
+      "gloss": "six",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1jv4k9f0zbdy"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.edu",
+      "kind": "lexeme",
+      "rom": "Edu",
+      "te": "ఏడు",
+      "gloss": "seven",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1foji590ibwg"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.enimidhi",
+      "kind": "lexeme",
+      "rom": "Enimidhi",
+      "te": "ఎనిమిది",
+      "gloss": "eight",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1hi1fkp0xnrh"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.thommidhi",
+      "kind": "lexeme",
+      "rom": "Thommidhi",
+      "te": "తొమ్మిది",
+      "gloss": "nine",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0k0m2np1ovru"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.padhi",
+      "kind": "lexeme",
+      "rom": "Padhi",
+      "te": "పది",
+      "gloss": "ten",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1nscocr0yorz"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.padhakondu",
+      "kind": "lexeme",
+      "rom": "Padhakondu",
+      "te": "పదకొండు",
+      "gloss": "eleven",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0ebgpvn1o553"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.pannendu",
+      "kind": "lexeme",
+      "rom": "Pannendu",
+      "te": "పన్నెండు",
+      "gloss": "twelve",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1hdvo2n0g7di"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.padhamoodu",
+      "kind": "lexeme",
+      "rom": "Padhamoodu",
+      "te": "పదమూడు",
+      "gloss": "thirteen",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0h8axs40nlht"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.padhnaalugu",
+      "kind": "lexeme",
+      "rom": "Padhnaalugu",
+      "te": "పద్నాలుగు",
+      "gloss": "fourteen",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w13kmku20hqui"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.padhihenu",
+      "kind": "lexeme",
+      "rom": "Padhihenu",
+      "te": "పదిహేను",
+      "gloss": "fifteen",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0y5a78w0urqs"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.padhahaaru",
+      "kind": "lexeme",
+      "rom": "Padhahaaru",
+      "te": "పదహారు",
+      "gloss": "sixteen",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0g0zljy1lucc"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.padhihedu",
+      "kind": "lexeme",
+      "rom": "Padhihedu",
+      "te": "పదిహేడు",
+      "gloss": "seventeen",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1aby4o50repl"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.paddhenimidhi",
+      "kind": "lexeme",
+      "rom": "Paddhenimidhi",
+      "te": "పద్దెనిమిది",
+      "gloss": "eighteen",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w00p8kio0u1zj"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.panthommidhi",
+      "kind": "lexeme",
+      "rom": "Panthommidhi",
+      "te": "పంతొమ్మిది",
+      "gloss": "nineteen",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0jkbxg90djgx"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.iravai",
+      "kind": "lexeme",
+      "rom": "Iravai",
+      "te": "ఇరవై",
+      "gloss": "twenty",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0zro2b818cne"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.muppai",
+      "kind": "lexeme",
+      "rom": "Muppai",
+      "te": "ముప్పై",
+      "gloss": "thirty",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w14j7pqg1l5sd"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.nalabhai",
+      "kind": "lexeme",
+      "rom": "Nalabhai",
+      "te": "నలభై",
+      "gloss": "forty",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1sfv2o51kbzl"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.yaabhai",
+      "kind": "lexeme",
+      "rom": "Yaabhai",
+      "te": "యాభై",
+      "gloss": "fifty",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0ffts2i0nl23"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.aravai",
+      "kind": "lexeme",
+      "rom": "Aravai",
+      "te": "అరవై",
+      "gloss": "sixty",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w123nl52001rv"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.debbai",
+      "kind": "lexeme",
+      "rom": "Debbai",
+      "te": "డెబ్బై",
+      "gloss": "seventy",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0f5ewky0lexp"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.enabhai",
+      "kind": "lexeme",
+      "rom": "Enabhai",
+      "te": "ఎనభై",
+      "gloss": "eighty",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1inzfxp1ybxi"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.thombhai",
+      "kind": "lexeme",
+      "rom": "Thombhai",
+      "te": "తొంభై",
+      "gloss": "ninety",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1sq2pm70yfao"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.vandha",
+      "kind": "lexeme",
+      "rom": "Vandha",
+      "te": "వంద",
+      "gloss": "a hundred",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0jg64kl1r6tw"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.veyyi",
+      "kind": "lexeme",
+      "rom": "Veyyi",
+      "te": "వెయ్యి",
+      "gloss": "a thousand",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0kdd62n0u4gf"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.laksha",
+      "kind": "lexeme",
+      "rom": "Laksha",
+      "te": "లక్ష",
+      "gloss": "a hundred thousand (lakh)",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w065ynov1t9ev"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.sagam",
+      "kind": "lexeme",
+      "rom": "Sagam",
+      "te": "సగం",
+      "gloss": "half",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0ogqbxb1bd8n"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.modhati",
+      "kind": "lexeme",
+      "rom": "Modhati",
+      "te": "మొదటి",
+      "gloss": "first",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0ptkwwm0uvs4"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.iddharu",
+      "kind": "lexeme",
+      "rom": "Iddharu",
+      "te": "ఇద్దరు",
+      "gloss": "two people",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1dxrh1v0oqx3"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.mugguru",
+      "kind": "lexeme",
+      "rom": "Mugguru",
+      "te": "ముగ్గురు",
+      "gloss": "three people",
+      "pos": "number",
+      "topic": "numbers",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w02lo6ok0vwe4"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.ivvaala",
+      "kind": "lexeme",
+      "rom": "Ivvaala",
+      "te": "ఇవ్వాళ",
+      "gloss": "today",
+      "pos": "adverb",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1rxop5f027ks"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.monna",
+      "kind": "lexeme",
+      "rom": "Monna",
+      "te": "మొన్న",
+      "gloss": "the day before yesterday; the other day",
+      "pos": "adverb",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0daijw7193s6"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.ellundi",
+      "kind": "lexeme",
+      "rom": "Ellundi",
+      "te": "ఎల్లుండి",
+      "gloss": "the day after tomorrow",
+      "pos": "adverb",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0l4w01q17f7g"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.ippude",
+      "kind": "lexeme",
+      "rom": "Ippude",
+      "te": "ఇప్పుడే",
+      "gloss": "right now; just now",
+      "pos": "adverb",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w07x73wb12o2o"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.poddhuna",
+      "kind": "lexeme",
+      "rom": "Poddhuna",
+      "te": "పొద్దున",
+      "gloss": "in the morning",
+      "pos": "adverb",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1hc44ni0jf17"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.madhyaahnam",
+      "kind": "lexeme",
+      "rom": "Madhyaahnam",
+      "te": "మధ్యాహ్నం",
+      "gloss": "in the afternoon",
+      "pos": "adverb",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0g1s5jh0odlg"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.saayanthram",
+      "kind": "lexeme",
+      "rom": "Saayanthram",
+      "te": "సాయంత్రం",
+      "gloss": "in the evening",
+      "pos": "adverb",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w19mpm000p9xa"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.raathri",
+      "kind": "lexeme",
+      "rom": "Raathri",
+      "te": "రాత్రి",
+      "gloss": "at night",
+      "pos": "adverb",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1kri7ji0kkji"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.thondharaga",
+      "kind": "lexeme",
+      "rom": "Thondharaga",
+      "te": "తొందరగా",
+      "gloss": "early; quickly",
+      "pos": "adverb",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0xlcxqd1l0gx"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.aalasyamga",
+      "kind": "lexeme",
+      "rom": "Aalasyamga",
+      "te": "ఆలస్యంగా",
+      "gloss": "late",
+      "pos": "adverb",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w157puqd0ss3u"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.ventane",
+      "kind": "lexeme",
+      "rom": "Ventane",
+      "te": "వెంటనే",
+      "gloss": "immediately",
+      "pos": "adverb",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1hblzzr0p120"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.eppudoo",
+      "kind": "lexeme",
+      "rom": "Eppudoo",
+      "te": "ఎప్పుడూ",
+      "gloss": "always; (with a negative) never",
+      "pos": "adverb",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0n36l3714eg9"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.appudappudu",
+      "kind": "lexeme",
+      "rom": "Appudappudu",
+      "te": "అప్పుడప్పుడు",
+      "gloss": "sometimes",
+      "pos": "adverb",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w052neqe06cto"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.prathi_roju",
+      "kind": "chunk",
+      "rom": "Prathi roju",
+      "te": "ప్రతి రోజు",
+      "gloss": "every day",
+      "pos": "adverb",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w08m3tqa0d4c4"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.ee_vaaram",
+      "kind": "chunk",
+      "rom": "Ee vaaram",
+      "te": "ఈ వారం",
+      "gloss": "this week",
+      "pos": "adverb",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1d6cbi71p2v7"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.vacche_vaaram",
+      "kind": "chunk",
+      "rom": "Vacche vaaram",
+      "te": "వచ్చే వారం",
+      "gloss": "next week",
+      "pos": "adverb",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w11zuab0051ln"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.poyina_vaaram",
+      "kind": "chunk",
+      "rom": "Poyina vaaram",
+      "te": "పోయిన వారం",
+      "gloss": "last week",
+      "pos": "adverb",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0jnsp9e1sd9j"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.roju",
+      "kind": "lexeme",
+      "rom": "Roju",
+      "te": "రోజు",
+      "gloss": "day",
+      "pos": "noun",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0ghvy4s1tkpq"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.vaaram",
+      "kind": "lexeme",
+      "rom": "Vaaram",
+      "te": "వారం",
+      "gloss": "week",
+      "pos": "noun",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1nf73sn1hrs1"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.nela",
+      "kind": "lexeme",
+      "rom": "Nela",
+      "te": "నెల",
+      "gloss": "month",
+      "pos": "noun",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0sr5tjm0l4u1"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.samvathsaram",
+      "kind": "lexeme",
+      "rom": "Samvathsaram",
+      "te": "సంవత్సరం",
+      "gloss": "year",
+      "pos": "noun",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0rmmsb60ldkw"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.ganta",
+      "kind": "lexeme",
+      "rom": "Ganta",
+      "te": "గంట",
+      "gloss": "hour; o'clock",
+      "pos": "noun",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0p1enbo0blou"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.nimisham",
+      "kind": "lexeme",
+      "rom": "Nimisham",
+      "te": "నిమిషం",
+      "gloss": "minute",
+      "pos": "noun",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0q4kcdd16m3h"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.time",
+      "kind": "lexeme",
+      "rom": "Time",
+      "te": "టైమ్",
+      "gloss": "time",
+      "pos": "noun",
+      "topic": "time",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0mtw7ew1jt6p"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.weekend",
+      "kind": "lexeme",
+      "rom": "Weekend",
+      "te": "వీకెండ్",
+      "gloss": "the weekend",
+      "pos": "noun",
+      "topic": "time",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1pd72300v2n8"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.somavaaram",
+      "kind": "lexeme",
+      "rom": "Somavaaram",
+      "te": "సోమవారం",
+      "gloss": "Monday",
+      "pos": "noun",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1n9vxf20ckuk"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.mangalavaaram",
+      "kind": "lexeme",
+      "rom": "Mangalavaaram",
+      "te": "మంగళవారం",
+      "gloss": "Tuesday",
+      "pos": "noun",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0401uzt1t4av"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.budhavaaram",
+      "kind": "lexeme",
+      "rom": "Budhavaaram",
+      "te": "బుధవారం",
+      "gloss": "Wednesday",
+      "pos": "noun",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0qr168v03ex4"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.guruvaaram",
+      "kind": "lexeme",
+      "rom": "Guruvaaram",
+      "te": "గురువారం",
+      "gloss": "Thursday",
+      "pos": "noun",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0loez7c1aabz"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.shukravaaram",
+      "kind": "lexeme",
+      "rom": "Shukravaaram",
+      "te": "శుక్రవారం",
+      "gloss": "Friday",
+      "pos": "noun",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1vo9ham01ggm"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.shanivaaram",
+      "kind": "lexeme",
+      "rom": "Shanivaaram",
+      "te": "శనివారం",
+      "gloss": "Saturday",
+      "pos": "noun",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w15petes01x1z"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.aadhivaaram",
+      "kind": "lexeme",
+      "rom": "Aadhivaaram",
+      "te": "ఆదివారం",
+      "gloss": "Sunday",
+      "pos": "noun",
+      "topic": "time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1c3qa3y1fo7g"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.amma",
+      "kind": "lexeme",
+      "rom": "Amma",
+      "te": "అమ్మ",
+      "gloss": "mother, mom",
+      "pos": "noun",
+      "topic": "family",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w04e6o1u0xndf"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.naanna",
+      "kind": "lexeme",
+      "rom": "Naanna",
+      "te": "నాన్న",
+      "gloss": "father, dad",
+      "pos": "noun",
+      "topic": "family",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0xm5rq904tu2"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.anna",
+      "kind": "lexeme",
+      "rom": "Anna",
+      "te": "అన్న",
+      "gloss": "elder brother",
+      "pos": "noun",
+      "topic": "family",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0u4l7rq1qfrs"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.annayya",
+      "kind": "lexeme",
+      "rom": "Annayya",
+      "te": "అన్నయ్య",
+      "gloss": "elder brother (affectionate / respectful)",
+      "pos": "noun",
+      "topic": "family",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0hso6xj1ljdo"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.akka",
+      "kind": "lexeme",
+      "rom": "Akka",
+      "te": "అక్క",
+      "gloss": "elder sister",
+      "pos": "noun",
+      "topic": "family",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0esone20ny7l"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.thammudu",
+      "kind": "lexeme",
+      "rom": "Thammudu",
+      "te": "తమ్ముడు",
+      "gloss": "younger brother",
+      "pos": "noun",
+      "topic": "family",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w02xbqss0904k"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.chelli",
+      "kind": "lexeme",
+      "rom": "Chelli",
+      "te": "చెల్లి",
+      "gloss": "younger sister",
+      "pos": "noun",
+      "topic": "family",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0ktunpw1r5lo"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.bhaarya",
+      "kind": "lexeme",
+      "rom": "Bhaarya",
+      "te": "భార్య",
+      "gloss": "wife",
+      "pos": "noun",
+      "topic": "family",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w18dm75v1wbw0"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.bhartha",
+      "kind": "lexeme",
+      "rom": "Bhartha",
+      "te": "భర్త",
+      "gloss": "husband",
+      "pos": "noun",
+      "topic": "family",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0oudaay1ih3d"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.koduku",
+      "kind": "lexeme",
+      "rom": "Koduku",
+      "te": "కొడుకు",
+      "gloss": "son",
+      "pos": "noun",
+      "topic": "family",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0hoqui90pvhf"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.koothuru",
+      "kind": "lexeme",
+      "rom": "Koothuru",
+      "te": "కూతురు",
+      "gloss": "daughter",
+      "pos": "noun",
+      "topic": "family",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w01dgwj106o69"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.pillalu",
+      "kind": "lexeme",
+      "rom": "Pillalu",
+      "te": "పిల్లలు",
+      "gloss": "children, kids",
+      "pos": "noun",
+      "topic": "family",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0omivbf14afk"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.paapa",
+      "kind": "lexeme",
+      "rom": "Paapa",
+      "te": "పాప",
+      "gloss": "baby; little girl",
+      "pos": "noun",
+      "topic": "family",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0tk9mnw02vdk"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.thaatha",
+      "kind": "lexeme",
+      "rom": "Thaatha",
+      "te": "తాత",
+      "gloss": "grandfather",
+      "pos": "noun",
+      "topic": "family",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1bkk2t00io8v"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.ammamma",
+      "kind": "lexeme",
+      "rom": "Ammamma",
+      "te": "అమ్మమ్మ",
+      "gloss": "grandmother (mother's mother)",
+      "pos": "noun",
+      "topic": "family",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w07qi59b0nen4"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.naanamma",
+      "kind": "lexeme",
+      "rom": "Naanamma",
+      "te": "నానమ్మ",
+      "gloss": "grandmother (father's mother)",
+      "pos": "noun",
+      "topic": "family",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1y0vlwt08orl"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.maavayya",
+      "kind": "lexeme",
+      "rom": "Maavayya",
+      "te": "మావయ్య",
+      "gloss": "uncle (mother's brother); father-in-law",
+      "pos": "noun",
+      "topic": "family",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0g634xu0ketw"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.atthayya",
+      "kind": "lexeme",
+      "rom": "Atthayya",
+      "te": "అత్తయ్య",
+      "gloss": "aunt (father's sister); mother-in-law",
+      "pos": "noun",
+      "topic": "family",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0cibg9r1stke"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.kutumbam",
+      "kind": "lexeme",
+      "rom": "Kutumbam",
+      "te": "కుటుంబం",
+      "gloss": "family",
+      "pos": "noun",
+      "topic": "family",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0e9dx4w05x2q"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.abbaayi",
+      "kind": "lexeme",
+      "rom": "Abbaayi",
+      "te": "అబ్బాయి",
+      "gloss": "boy; young man",
+      "pos": "noun",
+      "topic": "people",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0m7bbva1pehx"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.ammaayi",
+      "kind": "lexeme",
+      "rom": "Ammaayi",
+      "te": "అమ్మాయి",
+      "gloss": "girl; young woman",
+      "pos": "noun",
+      "topic": "people",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w18e51y20p9yu"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.manishi",
+      "kind": "lexeme",
+      "rom": "Manishi",
+      "te": "మనిషి",
+      "gloss": "person",
+      "pos": "noun",
+      "topic": "people",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0tovu830xgzk"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.snehithudu",
+      "kind": "lexeme",
+      "rom": "Snehithudu",
+      "te": "స్నేహితుడు",
+      "gloss": "friend (male)",
+      "pos": "noun",
+      "topic": "people",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1g38c990dcr5"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.snehithuraalu",
+      "kind": "lexeme",
+      "rom": "Snehithuraalu",
+      "te": "స్నేహితురాలు",
+      "gloss": "friend (female)",
+      "pos": "noun",
+      "topic": "people",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1ujj7us1pvux"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.doctor",
+      "kind": "lexeme",
+      "rom": "Doctor",
+      "te": "డాక్టర్",
+      "gloss": "doctor",
+      "pos": "noun",
+      "topic": "people",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1alpu4j1uuu6"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.teacher",
+      "kind": "lexeme",
+      "rom": "Teacher",
+      "te": "టీచర్",
+      "gloss": "teacher",
+      "pos": "noun",
+      "topic": "people",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0m4l3wa1gh7q"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.boss",
+      "kind": "lexeme",
+      "rom": "Boss",
+      "te": "బాస్",
+      "gloss": "boss",
+      "pos": "noun",
+      "topic": "people",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0ji4men0gnci"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.driver",
+      "kind": "lexeme",
+      "rom": "Driver",
+      "te": "డ్రైవర్",
+      "gloss": "driver",
+      "pos": "noun",
+      "topic": "people",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w18mbckg12c5a"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.student",
+      "kind": "lexeme",
+      "rom": "Student",
+      "te": "స్టూడెంట్",
+      "gloss": "student",
+      "pos": "noun",
+      "topic": "people",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0m45rgz1qnzd"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.sir",
+      "kind": "lexeme",
+      "rom": "Sir",
+      "te": "సార్",
+      "gloss": "sir (addressing a man politely)",
+      "pos": "noun",
+      "topic": "people",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w02t9dxn1lt1k"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.madam",
+      "kind": "lexeme",
+      "rom": "Madam",
+      "te": "మేడమ్",
+      "gloss": "madam (addressing a woman politely)",
+      "pos": "noun",
+      "topic": "people",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1t6k2rd0wdga"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.peru",
+      "kind": "lexeme",
+      "rom": "Peru",
+      "te": "పేరు",
+      "gloss": "name",
+      "pos": "noun",
+      "topic": "people",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1wlzzpq0x7u9"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.vayasu",
+      "kind": "lexeme",
+      "rom": "Vayasu",
+      "te": "వయసు",
+      "gloss": "age",
+      "pos": "noun",
+      "topic": "people",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0mou63h1wvdn"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.pelli",
+      "kind": "lexeme",
+      "rom": "Pelli",
+      "te": "పెళ్ళి",
+      "gloss": "wedding; marriage",
+      "pos": "noun",
+      "topic": "people",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1gz458g0hw37"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.illu",
+      "kind": "lexeme",
+      "rom": "Illu",
+      "te": "ఇల్లు",
+      "gloss": "house, home",
+      "pos": "noun",
+      "topic": "places",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1b9akob1s5k2"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.ooru",
+      "kind": "lexeme",
+      "rom": "Ooru",
+      "te": "ఊరు",
+      "gloss": "town; hometown",
+      "pos": "noun",
+      "topic": "places",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0bdid7b1pi0k"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.gudi",
+      "kind": "lexeme",
+      "rom": "Gudi",
+      "te": "గుడి",
+      "gloss": "temple",
+      "pos": "noun",
+      "topic": "places",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0ui7xlq1q7om"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.gadhi",
+      "kind": "lexeme",
+      "rom": "Gadhi",
+      "te": "గది",
+      "gloss": "room",
+      "pos": "noun",
+      "topic": "places",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0xz1f0012d2n"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.vantagadhi",
+      "kind": "lexeme",
+      "rom": "Vantagadhi",
+      "te": "వంటగది",
+      "gloss": "kitchen",
+      "pos": "noun",
+      "topic": "places",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1uh9jmc1mqyi"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.dhukaanam",
+      "kind": "lexeme",
+      "rom": "Dhukaanam",
+      "te": "దుకాణం",
+      "gloss": "shop, store",
+      "pos": "noun",
+      "topic": "places",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1lspa7p0gq8x"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.aasupathri",
+      "kind": "lexeme",
+      "rom": "Aasupathri",
+      "te": "ఆసుపత్రి",
+      "gloss": "hospital (native word)",
+      "pos": "noun",
+      "topic": "places",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0tjqmo50eq1v"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.palletooru",
+      "kind": "lexeme",
+      "rom": "Palletooru",
+      "te": "పల్లెటూరు",
+      "gloss": "village",
+      "pos": "noun",
+      "topic": "places",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w02jkat705bj2"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.dhesham",
+      "kind": "lexeme",
+      "rom": "Dhesham",
+      "te": "దేశం",
+      "gloss": "country",
+      "pos": "noun",
+      "topic": "places",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0fp9w810bzp3"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.thota",
+      "kind": "lexeme",
+      "rom": "Thota",
+      "te": "తోట",
+      "gloss": "garden",
+      "pos": "noun",
+      "topic": "places",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1wd4uyw1os80"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.roddu",
+      "kind": "lexeme",
+      "rom": "Roddu",
+      "te": "రోడ్డు",
+      "gloss": "road, street",
+      "pos": "noun",
+      "topic": "places",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w01whcx70tnvp"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.school",
+      "kind": "lexeme",
+      "rom": "School",
+      "te": "స్కూల్",
+      "gloss": "school",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0vibbg30cn71"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.college",
+      "kind": "lexeme",
+      "rom": "College",
+      "te": "కాలేజ్",
+      "gloss": "college",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1g0vutl1t572"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.class",
+      "kind": "lexeme",
+      "rom": "Class",
+      "te": "క్లాస్",
+      "gloss": "class (lesson)",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0amlmmr1cpab"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.hospital",
+      "kind": "lexeme",
+      "rom": "Hospital",
+      "te": "హాస్పిటల్",
+      "gloss": "hospital",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w13yz3z70khgl"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.medical_shop",
+      "kind": "lexeme",
+      "rom": "Medical shop",
+      "te": "మెడికల్ షాప్",
+      "gloss": "pharmacy",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0odgq6c1koa6"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.bank",
+      "kind": "lexeme",
+      "rom": "Bank",
+      "te": "బ్యాంక్",
+      "gloss": "bank",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0wne9mw0gch2"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.market",
+      "kind": "lexeme",
+      "rom": "Market",
+      "te": "మార్కెట్",
+      "gloss": "market",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0zamfii04sbm"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.shop",
+      "kind": "lexeme",
+      "rom": "Shop",
+      "te": "షాప్",
+      "gloss": "shop",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1tvf8gu0z8gg"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.restaurant",
+      "kind": "lexeme",
+      "rom": "Restaurant",
+      "te": "రెస్టారెంట్",
+      "gloss": "restaurant",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0zkr8m60n336"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.hotel",
+      "kind": "lexeme",
+      "rom": "Hotel",
+      "te": "హోటల్",
+      "gloss": "hotel; eatery",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1wpubhi0akb6"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.station",
+      "kind": "lexeme",
+      "rom": "Station",
+      "te": "స్టేషన్",
+      "gloss": "station",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0fn35iz1r158"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.bus_stop",
+      "kind": "lexeme",
+      "rom": "Bus stop",
+      "te": "బస్ స్టాప్",
+      "gloss": "bus stop",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1mduae41jk7b"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.airport",
+      "kind": "lexeme",
+      "rom": "Airport",
+      "te": "ఎయిర్పోర్ట్",
+      "gloss": "airport",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0pefu6d1r3ka"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.bathroom",
+      "kind": "lexeme",
+      "rom": "Bathroom",
+      "te": "బాత్రూమ్",
+      "gloss": "bathroom, toilet",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1frmgtc17d7k"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.hall",
+      "kind": "lexeme",
+      "rom": "Hall",
+      "te": "హాల్",
+      "gloss": "living room",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1wgiec40aquy"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.theatre",
+      "kind": "lexeme",
+      "rom": "Theatre",
+      "te": "థియేటర్",
+      "gloss": "cinema (theatre)",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1i7jkzy0b3k1"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.city",
+      "kind": "lexeme",
+      "rom": "City",
+      "te": "సిటీ",
+      "gloss": "city",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w12gjs5s121bm"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.india",
+      "kind": "lexeme",
+      "rom": "India",
+      "te": "ఇండియా",
+      "gloss": "India",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1qmljp20x171"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.america",
+      "kind": "lexeme",
+      "rom": "America",
+      "te": "అమెరికా",
+      "gloss": "America, the US",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1r5tywf005bc"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.hyderabad",
+      "kind": "lexeme",
+      "rom": "Hyderabad",
+      "te": "హైదరాబాద్",
+      "gloss": "Hyderabad",
+      "pos": "noun",
+      "topic": "places",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1t5xmga09dog"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.thalupu",
+      "kind": "lexeme",
+      "rom": "Thalupu",
+      "te": "తలుపు",
+      "gloss": "door",
+      "pos": "noun",
+      "topic": "home",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w11215hu0srgk"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.kitiki",
+      "kind": "lexeme",
+      "rom": "Kitiki",
+      "te": "కిటికీ",
+      "gloss": "window",
+      "pos": "noun",
+      "topic": "home",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0x9kqt11xwv1"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.table",
+      "kind": "lexeme",
+      "rom": "Table",
+      "te": "టేబుల్",
+      "gloss": "table",
+      "pos": "noun",
+      "topic": "home",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w06m4cia1y2fo"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.kurchi",
+      "kind": "lexeme",
+      "rom": "Kurchi",
+      "te": "కుర్చీ",
+      "gloss": "chair",
+      "pos": "noun",
+      "topic": "home",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w10pk1zh1p26c"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.mancham",
+      "kind": "lexeme",
+      "rom": "Mancham",
+      "te": "మంచం",
+      "gloss": "bed",
+      "pos": "noun",
+      "topic": "home",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1nqul8q0glap"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.fan",
+      "kind": "lexeme",
+      "rom": "Fan",
+      "te": "ఫ్యాన్",
+      "gloss": "fan",
+      "pos": "noun",
+      "topic": "home",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w19uddcg0kgpl"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.light",
+      "kind": "lexeme",
+      "rom": "Light",
+      "te": "లైట్",
+      "gloss": "light",
+      "pos": "noun",
+      "topic": "home",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w06q0kwc0h23f"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.ac",
+      "kind": "lexeme",
+      "rom": "AC",
+      "te": "ఏసీ",
+      "gloss": "air conditioner",
+      "pos": "noun",
+      "topic": "home",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1lglp970lczb"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.fridge",
+      "kind": "lexeme",
+      "rom": "Fridge",
+      "te": "ఫ్రిజ్",
+      "gloss": "fridge",
+      "pos": "noun",
+      "topic": "home",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w001k1l816krl"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.tv",
+      "kind": "lexeme",
+      "rom": "TV",
+      "te": "టీవీ",
+      "gloss": "TV",
+      "pos": "noun",
+      "topic": "home",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0sx746c1l7lq"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.glass",
+      "kind": "lexeme",
+      "rom": "Glass",
+      "te": "గ్లాస్",
+      "gloss": "glass, tumbler",
+      "pos": "noun",
+      "topic": "home",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1vwn6nd17vfx"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.plate",
+      "kind": "lexeme",
+      "rom": "Plate",
+      "te": "ప్లేట్",
+      "gloss": "plate",
+      "pos": "noun",
+      "topic": "home",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1wenwbo19gkb"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.ginnelu",
+      "kind": "lexeme",
+      "rom": "Ginnelu",
+      "te": "గిన్నెలు",
+      "gloss": "dishes, pots and pans",
+      "pos": "noun",
+      "topic": "home",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w158vxno0pi9p"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.sabbu",
+      "kind": "lexeme",
+      "rom": "Sabbu",
+      "te": "సబ్బు",
+      "gloss": "soap",
+      "pos": "noun",
+      "topic": "home",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1hr9zfa0s53i"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.godugu",
+      "kind": "lexeme",
+      "rom": "Godugu",
+      "te": "గొడుగు",
+      "gloss": "umbrella",
+      "pos": "noun",
+      "topic": "home",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w15a35t9033ah"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.thaalam_chevi",
+      "kind": "chunk",
+      "rom": "Thaalam chevi",
+      "te": "తాళం చెవి",
+      "gloss": "key",
+      "pos": "noun",
+      "topic": "home",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1cnd4fn0ke07"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.water_bottle",
+      "kind": "lexeme",
+      "rom": "Water bottle",
+      "te": "వాటర్ బాటిల్",
+      "gloss": "water bottle",
+      "pos": "noun",
+      "topic": "home",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1q1w16y0kips"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.bag",
+      "kind": "lexeme",
+      "rom": "Bag",
+      "te": "బ్యాగ్",
+      "gloss": "bag",
+      "pos": "noun",
+      "topic": "home",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1i5xc9o13a24"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.pusthakam",
+      "kind": "lexeme",
+      "rom": "Pusthakam",
+      "te": "పుస్తకం",
+      "gloss": "book",
+      "pos": "noun",
+      "topic": "home",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w12lpiwj1olw8"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.book",
+      "kind": "lexeme",
+      "rom": "Book",
+      "te": "బుక్",
+      "gloss": "book",
+      "pos": "noun",
+      "topic": "home",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0exta8f10a9q"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.pen",
+      "kind": "lexeme",
+      "rom": "Pen",
+      "te": "పెన్",
+      "gloss": "pen",
+      "pos": "noun",
+      "topic": "home",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w16lsetx04lrl"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.paper",
+      "kind": "lexeme",
+      "rom": "Paper",
+      "te": "పేపర్",
+      "gloss": "paper; newspaper",
+      "pos": "noun",
+      "topic": "home",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1h8fpgy0ql97"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.photo",
+      "kind": "lexeme",
+      "rom": "Photo",
+      "te": "ఫోటో",
+      "gloss": "photo",
+      "pos": "noun",
+      "topic": "home",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1jqf0bi0xroj"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.gift",
+      "kind": "lexeme",
+      "rom": "Gift",
+      "te": "గిఫ్ట్",
+      "gloss": "gift, present",
+      "pos": "noun",
+      "topic": "home",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w10q7q7k14egm"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.letter",
+      "kind": "lexeme",
+      "rom": "Letter",
+      "te": "లెటర్",
+      "gloss": "letter",
+      "pos": "noun",
+      "topic": "home",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0boe6d80a22a"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.music",
+      "kind": "lexeme",
+      "rom": "Music",
+      "te": "మ్యూజిక్",
+      "gloss": "music",
+      "pos": "noun",
+      "topic": "home",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0bgbeml1jd46"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.paatalu",
+      "kind": "lexeme",
+      "rom": "Paatalu",
+      "te": "పాటలు",
+      "gloss": "songs",
+      "pos": "noun",
+      "topic": "home",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0t4ntjq0t0cl"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.cricket",
+      "kind": "lexeme",
+      "rom": "Cricket",
+      "te": "క్రికెట్",
+      "gloss": "cricket",
+      "pos": "noun",
+      "topic": "home",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1153yga1l8ii"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.battalu",
+      "kind": "lexeme",
+      "rom": "Battalu",
+      "te": "బట్టలు",
+      "gloss": "clothes",
+      "pos": "noun",
+      "topic": "clothes",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1yb27jm1m2n3"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.shirt",
+      "kind": "lexeme",
+      "rom": "Shirt",
+      "te": "షర్ట్",
+      "gloss": "shirt",
+      "pos": "noun",
+      "topic": "clothes",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1e1bn301ho4v"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.cheera",
+      "kind": "lexeme",
+      "rom": "Cheera",
+      "te": "చీర",
+      "gloss": "sari",
+      "pos": "noun",
+      "topic": "clothes",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1dagbpw0xcat"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.cheppulu",
+      "kind": "lexeme",
+      "rom": "Cheppulu",
+      "te": "చెప్పులు",
+      "gloss": "sandals, slippers",
+      "pos": "noun",
+      "topic": "clothes",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w18e85av0mli4"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.shoes",
+      "kind": "lexeme",
+      "rom": "Shoes",
+      "te": "షూస్",
+      "gloss": "shoes",
+      "pos": "noun",
+      "topic": "clothes",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0ecxd5w1gn2z"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.kalla_jodu",
+      "kind": "chunk",
+      "rom": "Kalla jodu",
+      "te": "కళ్ళ జోడు",
+      "gloss": "glasses, spectacles",
+      "pos": "noun",
+      "topic": "clothes",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1qp7eul01n2l"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.watch",
+      "kind": "lexeme",
+      "rom": "Watch",
+      "te": "వాచ్",
+      "gloss": "wristwatch",
+      "pos": "noun",
+      "topic": "clothes",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0juvtsw1qgg8"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.pani",
+      "kind": "lexeme",
+      "rom": "Pani",
+      "te": "పని",
+      "gloss": "work; a job to do",
+      "pos": "noun",
+      "topic": "work",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0oarhrl0yr3w"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.job",
+      "kind": "lexeme",
+      "rom": "Job",
+      "te": "జాబ్",
+      "gloss": "job",
+      "pos": "noun",
+      "topic": "work",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w01ng7zf0mvug"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.udhyogam",
+      "kind": "lexeme",
+      "rom": "Udhyogam",
+      "te": "ఉద్యోగం",
+      "gloss": "job, employment",
+      "pos": "noun",
+      "topic": "work",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1lbw3u31ciob"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.jeetham",
+      "kind": "lexeme",
+      "rom": "Jeetham",
+      "te": "జీతం",
+      "gloss": "salary",
+      "pos": "noun",
+      "topic": "work",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0a7k1xk0s41s"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.selavu",
+      "kind": "lexeme",
+      "rom": "Selavu",
+      "te": "సెలవు",
+      "gloss": "holiday; day off, leave",
+      "pos": "noun",
+      "topic": "work",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1nt50ak05ied"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.meeting",
+      "kind": "lexeme",
+      "rom": "Meeting",
+      "te": "మీటింగ్",
+      "gloss": "meeting",
+      "pos": "noun",
+      "topic": "work",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1g5kip80j107"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.laptop",
+      "kind": "lexeme",
+      "rom": "Laptop",
+      "te": "ల్యాప్టాప్",
+      "gloss": "laptop",
+      "pos": "noun",
+      "topic": "work",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1fkvl4z1eiqs"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.computer",
+      "kind": "lexeme",
+      "rom": "Computer",
+      "te": "కంప్యూటర్",
+      "gloss": "computer",
+      "pos": "noun",
+      "topic": "work",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1h1mh4h17nqz"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.charger",
+      "kind": "lexeme",
+      "rom": "Charger",
+      "te": "ఛార్జర్",
+      "gloss": "charger",
+      "pos": "noun",
+      "topic": "work",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w052fyhr1mbwg"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.mail",
+      "kind": "lexeme",
+      "rom": "Mail",
+      "te": "మెయిల్",
+      "gloss": "email",
+      "pos": "noun",
+      "topic": "work",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1tnl2yp1whlc"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.internet",
+      "kind": "lexeme",
+      "rom": "Internet",
+      "te": "ఇంటర్నెట్",
+      "gloss": "internet",
+      "pos": "noun",
+      "topic": "work",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w18644ix06dtn"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.wifi",
+      "kind": "lexeme",
+      "rom": "WiFi",
+      "te": "వైఫై",
+      "gloss": "Wi-Fi",
+      "pos": "noun",
+      "topic": "work",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w19wvt8w0g2va"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.number",
+      "kind": "lexeme",
+      "rom": "Number",
+      "te": "నంబర్",
+      "gloss": "number (phone number)",
+      "pos": "noun",
+      "topic": "work",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w103v6zf02787"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.exam",
+      "kind": "lexeme",
+      "rom": "Exam",
+      "te": "ఎగ్జామ్",
+      "gloss": "exam",
+      "pos": "noun",
+      "topic": "work",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1md84br0j7lk"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.bus",
+      "kind": "lexeme",
+      "rom": "Bus",
+      "te": "బస్",
+      "gloss": "bus",
+      "pos": "noun",
+      "topic": "transport",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w19lbivx0t1yu"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.train",
+      "kind": "lexeme",
+      "rom": "Train",
+      "te": "ట్రైన్",
+      "gloss": "train",
+      "pos": "noun",
+      "topic": "transport",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1cac8ep1q1fo"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.auto",
+      "kind": "lexeme",
+      "rom": "Auto",
+      "te": "ఆటో",
+      "gloss": "auto-rickshaw",
+      "pos": "noun",
+      "topic": "transport",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0glsjwi18p8s"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.car",
+      "kind": "lexeme",
+      "rom": "Car",
+      "te": "కార్",
+      "gloss": "car",
+      "pos": "noun",
+      "topic": "transport",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1onswjq0qmab"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.bike",
+      "kind": "lexeme",
+      "rom": "Bike",
+      "te": "బైక్",
+      "gloss": "motorbike",
+      "pos": "noun",
+      "topic": "transport",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1gjeewo0wzt6"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.bandi",
+      "kind": "lexeme",
+      "rom": "Bandi",
+      "te": "బండి",
+      "gloss": "vehicle (bike, scooter, cart)",
+      "pos": "noun",
+      "topic": "transport",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1cj8db41w6y9"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.cab",
+      "kind": "lexeme",
+      "rom": "Cab",
+      "te": "క్యాబ్",
+      "gloss": "taxi, cab",
+      "pos": "noun",
+      "topic": "transport",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w11bfg3m0zrrl"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.metro",
+      "kind": "lexeme",
+      "rom": "Metro",
+      "te": "మెట్రో",
+      "gloss": "metro (train)",
+      "pos": "noun",
+      "topic": "transport",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0h6dhkb1wqgj"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.ticket",
+      "kind": "lexeme",
+      "rom": "Ticket",
+      "te": "టికెట్",
+      "gloss": "ticket",
+      "pos": "noun",
+      "topic": "transport",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1abwb1r0b86s"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.traffic",
+      "kind": "lexeme",
+      "rom": "Traffic",
+      "te": "ట్రాఫిక్",
+      "gloss": "traffic",
+      "pos": "noun",
+      "topic": "transport",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0c51jlk07grn"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.dhaari",
+      "kind": "lexeme",
+      "rom": "Dhaari",
+      "te": "దారి",
+      "gloss": "way, route",
+      "pos": "noun",
+      "topic": "transport",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0q9n66b1p41u"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.dabbulu",
+      "kind": "lexeme",
+      "rom": "Dabbulu",
+      "te": "డబ్బులు",
+      "gloss": "money",
+      "pos": "noun",
+      "topic": "shopping",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0r5gsmg1st9k"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.roopaayalu",
+      "kind": "lexeme",
+      "rom": "Roopaayalu",
+      "te": "రూపాయలు",
+      "gloss": "rupees",
+      "pos": "noun",
+      "topic": "shopping",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1uglrr80r4q0"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.chillara",
+      "kind": "lexeme",
+      "rom": "Chillara",
+      "te": "చిల్లర",
+      "gloss": "change (coins, small notes)",
+      "pos": "noun",
+      "topic": "shopping",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w16udsym0vky7"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.dhara",
+      "kind": "lexeme",
+      "rom": "Dhara",
+      "te": "ధర",
+      "gloss": "price",
+      "pos": "noun",
+      "topic": "shopping",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0be8wmh18t7p"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.cash",
+      "kind": "lexeme",
+      "rom": "Cash",
+      "te": "క్యాష్",
+      "gloss": "cash",
+      "pos": "noun",
+      "topic": "shopping",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0ams51t0zuv8"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.card",
+      "kind": "lexeme",
+      "rom": "Card",
+      "te": "కార్డ్",
+      "gloss": "card (bank card)",
+      "pos": "noun",
+      "topic": "shopping",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w186btiw03gpn"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.bill",
+      "kind": "lexeme",
+      "rom": "Bill",
+      "te": "బిల్",
+      "gloss": "bill",
+      "pos": "noun",
+      "topic": "shopping",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0o3vhca1b7ed"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.rent",
+      "kind": "lexeme",
+      "rom": "Rent",
+      "te": "రెంట్",
+      "gloss": "rent",
+      "pos": "noun",
+      "topic": "shopping",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1k79viu0iy7j"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.vaana",
+      "kind": "lexeme",
+      "rom": "Vaana",
+      "te": "వాన",
+      "gloss": "rain",
+      "pos": "noun",
+      "topic": "weather",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1lr9n1z0nwy9"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.gaali",
+      "kind": "lexeme",
+      "rom": "Gaali",
+      "te": "గాలి",
+      "gloss": "wind; air",
+      "pos": "noun",
+      "topic": "weather",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0sxqdts0q27c"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.chettu",
+      "kind": "lexeme",
+      "rom": "Chettu",
+      "te": "చెట్టు",
+      "gloss": "tree",
+      "pos": "noun",
+      "topic": "nature",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0ew4dbm15knd"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.puvvu",
+      "kind": "lexeme",
+      "rom": "Puvvu",
+      "te": "పువ్వు",
+      "gloss": "flower",
+      "pos": "noun",
+      "topic": "nature",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w17ufiov1dl2x"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.kukka",
+      "kind": "lexeme",
+      "rom": "Kukka",
+      "te": "కుక్క",
+      "gloss": "dog",
+      "pos": "noun",
+      "topic": "nature",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0cben3l0xure"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.pilli",
+      "kind": "lexeme",
+      "rom": "Pilli",
+      "te": "పిల్లి",
+      "gloss": "cat",
+      "pos": "noun",
+      "topic": "nature",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1h1o7jj0esgk"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.nadhi",
+      "kind": "lexeme",
+      "rom": "Nadhi",
+      "te": "నది",
+      "gloss": "river",
+      "pos": "noun",
+      "topic": "nature",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0udvrkh0nyff"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.jwaram",
+      "kind": "lexeme",
+      "rom": "Jwaram",
+      "te": "జ్వరం",
+      "gloss": "fever",
+      "pos": "noun",
+      "topic": "body",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0phfxsa1iqfc"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.dhaggu",
+      "kind": "lexeme",
+      "rom": "Dhaggu",
+      "te": "దగ్గు",
+      "gloss": "cough",
+      "pos": "noun",
+      "topic": "body",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0rdov2s1e542"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.jalubu",
+      "kind": "lexeme",
+      "rom": "Jalubu",
+      "te": "జలుబు",
+      "gloss": "a cold",
+      "pos": "noun",
+      "topic": "body",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1r041tk01v7f"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.noppi",
+      "kind": "lexeme",
+      "rom": "Noppi",
+      "te": "నొప్పి",
+      "gloss": "pain, ache",
+      "pos": "noun",
+      "topic": "body",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1l94the1p3l5"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.mandhu",
+      "kind": "lexeme",
+      "rom": "Mandhu",
+      "te": "మందు",
+      "gloss": "medicine",
+      "pos": "noun",
+      "topic": "body",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0lveo0b1rg1c"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.tablet",
+      "kind": "lexeme",
+      "rom": "Tablet",
+      "te": "టాబ్లెట్",
+      "gloss": "tablet, pill",
+      "pos": "noun",
+      "topic": "body",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0qjanlw1bn09"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.dhebba",
+      "kind": "lexeme",
+      "rom": "Dhebba",
+      "te": "దెబ్బ",
+      "gloss": "injury; a blow",
+      "pos": "noun",
+      "topic": "body",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0onu79n17eqd"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.annam",
+      "kind": "lexeme",
+      "rom": "Annam",
+      "te": "అన్నం",
+      "gloss": "rice (cooked)",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w105tbzw1rdm8"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.koora",
+      "kind": "lexeme",
+      "rom": "Koora",
+      "te": "కూర",
+      "gloss": "curry",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1j1epz70uc87"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.pappu",
+      "kind": "lexeme",
+      "rom": "Pappu",
+      "te": "పప్పు",
+      "gloss": "dal (lentils)",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0vrkq840pxmf"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.chaaru",
+      "kind": "lexeme",
+      "rom": "Chaaru",
+      "te": "చారు",
+      "gloss": "rasam (thin tamarind soup)",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w18si3xd0t03c"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.perugu",
+      "kind": "lexeme",
+      "rom": "Perugu",
+      "te": "పెరుగు",
+      "gloss": "curd, yogurt",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1nausv51idk9"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.pacchadi",
+      "kind": "lexeme",
+      "rom": "Pacchadi",
+      "te": "పచ్చడి",
+      "gloss": "chutney, pickle",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w134fedd15d7k"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.roti",
+      "kind": "lexeme",
+      "rom": "Roti",
+      "te": "రోటీ",
+      "gloss": "roti (flatbread)",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0knw09w0j8j6"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.chapaathi",
+      "kind": "lexeme",
+      "rom": "Chapaathi",
+      "te": "చపాతీ",
+      "gloss": "chapati",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0mjkwoo1x2hj"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.biryani",
+      "kind": "lexeme",
+      "rom": "Biryani",
+      "te": "బిర్యానీ",
+      "gloss": "biryani",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1ljawxh0ukag"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.idli",
+      "kind": "lexeme",
+      "rom": "Idli",
+      "te": "ఇడ్లీ",
+      "gloss": "idli",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1cjxxy30k6lf"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.dhosa",
+      "kind": "lexeme",
+      "rom": "Dhosa",
+      "te": "దోస",
+      "gloss": "dosa",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0kw7qrf1ufr9"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.upma",
+      "kind": "lexeme",
+      "rom": "Upma",
+      "te": "ఉప్మా",
+      "gloss": "upma",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1rjnx781xbnp"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.pandu",
+      "kind": "lexeme",
+      "rom": "Pandu",
+      "te": "పండు",
+      "gloss": "a fruit",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1hby0so0vqk9"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.pandlu",
+      "kind": "lexeme",
+      "rom": "Pandlu",
+      "te": "పండ్లు",
+      "gloss": "fruit (plural)",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w12l7si91bool"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.aratipandu",
+      "kind": "lexeme",
+      "rom": "Aratipandu",
+      "te": "అరటిపండు",
+      "gloss": "banana",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0dpszoz0phjq"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.maamidipandu",
+      "kind": "lexeme",
+      "rom": "Maamidipandu",
+      "te": "మామిడిపండు",
+      "gloss": "mango",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1cbe7w7046d9"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.kooragaayalu",
+      "kind": "lexeme",
+      "rom": "Kooragaayalu",
+      "te": "కూరగాయలు",
+      "gloss": "vegetables",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1w8g9ta1ck68"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.ullipaaya",
+      "kind": "lexeme",
+      "rom": "Ullipaaya",
+      "te": "ఉల్లిపాయ",
+      "gloss": "onion",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0njs1ag0s786"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.aalugadda",
+      "kind": "lexeme",
+      "rom": "Aalugadda",
+      "te": "ఆలుగడ్డ",
+      "gloss": "potato",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w08pe0ff1j39j"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.tomato",
+      "kind": "lexeme",
+      "rom": "Tomato",
+      "te": "టమాటా",
+      "gloss": "tomato",
+      "pos": "noun",
+      "topic": "food",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1tg4r7y0m6vw"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.uppu",
+      "kind": "lexeme",
+      "rom": "Uppu",
+      "te": "ఉప్పు",
+      "gloss": "salt",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w152p6ut1acgl"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.panchadhaara",
+      "kind": "lexeme",
+      "rom": "Panchadhaara",
+      "te": "పంచదార",
+      "gloss": "sugar",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1mu5vs405us4"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.noone",
+      "kind": "lexeme",
+      "rom": "Noone",
+      "te": "నూనె",
+      "gloss": "oil",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1y5ntoy1em6u"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.neyyi",
+      "kind": "lexeme",
+      "rom": "Neyyi",
+      "te": "నెయ్యి",
+      "gloss": "ghee",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1r56gcq09e6v"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.guddu",
+      "kind": "lexeme",
+      "rom": "Guddu",
+      "te": "గుడ్డు",
+      "gloss": "egg",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0fp90se0v7mq"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.chicken",
+      "kind": "lexeme",
+      "rom": "Chicken",
+      "te": "చికెన్",
+      "gloss": "chicken",
+      "pos": "noun",
+      "topic": "food",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w00p1szx0q406"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.chepa",
+      "kind": "lexeme",
+      "rom": "Chepa",
+      "te": "చేప",
+      "gloss": "fish",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1eebkzt11qyh"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.maamsam",
+      "kind": "lexeme",
+      "rom": "Maamsam",
+      "te": "మాంసం",
+      "gloss": "meat",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w06go51a06pl0"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.bhojanam",
+      "kind": "lexeme",
+      "rom": "Bhojanam",
+      "te": "భోజనం",
+      "gloss": "meal; lunch or dinner",
+      "pos": "noun",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1hee920136u4"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.tiffin",
+      "kind": "lexeme",
+      "rom": "Tiffin",
+      "te": "టిఫిన్",
+      "gloss": "breakfast; a light meal",
+      "pos": "noun",
+      "topic": "food",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1el0qil109e0"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.lunch",
+      "kind": "lexeme",
+      "rom": "Lunch",
+      "te": "లంచ్",
+      "gloss": "lunch",
+      "pos": "noun",
+      "topic": "food",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w18614h30q00z"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.dinner",
+      "kind": "lexeme",
+      "rom": "Dinner",
+      "te": "డిన్నర్",
+      "gloss": "dinner",
+      "pos": "noun",
+      "topic": "food",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1pzx1hc1ycpn"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.meals",
+      "kind": "lexeme",
+      "rom": "Meals",
+      "te": "మీల్స్",
+      "gloss": "a set meal (thali)",
+      "pos": "noun",
+      "topic": "food",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1ehqpyi0dovs"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.sweet",
+      "kind": "lexeme",
+      "rom": "Sweet",
+      "te": "స్వీట్",
+      "gloss": "a sweet",
+      "pos": "noun",
+      "topic": "food",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0hrkx0w1t6k0"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.bread",
+      "kind": "lexeme",
+      "rom": "Bread",
+      "te": "బ్రెడ్",
+      "gloss": "bread",
+      "pos": "noun",
+      "topic": "food",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w12wmdct1s1vv"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.ice_cream",
+      "kind": "lexeme",
+      "rom": "Ice cream",
+      "te": "ఐస్ క్రీమ్",
+      "gloss": "ice cream",
+      "pos": "noun",
+      "topic": "food",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w036hv3015z97"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.neellu",
+      "kind": "lexeme",
+      "rom": "Neellu",
+      "te": "నీళ్ళు",
+      "gloss": "water",
+      "pos": "noun",
+      "topic": "drink",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w15n2w8212peu"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.paalu",
+      "kind": "lexeme",
+      "rom": "Paalu",
+      "te": "పాలు",
+      "gloss": "milk",
+      "pos": "noun",
+      "topic": "drink",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0jsqou717i3u"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.tea",
+      "kind": "lexeme",
+      "rom": "Tea",
+      "te": "టీ",
+      "gloss": "tea",
+      "pos": "noun",
+      "topic": "drink",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w02e8jzl1qg57"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.juice",
+      "kind": "lexeme",
+      "rom": "Juice",
+      "te": "జ్యూస్",
+      "gloss": "juice",
+      "pos": "noun",
+      "topic": "drink",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0rp4bnz18jxd"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.majjiga",
+      "kind": "lexeme",
+      "rom": "Majjiga",
+      "te": "మజ్జిగ",
+      "gloss": "buttermilk",
+      "pos": "noun",
+      "topic": "drink",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1jeit9v0e538"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.kobbari_neellu",
+      "kind": "chunk",
+      "rom": "Kobbari neellu",
+      "te": "కొబ్బరి నీళ్ళు",
+      "gloss": "coconut water",
+      "pos": "noun",
+      "topic": "drink",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0jpsyx51a2kq"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.cool_drink",
+      "kind": "lexeme",
+      "rom": "Cool drink",
+      "te": "కూల్ డ్రింక్",
+      "gloss": "soft drink, soda",
+      "pos": "noun",
+      "topic": "drink",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0x6alll1702o"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.thala",
+      "kind": "lexeme",
+      "rom": "Thala",
+      "te": "తల",
+      "gloss": "head",
+      "pos": "noun",
+      "topic": "body",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0chss240etqw"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.kadupu",
+      "kind": "lexeme",
+      "rom": "Kadupu",
+      "te": "కడుపు",
+      "gloss": "stomach",
+      "pos": "noun",
+      "topic": "body",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w145a7va124u7"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.gonthu",
+      "kind": "lexeme",
+      "rom": "Gonthu",
+      "te": "గొంతు",
+      "gloss": "throat; voice",
+      "pos": "noun",
+      "topic": "body",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1mms2ys0om2v"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.veepu",
+      "kind": "lexeme",
+      "rom": "Veepu",
+      "te": "వీపు",
+      "gloss": "back",
+      "pos": "noun",
+      "topic": "body",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1yc8dc60r2a8"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.nadumu",
+      "kind": "lexeme",
+      "rom": "Nadumu",
+      "te": "నడుము",
+      "gloss": "lower back, waist",
+      "pos": "noun",
+      "topic": "body",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0ch33wx02eh6"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.cheyyi",
+      "kind": "lexeme",
+      "rom": "Cheyyi",
+      "te": "చెయ్యి",
+      "gloss": "hand; arm",
+      "pos": "noun",
+      "topic": "body",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1wwq6fc02y3a"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.kaalu",
+      "kind": "lexeme",
+      "rom": "Kaalu",
+      "te": "కాలు",
+      "gloss": "leg; foot",
+      "pos": "noun",
+      "topic": "body",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1djxeyk0db1w"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.velu",
+      "kind": "lexeme",
+      "rom": "Velu",
+      "te": "వేలు",
+      "gloss": "finger; toe",
+      "pos": "noun",
+      "topic": "body",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0dl5yxn1gf4l"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.kallu",
+      "kind": "lexeme",
+      "rom": "Kallu",
+      "te": "కళ్ళు",
+      "gloss": "eyes",
+      "pos": "noun",
+      "topic": "body",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0bqyhjx11cqz"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.pallu",
+      "kind": "lexeme",
+      "rom": "Pallu",
+      "te": "పళ్ళు",
+      "gloss": "teeth",
+      "pos": "noun",
+      "topic": "body",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1bxxsb404e86"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.chevi",
+      "kind": "lexeme",
+      "rom": "Chevi",
+      "te": "చెవి",
+      "gloss": "ear",
+      "pos": "noun",
+      "topic": "body",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1kusdqa1w39w"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.mukku",
+      "kind": "lexeme",
+      "rom": "Mukku",
+      "te": "ముక్కు",
+      "gloss": "nose",
+      "pos": "noun",
+      "topic": "body",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0162j2r152nh"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.shareeram",
+      "kind": "lexeme",
+      "rom": "Shareeram",
+      "te": "శరీరం",
+      "gloss": "body",
+      "pos": "noun",
+      "topic": "body",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1qtwj9i1j3oi"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.peddha",
+      "kind": "lexeme",
+      "rom": "Peddha",
+      "te": "పెద్ద",
+      "gloss": "big; elder",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1cx5t2r1p14g"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.chinna",
+      "kind": "lexeme",
+      "rom": "Chinna",
+      "te": "చిన్న",
+      "gloss": "small; young",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w119n9f20xg5z"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.manchi",
+      "kind": "lexeme",
+      "rom": "Manchi",
+      "te": "మంచి",
+      "gloss": "good",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1y0fvwp06bpf"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.chedda",
+      "kind": "lexeme",
+      "rom": "Chedda",
+      "te": "చెడ్డ",
+      "gloss": "bad",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w038xefv0tleu"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.kottha",
+      "kind": "lexeme",
+      "rom": "Kottha",
+      "te": "కొత్త",
+      "gloss": "new",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1fvix1a1ur2m"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.paatha",
+      "kind": "lexeme",
+      "rom": "Paatha",
+      "te": "పాత",
+      "gloss": "old (things)",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0v878tq06r80"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.vedi",
+      "kind": "lexeme",
+      "rom": "Vedi",
+      "te": "వేడి",
+      "gloss": "hot",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1ysofiy1npfn"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.challa",
+      "kind": "lexeme",
+      "rom": "Challa",
+      "te": "చల్ల",
+      "gloss": "cold, cool",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1c2untp0vwos"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.ekkuva",
+      "kind": "lexeme",
+      "rom": "Ekkuva",
+      "te": "ఎక్కువ",
+      "gloss": "a lot, too much; more",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1ng11gf0kcpg"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.thakkuva",
+      "kind": "lexeme",
+      "rom": "Thakkuva",
+      "te": "తక్కువ",
+      "gloss": "little, too little; less",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0tt4cb513cbg"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.dhooram",
+      "kind": "lexeme",
+      "rom": "Dhooram",
+      "te": "దూరం",
+      "gloss": "far; distance",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w184g81c0aibp"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.shubhram",
+      "kind": "lexeme",
+      "rom": "Shubhram",
+      "te": "శుభ్రం",
+      "gloss": "clean",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0005u4n190sd"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.muriki",
+      "kind": "lexeme",
+      "rom": "Muriki",
+      "te": "మురికి",
+      "gloss": "dirty",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1f1dvvq0mubp"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.easy",
+      "kind": "lexeme",
+      "rom": "Easy",
+      "te": "ఈజీ",
+      "gloss": "easy",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1fhpbme0hzzd"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.kashtam",
+      "kind": "lexeme",
+      "rom": "Kashtam",
+      "te": "కష్టం",
+      "gloss": "difficult, hard",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1hm15ok18j8a"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.andhamaina",
+      "kind": "lexeme",
+      "rom": "Andhamaina",
+      "te": "అందమైన",
+      "gloss": "beautiful",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w09bdpbt1m6do"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.ruchi",
+      "kind": "lexeme",
+      "rom": "Ruchi",
+      "te": "రుచి",
+      "gloss": "taste; tasty",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1y4148y19uqr"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.kaaram",
+      "kind": "lexeme",
+      "rom": "Kaaram",
+      "te": "కారం",
+      "gloss": "spicy (hot); chilli powder",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w19ydys719riw"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.theepi",
+      "kind": "lexeme",
+      "rom": "Theepi",
+      "te": "తీపి",
+      "gloss": "sweet",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1e7hjd10uoio"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.pulupu",
+      "kind": "lexeme",
+      "rom": "Pulupu",
+      "te": "పులుపు",
+      "gloss": "sour",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0nwqerv1gus4"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.khaali",
+      "kind": "lexeme",
+      "rom": "Khaali",
+      "te": "ఖాళీ",
+      "gloss": "empty; free (not busy)",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w17eugnl18l5c"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.busy",
+      "kind": "lexeme",
+      "rom": "Busy",
+      "te": "బిజీ",
+      "gloss": "busy",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w18g1wnr18sxa"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.free",
+      "kind": "lexeme",
+      "rom": "Free",
+      "te": "ఫ్రీ",
+      "gloss": "free (time; no cost)",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0yd4vi611fjy"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.ready",
+      "kind": "lexeme",
+      "rom": "Ready",
+      "te": "రెడీ",
+      "gloss": "ready",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0flsap112726"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.mukhyam",
+      "kind": "lexeme",
+      "rom": "Mukhyam",
+      "te": "ముఖ్యం",
+      "gloss": "important",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w08p8egj0vmd2"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.chavaka",
+      "kind": "lexeme",
+      "rom": "Chavaka",
+      "te": "చవక",
+      "gloss": "cheap",
+      "pos": "adjective",
+      "topic": "shopping",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w101gh9e06ggg"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.khareedhu",
+      "kind": "lexeme",
+      "rom": "Khareedhu",
+      "te": "ఖరీదు",
+      "gloss": "expensive; price",
+      "pos": "adjective",
+      "topic": "shopping",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1l044bd0jp17"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.podugu",
+      "kind": "lexeme",
+      "rom": "Podugu",
+      "te": "పొడుగు",
+      "gloss": "tall; long",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w13km7ng0nkz2"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.potti",
+      "kind": "lexeme",
+      "rom": "Potti",
+      "te": "పొట్టి",
+      "gloss": "short",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0vgdypo1rh56"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.laavu",
+      "kind": "lexeme",
+      "rom": "Laavu",
+      "te": "లావు",
+      "gloss": "fat, thick",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1w45v9k1bmm4"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.sanna",
+      "kind": "lexeme",
+      "rom": "Sanna",
+      "te": "సన్న",
+      "gloss": "thin",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w12xm5uj0d3ig"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.baruvu",
+      "kind": "lexeme",
+      "rom": "Baruvu",
+      "te": "బరువు",
+      "gloss": "heavy; weight",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w01wdppj0bc6s"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.thelika",
+      "kind": "lexeme",
+      "rom": "Thelika",
+      "te": "తేలిక",
+      "gloss": "light (not heavy); easy",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1lgzecz08y8m"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.thadi",
+      "kind": "lexeme",
+      "rom": "Thadi",
+      "te": "తడి",
+      "gloss": "wet",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w15rqg3i1g6fh"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.erra",
+      "kind": "lexeme",
+      "rom": "Erra",
+      "te": "ఎర్ర",
+      "gloss": "red",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1tg0r4t1x3uz"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.nalla",
+      "kind": "lexeme",
+      "rom": "Nalla",
+      "te": "నల్ల",
+      "gloss": "black, dark",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1py81t30w85u"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.thella",
+      "kind": "lexeme",
+      "rom": "Thella",
+      "te": "తెల్ల",
+      "gloss": "white",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1kfb57d1l1vv"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.paccha",
+      "kind": "lexeme",
+      "rom": "Paccha",
+      "te": "పచ్చ",
+      "gloss": "green",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1kc1fql1c75v"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.pasupu",
+      "kind": "lexeme",
+      "rom": "Pasupu",
+      "te": "పసుపు",
+      "gloss": "yellow; turmeric",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w00fnbd603adh"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.neeli",
+      "kind": "lexeme",
+      "rom": "Neeli",
+      "te": "నీలి",
+      "gloss": "blue",
+      "pos": "adjective",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1xrv1wx1if7k"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.enda",
+      "kind": "lexeme",
+      "rom": "Enda",
+      "te": "ఎండ",
+      "gloss": "sunshine; hot sun",
+      "pos": "noun",
+      "topic": "weather",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0ley0991cftz"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.santhosham",
+      "kind": "lexeme",
+      "rom": "Santhosham",
+      "te": "సంతోషం",
+      "gloss": "happy; happiness",
+      "pos": "noun",
+      "topic": "feelings",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w07jraec0eij1"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.baadha",
+      "kind": "lexeme",
+      "rom": "Baadha",
+      "te": "బాధ",
+      "gloss": "sad; sorrow, pain",
+      "pos": "noun",
+      "topic": "feelings",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w16ruzo50d06e"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.alasata",
+      "kind": "lexeme",
+      "rom": "Alasata",
+      "te": "అలసట",
+      "gloss": "tired; tiredness",
+      "pos": "noun",
+      "topic": "feelings",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w09n4n5801u3u"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.nidhra",
+      "kind": "lexeme",
+      "rom": "Nidhra",
+      "te": "నిద్ర",
+      "gloss": "sleepy; sleep",
+      "pos": "noun",
+      "topic": "feelings",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1ey15060v7a0"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.dhaaham",
+      "kind": "lexeme",
+      "rom": "Dhaaham",
+      "te": "దాహం",
+      "gloss": "thirsty; thirst",
+      "pos": "noun",
+      "topic": "feelings",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0w28usx049jh"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.bhayam",
+      "kind": "lexeme",
+      "rom": "Bhayam",
+      "te": "భయం",
+      "gloss": "scared; fear",
+      "pos": "noun",
+      "topic": "feelings",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1m638yg00txt"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.kopam",
+      "kind": "lexeme",
+      "rom": "Kopam",
+      "te": "కోపం",
+      "gloss": "angry; anger",
+      "pos": "noun",
+      "topic": "feelings",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w163el9e0d1wa"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.chiraaku",
+      "kind": "lexeme",
+      "rom": "Chiraaku",
+      "te": "చిరాకు",
+      "gloss": "annoyed, irritated",
+      "pos": "noun",
+      "topic": "feelings",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1ya1z6d1heh4"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.bore",
+      "kind": "lexeme",
+      "rom": "Bore",
+      "te": "బోర్",
+      "gloss": "bored; boring",
+      "pos": "noun",
+      "topic": "feelings",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0eqshow1ib55"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.tension",
+      "kind": "lexeme",
+      "rom": "Tension",
+      "te": "టెన్షన్",
+      "gloss": "stressed, worried",
+      "pos": "noun",
+      "topic": "feelings",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0mqn76m0r0ig"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.nemmadiga",
+      "kind": "lexeme",
+      "rom": "Nemmadiga",
+      "te": "నెమ్మదిగా",
+      "gloss": "slowly",
+      "pos": "adverb",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1jmi0ub0bjde"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.konchem",
+      "kind": "lexeme",
+      "rom": "Konchem",
+      "te": "కొంచెం",
+      "gloss": "a little",
+      "pos": "adverb",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1b0gsyd1hyzi"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.baaga",
+      "kind": "lexeme",
+      "rom": "Baaga",
+      "te": "బాగా",
+      "gloss": "well; a lot",
+      "pos": "adverb",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1o7sspt0t1qy"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.kalisi",
+      "kind": "lexeme",
+      "rom": "Kalisi",
+      "te": "కలిసి",
+      "gloss": "together",
+      "pos": "adverb",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w00xsj2j0mcde"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.nijamga",
+      "kind": "lexeme",
+      "rom": "Nijamga",
+      "te": "నిజంగా",
+      "gloss": "really, truly",
+      "pos": "adverb",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0g0lrdg1a347"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.sarigga",
+      "kind": "lexeme",
+      "rom": "Sarigga",
+      "te": "సరిగ్గా",
+      "gloss": "properly; exactly",
+      "pos": "adverb",
+      "topic": "describing",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0nem7d201klf"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.ikkada",
+      "kind": "lexeme",
+      "rom": "Ikkada",
+      "te": "ఇక్కడ",
+      "gloss": "here",
+      "pos": "adverb",
+      "topic": "places",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0c5rkt70hby1"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.akkada",
+      "kind": "lexeme",
+      "rom": "Akkada",
+      "te": "అక్కడ",
+      "gloss": "there",
+      "pos": "adverb",
+      "topic": "places",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0hcd1qp0car2"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.cinema",
+      "kind": "lexeme",
+      "rom": "Cinema",
+      "te": "సినిమా",
+      "gloss": "movie, cinema",
+      "pos": "noun",
+      "topic": "daily life",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0aa5w621sg8o"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.movie",
+      "kind": "lexeme",
+      "rom": "Movie",
+      "te": "మూవీ",
+      "gloss": "movie",
+      "pos": "noun",
+      "topic": "daily life",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0g0fzkz1m3rf"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.work",
+      "kind": "lexeme",
+      "rom": "Work",
+      "te": "వర్క్",
+      "gloss": "work",
+      "pos": "noun",
+      "topic": "work",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w14yiaew0c8y3"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.event",
+      "kind": "lexeme",
+      "rom": "Event",
+      "te": "ఈవెంట్",
+      "gloss": "event",
+      "pos": "noun",
+      "topic": "daily life",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1v41j9p04u1d"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.popcorn",
+      "kind": "lexeme",
+      "rom": "Popcorn",
+      "te": "పాప్‌కార్న్",
+      "gloss": "popcorn",
+      "pos": "noun",
+      "topic": "food",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w099y2w20ba73"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.vegan",
+      "kind": "lexeme",
+      "rom": "Vegan",
+      "te": "వీగన్",
+      "gloss": "vegan",
+      "pos": "adjective",
+      "topic": "food",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w0ko5kaz1037t"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.options",
+      "kind": "lexeme",
+      "rom": "Options",
+      "te": "ఆప్షన్స్",
+      "gloss": "options",
+      "pos": "noun",
+      "topic": "shopping",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w020hj9u1fix8"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.cabs",
+      "kind": "lexeme",
+      "rom": "Cabs",
+      "te": "క్యాబ్స్",
+      "gloss": "cabs, taxis",
+      "pos": "noun",
+      "topic": "transport",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1v29cvt06qnt"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.available",
+      "kind": "lexeme",
+      "rom": "Available",
+      "te": "అవైలబుల్",
+      "gloss": "available",
+      "pos": "adjective",
+      "topic": "shopping",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1fehfyk1sbtl"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.coworkers",
+      "kind": "lexeme",
+      "rom": "Coworkers",
+      "te": "కోవర్కర్స్",
+      "gloss": "coworkers",
+      "pos": "noun",
+      "topic": "work",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1bfmulx01wsb"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.come",
+      "kind": "lexeme",
+      "rom": "Raavatam",
+      "te": "రావటం",
+      "gloss": "to come",
+      "pos": "verb",
+      "topic": "movement",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0vcpfya072ip"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.reach",
+      "kind": "lexeme",
+      "rom": "Cherukovatam",
+      "te": "చేరుకోవటం",
+      "gloss": "to reach",
+      "pos": "verb",
+      "topic": "movement",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1g4r30o1szsj"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.leave",
+      "kind": "lexeme",
+      "rom": "Vellipovatam",
+      "te": "వెళ్ళిపోవటం",
+      "gloss": "to leave",
+      "pos": "verb",
+      "topic": "movement",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1k5ugqq1ljid"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.walk",
+      "kind": "lexeme",
+      "rom": "Nadavatam",
+      "te": "నడవటం",
+      "gloss": "to walk",
+      "pos": "verb",
+      "topic": "movement",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0qdxnb514k2u"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.run",
+      "kind": "lexeme",
+      "rom": "Parigetthatam",
+      "te": "పరిగెత్తటం",
+      "gloss": "to run",
+      "pos": "verb",
+      "topic": "movement",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1uuq1e80btjo"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.get_on",
+      "kind": "lexeme",
+      "rom": "Ekkatam",
+      "te": "ఎక్కటం",
+      "gloss": "to get on",
+      "pos": "verb",
+      "topic": "transport",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0e0igbc12sk0"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.get_off",
+      "kind": "lexeme",
+      "rom": "Dhigatam",
+      "te": "దిగటం",
+      "gloss": "to get off",
+      "pos": "verb",
+      "topic": "transport",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w00my1mr0hzni"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.stop",
+      "kind": "lexeme",
+      "rom": "Aapatam",
+      "te": "ఆపటం",
+      "gloss": "to stop",
+      "pos": "verb",
+      "topic": "transport",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1jpo7w31h21o"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.give",
+      "kind": "lexeme",
+      "rom": "Ivvatam",
+      "te": "ఇవ్వటం",
+      "gloss": "to give",
+      "pos": "verb",
+      "topic": "daily life",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1yy465h0cyfv"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.take",
+      "kind": "lexeme",
+      "rom": "Theesukovatam",
+      "te": "తీసుకోవటం",
+      "gloss": "to take",
+      "pos": "verb",
+      "topic": "daily life",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0gytcmh1afko"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.bring",
+      "kind": "lexeme",
+      "rom": "Theesukuraavatam",
+      "te": "తీసుకురావటం",
+      "gloss": "to bring",
+      "pos": "verb",
+      "topic": "daily life",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1vz5exx0vclf"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.send",
+      "kind": "lexeme",
+      "rom": "Pampatam",
+      "te": "పంపటం",
+      "gloss": "to send",
+      "pos": "verb",
+      "topic": "communication",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0miohr90qalf"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.buy",
+      "kind": "lexeme",
+      "rom": "Konatam",
+      "te": "కొనటం",
+      "gloss": "to buy",
+      "pos": "verb",
+      "topic": "shopping",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w01i09821dhb8"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.sell",
+      "kind": "lexeme",
+      "rom": "Ammatam",
+      "te": "అమ్మటం",
+      "gloss": "to sell",
+      "pos": "verb",
+      "topic": "shopping",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0vkzitb08xu2"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.pay",
+      "kind": "lexeme",
+      "rom": "Kattatam",
+      "te": "కట్టటం",
+      "gloss": "to pay",
+      "pos": "verb",
+      "topic": "shopping",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1ugtwp715nr8"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.put",
+      "kind": "lexeme",
+      "rom": "Pettatam",
+      "te": "పెట్టటం",
+      "gloss": "to put",
+      "pos": "verb",
+      "topic": "home",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1b8rtv20kb6g"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.search",
+      "kind": "lexeme",
+      "rom": "Vethakatam",
+      "te": "వెతకటం",
+      "gloss": "to look for",
+      "pos": "verb",
+      "topic": "daily life",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0b8ehfr0pqeo"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.use",
+      "kind": "lexeme",
+      "rom": "Vaadatam",
+      "te": "వాడటం",
+      "gloss": "to use",
+      "pos": "verb",
+      "topic": "daily life",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0dk3vzl1j6rv"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.forget",
+      "kind": "lexeme",
+      "rom": "Marchipovatam",
+      "te": "మర్చిపోవటం",
+      "gloss": "to forget",
+      "pos": "verb",
+      "topic": "daily life",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w12ma1pv0v339"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.tell",
+      "kind": "lexeme",
+      "rom": "Cheppatam",
+      "te": "చెప్పటం",
+      "gloss": "to tell",
+      "pos": "verb",
+      "topic": "communication",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1inmkpe1jfuv"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.say",
+      "kind": "lexeme",
+      "rom": "Anatam",
+      "te": "అనటం",
+      "gloss": "to say",
+      "pos": "verb",
+      "topic": "communication",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0td6n0y1khgf"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.think",
+      "kind": "lexeme",
+      "rom": "Anukovatam",
+      "te": "అనుకోవటం",
+      "gloss": "to think",
+      "pos": "verb",
+      "topic": "communication",
+      "countable": true,
+      "forms": [
+        {
+          "rom": "Anukovatam",
+          "te": "అనుకోవటం",
+          "itemId": "w05f5ru801lzs"
+        },
+        {
+          "rom": "Anukuntunnaanu",
+          "te": "అనుకుంటున్నాను",
+          "itemId": "w16iast409m4r"
+        }
+      ],
+      "itemIds": [
+        "w05f5ru801lzs",
+        "w16iast409m4r"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.lex.speak",
+      "kind": "lexeme",
+      "rom": "Maatlaadatam",
+      "te": "మాట్లాడటం",
+      "gloss": "to speak",
+      "pos": "verb",
+      "topic": "communication",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0h8xgoc0nxs8"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.listen",
+      "kind": "lexeme",
+      "rom": "Vinatam",
+      "te": "వినటం",
+      "gloss": "to listen to",
+      "pos": "verb",
+      "topic": "communication",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0pjv7df11y8u"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.ask",
+      "kind": "lexeme",
+      "rom": "Adagatam",
+      "te": "అడగటం",
+      "gloss": "to ask",
+      "pos": "verb",
+      "topic": "communication",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0jt4soc15hh3"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.read",
+      "kind": "lexeme",
+      "rom": "Chadhavatam",
+      "te": "చదవటం",
+      "gloss": "to read",
+      "pos": "verb",
+      "topic": "learning",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1q1cj7k1wdku"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.write",
+      "kind": "lexeme",
+      "rom": "Raayatam",
+      "te": "రాయటం",
+      "gloss": "to write",
+      "pos": "verb",
+      "topic": "learning",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1vgftko1qaxx"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.learn",
+      "kind": "lexeme",
+      "rom": "Nerchukovatam",
+      "te": "నేర్చుకోవటం",
+      "gloss": "to learn",
+      "pos": "verb",
+      "topic": "learning",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1dz5d750aaj0"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.teach",
+      "kind": "lexeme",
+      "rom": "Nerpinchatam",
+      "te": "నేర్పించటం",
+      "gloss": "to teach",
+      "pos": "verb",
+      "topic": "learning",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1udgafm0awuf"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.drink",
+      "kind": "lexeme",
+      "rom": "Thaagatam",
+      "te": "తాగటం",
+      "gloss": "to drink",
+      "pos": "verb",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1i6uk8c06oh8"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.sleep",
+      "kind": "lexeme",
+      "rom": "Padukovatam",
+      "te": "పడుకోవటం",
+      "gloss": "to sleep",
+      "pos": "verb",
+      "topic": "daily life",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0m9ggp01rxa2"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.get_up",
+      "kind": "lexeme",
+      "rom": "Levatam",
+      "te": "లేవటం",
+      "gloss": "to get up",
+      "pos": "verb",
+      "topic": "daily life",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1u8bpo108uqv"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.sit",
+      "kind": "lexeme",
+      "rom": "Koorchovatam",
+      "te": "కూర్చోవటం",
+      "gloss": "to sit",
+      "pos": "verb",
+      "topic": "daily life",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1es2vwh19j3w"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.stand",
+      "kind": "lexeme",
+      "rom": "Nilabadatam",
+      "te": "నిలబడటం",
+      "gloss": "to stand",
+      "pos": "verb",
+      "topic": "daily life",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0himtz10h57p"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.wash",
+      "kind": "lexeme",
+      "rom": "Kadagatam",
+      "te": "కడగటం",
+      "gloss": "to wash",
+      "pos": "verb",
+      "topic": "home",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w12w5h181u641"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.wear",
+      "kind": "lexeme",
+      "rom": "Vesukovatam",
+      "te": "వేసుకోవటం",
+      "gloss": "to put on",
+      "pos": "verb",
+      "topic": "clothes",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0y1jg0x0ea8q"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.open",
+      "kind": "lexeme",
+      "rom": "Theravatam",
+      "te": "తెరవటం",
+      "gloss": "to open",
+      "pos": "verb",
+      "topic": "home",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w141ylfa0fur2"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.close",
+      "kind": "lexeme",
+      "rom": "Mooyatam",
+      "te": "మూయటం",
+      "gloss": "to close",
+      "pos": "verb",
+      "topic": "home",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1595j5u1mz3x"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.play",
+      "kind": "lexeme",
+      "rom": "Aadatam",
+      "te": "ఆడటం",
+      "gloss": "to play",
+      "pos": "verb",
+      "topic": "free time",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1oq02w20tqmk"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.meet",
+      "kind": "lexeme",
+      "rom": "Kalavatam",
+      "te": "కలవటం",
+      "gloss": "to meet",
+      "pos": "verb",
+      "topic": "people",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w06lfc0h0dw1i"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.become",
+      "kind": "lexeme",
+      "rom": "Avvatam",
+      "te": "అవ్వటం",
+      "gloss": "to become",
+      "pos": "verb",
+      "topic": "daily life",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1uz2kpj1innx"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.laugh",
+      "kind": "lexeme",
+      "rom": "Navvatam",
+      "te": "నవ్వటం",
+      "gloss": "to laugh",
+      "pos": "verb",
+      "topic": "feelings",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0t6hi120gw3w"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.cry",
+      "kind": "lexeme",
+      "rom": "Edavatam",
+      "te": "ఏడవటం",
+      "gloss": "to cry",
+      "pos": "verb",
+      "topic": "feelings",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0drwtzc1g8rd"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.love",
+      "kind": "lexeme",
+      "rom": "Preminchatam",
+      "te": "ప్రేమించటం",
+      "gloss": "to love",
+      "pos": "verb",
+      "topic": "feelings",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0zm2u340r3zo"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.think_over",
+      "kind": "lexeme",
+      "rom": "Aalochinchatam",
+      "te": "ఆలోచించటం",
+      "gloss": "to think it over",
+      "pos": "verb",
+      "topic": "actions",
+      "countable": true,
+      "forms": [
+        {
+          "rom": "Aalochinchatam",
+          "te": "ఆలోచించటం",
+          "itemId": "w0qdlild1h15y"
+        }
+      ],
+      "itemIds": [
+        "w0qdlild1h15y"
+      ],
+      "validation": "tutor"
+    },
+    {
+      "id": "te.loan.thanks",
+      "kind": "lexeme",
+      "rom": "Thanks",
+      "te": "థాంక్స్",
+      "gloss": "thanks",
+      "pos": "interjection",
+      "topic": "toolkit",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1ji2vo01bqri"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.dhanyavaadhaalu",
+      "kind": "chunk",
+      "rom": "Dhanyavaadhaalu",
+      "te": "ధన్యవాదాలు",
+      "gloss": "thank you (formal)",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1kw0by31lgy7"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.sorry",
+      "kind": "lexeme",
+      "rom": "Sorry",
+      "te": "సారీ",
+      "gloss": "sorry",
+      "pos": "interjection",
+      "topic": "toolkit",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w01fbdgs1n6zl"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.kshaminchandi",
+      "kind": "chunk",
+      "rom": "Kshaminchandi",
+      "te": "క్షమించండి",
+      "gloss": "excuse me; I'm sorry (polite)",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0ekc23819rh9"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.paravaaledu",
+      "kind": "chunk",
+      "rom": "Paravaaledu",
+      "te": "పరవాలేదు",
+      "gloss": "it's OK, never mind",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1pp9k610mggv"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.no_problem",
+      "kind": "lexeme",
+      "rom": "No problem",
+      "te": "నో ప్రాబ్లం",
+      "gloss": "no problem",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1j3erf509924"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.sare",
+      "kind": "chunk",
+      "rom": "Sare",
+      "te": "సరే",
+      "gloss": "OK, all right",
+      "pos": "interjection",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1qws3kb16068"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.ok",
+      "kind": "lexeme",
+      "rom": "OK",
+      "te": "ఓకే",
+      "gloss": "OK",
+      "pos": "interjection",
+      "topic": "toolkit",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w14g91ff1qnyk"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.nijamaa",
+      "kind": "chunk",
+      "rom": "Nijamaa?",
+      "te": "నిజమా?",
+      "gloss": "really?",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w017v3w11djse"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.avunaa",
+      "kind": "chunk",
+      "rom": "Avunaa?",
+      "te": "అవునా?",
+      "gloss": "is that so? oh really?",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0ddig011719l"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.nijam",
+      "kind": "lexeme",
+      "rom": "Nijam",
+      "te": "నిజం",
+      "gloss": "true; the truth",
+      "pos": "noun",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w05dnkg11jq3f"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.baagundhi",
+      "kind": "chunk",
+      "rom": "Baagundhi",
+      "te": "బాగుంది",
+      "gloss": "it's good, it's nice",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0ar3r4x01pji"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.manchidhi",
+      "kind": "chunk",
+      "rom": "Manchidhi",
+      "te": "మంచిది",
+      "gloss": "that's good, fine",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0dlkyp20ox45"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.ayyo",
+      "kind": "chunk",
+      "rom": "Ayyo",
+      "te": "అయ్యో",
+      "gloss": "oh no!",
+      "pos": "interjection",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0w2ovfb09jni"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.oka_nimisham",
+      "kind": "chunk",
+      "rom": "Oka nimisham",
+      "te": "ఒక నిమిషం",
+      "gloss": "one minute",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1ngw3wi1rixo"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.konchem_aagandi",
+      "kind": "chunk",
+      "rom": "Konchem aagandi",
+      "te": "కొంచెం ఆగండి",
+      "gloss": "wait a little, please",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0xijub615qc3"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.naaku_thelusu",
+      "kind": "chunk",
+      "rom": "Naaku thelusu",
+      "te": "నాకు తెలుసు",
+      "gloss": "I know",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1ti9hti0u4qt"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.naaku_theliyadhu",
+      "kind": "chunk",
+      "rom": "Naaku theliyadhu",
+      "te": "నాకు తెలియదు",
+      "gloss": "I don't know",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1egldq90ermp"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.gurthu_undhi",
+      "kind": "chunk",
+      "rom": "Naaku gurthu undhi",
+      "te": "నాకు గుర్తు ఉంది",
+      "gloss": "I remember",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w078ofcy0w4wa"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.gurthu_ledu",
+      "kind": "chunk",
+      "rom": "Naaku gurthu ledu",
+      "te": "నాకు గుర్తు లేదు",
+      "gloss": "I don't remember",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0xi6ixw0ks5v"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.ardham_ayyindi",
+      "kind": "chunk",
+      "rom": "Ardham ayyindi",
+      "te": "అర్థం అయ్యింది",
+      "gloss": "I understood",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0bsceql1dd9n"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.ardham_ayyindaa",
+      "kind": "chunk",
+      "rom": "Ardham ayyindaa?",
+      "te": "అర్థం అయ్యిందా?",
+      "gloss": "did you understand?",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0bict1m1dn98"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.telugu_lo_ela",
+      "kind": "chunk",
+      "rom": "Idhi Telugu lo ela antaaru?",
+      "te": "ఇది తెలుగు లో ఎలా అంటారు?",
+      "gloss": "how do you say this in Telugu?",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1j5vmzd07t1i"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.telugu_nerchukuntunnaanu",
+      "kind": "chunk",
+      "rom": "Nenu Telugu nerchukuntunnaanu",
+      "te": "నేను తెలుగు నేర్చుకుంటున్నాను",
+      "gloss": "I'm learning Telugu",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0c4bvic1to7d"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.konchem_telugu",
+      "kind": "chunk",
+      "rom": "Naaku konchem Telugu thelusu",
+      "te": "నాకు కొంచెం తెలుగు తెలుసు",
+      "gloss": "I know a little Telugu",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0tg62ag0ul9x"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.telugu_raadhu",
+      "kind": "chunk",
+      "rom": "Naaku Telugu raadhu",
+      "te": "నాకు తెలుగు రాదు",
+      "gloss": "I don't speak Telugu",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0nyrtko0v51v"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.inkokasaari",
+      "kind": "chunk",
+      "rom": "Inkokasaari",
+      "te": "ఇంకోసారి",
+      "gloss": "one more time",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1do3t2o19eab"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.namaskaaram",
+      "kind": "chunk",
+      "rom": "Namaskaaram",
+      "te": "నమస్కారం",
+      "gloss": "hello (respectful greeting)",
+      "pos": "interjection",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w10ctpbu1rzoh"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.hello",
+      "kind": "lexeme",
+      "rom": "Hello",
+      "te": "హలో",
+      "gloss": "hello",
+      "pos": "interjection",
+      "topic": "toolkit",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w06igrqa1lcy7"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.good_morning",
+      "kind": "lexeme",
+      "rom": "Good morning",
+      "te": "గుడ్ మార్నింగ్",
+      "gloss": "good morning",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w10vqc741lsw9"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.ela_unnaaru",
+      "kind": "chunk",
+      "rom": "Ela unnaaru?",
+      "te": "ఎలా ఉన్నారు?",
+      "gloss": "how are you? (respectful)",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0prv1ex0wrot"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.ela_unnaavu",
+      "kind": "chunk",
+      "rom": "Ela unnaavu?",
+      "te": "ఎలా ఉన్నావు?",
+      "gloss": "how are you? (informal)",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0t1zqq00g4u2"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.em_chesthunnaaru",
+      "kind": "chunk",
+      "rom": "Em chesthunnaaru?",
+      "te": "ఏం చేస్తున్నారు?",
+      "gloss": "what are you doing?",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w061t63w13540"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.em_ledu",
+      "kind": "chunk",
+      "rom": "Em ledu",
+      "te": "ఏం లేదు",
+      "gloss": "nothing much",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0ku90u70q4r3"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.bhojanam_ayyindaa",
+      "kind": "chunk",
+      "rom": "Bhojanam ayyindaa?",
+      "te": "భోజనం అయ్యిందా?",
+      "gloss": "have you eaten? (a common greeting)",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0ss0ae51vzqu"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.mee_peru_enti",
+      "kind": "chunk",
+      "rom": "Mee peru enti?",
+      "te": "మీ పేరు ఏంటి?",
+      "gloss": "what's your name?",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1qt5pmb12jnr"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.naa_peru",
+      "kind": "chunk",
+      "rom": "Naa peru Priya",
+      "te": "నా పేరు ప్రియ",
+      "gloss": "my name is Priya",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w08e24od1tg4h"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.meedhi_e_ooru",
+      "kind": "chunk",
+      "rom": "Meedhi e ooru?",
+      "te": "మీది ఏ ఊరు?",
+      "gloss": "where are you from?",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0je0xxn0u8ia"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.maadhi_hyderabad",
+      "kind": "chunk",
+      "rom": "Maadhi Hyderabad",
+      "te": "మాది హైదరాబాద్",
+      "gloss": "I'm from Hyderabad (lit. ours is Hyderabad)",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0qcur990vtdf"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.vellosthaanu",
+      "kind": "chunk",
+      "rom": "Vellosthaanu",
+      "te": "వెళ్ళొస్తాను",
+      "gloss": "bye (lit. I'll go and come back)",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0cd1t6q1rwf7"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.malli_kaluddhaam",
+      "kind": "chunk",
+      "rom": "Malli kaluddhaam",
+      "te": "మళ్ళీ కలుద్దాం",
+      "gloss": "see you again",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0r6olji0n5au"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.bye",
+      "kind": "lexeme",
+      "rom": "Bye",
+      "te": "బై",
+      "gloss": "bye",
+      "pos": "interjection",
+      "topic": "toolkit",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1j9cpbm1xsr4"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.jaagrattha",
+      "kind": "chunk",
+      "rom": "Jaagrattha",
+      "te": "జాగ్రత్త",
+      "gloss": "take care; be careful",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w12ur8m50t61l"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.lopaliki_randi",
+      "kind": "chunk",
+      "rom": "Lopaliki randi",
+      "te": "లోపలికి రండి",
+      "gloss": "come in",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1vhl1t0102ap"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.koorchondi",
+      "kind": "chunk",
+      "rom": "Koorchondi",
+      "te": "కూర్చోండి",
+      "gloss": "please sit down",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1kigcc508idk"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.padhandi_veldhaam",
+      "kind": "chunk",
+      "rom": "Padhandi veldhaam",
+      "te": "పదండి వెళ్దాం",
+      "gloss": "come on, let's go",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0fo47n30jgps"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.abhinandhanalu",
+      "kind": "chunk",
+      "rom": "Abhinandhanalu",
+      "te": "అభినందనలు",
+      "gloss": "congratulations",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1cstg6k0s4tf"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.puttina_roju",
+      "kind": "chunk",
+      "rom": "Puttina roju shubhaakaankshalu",
+      "te": "పుట్టిన రోజు శుభాకాంక్షలు",
+      "gloss": "happy birthday",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0y15g601k69t"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.loan.please",
+      "kind": "lexeme",
+      "rom": "Please",
+      "te": "ప్లీజ్",
+      "gloss": "please",
+      "pos": "interjection",
+      "topic": "toolkit",
+      "countable": false,
+      "loanword": true,
+      "forms": [],
+      "itemIds": [
+        "w1c4cpke1ktu0"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.andi",
+      "kind": "lexeme",
+      "rom": "Andi",
+      "te": "అండి",
+      "gloss": "polite particle (sir / madam); yes? (answering)",
+      "pos": "interjection",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1ar7hjx1uq3l"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.konchem_help",
+      "kind": "chunk",
+      "rom": "Konchem help cheyyandi",
+      "te": "కొంచెం హెల్ప్ చెయ్యండి",
+      "gloss": "please help me a little",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w18b64a105cdf"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.ante",
+      "kind": "chunk",
+      "rom": "Ante",
+      "te": "అంటే",
+      "gloss": "I mean…, that is…",
+      "pos": "interjection",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w008hkuv0b9xs"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.mari",
+      "kind": "chunk",
+      "rom": "Mari",
+      "te": "మరి",
+      "gloss": "so…, well then…",
+      "pos": "interjection",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1kk61ed1uq9g"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.emo",
+      "kind": "chunk",
+      "rom": "Emo",
+      "te": "ఏమో",
+      "gloss": "who knows; I'm not sure",
+      "pos": "interjection",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1uofg6k0odx7"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.chudandi",
+      "kind": "chunk",
+      "rom": "Chudandi",
+      "te": "చూడండి",
+      "gloss": "look…, you see…",
+      "pos": "interjection",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0osz2il0bcfp"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.thappakunda",
+      "kind": "chunk",
+      "rom": "Thappakunda",
+      "te": "తప్పకుండా",
+      "gloss": "of course; definitely",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0tdtqoq0fnvb"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.bahusha",
+      "kind": "chunk",
+      "rom": "Bahusha",
+      "te": "బహుశా",
+      "gloss": "maybe, probably",
+      "pos": "adverb",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0p76xvk1r4un"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.avasaram_ledu",
+      "kind": "chunk",
+      "rom": "Avasaram ledu",
+      "te": "అవసరం లేదు",
+      "gloss": "no need",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1mra93o1keo4"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.aipoyindi",
+      "kind": "chunk",
+      "rom": "Aipoyindi",
+      "te": "అయిపోయింది",
+      "gloss": "it's done; it's finished, all gone",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w16u79hb1d9g9"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.chaalu",
+      "kind": "chunk",
+      "rom": "Chaalu",
+      "te": "చాలు",
+      "gloss": "enough",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0nnoxov17dva"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.anthe",
+      "kind": "chunk",
+      "rom": "Anthe",
+      "te": "అంతే",
+      "gloss": "that's all; that's it",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1hgfazc02d7e"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.emaindi",
+      "kind": "chunk",
+      "rom": "Emaindi?",
+      "te": "ఏమైంది?",
+      "gloss": "what happened?",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1whzqb61464o"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.inka_ledu",
+      "kind": "chunk",
+      "rom": "Inka ledu",
+      "te": "ఇంకా లేదు",
+      "gloss": "not yet",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0p7jjiu03jfl"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.time_entha",
+      "kind": "chunk",
+      "rom": "Time entha?",
+      "te": "టైమ్ ఎంత?",
+      "gloss": "what's the time?",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w18fkw300970c"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.time_ledu",
+      "kind": "chunk",
+      "rom": "Naaku time ledu",
+      "te": "నాకు టైమ్ లేదు",
+      "gloss": "I don't have time",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1jnw2va1r3gm"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.bathroom_ekkada",
+      "kind": "chunk",
+      "rom": "Bathroom ekkada undhi?",
+      "te": "బాత్రూమ్ ఎక్కడ ఉంది?",
+      "gloss": "where is the bathroom?",
+      "pos": "phrase",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1r1p60214gh2"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.ee",
+      "kind": "lexeme",
+      "rom": "Ee",
+      "te": "ఈ",
+      "gloss": "this (before a noun)",
+      "pos": "pronoun",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w050d4vu0hbde"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lex.aa",
+      "kind": "lexeme",
+      "rom": "Aa",
+      "te": "ఆ",
+      "gloss": "that (before a noun)",
+      "pos": "pronoun",
+      "topic": "toolkit",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w014ip680dfiy"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.entha_avuthundi",
+      "kind": "chunk",
+      "rom": "Entha avuthundi?",
+      "te": "ఎంత అవుతుంది?",
+      "gloss": "how much is it? how much will it be?",
+      "pos": "phrase",
+      "topic": "shopping",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1kmi8bd0j3fn"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.konchem_thagginchandi",
+      "kind": "chunk",
+      "rom": "Konchem thagginchandi",
+      "te": "కొంచెం తగ్గించండి",
+      "gloss": "please bring the price down a bit",
+      "pos": "phrase",
+      "topic": "shopping",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1s8tyxf1eecz"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.bill_ivvandi",
+      "kind": "chunk",
+      "rom": "Bill ivvandi",
+      "te": "బిల్ ఇవ్వండి",
+      "gloss": "the bill, please",
+      "pos": "phrase",
+      "topic": "shopping",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1nuqri60w4vn"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.pani_cheyatam",
+      "kind": "chunk",
+      "rom": "Pani cheyatam",
+      "te": "పని చేయటం",
+      "gloss": "to work",
+      "pos": "phrase",
+      "topic": "work",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0grm4w81fvxu"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.wait_cheyatam",
+      "kind": "chunk",
+      "rom": "Wait cheyatam",
+      "te": "వెయిట్ చేయటం",
+      "gloss": "to wait",
+      "pos": "phrase",
+      "topic": "daily life",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0zhji2u1kc8o"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.drive_cheyatam",
+      "kind": "chunk",
+      "rom": "Drive cheyatam",
+      "te": "డ్రైవ్ చేయటం",
+      "gloss": "to drive",
+      "pos": "phrase",
+      "topic": "transport",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0d9e9h71l933"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.try_cheyatam",
+      "kind": "chunk",
+      "rom": "Try cheyatam",
+      "te": "ట్రై చేయటం",
+      "gloss": "to try",
+      "pos": "phrase",
+      "topic": "daily life",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1vq2w4n0cxwi"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.clean_cheyatam",
+      "kind": "chunk",
+      "rom": "Clean cheyatam",
+      "te": "క్లీన్ చేయటం",
+      "gloss": "to clean",
+      "pos": "phrase",
+      "topic": "home",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0zqa3sc0o8p4"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.shopping_cheyatam",
+      "kind": "chunk",
+      "rom": "Shopping cheyatam",
+      "te": "షాపింగ్ చేయటం",
+      "gloss": "to go shopping",
+      "pos": "phrase",
+      "topic": "shopping",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1b5fwjj07h5t"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.snaanam_cheyatam",
+      "kind": "chunk",
+      "rom": "Snaanam cheyatam",
+      "te": "స్నానం చేయటం",
+      "gloss": "to bathe, take a shower",
+      "pos": "phrase",
+      "topic": "daily life",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w047xy2g0w8st"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.bhojanam_cheyatam",
+      "kind": "chunk",
+      "rom": "Bhojanam cheyatam",
+      "te": "భోజనం చేయటం",
+      "gloss": "to have a meal",
+      "pos": "phrase",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w15b1lzt0spgb"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.pooja_cheyatam",
+      "kind": "chunk",
+      "rom": "Pooja cheyatam",
+      "te": "పూజ చేయటం",
+      "gloss": "to do puja (worship)",
+      "pos": "phrase",
+      "topic": "daily life",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0n7cnkn18zqi"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.book_cheyatam",
+      "kind": "chunk",
+      "rom": "Book cheyatam",
+      "te": "బుక్ చేయటం",
+      "gloss": "to book",
+      "pos": "phrase",
+      "topic": "transport",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0zp3qca1y66x"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.pay_cheyatam",
+      "kind": "chunk",
+      "rom": "Pay cheyatam",
+      "te": "పే చేయటం",
+      "gloss": "to pay",
+      "pos": "phrase",
+      "topic": "shopping",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1e7hfdc0z84d"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.order_cheyatam",
+      "kind": "chunk",
+      "rom": "Order cheyatam",
+      "te": "ఆర్డర్ చేయటం",
+      "gloss": "to order",
+      "pos": "phrase",
+      "topic": "food",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0nzppw81l84q"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.practice_cheyatam",
+      "kind": "chunk",
+      "rom": "Practice cheyatam",
+      "te": "ప్రాక్టీస్ చేయటం",
+      "gloss": "to practise",
+      "pos": "phrase",
+      "topic": "learning",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1en9w621sapc"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.start_cheyatam",
+      "kind": "chunk",
+      "rom": "Start cheyatam",
+      "te": "స్టార్ట్ చేయటం",
+      "gloss": "to start",
+      "pos": "phrase",
+      "topic": "daily life",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w07c84ey1apmg"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.finish_cheyatam",
+      "kind": "chunk",
+      "rom": "Finish cheyatam",
+      "te": "ఫినిష్ చేయటం",
+      "gloss": "to finish",
+      "pos": "phrase",
+      "topic": "daily life",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0li0pi81k7u8"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.check_cheyatam",
+      "kind": "chunk",
+      "rom": "Check cheyatam",
+      "te": "చెక్ చేయటం",
+      "gloss": "to check",
+      "pos": "phrase",
+      "topic": "work",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0u5hjyd0pvxc"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.plan_cheyatam",
+      "kind": "chunk",
+      "rom": "Plan cheyatam",
+      "te": "ప్లాన్ చేయటం",
+      "gloss": "to plan",
+      "pos": "phrase",
+      "topic": "work",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w0e15trt0wrcs"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.cancel_cheyatam",
+      "kind": "chunk",
+      "rom": "Cancel cheyatam",
+      "te": "క్యాన్సిల్ చేయటం",
+      "gloss": "to cancel",
+      "pos": "phrase",
+      "topic": "work",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w16fgdyj00sir"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.reply_cheyatam",
+      "kind": "chunk",
+      "rom": "Reply cheyatam",
+      "te": "రిప్లై చేయటం",
+      "gloss": "to reply",
+      "pos": "phrase",
+      "topic": "work",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w186vqx91w1ru"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chunk.park_cheyatam",
+      "kind": "chunk",
+      "rom": "Park cheyatam",
+      "te": "పార్క్ చేయటం",
+      "gloss": "to park",
+      "pos": "phrase",
+      "topic": "transport",
+      "countable": true,
+      "forms": [],
+      "itemIds": [
+        "w1bh2jsy0t9z1"
+      ],
       "validation": "draft"
     }
   ],

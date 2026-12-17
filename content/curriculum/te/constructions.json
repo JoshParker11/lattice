@@ -1,5 +1,5 @@
 {
-  "revision": "lesson02-r1",
+  "revision": "lesson04-r1",
   "constructions": [
     {
       "id": "te.form.progressive",
@@ -453,6 +453,308 @@
       ],
       "contrasts": [],
       "validation": "tutor"
+    },
+    {
+      "id": "te.have",
+      "title": "Have / don't have",
+      "grid": "affirmative",
+      "rule": "Naa daggara X undhi (things) · Naaku X unnaadu / undhi / unnaaru (people)",
+      "explanation": "Things you have: naa daggara (near me) + undhi; ledu for don't have. People, time, a fever: naaku + undhi / unnaadu / unnaaru. Naa daggara oka car undhi · Naaku oka thammudu unnaadu.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.have",
+        "te.have.neg"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.equational",
+      "title": "This is …, my name is …",
+      "grid": "referent",
+      "rule": "Idhi naa X · Naa peru X",
+      "explanation": "No verb for \"is\" between two nouns: Idhi naa illu (this is my house), Aame naa amma (she is my mother).",
+      "prerequisites": [],
+      "cellIds": [
+        "te.equational"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.case.object",
+      "title": "Me, him, them (object)",
+      "grid": "case",
+      "rule": "nannu, ninnu, mimmalni, athanni, aamenu, vaallani · Ravi ni",
+      "explanation": "The person something is done to: Nenu athanni chusaanu (I saw him). After a name, add ni.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.case.object"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.poss.other",
+      "title": "Your, his, their",
+      "grid": "referent",
+      "rule": "nee, mee, maa, athani, aame, vaalla + thing",
+      "explanation": "Before the thing, like naa: nee phone, athani illu, vaalla ooru.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.poss.other"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.pp.where",
+      "title": "Where: on, under, in, near",
+      "grid": "case",
+      "rule": "thing + meedha / kindha / lopala / bayata / daggara / pakkana / venaka",
+      "explanation": "Telugu puts the word for \"on, under, near\" after the thing: table meedha (on the table), naa daggara (near me, with me).",
+      "prerequisites": [],
+      "cellIds": [
+        "te.pp.on",
+        "te.pp.under",
+        "te.pp.inside",
+        "te.pp.outside",
+        "te.pp.near",
+        "te.pp.beside",
+        "te.pp.behind"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.pp.who",
+      "title": "With, for, about, from",
+      "grid": "case",
+      "rule": "person / thing + tho / kosam / gurinchi / nunchi",
+      "explanation": "After the word: Ravi tho (with Ravi), mee kosam (for you), naa gurinchi (about me), office nunchi (from the office).",
+      "prerequisites": [],
+      "cellIds": [
+        "te.pp.with",
+        "te.pp.for",
+        "te.pp.about",
+        "te.pp.from"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.pp.when",
+      "title": "Before, after, until",
+      "grid": "case",
+      "rule": "time / event + mundhu / tharvaatha / varaku",
+      "explanation": "After the time or event: lunch tharvaatha (after lunch), aidu varaku (until five), meeting mundhu (before the meeting).",
+      "prerequisites": [],
+      "cellIds": [
+        "te.pp.before",
+        "te.pp.after",
+        "te.pp.until"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.join",
+      "title": "But, also, or, because",
+      "grid": "discourse",
+      "rule": "kaani · kooda · ledha · endukante · anduke",
+      "explanation": "Joining words: … kaani … (but), … kooda (also, after the word), … ledha … (or), endukante … (because).",
+      "prerequisites": [],
+      "cellIds": [
+        "te.join"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.q.more",
+      "title": "Who, why, how much, how many",
+      "grid": "question",
+      "rule": "evaru · enduku · entha · enni · e",
+      "explanation": "Like ela and eppudu: the question word goes where the answer would, and the verb keeps its ending (no -aa).",
+      "prerequisites": [],
+      "cellIds": [
+        "te.q.more"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.describe",
+      "title": "It is big, it is hot",
+      "grid": "affirmative",
+      "rule": "X + ga undhi · baagundhi",
+      "explanation": "Describe something with the word + ga undhi: Illu pedda ga undhi (the house is big). Baagundhi: it's nice / good.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.describe"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.chain",
+      "title": "Did X and then Y (-i)",
+      "grid": "affirmative",
+      "rule": "velli, chesi, vacchi, thini + the last verb",
+      "explanation": "Only the last verb takes the person ending; the earlier ones end in -i: Nenu intiki velli thinnaanu (I went home and ate).",
+      "prerequisites": [],
+      "cellIds": [
+        "te.chain"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.must",
+      "title": "Must, have to",
+      "grid": "affirmative",
+      "rule": "verb + -aali: vellaali, cheyyaali",
+      "explanation": "One form for everyone: Nenu repu office ki vellaali (I have to go to the office tomorrow).",
+      "prerequisites": [],
+      "cellIds": [
+        "te.must"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.can",
+      "title": "Can, can't",
+      "grid": "affirmative",
+      "rule": "-gala- (can) · -le- (can't) + short endings",
+      "explanation": "Nenu Telugu maatlaadagalanu (I can speak Telugu) · Nenu raalenu (I can't come). Short endings like won't: -nu, -vu, -ru.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.can",
+        "te.cannot"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.wantto",
+      "title": "Feel like doing",
+      "grid": "affirmative",
+      "rule": "Naaku + verb-aalani + undhi",
+      "explanation": "Naaku cinema ki vellaalani undhi (I feel like going to a movie). Ledu: I don't feel like it.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.wantto"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.may",
+      "title": "May, allowed to, might (-achu)",
+      "grid": "affirmative",
+      "rule": "verb + -achu: cheyyachu, vellachu, raavachu",
+      "explanation": "Permission or possibility, one form for everyone: Nenu drive cheyyachu (I'm allowed to drive) · Repu vaana raavachu (it might rain tomorrow). Able to is -galanu: Nenu drive cheyyagalanu.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.may"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.plan",
+      "title": "Planning to, I think I should",
+      "grid": "discourse",
+      "rule": "verb-aali + ani anukuntunnaanu",
+      "explanation": "Nenu vellaali ani anukuntunnaanu: I'm planning to go (I'm thinking I should go). Must + ani + think.",
+      "prerequisites": [],
+      "cellIds": [
+        "te.plan"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.lets",
+      "title": "Let's",
+      "grid": "affirmative",
+      "rule": "verb + -dhaam: veldhaam, cheddhaam",
+      "explanation": "Suggest doing something together: Veldhaam! (let's go)",
+      "prerequisites": [],
+      "cellIds": [
+        "te.lets"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.imp",
+      "title": "Do it, please do, don't",
+      "grid": "affirmative",
+      "rule": "raa / randi · cheyyi / cheyyandi · -oddhu",
+      "explanation": "A friend: the bare verb (raa, cheyyi). Politely or to an elder: -andi (randi, cheyyandi). Don't: -oddhu (velloddhu).",
+      "prerequisites": [],
+      "cellIds": [
+        "te.imp",
+        "te.imp.polite",
+        "te.imp.dont"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.quote",
+      "title": "Said that, think that (ani)",
+      "grid": "discourse",
+      "rule": "… ani cheppaadu / annaadu / anukuntunnaanu",
+      "explanation": "Say the words, then ani, then the verb of saying or thinking: Athanu repu vasthaanu ani cheppaadu (he said he will come tomorrow).",
+      "prerequisites": [],
+      "cellIds": [
+        "te.quote"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.rel",
+      "title": "The one who …, the thing that …",
+      "grid": "referent",
+      "rule": "chesina (that did) · chese (that does) + noun",
+      "explanation": "Telugu puts the description before the noun: nenu chusina movie (the movie I saw), Telugu maatlaade manishi (a person who speaks Telugu).",
+      "prerequisites": [],
+      "cellIds": [
+        "te.rel.past",
+        "te.rel.nonpast"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.cond",
+      "title": "If",
+      "grid": "discourse",
+      "rule": "verb + -the: vasthe, chesthe, velthe",
+      "explanation": "Nuvvu vasthe, manamu veldhaam (if you come, let's go).",
+      "prerequisites": [],
+      "cellIds": [
+        "te.cond"
+      ],
+      "contrasts": [],
+      "validation": "draft"
+    },
+    {
+      "id": "te.when",
+      "title": "When (it happened)",
+      "grid": "discourse",
+      "rule": "verb + -inappudu: vacchinappudu",
+      "explanation": "Nenu intiki vacchinappudu, amma vanta chesthondi (when I came home, mom was cooking).",
+      "prerequisites": [],
+      "cellIds": [
+        "te.when"
+      ],
+      "contrasts": [],
+      "validation": "draft"
     }
   ],
   "cells": [
@@ -2068,6 +2370,620 @@
           "rom": "Ledu",
           "te": "లేదు",
           "itemId": "w103hijg0lqxy"
+        }
+      ]
+    },
+    {
+      "id": "te.have",
+      "constructionId": "te.have",
+      "label": "have (… undhi / unnaadu)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Undhi",
+          "te": "ఉంది"
+        },
+        {
+          "verb": "",
+          "rom": "Unnaadu",
+          "te": "ఉన్నాడు"
+        },
+        {
+          "verb": "",
+          "rom": "Unnaaru",
+          "te": "ఉన్నారు"
+        }
+      ]
+    },
+    {
+      "id": "te.have.neg",
+      "constructionId": "te.have",
+      "label": "don't have (… ledu)",
+      "polarity": "neg",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Ledu",
+          "te": "లేదు"
+        }
+      ]
+    },
+    {
+      "id": "te.equational",
+      "constructionId": "te.equational",
+      "label": "X is Y (no verb)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Idhi",
+          "te": "ఇది"
+        },
+        {
+          "verb": "",
+          "rom": "Peru",
+          "te": "పేరు"
+        }
+      ]
+    },
+    {
+      "id": "te.case.object",
+      "constructionId": "te.case.object",
+      "label": "object (nannu, athanni, Ravi ni)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Nannu",
+          "te": "నన్ను"
+        },
+        {
+          "verb": "",
+          "rom": "Athanni",
+          "te": "అతన్ని"
+        },
+        {
+          "verb": "",
+          "rom": "Ni",
+          "te": "ని"
+        }
+      ]
+    },
+    {
+      "id": "te.poss.other",
+      "constructionId": "te.poss.other",
+      "label": "your, his, their (nee, athani, vaalla)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Nee",
+          "te": "నీ"
+        },
+        {
+          "verb": "",
+          "rom": "Mee",
+          "te": "మీ"
+        },
+        {
+          "verb": "",
+          "rom": "Athani",
+          "te": "అతని"
+        },
+        {
+          "verb": "",
+          "rom": "Vaalla",
+          "te": "వాళ్ళ"
+        }
+      ]
+    },
+    {
+      "id": "te.pp.on",
+      "constructionId": "te.pp.where",
+      "label": "on (meedha)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Meedha",
+          "te": "మీద"
+        }
+      ]
+    },
+    {
+      "id": "te.pp.under",
+      "constructionId": "te.pp.where",
+      "label": "under (kindha)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Kindha",
+          "te": "కింద"
+        }
+      ]
+    },
+    {
+      "id": "te.pp.inside",
+      "constructionId": "te.pp.where",
+      "label": "inside (lopala)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Lopala",
+          "te": "లోపల"
+        }
+      ]
+    },
+    {
+      "id": "te.pp.outside",
+      "constructionId": "te.pp.where",
+      "label": "outside (bayata)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Bayata",
+          "te": "బయట"
+        }
+      ]
+    },
+    {
+      "id": "te.pp.near",
+      "constructionId": "te.pp.where",
+      "label": "near, at (daggara)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Daggara",
+          "te": "దగ్గర"
+        }
+      ]
+    },
+    {
+      "id": "te.pp.beside",
+      "constructionId": "te.pp.where",
+      "label": "beside (pakkana)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Pakkana",
+          "te": "పక్కన"
+        }
+      ]
+    },
+    {
+      "id": "te.pp.behind",
+      "constructionId": "te.pp.where",
+      "label": "behind (venaka)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Venaka",
+          "te": "వెనక"
+        }
+      ]
+    },
+    {
+      "id": "te.pp.with",
+      "constructionId": "te.pp.who",
+      "label": "with (tho)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Tho",
+          "te": "తో"
+        }
+      ]
+    },
+    {
+      "id": "te.pp.for",
+      "constructionId": "te.pp.who",
+      "label": "for (kosam)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Kosam",
+          "te": "కోసం"
+        }
+      ]
+    },
+    {
+      "id": "te.pp.about",
+      "constructionId": "te.pp.who",
+      "label": "about (gurinchi)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Gurinchi",
+          "te": "గురించి"
+        }
+      ]
+    },
+    {
+      "id": "te.pp.from",
+      "constructionId": "te.pp.who",
+      "label": "from (nunchi)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Nunchi",
+          "te": "నుంచి"
+        }
+      ]
+    },
+    {
+      "id": "te.pp.before",
+      "constructionId": "te.pp.when",
+      "label": "before (mundhu)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Mundhu",
+          "te": "ముందు"
+        }
+      ]
+    },
+    {
+      "id": "te.pp.after",
+      "constructionId": "te.pp.when",
+      "label": "after (tharvaatha)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Tharvaatha",
+          "te": "తర్వాత"
+        }
+      ]
+    },
+    {
+      "id": "te.pp.until",
+      "constructionId": "te.pp.when",
+      "label": "until (varaku)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Varaku",
+          "te": "వరకు"
+        }
+      ]
+    },
+    {
+      "id": "te.join",
+      "constructionId": "te.join",
+      "label": "joining (kaani, kooda, ledha, endukante)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Kaani",
+          "te": "కానీ"
+        },
+        {
+          "verb": "",
+          "rom": "Kooda",
+          "te": "కూడా"
+        },
+        {
+          "verb": "",
+          "rom": "Ledha",
+          "te": "లేదా"
+        }
+      ]
+    },
+    {
+      "id": "te.q.more",
+      "constructionId": "te.q.more",
+      "label": "who, why, how much, how many",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Evaru",
+          "te": "ఎవరు"
+        },
+        {
+          "verb": "",
+          "rom": "Entha",
+          "te": "ఎంత"
+        },
+        {
+          "verb": "",
+          "rom": "Enni",
+          "te": "ఎన్ని"
+        }
+      ]
+    },
+    {
+      "id": "te.describe",
+      "constructionId": "te.describe",
+      "label": "it is X (… ga undhi)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Ga",
+          "te": "గా"
+        },
+        {
+          "verb": "",
+          "rom": "Undhi",
+          "te": "ఉంది"
+        }
+      ]
+    },
+    {
+      "id": "te.chain",
+      "constructionId": "te.chain",
+      "label": "and then (-i: velli, chesi)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Velli",
+          "te": "వెళ్ళి"
+        },
+        {
+          "verb": "",
+          "rom": "Chesi",
+          "te": "చేసి"
+        }
+      ]
+    },
+    {
+      "id": "te.must",
+      "constructionId": "te.must",
+      "label": "must (-aali)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Vellaali",
+          "te": "వెళ్ళాలి"
+        },
+        {
+          "verb": "",
+          "rom": "Cheyyaali",
+          "te": "చెయ్యాలి"
+        }
+      ]
+    },
+    {
+      "id": "te.can",
+      "constructionId": "te.can",
+      "label": "can (-galanu)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Cheyyagalanu",
+          "te": "చెయ్యగలను"
+        }
+      ]
+    },
+    {
+      "id": "te.cannot",
+      "constructionId": "te.can",
+      "label": "can't (-lenu)",
+      "polarity": "neg",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Cheyyalenu",
+          "te": "చెయ్యలేను"
+        }
+      ]
+    },
+    {
+      "id": "te.wantto",
+      "constructionId": "te.wantto",
+      "label": "feel like (-aalani undhi)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Vellaalani",
+          "te": "వెళ్ళాలని"
+        }
+      ]
+    },
+    {
+      "id": "te.may",
+      "constructionId": "te.may",
+      "label": "may / might (-achu)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Cheyyachu",
+          "te": "చెయ్యచ్చు"
+        },
+        {
+          "verb": "",
+          "rom": "Vellachu",
+          "te": "వెళ్ళచ్చు"
+        },
+        {
+          "verb": "",
+          "rom": "Raavachu",
+          "te": "రావచ్చు"
+        }
+      ]
+    },
+    {
+      "id": "te.plan",
+      "constructionId": "te.plan",
+      "label": "planning to (-aali ani anukuntunnaanu)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Ani",
+          "te": "అని"
+        },
+        {
+          "verb": "",
+          "rom": "Anukuntunnaanu",
+          "te": "అనుకుంటున్నాను"
+        }
+      ]
+    },
+    {
+      "id": "te.lets",
+      "constructionId": "te.lets",
+      "label": "let's (-dhaam)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Veldhaam",
+          "te": "వెళ్దాం"
+        },
+        {
+          "verb": "",
+          "rom": "Cheddhaam",
+          "te": "చేద్దాం"
+        }
+      ]
+    },
+    {
+      "id": "te.imp",
+      "constructionId": "te.imp",
+      "label": "command (raa, cheyyi)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Raa",
+          "te": "రా"
+        },
+        {
+          "verb": "",
+          "rom": "Cheyyi",
+          "te": "చెయ్యి"
+        }
+      ]
+    },
+    {
+      "id": "te.imp.polite",
+      "constructionId": "te.imp",
+      "label": "please (randi, cheyyandi)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Randi",
+          "te": "రండి"
+        },
+        {
+          "verb": "",
+          "rom": "Cheyyandi",
+          "te": "చెయ్యండి"
+        }
+      ]
+    },
+    {
+      "id": "te.imp.dont",
+      "constructionId": "te.imp",
+      "label": "don't (-oddhu)",
+      "polarity": "neg",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Velloddhu",
+          "te": "వెళ్ళొద్దు"
+        }
+      ]
+    },
+    {
+      "id": "te.quote",
+      "constructionId": "te.quote",
+      "label": "said / thought that (… ani)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Ani",
+          "te": "అని"
+        }
+      ]
+    },
+    {
+      "id": "te.rel.past",
+      "constructionId": "te.rel",
+      "label": "that did (-ina)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Chesina",
+          "te": "చేసిన"
+        },
+        {
+          "verb": "",
+          "rom": "Vellina",
+          "te": "వెళ్ళిన"
+        }
+      ]
+    },
+    {
+      "id": "te.rel.nonpast",
+      "constructionId": "te.rel",
+      "label": "that does (-e)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Chese",
+          "te": "చేసే"
+        },
+        {
+          "verb": "",
+          "rom": "Velle",
+          "te": "వెళ్ళే"
+        }
+      ]
+    },
+    {
+      "id": "te.cond",
+      "constructionId": "te.cond",
+      "label": "if (-the)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Vasthe",
+          "te": "వస్తే"
+        },
+        {
+          "verb": "",
+          "rom": "Chesthe",
+          "te": "చేస్తే"
+        }
+      ]
+    },
+    {
+      "id": "te.when",
+      "constructionId": "te.when",
+      "label": "when (-inappudu)",
+      "polarity": "pos",
+      "forms": [
+        {
+          "verb": "",
+          "rom": "Vacchinappudu",
+          "te": "వచ్చినప్పుడు"
         }
       ]
     }

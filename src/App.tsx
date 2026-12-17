@@ -5,6 +5,7 @@ import { connectGoogle, usesGoogle } from './ui/connect'
 import { useStore } from './state/store'
 import Boundary from './ui/Boundary'
 import { href, useRoute } from './ui/router'
+import ExitTest from './ui/views/ExitTest'
 import Learn from './ui/views/Learn'
 import Listen from './ui/views/Listen'
 import Practice from './ui/views/Practice'
@@ -101,6 +102,9 @@ export default function App() {
       break
     case 'settings':
       view = <Settings />
+      break
+    case 'exit-test':
+      view = <ExitTest />
       break
     default:
       view = <Today />

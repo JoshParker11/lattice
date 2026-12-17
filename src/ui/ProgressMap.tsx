@@ -60,10 +60,18 @@ export default function ProgressMap({ m, todayUnits, formsUsable, formsRecognize
 }) {
   const gated = CURRICULUM.units.filter((u) => u.gate)
   const listed = new Set(GROUPS.flatMap(([, ids]) => ids))
+  // Lesson 3 is one group of structures; Lesson 4's word units come in blocks of ten.
+  const unlisted = (us: Unit[]): [string, Unit[]][] => {
+    const rest = us.filter((u) => !listed.has(u.id))
+    const words = rest.filter((u) => lessonOf(u) === 4)
+    const blocks: [string, Unit[]][] = []
+    for (let k = 0; k < words.length; k += 10) blocks.push([`Words ${k + 1}–${Math.min(k + 10, words.length)}`, words.slice(k, k + 10)])
+    return [['Building sentences', rest.filter((u) => lessonOf(u) === 3)], ...blocks, ['More', rest.filter((u) => lessonOf(u) < 3)]]
+  }
   const groupsOf = (us: Unit[]): [string, Unit[]][] =>
     [
       ...GROUPS.map(([label, ids]) => [label, ids.map((id) => us.find((u) => u.id === id)).filter((u): u is Unit => !!u)] as [string, Unit[]]),
-      ['More', us.filter((u) => !listed.has(u.id))] as [string, Unit[]],
+      ...unlisted(us),
     ].filter(([, g]) => g.length)
 
   const stateOf = (u: Unit): ChipState => {

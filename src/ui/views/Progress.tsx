@@ -269,6 +269,13 @@ export default function Progress() {
       <div className="card"><FormList m={m} /></div>
       <div className="card"><Atlas m={m} /></div>
       <div className="card stack" style={{ gap: '0.5rem' }}>
+        <div className="spread">
+          <h2>Baseline exit test</h2>
+          <a className="btn" href={href('exit-test')}>Open</a>
+        </div>
+        <span className="muted small">A long, timed test across Lessons 1–4: verb forms, words, new sentences, listening, and a speaking part with your tutor. Each test is new.</span>
+      </div>
+      <div className="card stack" style={{ gap: '0.5rem' }}>
         <h2>What you can do</h2>
         {Object.values(CURRICULUM.capabilities).map((c) => {
           const st = m.capabilities[c.id]

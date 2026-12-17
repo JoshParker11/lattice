@@ -13,24 +13,26 @@ import { DIALOGUES as DIALOGUES1 } from './content/dialogues'
 import { CONTRASTS, practiceMetaFor } from './content/contrasts'
 import { compose } from './content/frames'
 import { DIALOGUES2, UNITS2 } from './content/lesson2'
+import { BASELINE_DIALOGUES, BASELINE_UNITS, BASELINE_WORD_ITEMS, BASELINE_WORDS_DIR, baselineReview, UNPLACED } from './content/baseline/units'
+import { buildExitPool } from './content/baseline/exitpool'
 import { analyze, BE, CORPORA, corpus, FORMS, isDraftLine, lexicon, PERSON_LABEL, PERSONS, ROOT, scriptOf, SURVIVAL, TENSES, TRANSCRIBED } from './content/lexicon'
 import { generateProbes, norm, OPTION_ROMS } from './content/probes'
 import { UNITS as UNITS1 } from './content/units'
 
-const REVISIONS = ['lesson01-r1', 'lesson02-r1']
-const MODEL_SETS = ['lattice-lesson-1-models', 'lattice-lesson-2-models']
-const UNITS = [...UNITS1, ...UNITS2]
-const DIALOGUES = [...DIALOGUES1, ...DIALOGUES2]
-/** 1 for Lesson 1 codes (u01), 2 for Lesson 2 codes (l2u01). */
-const lessonOf = (code: string) => (code.startsWith('l2') ? 2 : 1)
-const bare = (code: string) => (lessonOf(code) === 2 ? code.slice(2) : code)
+const REVISIONS = ['lesson01-r1', 'lesson02-r1', 'lesson03-r1', 'lesson04-r1']
+const MODEL_SETS = ['lattice-lesson-1-models', 'lattice-lesson-2-models', 'lattice-lesson-3-models', 'lattice-lesson-4-models']
+const UNITS = [...UNITS1, ...UNITS2, ...BASELINE_UNITS]
+const DIALOGUES = [...DIALOGUES1, ...DIALOGUES2, ...BASELINE_DIALOGUES]
+/** The lesson a unit code belongs to: u01 is Lesson 1, l2u01 Lesson 2, l3u01 Lesson 3. */
+const lessonOf = (code: string) => Number(code.match(/^l(\d+)u/)?.[1] ?? 1)
+const bare = (code: string) => code.replace(/^l\d+(?=u)/, '')
 const write = (rel: string, data: unknown) => {
   const file = path.join(ROOT, rel)
   mkdirSync(path.dirname(file), { recursive: true })
   writeFileSync(file, typeof data === 'string' ? data : JSON.stringify(data, null, 2) + '\n', 'utf8')
 }
-const unitId = (code: string) => `te.l0${lessonOf(code)}.${bare(code)}`
-const displayCode = (code: string) => `${lessonOf(code) === 2 ? '2.' : ''}${bare(code).slice(1).replace(/^0(?=\d)/, '')}`
+const unitId = (code: string) => `te.l${String(lessonOf(code)).padStart(2, '0')}.${bare(code)}`
+const displayCode = (code: string) => `${lessonOf(code) > 1 ? `${lessonOf(code)}.` : ''}${bare(code).slice(1).replace(/^0+(?=\d)/, '')}`
 const ignorable = (id: string) => id.startsWith('te.loan.') || id.startsWith('te.morph.')
 
 // ── Corpus annotations ──────────────────────────────────────────────────────────────────
@@ -65,6 +67,8 @@ const approved = new Set(
     : [],
 )
 const checkedRoms = new Set([...corpusRoms, ...approved])
+/** Baseline word cards (draft): one item per new headword, in their own set. */
+const baselineWordByRom = new Map(BASELINE_WORD_ITEMS.map((w) => [norm(w.item.rom), { id: w.item.id, lexemeIds: w.annotation.lexemeIds }]))
 
 // ── Units ───────────────────────────────────────────────────────────────────────────────
 const introducedBy = new Map<string, number>()
@@ -127,6 +131,12 @@ UNITS.forEach((u, i) => {
   }
   const newItemIds: string[] = []
   for (const card of u.cards) {
+    const word = baselineWordByRom.get(norm(card))
+    if (word) {
+      newItemIds.push(word.id)
+      use(i, word.lexemeIds)
+      continue
+    }
     const hit = corpusByRom.get(norm(card))
     if (hit?.kind === 'word') {
       newItemIds.push(hit.id)
@@ -212,7 +222,7 @@ UNITS.forEach((u, i) => {
     id, order: i, code: displayCode(u.code), title: u.title, mission: u.mission, goal: u.goal, prerequisites: [],
     introduceLexemes: u.lex, supportedLexemes: [...u.supported], introduceTargets: u.targets, reviewTargets: [],
     teach, modelIds, newItemIds, practicePool: [], inputIds, scenario: u.scenario,
-    gate: u.gate ? { cellIds: u.gate, recognition: { window: 5, correct: 4 }, production: { window: 5, correct: 4, shapes: 2 }, transfer: { window: 3, correct: 2 } } : null,
+    gate: u.gate ? { cellIds: u.gate, recognition: { window: 5, correct: 4 }, production: { window: 5, correct: 4, shapes: 2 }, transfer: { window: 3, correct: 2 }, ...u.gateWindows } : null,
     probeIds: gen.map((p) => p.id), capabilityIds: u.capabilities.map((c) => c.id), optional: !!u.optional,
   })
 })
@@ -243,8 +253,9 @@ const unplaced: string[] = []
 for (const s of corpusSentences) {
   const a = annotations[s.id]
   const need = [...a.lexemeIds, ...a.cellIds].filter((t) => !ignorable(t))
-  // A sentence from a later lesson's notes waits for that lesson.
-  const lessonStart = CORPORA.findIndex((c) => c.set.items.includes(s)) === 1 ? UNITS.findIndex((u) => lessonOf(u.code) === 2) : 0
+  // A sentence from a later lesson's notes waits for that lesson (Lesson 3's for the baseline, which starts with a word unit).
+  const k = CORPORA.findIndex((c) => c.set.items.includes(s))
+  const lessonStart = k > 0 ? UNITS.findIndex((u) => lessonOf(u.code) >= k + 1) : 0
   const at = Math.max(lessonStart, ...need.map((t) => introducedBy.get(t) ?? 99))
   if (at >= units.length) unplaced.push(s.rom)
   else units[at].practicePool.push(s.id)
@@ -258,7 +269,7 @@ if (problems.length) {
 // ── Write ───────────────────────────────────────────────────────────────────────────────
 const REVISION = REVISIONS.at(-1)!
 const survivalIds = SURVIVAL.map((s) => s.id)
-const lex = Object.fromEntries([...lexicon].sort(([a], [b]) => a.localeCompare(b)))
+const lex = Object.fromEntries([...lexicon].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, { te: v.te, validation: v.validation }]))
 write('content/curriculum/te/lexemes.json', { revision: REVISION, lexemes: Object.values(LEXEMES), survivalIds })
 write('content/curriculum/te/contrasts.json', { revision: REVISION, contrasts: CONTRASTS })
 write('content/curriculum/te/practice.json', { revision: REVISION, practice })
@@ -266,7 +277,7 @@ write('content/curriculum/te/constructions.json', { revision: REVISION, construc
 write('content/curriculum/te/input.json', { revision: REVISION, inputs: Object.values(inputs) })
 write('content/curriculum/te/lexicon.json', { revision: REVISION, lexicon: lex, forms: FORM_INDEX })
 const lessonOfUnit = (id: string) => Number(id.split('.')[1].slice(1))
-const LESSON_DATES = ['2026-12-08T00:00:00.000Z', '2026-12-10T00:00:00.000Z']
+const LESSON_DATES = ['2026-12-08T00:00:00.000Z', '2026-12-10T00:00:00.000Z', '2026-12-15T00:00:00.000Z', '2026-12-15T00:00:00.000Z']
 REVISIONS.forEach((revision, k) => {
   const n = k + 1
   const us = units.filter((u) => lessonOfUnit(u.id) === n)
@@ -275,19 +286,34 @@ REVISIONS.forEach((revision, k) => {
     probes: us.flatMap((u) => u.probeIds.map((id) => probes[id])), capabilities: [...new Set(us.flatMap((u) => u.capabilityIds))].map((id) => capabilities[id]),
   })
   const c = CORPORA[k]
-  write(`${c.dir}/annotations.json`, { revision, annotations: c.set.items.map((it) => annotations[it.id]) })
+  if (c) write(`${c.dir}/annotations.json`, { revision, annotations: c.set.items.map((it) => annotations[it.id]) })
   write(`content/sets/${MODEL_SETS[k]}/set.json`, {
     set: { id: MODEL_SETS[k], title: `Lesson ${n} — model sentences (draft, built from the tutor's words)`, lang: 'te', date: LESSON_DATES[k], notes: `Authored from verified Lesson ${n} spellings. Needs a tutor check before it counts as approved.` },
     items: modelItems.filter((m) => m.source?.startsWith(`Lesson ${n} `)),
   })
 })
+write(`${BASELINE_WORDS_DIR}/set.json`, {
+  set: { id: 'lattice-baseline-words', title: 'Baseline words (draft)', lang: 'te', date: LESSON_DATES[2], notes: 'Core everyday words and phrases for Lessons 3–4. Authored, not from the tutor: draft until checked.' },
+  items: BASELINE_WORD_ITEMS.map((w) => w.item),
+})
+write(`${BASELINE_WORDS_DIR}/annotations.json`, { revision: REVISIONS[3], annotations: BASELINE_WORD_ITEMS.map((w) => w.annotation) })
+// The exit test draws from sentences no unit uses.
+const usedLines = new Set([
+  ...Object.values(models).map((m) => norm(m.rom)),
+  ...Object.values(probes).flatMap((p) => [p.givenRom, ...(p.check ? p.expected : [])].filter((x): x is string => !!x).map(norm)),
+  ...Object.values(inputs).flatMap((a) => a.lines.map((l) => norm(l.rom))),
+])
+const exitPool = buildExitPool(REVISIONS.at(-1)!, usedLines)
+write('content/curriculum/te/exit-test.json', exitPool)
+if (UNPLACED.length) console.warn(`Words never placed (no usable sentences): ${UNPLACED.join(', ')}`)
 
 const uniq = new Map(draftLines.map((d) => [norm(d.rom), d]))
-const draftWords = [...lexicon].filter(([, v]) => v.validation === 'draft')
-const isL2 = (where: string) => /\bl2u\d|te\.l02\./.test(where)
+const draftWords = [...lexicon].filter(([, v]) => v.validation === 'draft' && !v.baseline)
+const lessonOfWhere = (where: string) => Number(where.match(/\bl(\d+)u\d/)?.[1] ?? where.match(/te\.l0?(\d+)\./)?.[1] ?? 1)
 const sentenceLines = (xs: typeof draftLines) => xs.map((d) => `- [ ] ${d.rom} — ${d.te} — ${d.en} _(${d.where})_`)
-const l1 = [...uniq.values()].filter((d) => !isL2(d.where))
-const l2 = [...uniq.values()].filter((d) => isL2(d.where))
+const l1 = [...uniq.values()].filter((d) => lessonOfWhere(d.where) === 1)
+const l2 = [...uniq.values()].filter((d) => lessonOfWhere(d.where) === 2)
+const later = [...uniq.values()].filter((d) => lessonOfWhere(d.where) >= 3)
 write(
   'content/curriculum/te/REVIEW.md',
   [
@@ -301,9 +327,9 @@ write(
     '',
     ...draftWords.map(([rom, v]) => `- [ ] ${rom} — ${v.te}`),
     '',
-    '## Lesson 2: Telugu script transcribed from romanized notes',
+    '## Lessons 2–3: Telugu script transcribed from romanized notes',
     '',
-    'The Lesson 2 notes were romanized only; this script was written to match. Check spelling, vowel length and d / dh.',
+    'The Lesson 2 and 3 notes were romanized only; this script was written to match. Check spelling, vowel length and d / dh.',
     '',
     ...[...TRANSCRIBED].sort().map((w) => `- [ ] ${w} — ${lexicon.get(w)?.te ?? ''}`),
     '',
@@ -317,6 +343,8 @@ write(
     '- [ ] Question vowel length, the she-forms (velthondi / velthundi / velladhu) and the d / dh contrast.',
     '- [ ] Lesson 2: is "Naaku aakali ga undhi" written as one word (ఆకలిగా) or apart, and is "Aame … velthaaru" the usual respectful form?',
     '- [ ] Lesson 2: Thanu with -aadu vs -undi / -ondi, and whether velthondi is natural for a planned trip.',
+    '- [ ] Lesson 3: vesthondhi / vesthundhi (happening / will happen): which verb is it, and how is it spelled? Held back until confirmed.',
+    '- [ ] Lesson 3: -achu forms beyond cheyyachu (vellachu, raavachu, thinachu, chudachu, undachu…): natural, or -ochu (vellochu)?',
     '',
     `## Lesson 1 sentences (${l1.length})`,
     '',
@@ -326,6 +354,7 @@ write(
     '',
     ...sentenceLines(l2),
     '',
+    ...baselineReview(sentenceLines(later)),
   ].join('\n'),
 )
 

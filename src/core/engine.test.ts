@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { CONTENT_SETS } from './content'
 import { checkCurriculum } from './contentCheck'
-import { currentUnit, freshEligible, heldBack } from './curriculum'
+import { currentUnit, freshEligible, heldBack, isPassed } from './curriculum'
 import { activePacket, dueCardIds, ensurePacket, shadowLibrary, workState } from './packet'
 import { drillSet } from './drills'
 import { evaluateGate, gateSupply } from './mastery'
@@ -59,6 +59,29 @@ describe('unit gates', () => {
       if (!met) stuck.push(`${u.code} ${u.title}: ${evaluateGate(u, rows, cur).missing.join('; ')}`)
     }
     expect(stuck).toEqual([])
+  })
+
+  it('the baseline continues after Lesson 2: passing each unit opens the next, through Lessons 3 and 4', () => {
+    const s = freshState()
+    s.events['orient'] = { id: 'orient', at: new Date(T0).toISOString(), type: 'introduced', unitId: 'te.l01.u00', source: 'app' }
+    const gated = cur.units.filter((x) => x.gate)
+    let now = T0
+    const order: string[] = []
+    for (let k = 0; k < gated.length; k++) {
+      const next = currentUnit(cur, mastery(s, now))
+      if (!next) break
+      order.push(next.id)
+      passGate(s, next.id, now)
+      now += HOUR
+    }
+    expect(order).toEqual([...order].sort((a, b) => gated.findIndex((u) => u.id === a) - gated.findIndex((u) => u.id === b)))
+    // Review units (14, 2.12, 3.20) re-check earlier grammar, so they pass on the way; every unit ends passed.
+    const m = mastery(s, now)
+    expect(gated.filter((u) => !isPassed(m.units[u.id])).map((u) => u.id)).toEqual([])
+    // Structures and words are interleaved, and the baseline starts with words the next structure needs.
+    const firstL3 = order.findIndex((id) => id.startsWith('te.l03.'))
+    expect(order[firstL3 - 1]).toMatch(/^te\.l04\./)
+    expect(order.filter((id) => id.startsWith('te.l03.')).length).toBeGreaterThanOrEqual(19)
   })
 
   it('a unit with one meaning question needs it right once, not five times', () => {

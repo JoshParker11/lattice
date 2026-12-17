@@ -12,14 +12,32 @@ import type { ContentSet, Person, Tense, Validation } from '../../src/core/types
 export const ROOT = path.resolve(import.meta.dirname, '..', '..')
 export const CORPUS_DIR = 'content/sets/telugu-lesson-1-week-1-study-set'
 export const CORPUS2_DIR = 'content/sets/telugu-lesson-2-study-set'
+export const CORPUS3_DIR = 'content/sets/telugu-lesson-3-study-set'
 const readSet = (dir: string) => JSON.parse(readFileSync(path.join(ROOT, dir, 'set.json'), 'utf8')) as ContentSet
 /** The tutor's corpora, one per lesson. Lesson 2's script was transcribed from the tutor's romanized notes. */
-export const CORPORA = [{ dir: CORPUS_DIR, set: readSet(CORPUS_DIR) }, { dir: CORPUS2_DIR, set: readSet(CORPUS2_DIR) }]
+export const CORPORA = [{ dir: CORPUS_DIR, set: readSet(CORPUS_DIR) }, { dir: CORPUS2_DIR, set: readSet(CORPUS2_DIR) }, { dir: CORPUS3_DIR, set: readSet(CORPUS3_DIR) }]
+/** Lessons 2 and 3 were romanized by the tutor; their script was transcribed. */
+const transcribed = (it: ContentSet['items'][number]) => CORPORA.slice(1).some((c) => c.set.items.includes(it))
 export const corpus = { items: CORPORA.flatMap((c) => c.set.items) } as Pick<ContentSet, 'items'>
 /** Lesson 2 words whose Telugu script was transcribed (not written by the tutor): listed for a check. */
 export const TRANSCRIBED = new Set<string>()
 
-export const lexicon = new Map<string, { te: string; validation: Validation }>()
+export const lexicon = new Map<string, { te: string; validation: Validation; baseline?: boolean }>()
+
+/** What a baseline (Lesson 3–4) word does in a sentence; filled in by baseline/register.ts. */
+export type ExtRole =
+  | 'noun' | 'person' | 'place' | 'place-to' | 'place-in' | 'thing'
+  | 'postposition' | 'object' | 'possessive' | 'quote' | 'case' | 'connector'
+  | 'adjective' | 'adverb' | 'time' | 'number' | 'question' | 'phrase' | 'experiencer'
+  | 'verb-form' | 'want-to' | 'name' | 'doverb'
+export interface ExtWord {
+  role: ExtRole
+  lex?: string
+  cells?: string[]
+  /** Pronoun forms: the subject pronoun they belong to. */
+  of?: string
+}
+export const EXT = new Map<string, ExtWord>()
 
 const PUNCT = /[.,!?]/g
 export const tokensOf = (s: string) => s.toLowerCase().replace(PUNCT, ' ').trim().split(/\s+/).filter(Boolean)
@@ -32,14 +50,14 @@ for (const it of corpus.items.filter((i) => i.kind === 'sentence')) {
     const had = lexicon.get(w)
     if (had && had.te !== t[i]) throw new Error(`Two spellings for "${w}": ${had.te} / ${t[i]}`)
     lexicon.set(w, { te: t[i], validation: 'tutor' })
-    if (CORPORA[1].set.items.includes(it)) TRANSCRIBED.add(w)
+    if (transcribed(it)) TRANSCRIBED.add(w)
   })
 }
 for (const it of corpus.items.filter((i) => i.kind === 'word')) {
   const rom = it.rom.replace(/\s*\(.*\)$/, '').toLowerCase()
   if (/^[a-z]+$/.test(rom) && !lexicon.has(rom)) {
     lexicon.set(rom, { te: it.target, validation: 'tutor' })
-    if (CORPORA[1].set.items.includes(it)) TRANSCRIBED.add(rom)
+    if (transcribed(it)) TRANSCRIBED.add(rom)
   }
 }
 
@@ -294,9 +312,24 @@ export function analyze(rom: string): Analysis {
     let ctx: Person | undefined
     let ctxWord = ''
     const toks = tokensOf(clause)
+    const ext = (t: string | undefined) => (t ? EXT.get(t) : undefined)
     const feels = toks.includes('ga') && toks.some((t) => t === 'undhi' || t === 'undhaa' || t === 'ledu')
-    const nominal = toks.some((t) => EXPERIENCER.has(t)) || feels
+    // Lesson 3–4: "feel like going" (vellaalani undhi), "I know" (naaku telusu), describing (pedda ga undhi).
+    const wantTo = toks.some((t) => ext(t)?.role === 'want-to')
+    const describes = toks.some((t) => ext(t)?.role === 'adjective')
+    const nominal = toks.some((t) => EXPERIENCER.has(t)) || feels || wantTo || toks.some((t) => ext(t)?.role === 'experiencer')
     const hasVerb = toks.some((t) => FORMS.has(t) || BE[t])
+    const personBefore = (i: number) => NAMES[toks[i - 1]] || toks[i - 1] === 'friend' || ['person', 'name'].includes(ext(toks[i - 1])?.role ?? '')
+    // Possession: Naaku oka car undhi (I have a car) / Naaku time ledu (I don't have time). Only in
+    // Lesson 3–4 sentences (a baseline word present), so Lesson 1–2 analyses never change.
+    const have =
+      toks.some((t) => EXT.has(t)) && !nominal && !toks.includes('lo') && !toks.some((t) => FORMS.has(t)) &&
+      toks.some((t, i) => !!DATIVES[t] || (t === 'ki' && personBefore(i))) && toks.some((t) => !!BE[t] || t === 'ledu')
+    // Naa daggara oka car undhi: "near me there is a car" = I have a car (things you have).
+    const haveNear =
+      !nominal && !toks.includes('lo') && !toks.some((t) => FORMS.has(t)) && toks.some((t) => !!BE[t] || t === 'ledu') &&
+      toks.some((t, i) => t === 'daggara' && (toks[i - 1] === 'naa' || toks[i - 1] === 'mana' || ext(toks[i - 1])?.role === 'possessive'))
+    const owns = have || haveNear
     toks.forEach((w, i) => {
       const s = SUBJECTS[w]
       const d = DATIVES[w]
@@ -310,8 +343,8 @@ export function analyze(rom: string): Analysis {
       } else if (d) {
         const b = SUBJECTS[d]
         lex.add(b.lex)
-        // Naaku pizza ishtam: the liker, not a recipient.
-        cells.add(nominal ? (b.person.startsWith('3') ? 'te.experiencer.other' : 'te.experiencer') : 'te.case.recipient')
+        // Naaku pizza ishtam: the liker, not a recipient. Naaku oka car undhi: the owner.
+        if (!have) cells.add(nominal ? (b.person.startsWith('3') ? 'te.experiencer.other' : 'te.experiencer') : 'te.case.recipient')
         if (b.proximal) cells.add('te.ref.proximal')
         if (b.inclusive) cells.add('te.pronoun.inclusive')
       } else if (TIMES[w]) lex.add(TIMES[w].lex)
@@ -321,11 +354,12 @@ export function analyze(rom: string): Analysis {
       } else if (PLACES[w]) lex.add(PLACES[w].lex)
       else if (w === 'ki') {
         const prev = toks[i - 1]
-        if (PLACES[prev]) cells.add('te.case.destination')
-        else if (NAMES[prev] || prev === 'friend') cells.add(nominal ? 'te.experiencer.other' : 'te.case.recipient')
-        else throw new Error(`"ki" after "${prev}" in "${rom}"`)
+        if (PLACES[prev] || ext(prev)?.role === 'place') cells.add('te.case.destination')
+        else if (personBefore(i)) {
+          if (!have) cells.add(nominal ? 'te.experiencer.other' : 'te.case.recipient')
+        } else throw new Error(`"ki" after "${prev}" in "${rom}"`)
       } else if (w === 'lo') {
-        if (!PLACES[toks[i - 1]]) throw new Error(`"lo" after a non-place in "${rom}"`)
+        if (!PLACES[toks[i - 1]] && !['place', 'thing', 'noun'].includes(ext(toks[i - 1])?.role ?? '')) throw new Error(`"lo" after a non-place in "${rom}"`)
         lex.add(WORDS2.lo)
         cells.add('te.case.in')
       } else if (OBJECTS[w]) lex.add(OBJECTS[w].lex)
@@ -334,14 +368,16 @@ export function analyze(rom: string): Analysis {
       else if (BE[w]) {
         const b = BE[w]
         lex.add('te.lex.be')
-        cells.add(feels && w.startsWith('undh') ? 'te.feel' : b.neg ? 'te.be.neg' : 'te.be.loc')
+        if (owns) cells.add(b.neg ? 'te.have.neg' : 'te.have')
+        else if (!(wantTo && w.startsWith('undh'))) cells.add(feels && w.startsWith('undh') ? (describes ? 'te.describe' : 'te.feel') : b.neg ? 'te.be.neg' : 'te.be.loc')
         if (b.question) cells.add('te.q.yesno')
         const person = ctx && b.person.includes(ctx) ? ctx : b.person[0]
         Object.assign(out, { person, neg: b.neg, question: b.question || out.question })
       } else if (w === 'ledu' && toks.length >= 2 && i === toks.length - 1 && !hasVerb && toks[i - 1] !== 'ishtam') {
         // Athanu office lo ledu / mana flight repu ledu: isn't (there). Naaku aakali ga ledu: not feeling it.
         lex.add(SIMPLE.ledu)
-        cells.add(feels ? 'te.feel' : 'te.be.neg')
+        if (owns) cells.add('te.have.neg')
+        else if (!wantTo) cells.add(feels ? (describes ? 'te.describe' : 'te.feel') : 'te.be.neg')
       } else if (SIMPLE[w]) lex.add(SIMPLE[w])
       else if (WORDS2[w]) {
         lex.add(WORDS2[w])
@@ -368,6 +404,19 @@ export function analyze(rom: string): Analysis {
         if (f.lexemeId === 'te.lex.watch' || f.lexemeId === 'te.lex.eat') cells.add(f.lexemeId === 'te.lex.watch' ? 'te.verb.watch' : 'te.verb.eat')
         if (f.question) cells.add('te.q.yesno')
         Object.assign(out, { person, tense: f.tense, neg: f.neg, question: f.question || out.question })
+      } else if (ext(w)) {
+        const e = ext(w)!
+        if (e.lex) lex.add(e.lex)
+        // In "naa daggara … undhi" daggara means having it, not nearness.
+        if (!(w === 'daggara' && haveNear)) for (const c of e.cells ?? []) cells.add(c)
+        // Vellaali ani anukuntunnaanu: must + ani = planning to.
+        if (e.role === 'quote' && ext(toks[i - 1])?.cells?.includes('te.must')) cells.add('te.plan')
+        const s = e.of ? SUBJECTS[e.of] : undefined
+        if (s) {
+          lex.add(s.lex)
+          if (s.proximal) cells.add('te.ref.proximal')
+          if (s.inclusive) cells.add('te.pronoun.inclusive')
+        }
       } else throw new Error(`Unknown word "${w}" in "${rom}"`)
     })
   }

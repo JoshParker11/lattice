@@ -48,6 +48,8 @@ export interface UnitDef {
   extras: ExtraProbe[]
   capabilities: { id: string; text: string; requires: string[]; skill: Skill }[]
   optional?: boolean
+  /** Smaller check windows (word units): what the gate needs beyond one success per target. */
+  gateWindows?: { recognition?: { window: number; correct: number }; production?: { window: number; correct: number; shapes: number }; transfer?: { window: number; correct: number } }
 }
 
 const F = (s: string, v: 'go' | 'do', tense: Frame['tense'], rest: Partial<Frame> = {}): Frame => ({ s, v, tense, ...rest })

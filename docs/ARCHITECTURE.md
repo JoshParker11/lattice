@@ -38,6 +38,7 @@ How Lattice's design maps to the code, and the decisions behind it.
 | `core/speaking.ts` | Speaking sessions: warm-up, say it, role-play, your turn; self-marked evidence |
 | `core/tutorBrief.ts` | The copyable brief for practising with an outside AI tutor |
 | `core/reports.ts` | Weekly report and tutor handoff |
+| `core/exitTest.ts` | The baseline exit test: drawing a test from the pool with a seed (avoiding earlier items), timing and scoring answers, the summary |
 | `io/drive.ts` | `DriveAdapter`, and the local folder and in-memory implementations |
 | `io/googleDrive.ts`, `io/google.ts` | The Google Drive implementation; Google sign-in (`drive.file`) |
 | `io/pickDrive.ts` | Local folder when its server answers, Google Drive otherwise |

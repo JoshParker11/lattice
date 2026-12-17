@@ -1,0 +1,368 @@
+{
+  "set": {
+    "id": "telugu-lesson-3-study-set",
+    "title": "Telugu Lesson 3 — Study Set",
+    "lang": "te",
+    "date": "2026-12-16T00:00:00Z",
+    "notes": "Lesson 3 from the tutor's chat: thinking and planning (anukuntunnaanu, -aali ani anukuntunnaanu), joining words, -i (velli, chusi), tho, Naa daggara … undhi, Naaku … unnaadu, can (-galanu) and may (-achu), must (-aali). Romanization is the tutor's, with ledhu written ledu, velthundhi written velthundi and untayi written untaayi (as in Lessons 1–2); pop corn / co workers are written as one word. The Telugu script was transcribed from it and needs a tutor check. Chudatam (to watch) is already a Lesson 2 card, so it is not repeated here. Vesthondhi / vesthundhi (happening / will happen) are held back until the tutor confirms the verb."
+  },
+  "items": [
+    {
+      "id": "w05f5ru801lzs",
+      "kind": "word",
+      "lang": "te",
+      "target": "అనుకోవటం",
+      "rom": "Anukovatam",
+      "en": "to think",
+      "source": "Telugu Lesson 3 study set",
+      "group": "Verb: think"
+    },
+    {
+      "id": "w16iast409m4r",
+      "kind": "word",
+      "lang": "te",
+      "target": "అనుకుంటున్నాను",
+      "rom": "Anukuntunnaanu",
+      "en": "I am thinking; I think",
+      "source": "Telugu Lesson 3 study set",
+      "group": "Verb: think · now"
+    },
+    {
+      "id": "w0qdlild1h15y",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఆలోచించటం",
+      "rom": "Aalochinchatam",
+      "en": "to think (it over, as a process)",
+      "source": "Telugu Lesson 3 study set",
+      "group": "Verb: think_over"
+    },
+    {
+      "id": "w1ewxotx0mz4k",
+      "kind": "word",
+      "lang": "te",
+      "target": "కానీ",
+      "rom": "Kaani",
+      "en": "but",
+      "source": "Telugu Lesson 3 study set",
+      "group": "Joining"
+    },
+    {
+      "id": "w0kbhkf813fzt",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఇంకా",
+      "rom": "Inka",
+      "en": "and (also)",
+      "source": "Telugu Lesson 3 study set",
+      "group": "Joining"
+    },
+    {
+      "id": "w0i2v2vl075ct",
+      "kind": "word",
+      "lang": "te",
+      "target": "కాబట్టి",
+      "rom": "Kabatti",
+      "en": "hence, so",
+      "source": "Telugu Lesson 3 study set",
+      "group": "Joining"
+    },
+    {
+      "id": "w1x9h1ms1v3yo",
+      "kind": "word",
+      "lang": "te",
+      "target": "అందుకే",
+      "rom": "Andhuke",
+      "en": "that's why",
+      "source": "Telugu Lesson 3 study set",
+      "group": "Joining"
+    },
+    {
+      "id": "w06svrna0hmwk",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఎందుకంటే",
+      "rom": "Endhukante",
+      "en": "because",
+      "source": "Telugu Lesson 3 study set",
+      "group": "Joining"
+    },
+    {
+      "id": "w06yn8pd1evs8",
+      "kind": "word",
+      "lang": "te",
+      "target": "లేదా",
+      "rom": "Ledha",
+      "en": "or",
+      "source": "Telugu Lesson 3 study set",
+      "group": "Joining"
+    },
+    {
+      "id": "w11lci0n1gkml",
+      "kind": "word",
+      "lang": "te",
+      "target": "వెళ్ళి",
+      "rom": "Velli",
+      "en": "went and … (having gone)",
+      "source": "Telugu Lesson 3 study set",
+      "group": "Verb: go"
+    },
+    {
+      "id": "w0ajvk7b1ga71",
+      "kind": "word",
+      "lang": "te",
+      "target": "తో",
+      "rom": "Tho",
+      "en": "with",
+      "source": "Telugu Lesson 3 study set",
+      "group": "Postposition"
+    },
+    {
+      "id": "w0ec7jh30iscz",
+      "kind": "word",
+      "lang": "te",
+      "target": "దగ్గర",
+      "rom": "Daggara",
+      "en": "near; with (someone): Naa daggara … undhi = I have …",
+      "source": "Telugu Lesson 3 study set",
+      "group": "Postposition"
+    },
+    {
+      "id": "w1leoif004su1",
+      "kind": "word",
+      "lang": "te",
+      "target": "ఎవరు",
+      "rom": "Evaru",
+      "en": "who",
+      "source": "Telugu Lesson 3 study set",
+      "group": "Question word"
+    },
+    {
+      "id": "w1pa0v011jnts",
+      "kind": "word",
+      "lang": "te",
+      "target": "చెయ్యగలను",
+      "rom": "Cheyyagalanu",
+      "en": "I can do (I am able to)",
+      "source": "Telugu Lesson 3 study set",
+      "group": "Verb: do"
+    },
+    {
+      "id": "w1h18q6v0szr3",
+      "kind": "word",
+      "lang": "te",
+      "target": "చెయ్యచ్చు",
+      "rom": "Cheyyachu",
+      "en": "can, may (allowed to)",
+      "source": "Telugu Lesson 3 study set",
+      "group": "Verb: do"
+    },
+    {
+      "id": "w0qi5llz1swm4",
+      "kind": "word",
+      "lang": "te",
+      "target": "వెళ్ళాలి",
+      "rom": "Vellaali",
+      "en": "have to go",
+      "source": "Telugu Lesson 3 study set",
+      "group": "Verb: go"
+    },
+    {
+      "id": "w0j29al817c4s",
+      "kind": "word",
+      "lang": "te",
+      "target": "చెయ్యాలి",
+      "rom": "Cheyyaali",
+      "en": "have to do",
+      "source": "Telugu Lesson 3 study set",
+      "group": "Verb: do"
+    },
+    {
+      "id": "s0atlxq51mifn",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "తను రేపు ఢిల్లీ కి వెళ్తుంది.",
+      "rom": "Thanu repu Delhi ki velthundi.",
+      "en": "She'll go to Delhi tomorrow.",
+      "source": "Telugu Lesson 3 study set",
+      "group": "1 · Plans",
+      "form": "statement"
+    },
+    {
+      "id": "s1aj7lms15enp",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నేను వెళ్ళాలి అని అనుకుంటున్నాను.",
+      "rom": "Nenu vellaali ani anukuntunnaanu.",
+      "en": "I'm planning to go. (I'm thinking I should go.)",
+      "source": "Telugu Lesson 3 study set",
+      "group": "1 · Plans",
+      "form": "statement"
+    },
+    {
+      "id": "s1ynl24611m5u",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "రేపు ఈవెంట్ లో వీగన్ ఆప్షన్స్ ఉంటాయి అని అనుకుంటున్నాను.",
+      "rom": "Repu event lo vegan options untaayi ani anukuntunnaanu.",
+      "en": "I think there will be vegan options at the event tomorrow.",
+      "source": "Telugu Lesson 3 study set",
+      "group": "1 · Plans",
+      "form": "statement"
+    },
+    {
+      "id": "s0qk0l311j60o",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నేను మూవీ కి వెళ్ళాను.",
+      "rom": "Nenu movie ki vellaanu.",
+      "en": "I went to a movie.",
+      "source": "Telugu Lesson 3 study set",
+      "group": "2 · And then",
+      "form": "statement"
+    },
+    {
+      "id": "s0tahste0b89s",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నేను మూవీ లో పాప్‌కార్న్ తిన్నాను.",
+      "rom": "Nenu movie lo popcorn thinnaanu.",
+      "en": "I ate popcorn at the movie.",
+      "source": "Telugu Lesson 3 study set",
+      "group": "2 · And then",
+      "form": "statement"
+    },
+    {
+      "id": "s1b1w82w0izfu",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నేను మూవీ కి వెళ్ళాను ఇంకా పాప్‌కార్న్ తిన్నాను.",
+      "rom": "Nenu movie ki vellaanu inka popcorn thinnaanu.",
+      "en": "I went to a movie and ate popcorn.",
+      "source": "Telugu Lesson 3 study set",
+      "group": "2 · And then",
+      "form": "statement"
+    },
+    {
+      "id": "s0zl3ryw0u2zg",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నేను మూవీ కి వెళ్ళి పాప్‌కార్న్ తిన్నాను.",
+      "rom": "Nenu movie ki velli popcorn thinnaanu.",
+      "en": "I went to a movie and ate popcorn (went and ate).",
+      "source": "Telugu Lesson 3 study set",
+      "group": "2 · And then",
+      "form": "statement"
+    },
+    {
+      "id": "s0b0j6f50ew1r",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నేను మూవీ చూసి క్యాబ్ బుక్ చేశాను కానీ క్యాబ్స్ అవైలబుల్ లేవు.",
+      "rom": "Nenu movie chusi cab book chesaanu kaani cabs available levu.",
+      "en": "I watched a movie and booked a cab, but no cabs were available.",
+      "source": "Telugu Lesson 3 study set",
+      "group": "2 · And then",
+      "form": "statement"
+    },
+    {
+      "id": "s08ezljb1hlk3",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నేను వర్క్ కి వెళ్ళి కోవర్కర్స్ తో లంచ్ తిని ఇంటికి వెళ్ళాను.",
+      "rom": "Nenu work ki velli coworkers tho lunch thini intiki vellaanu.",
+      "en": "I went to work, had lunch with coworkers and went home.",
+      "source": "Telugu Lesson 3 study set",
+      "group": "2 · And then",
+      "form": "statement"
+    },
+    {
+      "id": "s083ul531yzcn",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నా దగ్గర ఒక కార్ ఉంది.",
+      "rom": "Naa daggara oka car undhi.",
+      "en": "I have a car.",
+      "source": "Telugu Lesson 3 study set",
+      "group": "3 · Have",
+      "form": "statement"
+    },
+    {
+      "id": "s116lppj17bnb",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నా దగ్గర ఫోన్ లేదు.",
+      "rom": "Naa daggara phone ledu.",
+      "en": "I don't have a phone (on me).",
+      "source": "Telugu Lesson 3 study set",
+      "group": "3 · Have",
+      "form": "negative"
+    },
+    {
+      "id": "s05fiwac051dg",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నాకు ఒక తమ్ముడు ఉన్నాడు.",
+      "rom": "Naaku oka thammudu unnaadu.",
+      "en": "I have a younger brother.",
+      "source": "Telugu Lesson 3 study set",
+      "group": "3 · Have",
+      "form": "statement"
+    },
+    {
+      "id": "s172kz291qot1",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "ఏం చేస్తున్నారు?",
+      "rom": "Em chesthunnaaru?",
+      "en": "What are you doing?",
+      "source": "Telugu Lesson 3 study set",
+      "group": "4 · Questions",
+      "form": "open-question"
+    },
+    {
+      "id": "s0d0fhaa1p20o",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "మీరు ఏం చేస్తున్నారు?",
+      "rom": "Meeru em chesthunnaaru?",
+      "en": "What are you doing? (respectful)",
+      "source": "Telugu Lesson 3 study set",
+      "group": "4 · Questions",
+      "form": "open-question"
+    },
+    {
+      "id": "s10xwhuw0mjqy",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "మీ పేరు ఏంటి?",
+      "rom": "Mee peru enti?",
+      "en": "What is your name?",
+      "source": "Telugu Lesson 3 study set",
+      "group": "4 · Questions",
+      "form": "open-question"
+    },
+    {
+      "id": "s0c1cmry1ahlh",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నేను డ్రైవ్ చెయ్యగలను.",
+      "rom": "Nenu drive cheyyagalanu.",
+      "en": "I can drive (I'm able to).",
+      "source": "Telugu Lesson 3 study set",
+      "group": "5 · Can and may",
+      "form": "statement"
+    },
+    {
+      "id": "s1qa3ns407m0a",
+      "kind": "sentence",
+      "lang": "te",
+      "target": "నేను డ్రైవ్ చెయ్యచ్చు.",
+      "rom": "Nenu drive cheyyachu.",
+      "en": "I can drive (I'm allowed to).",
+      "source": "Telugu Lesson 3 study set",
+      "group": "5 · Can and may",
+      "form": "statement"
+    }
+  ]
+}

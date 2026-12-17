@@ -2,7 +2,7 @@
 // independently testable cells. Built from the corpus word list and the verb tables.
 
 import type { Cell, Construction, Lexeme } from '../../src/core/types'
-import { BE, corpus, DATIVES, FORMS, lexicon, PERSON_LABEL, PERSONS, SUBJECTS, SURVIVAL, TENSE_LABEL, TENSES, VERBS, cellId } from './lexicon'
+import { BE, CORPORA, corpus, DATIVES, FORMS, lexicon, PERSON_LABEL, PERSONS, SUBJECTS, SURVIVAL, TENSE_LABEL, TENSES, VERBS, cellId } from './lexicon'
 
 type L = Omit<Lexeme, 'forms' | 'itemIds' | 'validation' | 'te'> & { te?: string; word?: string }
 
@@ -94,7 +94,10 @@ export function lexemeOfWord(rom: string, group: string): string | undefined {
   if (group.startsWith('Verb: watch')) return 'te.lex.watch'
   if (group.startsWith('Verb: eat')) return 'te.lex.eat'
   if (group === 'Be') return 'te.lex.be'
-  return LEX.find((l) => (l.word ?? l.rom.toLowerCase()) === r)?.id
+  const verb = group.match(/^Verb: (\w+)/)?.[1]
+  if (verb && LEXEMES[`te.lex.${verb}`]) return `te.lex.${verb}`
+  // Lesson 3 words also find the baseline headwords (registered later, in baseline/register.ts).
+  return LEX.find((l) => (l.word ?? l.rom.toLowerCase()) === r)?.id ?? Object.values(LEXEMES).find((l) => l.rom.toLowerCase() === r)?.id
 }
 
 export const LEXEMES: Record<string, Lexeme> = {}
@@ -112,6 +115,8 @@ for (const s of SURVIVAL)
 
 for (const w of words) {
   const id = lexemeOfWord(w.rom, w.group ?? '')
+  // Lesson 3's words belong to baseline headwords: baseline/register.ts attaches them.
+  if (!id && CORPORA[2].set.items.includes(w)) continue
   if (!id) throw new Error(`Word "${w.rom}" (${w.group}) has no headword`)
   LEXEMES[id].itemIds.push(w.id)
   LEXEMES[id].forms.push({ rom: w.rom, te: w.target, itemId: w.id })

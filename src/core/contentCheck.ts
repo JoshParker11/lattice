@@ -109,7 +109,7 @@ export function checkCurriculum(cur: Curriculum, sets: ContentSet[]): CheckResul
       if (!p.options && !p.check) errors.push(`Probe ${pid} has neither options nor an answer check`)
       if (p.tier === 'holdout' && p.check && !p.novel && p.skill === 'transfer') errors.push(`Holdout ${pid} is marked transfer but repeats teaching material`)
     }
-    for (const c of u.gate?.cellIds ?? []) if (!cur.cells[c]) errors.push(`${u.id} gate cell ${c} missing`)
+    for (const c of u.gate?.cellIds ?? []) if (!cur.cells[c] && !cur.lexemes[c]) errors.push(`${u.id} gate cell ${c} missing`)
       else if (!allowed(c)) errors.push(`${u.id} gates on ${c} before it is taught`)
     for (const c of u.capabilityIds) if (!cur.capabilities[c]) errors.push(`${u.id} capability ${c} missing`)
     if (u.gate && !u.probeIds.some((p) => cur.probes[p]?.tier === 'holdout'))

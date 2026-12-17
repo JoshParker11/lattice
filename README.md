@@ -12,6 +12,11 @@ It runs on one learning engine:
   speaking, never memorized as cards), and opens the next unit only when an unrehearsed check
   shows you can use it. See [docs/METHODOLOGY_SUMMARY.md](docs/METHODOLOGY_SUMMARY.md) for how
   study is paced and why.
+- **A baseline to aim for.** Lessons 3–4 (authored, draft until the tutor checks them) add the
+  structures everyday conversation needs (22 units, built around the tutor's third lesson) and about 400 core words (61 units of six),
+  interleaved so each new word is practised in the structures you've just learned. A long, timed
+  **exit test** (Progress › Baseline exit test) checks you have all of it, quickly; every test is
+  new. See [docs/BASELINE.md](docs/BASELINE.md).
 - **One shared memory.** Flashcards, grammar drills, listening questions and speaking sessions
   all write the same kind of evidence. Whatever teaches or tests something counts once, wherever
   it happened.
@@ -110,4 +115,5 @@ docs/                                      architecture, study method, Google Dr
 How it fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Why study works the way it
 does, with sources: [docs/METHODOLOGY.md](docs/METHODOLOGY.md) (short version:
 [docs/METHODOLOGY_SUMMARY.md](docs/METHODOLOGY_SUMMARY.md)). Adding lessons:
-[docs/CURRICULUM.md](docs/CURRICULUM.md).
+[docs/CURRICULUM.md](docs/CURRICULUM.md). The baseline (Lessons 3–4) and the exit test:
+[docs/BASELINE.md](docs/BASELINE.md).

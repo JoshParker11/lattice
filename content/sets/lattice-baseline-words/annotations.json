@@ -1,0 +1,4037 @@
+{
+  "revision": "lesson04-r1",
+  "annotations": [
+    {
+      "itemId": "w0ra79iy0p4s5",
+      "lexemeIds": [
+        "te.lex.meedha"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0f021z610hc3",
+      "lexemeIds": [
+        "te.lex.kindha"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1k0zovx12vih",
+      "lexemeIds": [
+        "te.lex.lopala"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0dwjzic15sdg",
+      "lexemeIds": [
+        "te.lex.bayata"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w14b6xnz1jola",
+      "lexemeIds": [
+        "te.lex.pakkana"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w16s14w20jdkn",
+      "lexemeIds": [
+        "te.lex.mundhu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w00qlsv204j1x",
+      "lexemeIds": [
+        "te.lex.venaka"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0zet99408lph",
+      "lexemeIds": [
+        "te.lex.kosam"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0mgq3ww0ocd8",
+      "lexemeIds": [
+        "te.lex.gurinchi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1xvxa6q09njw",
+      "lexemeIds": [
+        "te.lex.nunchi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0etnu1t05bko",
+      "lexemeIds": [
+        "te.lex.varaku"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w12aqqxe0ng3n",
+      "lexemeIds": [
+        "te.lex.tharvaatha"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1rym3pg0jhie",
+      "lexemeIds": [
+        "te.lex.ani"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w16yldo50vn07",
+      "lexemeIds": [
+        "te.lex.telugu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1xakit10r604",
+      "lexemeIds": [
+        "te.loan.english"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0tvktaf1lt1o",
+      "lexemeIds": [
+        "te.lex.maata"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w05g9gts18hvj",
+      "lexemeIds": [
+        "te.lex.prashna"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w19r57a60e8gj",
+      "lexemeIds": [
+        "te.lex.evari"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0qkdzxm1vemc",
+      "lexemeIds": [
+        "te.lex.evariki"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w00vxg7516c8j",
+      "lexemeIds": [
+        "te.lex.endhuku"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0k0zzse1dtrz",
+      "lexemeIds": [
+        "te.lex.entha"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1p32u8m0e4wy",
+      "lexemeIds": [
+        "te.lex.enni"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w03mf4ez0fdg6",
+      "lexemeIds": [
+        "te.lex.e"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1rjds211m4qm",
+      "lexemeIds": [
+        "te.lex.enti"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w088k75h0dv13",
+      "lexemeIds": [
+        "te.chunk.ekkadi_nunchi"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w00xto2201lgw",
+      "lexemeIds": [
+        "te.chunk.enni_gantalaki"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0uzluce06s7x",
+      "lexemeIds": [
+        "te.chunk.entha_sepu"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1yy6kwq13ii2",
+      "lexemeIds": [
+        "te.lex.kooda"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0j20l7u0e671",
+      "lexemeIds": [
+        "te.lex.aithe"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w13riqyj1ym6s",
+      "lexemeIds": [
+        "te.lex.ledante"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1r8kf190ve1h",
+      "lexemeIds": [
+        "te.lex.mariyu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w12s1maq1izp1",
+      "lexemeIds": [
+        "te.lex.ika"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0x6fawf0z0q5",
+      "lexemeIds": [
+        "te.lex.malli"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1otau3k05mwx",
+      "lexemeIds": [
+        "te.lex.rendu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0dkyxz807cix",
+      "lexemeIds": [
+        "te.lex.moodu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0oto4e1114a8",
+      "lexemeIds": [
+        "te.lex.naalugu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1tolamf0q4e6",
+      "lexemeIds": [
+        "te.lex.aidhu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1jv4k9f0zbdy",
+      "lexemeIds": [
+        "te.lex.aaru"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1foji590ibwg",
+      "lexemeIds": [
+        "te.lex.edu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1hi1fkp0xnrh",
+      "lexemeIds": [
+        "te.lex.enimidhi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0k0m2np1ovru",
+      "lexemeIds": [
+        "te.lex.thommidhi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1nscocr0yorz",
+      "lexemeIds": [
+        "te.lex.padhi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0ebgpvn1o553",
+      "lexemeIds": [
+        "te.lex.padhakondu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1hdvo2n0g7di",
+      "lexemeIds": [
+        "te.lex.pannendu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0h8axs40nlht",
+      "lexemeIds": [
+        "te.lex.padhamoodu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w13kmku20hqui",
+      "lexemeIds": [
+        "te.lex.padhnaalugu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0y5a78w0urqs",
+      "lexemeIds": [
+        "te.lex.padhihenu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0g0zljy1lucc",
+      "lexemeIds": [
+        "te.lex.padhahaaru"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1aby4o50repl",
+      "lexemeIds": [
+        "te.lex.padhihedu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w00p8kio0u1zj",
+      "lexemeIds": [
+        "te.lex.paddhenimidhi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0jkbxg90djgx",
+      "lexemeIds": [
+        "te.lex.panthommidhi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0zro2b818cne",
+      "lexemeIds": [
+        "te.lex.iravai"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w14j7pqg1l5sd",
+      "lexemeIds": [
+        "te.lex.muppai"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1sfv2o51kbzl",
+      "lexemeIds": [
+        "te.lex.nalabhai"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0ffts2i0nl23",
+      "lexemeIds": [
+        "te.lex.yaabhai"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w123nl52001rv",
+      "lexemeIds": [
+        "te.lex.aravai"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0f5ewky0lexp",
+      "lexemeIds": [
+        "te.lex.debbai"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1inzfxp1ybxi",
+      "lexemeIds": [
+        "te.lex.enabhai"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1sq2pm70yfao",
+      "lexemeIds": [
+        "te.lex.thombhai"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0jg64kl1r6tw",
+      "lexemeIds": [
+        "te.lex.vandha"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0kdd62n0u4gf",
+      "lexemeIds": [
+        "te.lex.veyyi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w065ynov1t9ev",
+      "lexemeIds": [
+        "te.lex.laksha"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0ogqbxb1bd8n",
+      "lexemeIds": [
+        "te.lex.sagam"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0ptkwwm0uvs4",
+      "lexemeIds": [
+        "te.lex.modhati"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1dxrh1v0oqx3",
+      "lexemeIds": [
+        "te.lex.iddharu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w02lo6ok0vwe4",
+      "lexemeIds": [
+        "te.lex.mugguru"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1rxop5f027ks",
+      "lexemeIds": [
+        "te.lex.ivvaala"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0daijw7193s6",
+      "lexemeIds": [
+        "te.lex.monna"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0l4w01q17f7g",
+      "lexemeIds": [
+        "te.lex.ellundi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w07x73wb12o2o",
+      "lexemeIds": [
+        "te.lex.ippude"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1hc44ni0jf17",
+      "lexemeIds": [
+        "te.lex.poddhuna"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0g1s5jh0odlg",
+      "lexemeIds": [
+        "te.lex.madhyaahnam"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w19mpm000p9xa",
+      "lexemeIds": [
+        "te.lex.saayanthram"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1kri7ji0kkji",
+      "lexemeIds": [
+        "te.lex.raathri"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0xlcxqd1l0gx",
+      "lexemeIds": [
+        "te.lex.thondharaga"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w157puqd0ss3u",
+      "lexemeIds": [
+        "te.lex.aalasyamga"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1hblzzr0p120",
+      "lexemeIds": [
+        "te.lex.ventane"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0n36l3714eg9",
+      "lexemeIds": [
+        "te.lex.eppudoo"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w052neqe06cto",
+      "lexemeIds": [
+        "te.lex.appudappudu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w08m3tqa0d4c4",
+      "lexemeIds": [
+        "te.chunk.prathi_roju"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1d6cbi71p2v7",
+      "lexemeIds": [
+        "te.chunk.ee_vaaram"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w11zuab0051ln",
+      "lexemeIds": [
+        "te.chunk.vacche_vaaram"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0jnsp9e1sd9j",
+      "lexemeIds": [
+        "te.chunk.poyina_vaaram"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0ghvy4s1tkpq",
+      "lexemeIds": [
+        "te.lex.roju"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1nf73sn1hrs1",
+      "lexemeIds": [
+        "te.lex.vaaram"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0sr5tjm0l4u1",
+      "lexemeIds": [
+        "te.lex.nela"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0rmmsb60ldkw",
+      "lexemeIds": [
+        "te.lex.samvathsaram"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0p1enbo0blou",
+      "lexemeIds": [
+        "te.lex.ganta"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0q4kcdd16m3h",
+      "lexemeIds": [
+        "te.lex.nimisham"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0mtw7ew1jt6p",
+      "lexemeIds": [
+        "te.loan.time"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1pd72300v2n8",
+      "lexemeIds": [
+        "te.loan.weekend"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1n9vxf20ckuk",
+      "lexemeIds": [
+        "te.lex.somavaaram"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0401uzt1t4av",
+      "lexemeIds": [
+        "te.lex.mangalavaaram"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0qr168v03ex4",
+      "lexemeIds": [
+        "te.lex.budhavaaram"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0loez7c1aabz",
+      "lexemeIds": [
+        "te.lex.guruvaaram"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1vo9ham01ggm",
+      "lexemeIds": [
+        "te.lex.shukravaaram"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w15petes01x1z",
+      "lexemeIds": [
+        "te.lex.shanivaaram"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1c3qa3y1fo7g",
+      "lexemeIds": [
+        "te.lex.aadhivaaram"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w04e6o1u0xndf",
+      "lexemeIds": [
+        "te.lex.amma"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0xm5rq904tu2",
+      "lexemeIds": [
+        "te.lex.naanna"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0u4l7rq1qfrs",
+      "lexemeIds": [
+        "te.lex.anna"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0hso6xj1ljdo",
+      "lexemeIds": [
+        "te.lex.annayya"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0esone20ny7l",
+      "lexemeIds": [
+        "te.lex.akka"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w02xbqss0904k",
+      "lexemeIds": [
+        "te.lex.thammudu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0ktunpw1r5lo",
+      "lexemeIds": [
+        "te.lex.chelli"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w18dm75v1wbw0",
+      "lexemeIds": [
+        "te.lex.bhaarya"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0oudaay1ih3d",
+      "lexemeIds": [
+        "te.lex.bhartha"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0hoqui90pvhf",
+      "lexemeIds": [
+        "te.lex.koduku"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w01dgwj106o69",
+      "lexemeIds": [
+        "te.lex.koothuru"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0omivbf14afk",
+      "lexemeIds": [
+        "te.lex.pillalu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0tk9mnw02vdk",
+      "lexemeIds": [
+        "te.lex.paapa"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1bkk2t00io8v",
+      "lexemeIds": [
+        "te.lex.thaatha"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w07qi59b0nen4",
+      "lexemeIds": [
+        "te.lex.ammamma"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1y0vlwt08orl",
+      "lexemeIds": [
+        "te.lex.naanamma"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0g634xu0ketw",
+      "lexemeIds": [
+        "te.lex.maavayya"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0cibg9r1stke",
+      "lexemeIds": [
+        "te.lex.atthayya"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0e9dx4w05x2q",
+      "lexemeIds": [
+        "te.lex.kutumbam"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0m7bbva1pehx",
+      "lexemeIds": [
+        "te.lex.abbaayi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w18e51y20p9yu",
+      "lexemeIds": [
+        "te.lex.ammaayi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0tovu830xgzk",
+      "lexemeIds": [
+        "te.lex.manishi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1g38c990dcr5",
+      "lexemeIds": [
+        "te.lex.snehithudu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1ujj7us1pvux",
+      "lexemeIds": [
+        "te.lex.snehithuraalu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1alpu4j1uuu6",
+      "lexemeIds": [
+        "te.loan.doctor"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0m4l3wa1gh7q",
+      "lexemeIds": [
+        "te.loan.teacher"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0ji4men0gnci",
+      "lexemeIds": [
+        "te.loan.boss"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w18mbckg12c5a",
+      "lexemeIds": [
+        "te.loan.driver"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0m45rgz1qnzd",
+      "lexemeIds": [
+        "te.loan.student"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w02t9dxn1lt1k",
+      "lexemeIds": [
+        "te.loan.sir"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1t6k2rd0wdga",
+      "lexemeIds": [
+        "te.loan.madam"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1wlzzpq0x7u9",
+      "lexemeIds": [
+        "te.lex.peru"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0mou63h1wvdn",
+      "lexemeIds": [
+        "te.lex.vayasu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1gz458g0hw37",
+      "lexemeIds": [
+        "te.lex.pelli"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1b9akob1s5k2",
+      "lexemeIds": [
+        "te.lex.illu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0bdid7b1pi0k",
+      "lexemeIds": [
+        "te.lex.ooru"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0ui7xlq1q7om",
+      "lexemeIds": [
+        "te.lex.gudi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0xz1f0012d2n",
+      "lexemeIds": [
+        "te.lex.gadhi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1uh9jmc1mqyi",
+      "lexemeIds": [
+        "te.lex.vantagadhi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1lspa7p0gq8x",
+      "lexemeIds": [
+        "te.lex.dhukaanam"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0tjqmo50eq1v",
+      "lexemeIds": [
+        "te.lex.aasupathri"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w02jkat705bj2",
+      "lexemeIds": [
+        "te.lex.palletooru"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0fp9w810bzp3",
+      "lexemeIds": [
+        "te.lex.dhesham"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1wd4uyw1os80",
+      "lexemeIds": [
+        "te.lex.thota"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w01whcx70tnvp",
+      "lexemeIds": [
+        "te.lex.roddu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0vibbg30cn71",
+      "lexemeIds": [
+        "te.loan.school"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1g0vutl1t572",
+      "lexemeIds": [
+        "te.loan.college"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0amlmmr1cpab",
+      "lexemeIds": [
+        "te.loan.class"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w13yz3z70khgl",
+      "lexemeIds": [
+        "te.loan.hospital"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0odgq6c1koa6",
+      "lexemeIds": [
+        "te.loan.medical_shop"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0wne9mw0gch2",
+      "lexemeIds": [
+        "te.loan.bank"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0zamfii04sbm",
+      "lexemeIds": [
+        "te.loan.market"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1tvf8gu0z8gg",
+      "lexemeIds": [
+        "te.loan.shop"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0zkr8m60n336",
+      "lexemeIds": [
+        "te.loan.restaurant"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1wpubhi0akb6",
+      "lexemeIds": [
+        "te.loan.hotel"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0fn35iz1r158",
+      "lexemeIds": [
+        "te.loan.station"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1mduae41jk7b",
+      "lexemeIds": [
+        "te.loan.bus_stop"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0pefu6d1r3ka",
+      "lexemeIds": [
+        "te.loan.airport"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1frmgtc17d7k",
+      "lexemeIds": [
+        "te.loan.bathroom"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1wgiec40aquy",
+      "lexemeIds": [
+        "te.loan.hall"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1i7jkzy0b3k1",
+      "lexemeIds": [
+        "te.loan.theatre"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w12gjs5s121bm",
+      "lexemeIds": [
+        "te.loan.city"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1qmljp20x171",
+      "lexemeIds": [
+        "te.loan.india"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1r5tywf005bc",
+      "lexemeIds": [
+        "te.loan.america"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1t5xmga09dog",
+      "lexemeIds": [
+        "te.loan.hyderabad"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w11215hu0srgk",
+      "lexemeIds": [
+        "te.lex.thalupu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0x9kqt11xwv1",
+      "lexemeIds": [
+        "te.lex.kitiki"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w06m4cia1y2fo",
+      "lexemeIds": [
+        "te.loan.table"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w10pk1zh1p26c",
+      "lexemeIds": [
+        "te.lex.kurchi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1nqul8q0glap",
+      "lexemeIds": [
+        "te.lex.mancham"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w19uddcg0kgpl",
+      "lexemeIds": [
+        "te.loan.fan"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w06q0kwc0h23f",
+      "lexemeIds": [
+        "te.loan.light"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1lglp970lczb",
+      "lexemeIds": [
+        "te.loan.ac"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w001k1l816krl",
+      "lexemeIds": [
+        "te.loan.fridge"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0sx746c1l7lq",
+      "lexemeIds": [
+        "te.loan.tv"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1vwn6nd17vfx",
+      "lexemeIds": [
+        "te.loan.glass"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1wenwbo19gkb",
+      "lexemeIds": [
+        "te.loan.plate"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w158vxno0pi9p",
+      "lexemeIds": [
+        "te.lex.ginnelu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1hr9zfa0s53i",
+      "lexemeIds": [
+        "te.lex.sabbu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w15a35t9033ah",
+      "lexemeIds": [
+        "te.lex.godugu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1cnd4fn0ke07",
+      "lexemeIds": [
+        "te.chunk.thaalam_chevi"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1q1w16y0kips",
+      "lexemeIds": [
+        "te.loan.water_bottle"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1i5xc9o13a24",
+      "lexemeIds": [
+        "te.loan.bag"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w12lpiwj1olw8",
+      "lexemeIds": [
+        "te.lex.pusthakam"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0exta8f10a9q",
+      "lexemeIds": [
+        "te.loan.book"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w16lsetx04lrl",
+      "lexemeIds": [
+        "te.loan.pen"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1h8fpgy0ql97",
+      "lexemeIds": [
+        "te.loan.paper"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1jqf0bi0xroj",
+      "lexemeIds": [
+        "te.loan.photo"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w10q7q7k14egm",
+      "lexemeIds": [
+        "te.loan.gift"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0boe6d80a22a",
+      "lexemeIds": [
+        "te.loan.letter"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0bgbeml1jd46",
+      "lexemeIds": [
+        "te.loan.music"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0t4ntjq0t0cl",
+      "lexemeIds": [
+        "te.lex.paatalu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1153yga1l8ii",
+      "lexemeIds": [
+        "te.loan.cricket"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1yb27jm1m2n3",
+      "lexemeIds": [
+        "te.lex.battalu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1e1bn301ho4v",
+      "lexemeIds": [
+        "te.loan.shirt"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1dagbpw0xcat",
+      "lexemeIds": [
+        "te.lex.cheera"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w18e85av0mli4",
+      "lexemeIds": [
+        "te.lex.cheppulu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0ecxd5w1gn2z",
+      "lexemeIds": [
+        "te.loan.shoes"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1qp7eul01n2l",
+      "lexemeIds": [
+        "te.chunk.kalla_jodu"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0juvtsw1qgg8",
+      "lexemeIds": [
+        "te.loan.watch"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0oarhrl0yr3w",
+      "lexemeIds": [
+        "te.lex.pani"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w01ng7zf0mvug",
+      "lexemeIds": [
+        "te.loan.job"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1lbw3u31ciob",
+      "lexemeIds": [
+        "te.lex.udhyogam"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0a7k1xk0s41s",
+      "lexemeIds": [
+        "te.lex.jeetham"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1nt50ak05ied",
+      "lexemeIds": [
+        "te.lex.selavu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1g5kip80j107",
+      "lexemeIds": [
+        "te.loan.meeting"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1fkvl4z1eiqs",
+      "lexemeIds": [
+        "te.loan.laptop"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1h1mh4h17nqz",
+      "lexemeIds": [
+        "te.loan.computer"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w052fyhr1mbwg",
+      "lexemeIds": [
+        "te.loan.charger"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1tnl2yp1whlc",
+      "lexemeIds": [
+        "te.loan.mail"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w18644ix06dtn",
+      "lexemeIds": [
+        "te.loan.internet"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w19wvt8w0g2va",
+      "lexemeIds": [
+        "te.loan.wifi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w103v6zf02787",
+      "lexemeIds": [
+        "te.loan.number"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1md84br0j7lk",
+      "lexemeIds": [
+        "te.loan.exam"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w19lbivx0t1yu",
+      "lexemeIds": [
+        "te.loan.bus"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1cac8ep1q1fo",
+      "lexemeIds": [
+        "te.loan.train"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0glsjwi18p8s",
+      "lexemeIds": [
+        "te.loan.auto"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1onswjq0qmab",
+      "lexemeIds": [
+        "te.loan.car"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1gjeewo0wzt6",
+      "lexemeIds": [
+        "te.loan.bike"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1cj8db41w6y9",
+      "lexemeIds": [
+        "te.lex.bandi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w11bfg3m0zrrl",
+      "lexemeIds": [
+        "te.loan.cab"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0h6dhkb1wqgj",
+      "lexemeIds": [
+        "te.loan.metro"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1abwb1r0b86s",
+      "lexemeIds": [
+        "te.loan.ticket"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0c51jlk07grn",
+      "lexemeIds": [
+        "te.loan.traffic"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0q9n66b1p41u",
+      "lexemeIds": [
+        "te.lex.dhaari"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0r5gsmg1st9k",
+      "lexemeIds": [
+        "te.lex.dabbulu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1uglrr80r4q0",
+      "lexemeIds": [
+        "te.lex.roopaayalu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w16udsym0vky7",
+      "lexemeIds": [
+        "te.lex.chillara"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0be8wmh18t7p",
+      "lexemeIds": [
+        "te.lex.dhara"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0ams51t0zuv8",
+      "lexemeIds": [
+        "te.loan.cash"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w186btiw03gpn",
+      "lexemeIds": [
+        "te.loan.card"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0o3vhca1b7ed",
+      "lexemeIds": [
+        "te.loan.bill"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1k79viu0iy7j",
+      "lexemeIds": [
+        "te.loan.rent"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1lr9n1z0nwy9",
+      "lexemeIds": [
+        "te.lex.vaana"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0sxqdts0q27c",
+      "lexemeIds": [
+        "te.lex.gaali"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0ew4dbm15knd",
+      "lexemeIds": [
+        "te.lex.chettu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w17ufiov1dl2x",
+      "lexemeIds": [
+        "te.lex.puvvu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0cben3l0xure",
+      "lexemeIds": [
+        "te.lex.kukka"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1h1o7jj0esgk",
+      "lexemeIds": [
+        "te.lex.pilli"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0udvrkh0nyff",
+      "lexemeIds": [
+        "te.lex.nadhi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0phfxsa1iqfc",
+      "lexemeIds": [
+        "te.lex.jwaram"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0rdov2s1e542",
+      "lexemeIds": [
+        "te.lex.dhaggu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1r041tk01v7f",
+      "lexemeIds": [
+        "te.lex.jalubu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1l94the1p3l5",
+      "lexemeIds": [
+        "te.lex.noppi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0lveo0b1rg1c",
+      "lexemeIds": [
+        "te.lex.mandhu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0qjanlw1bn09",
+      "lexemeIds": [
+        "te.loan.tablet"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0onu79n17eqd",
+      "lexemeIds": [
+        "te.lex.dhebba"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w105tbzw1rdm8",
+      "lexemeIds": [
+        "te.lex.annam"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1j1epz70uc87",
+      "lexemeIds": [
+        "te.lex.koora"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0vrkq840pxmf",
+      "lexemeIds": [
+        "te.lex.pappu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w18si3xd0t03c",
+      "lexemeIds": [
+        "te.lex.chaaru"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1nausv51idk9",
+      "lexemeIds": [
+        "te.lex.perugu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w134fedd15d7k",
+      "lexemeIds": [
+        "te.lex.pacchadi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0knw09w0j8j6",
+      "lexemeIds": [
+        "te.lex.roti"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0mjkwoo1x2hj",
+      "lexemeIds": [
+        "te.lex.chapaathi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1ljawxh0ukag",
+      "lexemeIds": [
+        "te.lex.biryani"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1cjxxy30k6lf",
+      "lexemeIds": [
+        "te.lex.idli"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0kw7qrf1ufr9",
+      "lexemeIds": [
+        "te.lex.dhosa"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1rjnx781xbnp",
+      "lexemeIds": [
+        "te.lex.upma"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1hby0so0vqk9",
+      "lexemeIds": [
+        "te.lex.pandu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w12l7si91bool",
+      "lexemeIds": [
+        "te.lex.pandlu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0dpszoz0phjq",
+      "lexemeIds": [
+        "te.lex.aratipandu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1cbe7w7046d9",
+      "lexemeIds": [
+        "te.lex.maamidipandu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1w8g9ta1ck68",
+      "lexemeIds": [
+        "te.lex.kooragaayalu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0njs1ag0s786",
+      "lexemeIds": [
+        "te.lex.ullipaaya"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w08pe0ff1j39j",
+      "lexemeIds": [
+        "te.lex.aalugadda"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1tg4r7y0m6vw",
+      "lexemeIds": [
+        "te.loan.tomato"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w152p6ut1acgl",
+      "lexemeIds": [
+        "te.lex.uppu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1mu5vs405us4",
+      "lexemeIds": [
+        "te.lex.panchadhaara"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1y5ntoy1em6u",
+      "lexemeIds": [
+        "te.lex.noone"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1r56gcq09e6v",
+      "lexemeIds": [
+        "te.lex.neyyi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0fp90se0v7mq",
+      "lexemeIds": [
+        "te.lex.guddu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w00p1szx0q406",
+      "lexemeIds": [
+        "te.loan.chicken"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1eebkzt11qyh",
+      "lexemeIds": [
+        "te.lex.chepa"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w06go51a06pl0",
+      "lexemeIds": [
+        "te.lex.maamsam"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1hee920136u4",
+      "lexemeIds": [
+        "te.lex.bhojanam"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1el0qil109e0",
+      "lexemeIds": [
+        "te.loan.tiffin"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w18614h30q00z",
+      "lexemeIds": [
+        "te.loan.lunch"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1pzx1hc1ycpn",
+      "lexemeIds": [
+        "te.loan.dinner"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1ehqpyi0dovs",
+      "lexemeIds": [
+        "te.loan.meals"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0hrkx0w1t6k0",
+      "lexemeIds": [
+        "te.loan.sweet"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w12wmdct1s1vv",
+      "lexemeIds": [
+        "te.loan.bread"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w036hv3015z97",
+      "lexemeIds": [
+        "te.loan.ice_cream"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w15n2w8212peu",
+      "lexemeIds": [
+        "te.lex.neellu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0jsqou717i3u",
+      "lexemeIds": [
+        "te.lex.paalu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w02e8jzl1qg57",
+      "lexemeIds": [
+        "te.loan.tea"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0rp4bnz18jxd",
+      "lexemeIds": [
+        "te.loan.juice"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1jeit9v0e538",
+      "lexemeIds": [
+        "te.lex.majjiga"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0jpsyx51a2kq",
+      "lexemeIds": [
+        "te.chunk.kobbari_neellu"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0x6alll1702o",
+      "lexemeIds": [
+        "te.loan.cool_drink"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0chss240etqw",
+      "lexemeIds": [
+        "te.lex.thala"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w145a7va124u7",
+      "lexemeIds": [
+        "te.lex.kadupu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1mms2ys0om2v",
+      "lexemeIds": [
+        "te.lex.gonthu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1yc8dc60r2a8",
+      "lexemeIds": [
+        "te.lex.veepu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0ch33wx02eh6",
+      "lexemeIds": [
+        "te.lex.nadumu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1wwq6fc02y3a",
+      "lexemeIds": [
+        "te.lex.cheyyi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1djxeyk0db1w",
+      "lexemeIds": [
+        "te.lex.kaalu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0dl5yxn1gf4l",
+      "lexemeIds": [
+        "te.lex.velu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0bqyhjx11cqz",
+      "lexemeIds": [
+        "te.lex.kallu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1bxxsb404e86",
+      "lexemeIds": [
+        "te.lex.pallu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1kusdqa1w39w",
+      "lexemeIds": [
+        "te.lex.chevi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0162j2r152nh",
+      "lexemeIds": [
+        "te.lex.mukku"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1qtwj9i1j3oi",
+      "lexemeIds": [
+        "te.lex.shareeram"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1cx5t2r1p14g",
+      "lexemeIds": [
+        "te.lex.peddha"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w119n9f20xg5z",
+      "lexemeIds": [
+        "te.lex.chinna"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1y0fvwp06bpf",
+      "lexemeIds": [
+        "te.lex.manchi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w038xefv0tleu",
+      "lexemeIds": [
+        "te.lex.chedda"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1fvix1a1ur2m",
+      "lexemeIds": [
+        "te.lex.kottha"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0v878tq06r80",
+      "lexemeIds": [
+        "te.lex.paatha"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1ysofiy1npfn",
+      "lexemeIds": [
+        "te.lex.vedi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1c2untp0vwos",
+      "lexemeIds": [
+        "te.lex.challa"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1ng11gf0kcpg",
+      "lexemeIds": [
+        "te.lex.ekkuva"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0tt4cb513cbg",
+      "lexemeIds": [
+        "te.lex.thakkuva"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w184g81c0aibp",
+      "lexemeIds": [
+        "te.lex.dhooram"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0005u4n190sd",
+      "lexemeIds": [
+        "te.lex.shubhram"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1f1dvvq0mubp",
+      "lexemeIds": [
+        "te.lex.muriki"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1fhpbme0hzzd",
+      "lexemeIds": [
+        "te.loan.easy"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1hm15ok18j8a",
+      "lexemeIds": [
+        "te.lex.kashtam"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w09bdpbt1m6do",
+      "lexemeIds": [
+        "te.lex.andhamaina"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1y4148y19uqr",
+      "lexemeIds": [
+        "te.lex.ruchi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w19ydys719riw",
+      "lexemeIds": [
+        "te.lex.kaaram"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1e7hjd10uoio",
+      "lexemeIds": [
+        "te.lex.theepi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0nwqerv1gus4",
+      "lexemeIds": [
+        "te.lex.pulupu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w17eugnl18l5c",
+      "lexemeIds": [
+        "te.lex.khaali"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w18g1wnr18sxa",
+      "lexemeIds": [
+        "te.loan.busy"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0yd4vi611fjy",
+      "lexemeIds": [
+        "te.loan.free"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0flsap112726",
+      "lexemeIds": [
+        "te.loan.ready"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w08p8egj0vmd2",
+      "lexemeIds": [
+        "te.lex.mukhyam"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w101gh9e06ggg",
+      "lexemeIds": [
+        "te.lex.chavaka"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1l044bd0jp17",
+      "lexemeIds": [
+        "te.lex.khareedhu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w13km7ng0nkz2",
+      "lexemeIds": [
+        "te.lex.podugu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0vgdypo1rh56",
+      "lexemeIds": [
+        "te.lex.potti"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1w45v9k1bmm4",
+      "lexemeIds": [
+        "te.lex.laavu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w12xm5uj0d3ig",
+      "lexemeIds": [
+        "te.lex.sanna"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w01wdppj0bc6s",
+      "lexemeIds": [
+        "te.lex.baruvu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1lgzecz08y8m",
+      "lexemeIds": [
+        "te.lex.thelika"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w15rqg3i1g6fh",
+      "lexemeIds": [
+        "te.lex.thadi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1tg0r4t1x3uz",
+      "lexemeIds": [
+        "te.lex.erra"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1py81t30w85u",
+      "lexemeIds": [
+        "te.lex.nalla"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1kfb57d1l1vv",
+      "lexemeIds": [
+        "te.lex.thella"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1kc1fql1c75v",
+      "lexemeIds": [
+        "te.lex.paccha"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w00fnbd603adh",
+      "lexemeIds": [
+        "te.lex.pasupu"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1xrv1wx1if7k",
+      "lexemeIds": [
+        "te.lex.neeli"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0ley0991cftz",
+      "lexemeIds": [
+        "te.lex.enda"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w07jraec0eij1",
+      "lexemeIds": [
+        "te.lex.santhosham"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w16ruzo50d06e",
+      "lexemeIds": [
+        "te.lex.baadha"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w09n4n5801u3u",
+      "lexemeIds": [
+        "te.lex.alasata"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1ey15060v7a0",
+      "lexemeIds": [
+        "te.lex.nidhra"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0w28usx049jh",
+      "lexemeIds": [
+        "te.lex.dhaaham"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1m638yg00txt",
+      "lexemeIds": [
+        "te.lex.bhayam"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w163el9e0d1wa",
+      "lexemeIds": [
+        "te.lex.kopam"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1ya1z6d1heh4",
+      "lexemeIds": [
+        "te.lex.chiraaku"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0eqshow1ib55",
+      "lexemeIds": [
+        "te.loan.bore"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0mqn76m0r0ig",
+      "lexemeIds": [
+        "te.loan.tension"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1jmi0ub0bjde",
+      "lexemeIds": [
+        "te.lex.nemmadiga"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1b0gsyd1hyzi",
+      "lexemeIds": [
+        "te.lex.konchem"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1o7sspt0t1qy",
+      "lexemeIds": [
+        "te.lex.baaga"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w00xsj2j0mcde",
+      "lexemeIds": [
+        "te.lex.kalisi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0g0lrdg1a347",
+      "lexemeIds": [
+        "te.lex.nijamga"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0nem7d201klf",
+      "lexemeIds": [
+        "te.lex.sarigga"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0c5rkt70hby1",
+      "lexemeIds": [
+        "te.lex.ikkada"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0hcd1qp0car2",
+      "lexemeIds": [
+        "te.lex.akkada"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0aa5w621sg8o",
+      "lexemeIds": [
+        "te.loan.cinema"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0g0fzkz1m3rf",
+      "lexemeIds": [
+        "te.loan.movie"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w14yiaew0c8y3",
+      "lexemeIds": [
+        "te.loan.work"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1v41j9p04u1d",
+      "lexemeIds": [
+        "te.loan.event"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w099y2w20ba73",
+      "lexemeIds": [
+        "te.loan.popcorn"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0ko5kaz1037t",
+      "lexemeIds": [
+        "te.loan.vegan"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w020hj9u1fix8",
+      "lexemeIds": [
+        "te.loan.options"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1v29cvt06qnt",
+      "lexemeIds": [
+        "te.loan.cabs"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1fehfyk1sbtl",
+      "lexemeIds": [
+        "te.loan.available"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1bfmulx01wsb",
+      "lexemeIds": [
+        "te.loan.coworkers"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0vcpfya072ip",
+      "lexemeIds": [
+        "te.lex.come"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1g4r30o1szsj",
+      "lexemeIds": [
+        "te.lex.reach"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1k5ugqq1ljid",
+      "lexemeIds": [
+        "te.lex.leave"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0qdxnb514k2u",
+      "lexemeIds": [
+        "te.lex.walk"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1uuq1e80btjo",
+      "lexemeIds": [
+        "te.lex.run"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0e0igbc12sk0",
+      "lexemeIds": [
+        "te.lex.get_on"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w00my1mr0hzni",
+      "lexemeIds": [
+        "te.lex.get_off"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1jpo7w31h21o",
+      "lexemeIds": [
+        "te.lex.stop"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1yy465h0cyfv",
+      "lexemeIds": [
+        "te.lex.give"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0gytcmh1afko",
+      "lexemeIds": [
+        "te.lex.take"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1vz5exx0vclf",
+      "lexemeIds": [
+        "te.lex.bring"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0miohr90qalf",
+      "lexemeIds": [
+        "te.lex.send"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w01i09821dhb8",
+      "lexemeIds": [
+        "te.lex.buy"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0vkzitb08xu2",
+      "lexemeIds": [
+        "te.lex.sell"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1ugtwp715nr8",
+      "lexemeIds": [
+        "te.lex.pay"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1b8rtv20kb6g",
+      "lexemeIds": [
+        "te.lex.put"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0b8ehfr0pqeo",
+      "lexemeIds": [
+        "te.lex.search"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0dk3vzl1j6rv",
+      "lexemeIds": [
+        "te.lex.use"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w12ma1pv0v339",
+      "lexemeIds": [
+        "te.lex.forget"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1inmkpe1jfuv",
+      "lexemeIds": [
+        "te.lex.tell"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0td6n0y1khgf",
+      "lexemeIds": [
+        "te.lex.say"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0h8xgoc0nxs8",
+      "lexemeIds": [
+        "te.lex.speak"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0pjv7df11y8u",
+      "lexemeIds": [
+        "te.lex.listen"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0jt4soc15hh3",
+      "lexemeIds": [
+        "te.lex.ask"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1q1cj7k1wdku",
+      "lexemeIds": [
+        "te.lex.read"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1vgftko1qaxx",
+      "lexemeIds": [
+        "te.lex.write"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1dz5d750aaj0",
+      "lexemeIds": [
+        "te.lex.learn"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1udgafm0awuf",
+      "lexemeIds": [
+        "te.lex.teach"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1i6uk8c06oh8",
+      "lexemeIds": [
+        "te.lex.drink"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0m9ggp01rxa2",
+      "lexemeIds": [
+        "te.lex.sleep"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1u8bpo108uqv",
+      "lexemeIds": [
+        "te.lex.get_up"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1es2vwh19j3w",
+      "lexemeIds": [
+        "te.lex.sit"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0himtz10h57p",
+      "lexemeIds": [
+        "te.lex.stand"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w12w5h181u641",
+      "lexemeIds": [
+        "te.lex.wash"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0y1jg0x0ea8q",
+      "lexemeIds": [
+        "te.lex.wear"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w141ylfa0fur2",
+      "lexemeIds": [
+        "te.lex.open"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1595j5u1mz3x",
+      "lexemeIds": [
+        "te.lex.close"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1oq02w20tqmk",
+      "lexemeIds": [
+        "te.lex.play"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w06lfc0h0dw1i",
+      "lexemeIds": [
+        "te.lex.meet"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1uz2kpj1innx",
+      "lexemeIds": [
+        "te.lex.become"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0t6hi120gw3w",
+      "lexemeIds": [
+        "te.lex.laugh"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0drwtzc1g8rd",
+      "lexemeIds": [
+        "te.lex.cry"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0zm2u340r3zo",
+      "lexemeIds": [
+        "te.lex.love"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1ji2vo01bqri",
+      "lexemeIds": [
+        "te.loan.thanks"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1kw0by31lgy7",
+      "lexemeIds": [
+        "te.chunk.dhanyavaadhaalu"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w01fbdgs1n6zl",
+      "lexemeIds": [
+        "te.loan.sorry"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0ekc23819rh9",
+      "lexemeIds": [
+        "te.chunk.kshaminchandi"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1pp9k610mggv",
+      "lexemeIds": [
+        "te.chunk.paravaaledu"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1j3erf509924",
+      "lexemeIds": [
+        "te.loan.no_problem"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1qws3kb16068",
+      "lexemeIds": [
+        "te.chunk.sare"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w14g91ff1qnyk",
+      "lexemeIds": [
+        "te.loan.ok"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w017v3w11djse",
+      "lexemeIds": [
+        "te.chunk.nijamaa"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0ddig011719l",
+      "lexemeIds": [
+        "te.chunk.avunaa"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w05dnkg11jq3f",
+      "lexemeIds": [
+        "te.lex.nijam"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0ar3r4x01pji",
+      "lexemeIds": [
+        "te.chunk.baagundhi"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0dlkyp20ox45",
+      "lexemeIds": [
+        "te.chunk.manchidhi"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0w2ovfb09jni",
+      "lexemeIds": [
+        "te.chunk.ayyo"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1ngw3wi1rixo",
+      "lexemeIds": [
+        "te.chunk.oka_nimisham"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0xijub615qc3",
+      "lexemeIds": [
+        "te.chunk.konchem_aagandi"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1ti9hti0u4qt",
+      "lexemeIds": [
+        "te.chunk.naaku_thelusu"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1egldq90ermp",
+      "lexemeIds": [
+        "te.chunk.naaku_theliyadhu"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w078ofcy0w4wa",
+      "lexemeIds": [
+        "te.chunk.gurthu_undhi"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0xi6ixw0ks5v",
+      "lexemeIds": [
+        "te.chunk.gurthu_ledu"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0bsceql1dd9n",
+      "lexemeIds": [
+        "te.chunk.ardham_ayyindi"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0bict1m1dn98",
+      "lexemeIds": [
+        "te.chunk.ardham_ayyindaa"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1j5vmzd07t1i",
+      "lexemeIds": [
+        "te.chunk.telugu_lo_ela"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0c4bvic1to7d",
+      "lexemeIds": [
+        "te.chunk.telugu_nerchukuntunnaanu"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0tg62ag0ul9x",
+      "lexemeIds": [
+        "te.chunk.konchem_telugu"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0nyrtko0v51v",
+      "lexemeIds": [
+        "te.chunk.telugu_raadhu"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1do3t2o19eab",
+      "lexemeIds": [
+        "te.chunk.inkokasaari"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w10ctpbu1rzoh",
+      "lexemeIds": [
+        "te.chunk.namaskaaram"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w06igrqa1lcy7",
+      "lexemeIds": [
+        "te.loan.hello"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w10vqc741lsw9",
+      "lexemeIds": [
+        "te.loan.good_morning"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w0prv1ex0wrot",
+      "lexemeIds": [
+        "te.chunk.ela_unnaaru"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0t1zqq00g4u2",
+      "lexemeIds": [
+        "te.chunk.ela_unnaavu"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w061t63w13540",
+      "lexemeIds": [
+        "te.chunk.em_chesthunnaaru"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0ku90u70q4r3",
+      "lexemeIds": [
+        "te.chunk.em_ledu"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0ss0ae51vzqu",
+      "lexemeIds": [
+        "te.chunk.bhojanam_ayyindaa"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1qt5pmb12jnr",
+      "lexemeIds": [
+        "te.chunk.mee_peru_enti"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w08e24od1tg4h",
+      "lexemeIds": [
+        "te.chunk.naa_peru"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0je0xxn0u8ia",
+      "lexemeIds": [
+        "te.chunk.meedhi_e_ooru"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0qcur990vtdf",
+      "lexemeIds": [
+        "te.chunk.maadhi_hyderabad"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0cd1t6q1rwf7",
+      "lexemeIds": [
+        "te.chunk.vellosthaanu"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0r6olji0n5au",
+      "lexemeIds": [
+        "te.chunk.malli_kaluddhaam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1j9cpbm1xsr4",
+      "lexemeIds": [
+        "te.loan.bye"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w12ur8m50t61l",
+      "lexemeIds": [
+        "te.chunk.jaagrattha"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1vhl1t0102ap",
+      "lexemeIds": [
+        "te.chunk.lopaliki_randi"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1kigcc508idk",
+      "lexemeIds": [
+        "te.chunk.koorchondi"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0fo47n30jgps",
+      "lexemeIds": [
+        "te.chunk.padhandi_veldhaam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1cstg6k0s4tf",
+      "lexemeIds": [
+        "te.chunk.abhinandhanalu"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0y15g601k69t",
+      "lexemeIds": [
+        "te.chunk.puttina_roju"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1c4cpke1ktu0",
+      "lexemeIds": [
+        "te.loan.please"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1ar7hjx1uq3l",
+      "lexemeIds": [
+        "te.lex.andi"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w18b64a105cdf",
+      "lexemeIds": [
+        "te.chunk.konchem_help"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w008hkuv0b9xs",
+      "lexemeIds": [
+        "te.chunk.ante"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1kk61ed1uq9g",
+      "lexemeIds": [
+        "te.chunk.mari"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1uofg6k0odx7",
+      "lexemeIds": [
+        "te.chunk.emo"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0osz2il0bcfp",
+      "lexemeIds": [
+        "te.chunk.chudandi"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0tdtqoq0fnvb",
+      "lexemeIds": [
+        "te.chunk.thappakunda"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0p76xvk1r4un",
+      "lexemeIds": [
+        "te.chunk.bahusha"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1mra93o1keo4",
+      "lexemeIds": [
+        "te.chunk.avasaram_ledu"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w16u79hb1d9g9",
+      "lexemeIds": [
+        "te.chunk.aipoyindi"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0nnoxov17dva",
+      "lexemeIds": [
+        "te.chunk.chaalu"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1hgfazc02d7e",
+      "lexemeIds": [
+        "te.chunk.anthe"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1whzqb61464o",
+      "lexemeIds": [
+        "te.chunk.emaindi"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0p7jjiu03jfl",
+      "lexemeIds": [
+        "te.chunk.inka_ledu"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w18fkw300970c",
+      "lexemeIds": [
+        "te.chunk.time_entha"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1jnw2va1r3gm",
+      "lexemeIds": [
+        "te.chunk.time_ledu"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1r1p60214gh2",
+      "lexemeIds": [
+        "te.chunk.bathroom_ekkada"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w050d4vu0hbde",
+      "lexemeIds": [
+        "te.lex.ee"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w014ip680dfiy",
+      "lexemeIds": [
+        "te.lex.aa"
+      ],
+      "cellIds": [],
+      "role": "vocab"
+    },
+    {
+      "itemId": "w1kmi8bd0j3fn",
+      "lexemeIds": [
+        "te.chunk.entha_avuthundi"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1s8tyxf1eecz",
+      "lexemeIds": [
+        "te.chunk.konchem_thagginchandi"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1nuqri60w4vn",
+      "lexemeIds": [
+        "te.chunk.bill_ivvandi"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0grm4w81fvxu",
+      "lexemeIds": [
+        "te.chunk.pani_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0zhji2u1kc8o",
+      "lexemeIds": [
+        "te.chunk.wait_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0d9e9h71l933",
+      "lexemeIds": [
+        "te.chunk.drive_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1vq2w4n0cxwi",
+      "lexemeIds": [
+        "te.chunk.try_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0zqa3sc0o8p4",
+      "lexemeIds": [
+        "te.chunk.clean_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1b5fwjj07h5t",
+      "lexemeIds": [
+        "te.chunk.shopping_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w047xy2g0w8st",
+      "lexemeIds": [
+        "te.chunk.snaanam_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w15b1lzt0spgb",
+      "lexemeIds": [
+        "te.chunk.bhojanam_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0n7cnkn18zqi",
+      "lexemeIds": [
+        "te.chunk.pooja_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0zp3qca1y66x",
+      "lexemeIds": [
+        "te.chunk.book_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1e7hfdc0z84d",
+      "lexemeIds": [
+        "te.chunk.pay_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0nzppw81l84q",
+      "lexemeIds": [
+        "te.chunk.order_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1en9w621sapc",
+      "lexemeIds": [
+        "te.chunk.practice_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w07c84ey1apmg",
+      "lexemeIds": [
+        "te.chunk.start_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0li0pi81k7u8",
+      "lexemeIds": [
+        "te.chunk.finish_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0u5hjyd0pvxc",
+      "lexemeIds": [
+        "te.chunk.check_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w0e15trt0wrcs",
+      "lexemeIds": [
+        "te.chunk.plan_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w16fgdyj00sir",
+      "lexemeIds": [
+        "te.chunk.cancel_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w186vqx91w1ru",
+      "lexemeIds": [
+        "te.chunk.reply_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    },
+    {
+      "itemId": "w1bh2jsy0t9z1",
+      "lexemeIds": [
+        "te.chunk.park_cheyatam"
+      ],
+      "cellIds": [],
+      "role": "chunk"
+    }
+  ]
+}
