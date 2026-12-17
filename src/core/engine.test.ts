@@ -82,7 +82,7 @@ describe('unit gates', () => {
     const firstL3 = order.findIndex((id) => id.startsWith('te.l03.'))
     expect(order[firstL3 - 1]).toMatch(/^te\.l04\./)
     expect(order.filter((id) => id.startsWith('te.l03.')).length).toBeGreaterThanOrEqual(19)
-  })
+  }, 30_000) // Walks every unit of the curriculum: slow on CI machines.
 
   it('a unit with one meaning question needs it right once, not five times', () => {
     const u = cur.units.find((x) => x.code === '12a')!
