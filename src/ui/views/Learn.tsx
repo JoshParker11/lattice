@@ -1,50 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CURRICULUM, contentItems } from '../../core/content'
 import { introducedEvents } from '../../core/evidence'
 import { isFlashcardItem } from '../../core/packet'
-import type { Item, Probe, Unit } from '../../core/types'
+import type { Item, Unit } from '../../core/types'
 import { getState, recordLearning, startCards, useMastery } from '../../state/store'
 import { Seg, Te } from '../kit'
 import { go, href } from '../router'
 import { useToday } from '../useToday'
-
-function MeaningCheck({ probes, sessionId }: { probes: Probe[]; sessionId: string }) {
-  const [picked, setPicked] = useState<Record<string, number>>({})
-  return (
-    <div className="stack" style={{ gap: '0.75rem' }}>
-      {probes.map((p) => {
-        const got = picked[p.id]
-        return (
-          <div key={p.id} className="stack" style={{ gap: '0.4rem' }}>
-            <span className="small muted">{p.prompt}</span>
-            {p.givenRom && <Te rom={p.givenRom} te={p.givenTe} />}
-            <div className="choices">
-              {p.options!.map((o, i) => (
-                <button
-                  key={o}
-                  disabled={got !== undefined}
-                  className={`choice ${got === undefined ? '' : i === p.answer ? 'right' : i === got ? 'wrong' : ''}`}
-                  onClick={() => {
-                    setPicked({ ...picked, [p.id]: i })
-                    // Right after the examples, this is supported practice (assistance: model), not independent recall.
-                    recordLearning(
-                      p.targetIds.map((t) => ({
-                        id: `${sessionId}:${p.id}:${t}`, sessionId, promptId: p.id, targetId: t, skill: 'recognition', modality: 'text', outcome: i === p.answer ? 'correct' : 'incorrect',
-                        assistance: 'model', novel: false, errorTags: i === p.answer ? [] : ['meaning'], confidence: 'high', at: new Date().toISOString(), source: 'drill', trust: 'planned', first: true, shape: 'meaning',
-                      })),
-                    )
-                  }}
-                >
-                  {o}
-                </button>
-              ))}
-            </div>
-          </div>
-        )
-      })}
-    </div>
-  )
-}
 
 function RuleCard({ unit, open = true }: { unit: Unit; open?: boolean }) {
   const [table, setTable] = useState(open)
@@ -191,22 +153,36 @@ function TodayLearn() {
   const t = useToday()
   const m = useMastery()
   const [session] = useState(() => `teach:${Date.now().toString(36)}`)
-  if (!t) return <p className="muted">Getting today ready…</p>
-  const { packet, units } = t
-  const pending = units.filter((u) => (u.teach || !u.gate) && !m.units[u.id]?.taught)
+  const pending = t ? t.units.filter((u) => (u.teach || !u.gate) && !m.units[u.id]?.taught) : []
+  const u = pending[0]
   const st = getState()
-  const unstarted = packet.newItemIds.filter((id) => isFlashcardItem(CURRICULUM, st, id) && Object.values(st.cards).some((c) => c.itemId === id && c.state === 'new'))
-  const sentencesOf = (u: Unit) => {
-    const shown = new Set((u.teach?.exampleIds ?? []).map((id) => CURRICULUM.models[id]?.rom.toLowerCase()))
-    return u.newItemIds.map((id) => st.items[id]).filter((it): it is Item => !!it && !isFlashcardItem(CURRICULUM, st, it.id) && !shown.has(it.rom.toLowerCase()))
-  }
-  const learned = CURRICULUM.units.filter((u) => u.teach && m.units[u.id]?.taught && u.gate)
+  const unstarted = t ? t.packet.newItemIds.filter((id) => isFlashcardItem(CURRICULUM, st, id) && Object.values(st.cards).some((c) => c.itemId === id && c.state === 'new')) : []
+  const learned = CURRICULUM.units.filter((x) => x.teach && m.units[x.id]?.taught && x.gate)
 
-  const finish = (u: Unit) => {
+  const finish = (x: Unit) => {
     const at = new Date().toISOString()
-    const ids = [...u.introduceLexemes, ...u.introduceTargets, ...(u.gate ? [] : CURRICULUM.survivalIds)]
-    recordLearning([], [...introducedEvents(ids, at, 'app', session, u.id), { id: `intro-unit:${u.id}`, at, type: 'introduced', unitId: u.id, source: 'app', sessionId: session }])
+    const ids = [...x.introduceLexemes, ...x.introduceTargets, ...(x.gate ? [] : CURRICULUM.survivalIds)]
+    recordLearning([], [...introducedEvents(ids, at, 'app', session, x.id), { id: `intro-unit:${x.id}`, at, type: 'introduced', unitId: x.id, source: 'app', sessionId: session }])
   }
+  /** Mark the pattern learned and go straight to reps; its new words start and come up inside the rounds. */
+  const start = () => {
+    if (u) finish(u)
+    if (pending.length > 1) return window.scrollTo(0, 0)
+    if (unstarted.length) startCards(unstarted)
+    go('practice')
+  }
+  const keys = useRef(start)
+  keys.current = start
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || e.metaKey || e.ctrlKey || (e.target as HTMLElement)?.tagName === 'INPUT') return
+      e.preventDefault()
+      keys.current()
+    }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  }, [])
+  if (!t) return <p className="muted">Getting today ready…</p>
 
   return (
     <div className="stack" style={{ gap: '1.25rem' }}>
@@ -214,18 +190,16 @@ function TodayLearn() {
         <h1>Learn</h1>
         <a className="btn ghost" href={href('practice')}>Practise →</a>
       </div>
-      {pending.length === 0 && (
+      {!u && (
         <div className="card stack" style={{ gap: '0.6rem' }}>
-          <h2>Today's pattern is taught</h2>
-          <p className="muted">Now use it: practise the transformations, then the independent check decides whether the next unit opens.</p>
+          <h2>Today's pattern is learned</h2>
+          <p className="muted">Now get the reps in: practice mixes it with what you know, and passing the unit opens the next one.</p>
           <div className="row">
-            {unstarted.length > 0 && <button className="btn primary" onClick={() => { startCards(unstarted); go('review', 'new') }}>Start today's {unstarted.length} new words</button>}
-            <a className={`btn ${unstarted.length ? '' : 'primary'}`} href={href('practice')}>Practise</a>
-            <a className="btn ghost" href={href('listen')}>Listen</a>
+            <button className="btn primary big" onClick={start}>Start reps <span className="faint small">Enter</span></button>
           </div>
         </div>
       )}
-      {pending.map((u) => (
+      {u && (
         <div key={u.id} className="card stack" style={{ gap: '1rem' }}>
           <div className="stack" style={{ gap: '0.2rem' }}>
             <span className="section-title">{u.gate ? `Unit ${u.code}` : 'Start here'}</span>
@@ -233,7 +207,6 @@ function TodayLearn() {
             <p className="muted small">{u.goal}</p>
           </div>
           <RuleCard unit={u} />
-          {u.gate && sentencesOf(u).length > 0 && <UnitSentences items={sentencesOf(u)} />}
           {!u.gate && (
             <div className="stack" style={{ gap: '0.5rem' }}>
               <span className="section-title">Survival phrases (always allowed)</span>
@@ -246,36 +219,22 @@ function TodayLearn() {
               <p className="faint small">Draft: these four aren't from your tutor yet; they're on the review list.</p>
             </div>
           )}
-          {u.gate && (
-            <div className="stack" style={{ gap: '0.5rem' }}>
-              <span className="section-title">Quick meaning check</span>
-              <MeaningCheck sessionId={session} probes={u.probeIds.map((id) => CURRICULUM.probes[id]).filter((p) => p.options && p.shape === 'meaning' && p.givenTe).slice(0, 2)} />
-            </div>
-          )}
           <div className="row">
-            <button
-              className="btn primary"
-              onClick={() => {
-                finish(u)
-                if (u === pending.at(-1) && unstarted.length) {
-                  startCards(unstarted)
-                  go('review', 'new')
-                }
-              }}
-            >
-              {u.gate ? (u === pending.at(-1) && unstarted.length ? `Got it: start today's ${unstarted.length} new words` : 'Got it') : 'Got it, next'}
+            <button className="btn primary big" onClick={start}>
+              {pending.length > 1 ? 'Got it, next' : 'Got it: start reps'} <span className="faint small">Enter</span>
             </button>
+            {u.gate && <a className="btn ghost" href={href('learn', 'unit', u.id)}>Full unit page</a>}
           </div>
         </div>
-      ))}
+      )}
       {learned.length > 0 && (
         <details className="card">
           <summary>Rule cards you've learned ({learned.length})</summary>
           <div className="stack" style={{ gap: '1.25rem', marginTop: '1rem' }}>
-            {learned.map((u) => (
-              <div key={u.id} className="stack" style={{ gap: '0.4rem' }}>
-                <a href={href('learn', 'unit', u.id)}><b>Unit {u.code}: {u.title}</b></a>
-                <RuleCard unit={u} open={false} />
+            {learned.map((x) => (
+              <div key={x.id} className="stack" style={{ gap: '0.4rem' }}>
+                <a href={href('learn', 'unit', x.id)}><b>Unit {x.code}: {x.title}</b></a>
+                <RuleCard unit={x} open={false} />
               </div>
             ))}
           </div>

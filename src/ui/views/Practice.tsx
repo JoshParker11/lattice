@@ -4,9 +4,12 @@ import { CURRICULUM, targetLabel } from '../../core/content'
 import GateCard, { openGateUnit } from '../GateCard'
 import { checkAnswer, drillRound, observeContrasts, retestFor, type AnswerResult, type DrillMode } from '../../core/drills'
 import { interleavedRetest, type Round } from '../../core/interleave'
-import type { Assistance, ContrastObservation, Evidence, PracticeContext, Probe } from '../../core/types'
+import type { Assistance, ContrastObservation, Evidence, PracticeContext, Probe, Unit } from '../../core/types'
 import { hasVoice, say } from '../../io/audio'
-import { getState, recordLearning, useMastery } from '../../state/store'
+import { answerCard, getState, recordLearning, useMastery } from '../../state/store'
+import { cardProbe, dueQueue, isCard, probeOf, withCards, type CardProbe } from '../cards'
+import { ensureToday } from '../../io/orchestrator'
+import { isPassed, nextAfter } from '../../core/curriculum'
 import { Bar, Seg, Te } from '../kit'
 import { go, href } from '../router'
 import { useToday } from '../useToday'
@@ -45,7 +48,7 @@ const SAVE_KEY = 'lattice-practice-round'
 function loadSaved(key: string): Saved | null {
   try {
     const x = JSON.parse(sessionStorage.getItem(SAVE_KEY) ?? 'null') as Saved | null
-    return x && x.key === key && x.i < x.ids.length && x.ids.every((id) => CURRICULUM.probes[id]) ? x : null
+    return x && x.key === key && x.i < x.ids.length && x.ids.every((id) => probeOf(id)) ? x : null
   } catch {
     return null
   }
@@ -80,21 +83,25 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
   const mode: DrillMode = routeMode === 'repair' ? 'repair' : routeMode === 'gate' ? 'gate' : 'practice'
   const gateUnit = mode === 'gate' ? CURRICULUM.units.find((u) => u.id === unitId) : undefined
   const [round, setRound] = useState(0)
-  const saveKey = `${t?.packet.packetId ?? ''}|${mode}|${target ?? ''}|${gateUnit?.id ?? ''}`
-  const resumed = useMemo(() => (round === 0 && t ? loadSaved(saveKey) : null), [saveKey, round, t?.packet.packetId])
+  const saveKey = `${t?.packet.localDate ?? ''}|${mode}|${target ?? ''}|${gateUnit?.id ?? ''}`
+  const resumed = useMemo(() => (round === 0 && t ? loadSaved(saveKey) : null), [saveKey, round, t?.packet.localDate])
   const session = useMemo(() => resumed?.session ?? `drill:${mode}:${Date.now().toString(36)}:${round}`, [mode, round, resumed])
   const plan: Round = useMemo(() => {
     if (!t) return { probes: [], ctx: {}, contrastIds: [], reason: '' }
-    if (resumed) return { probes: resumed.ids.map((id) => CURRICULUM.probes[id]), ctx: resumed.ctx, contrastIds: resumed.contrastIds, reason: resumed.reason }
+    if (resumed) return { probes: resumed.ids.map((id) => probeOf(id)!), ctx: resumed.ctx, contrastIds: resumed.contrastIds, reason: resumed.reason }
     const st = getState()
     const answered = new Set(Object.values(st.evidence).map((e) => e.promptId))
-    return drillRound({
+    const r = drillRound({
       cur: CURRICULUM, units: gateUnit ? [gateUnit] : t.units.filter((u) => u.gate), packet: t.packet, mastery: m, answered, mode, seed: session,
       targets: target ? [target] : undefined, state: st, now: Date.now(), interleave: st.settings.interleave !== false,
     })
-    // Built once per round.
+    // Due word cards (new words once started) ride along, so there's no separate review session.
+    const n = target || mode === 'repair' ? 0 : mode === 'gate' ? 2 : 4
+    const cards = r.probes.length ? dueQueue('both').slice(0, n).map((id) => cardProbe(id)).filter((x): x is CardProbe => !!x) : []
+    return { ...r, probes: withCards(r.probes, cards) }
+    // Built once per round (a plan revised mid-day, e.g. a unit opening, doesn't restart it).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [t?.packet.packetId, mode, target, session, gateUnit?.id])
+  }, [t?.packet.localDate, mode, target, session, gateUnit?.id])
   const initial = plan.probes
   const [queue, setQueue] = useState<Probe[]>([])
   const [i, setI] = useState(0)
@@ -109,6 +116,8 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
   const ctx = useRef<Record<string, PracticeContext>>({})
   const retests = useRef(0)
   const [revealed, setRevealed] = useState(false)
+  const aimAtStart = useRef<Unit | null>(null)
+  const [opened, setOpened] = useState<{ passed: Unit; next?: Unit } | null>(null)
   const advance = useRef<number | undefined>(undefined)
   const recallMode = !getState().settings.typeAnswers
 
@@ -123,11 +132,25 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
   useEffect(() => {
     setQueue(initial)
     setI(resumed?.i ?? 0)
-    setDone((resumed?.done ?? []).map((d) => ({ ...d, probe: CURRICULUM.probes[d.id] })))
+    setDone((resumed?.done ?? []).map((d) => ({ ...d, probe: probeOf(d.id)! })).filter((d) => d.probe))
     ctx.current = { ...plan.ctx }
     retests.current = 0
     initial.forEach((p) => used.current.add(p.id))
+    const a = t && (gateUnit ?? openGateUnit(t.units, m))
+    aimAtStart.current = a && !isPassed(m.units[a.id]) ? a : null
+    setOpened(null)
   }, [initial])
+
+  // The unit this round aims at passes mid-round: open the next one now (the plan's bonus unit),
+  // say so, and offer it at the end of the round instead of a trip back to Today.
+  useEffect(() => {
+    const u = aimAtStart.current
+    if (!u || !isPassed(m.units[u.id])) return
+    aimAtStart.current = null
+    ensureToday()
+    const nx = nextAfter(CURRICULUM, m, u)
+    setOpened({ passed: u, next: nx && m.units[nx.id]?.available ? nx : undefined })
+  }, [m])
 
   // Keep the round resumable (this tab only) until it's finished.
   useEffect(() => {
@@ -214,6 +237,16 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
   /** Your own grade after revealing: recorded, then straight to the next question. */
   const grade = (ok: boolean) => {
     if (!p || !revealed || result) return
+    if (isCard(p)) {
+      const after = answerCard(p.card.id, ok ? 3 : 1, Date.now() - shownAt.current)
+      setDone((d) => [...d, { probe: p, result: { outcome: ok ? 'correct' : 'incorrect', errorTags: [], note: 'self-graded' }, assistance: 'none', answer: '', recall: true }])
+      // A missed word comes back a few questions later, as in Review.
+      if (!ok && Date.parse(after.due) - Date.now() < 20 * 60_000) {
+        const again = cardProbe(p.card.id)
+        if (again) setQueue((q) => [...q.slice(0, i + 4), again, ...q.slice(i + 4)])
+      }
+      return next()
+    }
     const r: AnswerResult = ok ? { outcome: 'correct', errorTags: [], note: 'self-graded' } : { outcome: 'incorrect', errorTags: ['other'], note: 'self-graded' }
     record(p, r, 'none', '', false, undefined, true)
     next()
@@ -222,10 +255,14 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
   // Keys: Space reveals or moves on, 1 = Missed, 2 = Got it (or 1–4 picks a choice).
   const keys = useRef<(e: KeyboardEvent) => void>(() => {})
   keys.current = (e: KeyboardEvent) => {
-    if (e.metaKey || e.ctrlKey || e.altKey || !recallMode) return
+    if (e.metaKey || e.ctrlKey || e.altKey || (!recallMode && !isCard(p))) return
     if ((e.target as HTMLElement)?.tagName === 'INPUT') return
     if (!p) {
-      if ((e.key === ' ' || e.key === 'Enter') && queue.length) { e.preventDefault(); save(null); setRound((x) => x + 1) }
+      if ((e.key === ' ' || e.key === 'Enter') && queue.length) {
+        e.preventDefault()
+        if (opened?.next) go('learn')
+        else { save(null); setRound((x) => x + 1) }
+      }
       return
     }
     const k = e.key
@@ -258,6 +295,11 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
       {mode === 'practice' && plan.reason && <p className="muted small">{plan.reason}</p>}
       {mode === 'gate' && gateUnit && <p className="muted small">Aimed at what Unit {gateUnit.code} still needs{recallMode ? ', new sentences first. Say each one before you reveal it.' : '. Type your answers without hints so they count.'}</p>}
       {recallMode && <p className="faint small">Space: show the answer · 1: Missed · 2: Got it</p>}
+      {opened && (
+        <div className="notice ok small">
+          <b>Unit {opened.passed.code} passed.</b> {opened.next ? `Unit ${opened.next.code} is open: finish this round, then learn it.` : 'Finish this round.'}
+        </div>
+      )}
       {mode === 'repair' && <p className="muted small">{t.packet.repairTargetIds.map((x) => `${targetLabel(x)}: ${CURRICULUM.constructions[CURRICULUM.cells[x]?.constructionId]?.rule ?? ''}`).join(' · ')}</p>}
       {queue.length > 0 && <Bar value={Math.min(i, queue.length)} max={queue.length} />}
     </div>
@@ -308,7 +350,8 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
           ))}
           {aim && <GateCard unit={aim} status={m.units[aim.id]} />}
           <div className="row">
-            <button className="btn" onClick={() => { save(null); setRound((r) => r + 1) }}>Another round</button>
+            {opened?.next && <a className="btn primary" href={href('learn')}>Learn Unit {opened.next.code} <span className="faint small">Space</span></a>}
+            <button className={`btn ${opened?.next ? '' : 'primary'}`} onClick={() => { save(null); setRound((r) => r + 1) }}>Another round{opened?.next ? '' : <span className="faint small"> Space</span>}</button>
             <a className="btn ghost" href={href('')}>Back to Today</a>
           </div>
         </div>
@@ -323,7 +366,7 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
       <div className="card stack drill" style={{ gap: '0.9rem' }}>
         <div className="spread small muted">
           {/* The form being tested shows only after answering: naming it first would do the choosing. */}
-          <span>{p.shape === 'listen' ? 'Listening' : p.options ? 'Meaning' : p.shape === 'transform' ? 'Transform' : p.skill === 'transfer' ? 'New sentence' : 'Say it'}{p.targetIds.every((x) => CURRICULUM.lexemes[x]) ? ' · word' : result ? ` · ${p.targetIds.map((x) => targetLabel(x)).join(', ')}` : ''}</span>
+          <span>{isCard(p) ? 'Word' : p.shape === 'listen' ? 'Listening' : p.options ? 'Meaning' : p.shape === 'transform' ? 'Transform' : p.skill === 'transfer' ? 'New sentence' : 'Say it'}{isCard(p) ? '' : p.targetIds.every((x) => CURRICULUM.lexemes[x]) ? ' · word' : result ? ` · ${p.targetIds.map((x) => targetLabel(x)).join(', ')}` : ''}</span>
           <span>{i + 1} / {queue.length}</span>
         </div>
         <h2 className="prompt">{p.prompt}</h2>
@@ -339,11 +382,15 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
               </button>
             ))}
           </div>
-        ) : recallMode ? (
+        ) : recallMode || isCard(p) ? (
           revealed ? (
             <div className="stack" style={{ gap: '0.6rem' }}>
-              <Te rom={p.expected[0]} te={p.expectedTe} big />
-              {p.en && <span className="muted small">{p.en}</span>}
+              {isCard(p) && p.card.direction === 'recognize' ? <div className="prompt-en">{p.en}</div> : (
+                <>
+                  <Te rom={p.expected[0]} te={p.expectedTe} big />
+                  {p.en && <span className="muted small">{p.en}</span>}
+                </>
+              )}
               <div className="row">
                 <button className="btn big" onClick={() => grade(false)}>Missed <span className="faint small">1</span></button>
                 <button className="btn primary big" autoFocus onClick={() => grade(true)}>Got it <span className="faint small">2</span></button>
@@ -351,7 +398,7 @@ export default function Practice({ mode: routeMode, target, unitId }: { mode?: s
             </div>
           ) : (
             <div className="stack" style={{ gap: '0.5rem' }}>
-              <span className="muted small">Say it in Telugu (aloud or in your head), then check.</span>
+              <span className="muted small">{isCard(p) && p.card.direction === 'recognize' ? 'Think of the meaning, then check.' : 'Say it in Telugu (aloud or in your head), then check.'}</span>
               <button className="btn primary big" autoFocus onClick={reveal}>Show answer <span className="faint small">Space</span></button>
             </div>
           )

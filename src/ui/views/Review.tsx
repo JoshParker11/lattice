@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { freshEligible, heldBack } from '../../core/curriculum'
+import { freshEligible } from '../../core/curriculum'
 import { CURRICULUM } from '../../core/content'
 import { isFlashcardItem } from '../../core/packet'
-import { formatInterval, insertSpaced, isDue, orderQueue, schedule } from '../../core/srs'
+import { formatInterval, insertSpaced, schedule } from '../../core/srs'
 import { GRADE_LABELS, type Grade, type Item } from '../../core/types'
 import { say } from '../../io/audio'
-import { answerCard, getState, markKnown, startCards, today, useStore } from '../../state/store'
+import { answerCard, getState, markKnown, startCards, useStore } from '../../state/store'
+import { dueQueue, type Dir } from '../cards'
 import { Seg, SayButton } from '../kit'
 import { href } from '../router'
 import { useToday } from '../useToday'
@@ -14,19 +15,6 @@ const REQUEUE_WITHIN_MS = 20 * 60_000
 /** A missed card comes back after a few other cards; one still in its learning steps waits longer (a longer gap makes the next recall count for more). */
 const AGAIN_AFTER = 5
 const LATER_AFTER = (left: number) => Math.max(8, Math.ceil(left / 2))
-type Dir = 'both' | 'recognize' | 'produce'
-
-/** Due cards, shuffled, with a word's two sides kept apart (see orderQueue). */
-function dueQueue(dir: Dir, only?: Set<string>): string[] {
-  const s = getState()
-  const now = Date.now()
-  const held = heldBack(CURRICULUM, Object.values(s.packets), s.explore)
-  const ids = Object.values(s.cards)
-    .filter((c) => isDue(c, now) && !s.items[c.itemId]?.suspended && !held(c.itemId) && isFlashcardItem(CURRICULUM, s, c.itemId) && (dir === 'both' || c.direction === dir) && (!only || only.has(c.itemId)))
-    .map((c) => c.id)
-  return orderQueue(ids, `${today(now)}|${dir}|${only ? 'new' : 'all'}`)
-}
-
 function Details({ item }: { item: Item }) {
   return (
     <div className="detail">
