@@ -1326,7 +1326,13 @@ renderSync()
 // Coming back: pick up the other device's work. Leaving: save this one's now.
 document.addEventListener('visibilitychange', () => void syncNow())
 setInterval(() => document.visibilityState === 'visible' && gd.isSignedIn() && !sync.running && void syncNow(), 5 * 60_000)
-boot()
+boot().catch((err) => {
+  // Never leave the page stuck on "Loading…": say what went wrong.
+  console.error(err)
+  view.replaceChildren(
+    h('div', { class: 'panel' }, h('h3', {}, 'Konda couldn\'t start'), h('p', {}, String(err?.message ?? err)), h('p', { class: 'muted small' }, 'Close any other Konda tabs or home-screen windows, then reload.'), h('button', { class: 'primary', onclick: () => location.reload() }, 'Reload')),
+  )
+})
   .then(() => void syncNow())
   .then(() => db.persist())
   .catch((e) => mount(h('div', { class: 'banner warn' }, `Konda couldn't start: ${e.message}. Run "npm start" in the konda folder and open http://localhost:5183.`)))
