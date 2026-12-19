@@ -284,7 +284,7 @@ function study() {
 }
 
 function onboarding() {
-  const file = h('input', { type: 'file', accept: '.json', hidden: true, onchange: async (e) => importSnapshot(e.target.files[0]) })
+  const file = h('input', { type: 'file', hidden: true, onchange: (e) => importSnapshot(takeFile(e)) })
   const lesson1 = D.items.map((it, i) => [it, i]).filter(([it]) => it.lesson === 1).map(([, i]) => i)
   return h(
     'div',
@@ -294,7 +294,7 @@ function onboarding() {
     h(
       'div',
       { class: 'actions' },
-      h('button', { class: 'primary', onclick: () => file.click() }, 'Import a Lattice progress snapshot…'),
+      h('button', { class: 'primary', onclick: () => file.click() }, 'Import a Lattice snapshot or Konda backup…'),
       h('button', { onclick: () => markMany(lesson1, 'Lesson 1') }, `I know tutor Lesson 1 (${lesson1.length} items)`),
       h('button', { onclick: () => (location.hash = 'words') }, 'Pick in the word list'),
     ),
@@ -308,10 +308,19 @@ async function markMany(idxs, label) {
   toast(`Marked ${ch.met.length} items from ${label} as known. Their reviews are spread over the next few days.`, 4000)
   route()
 }
+/** The chosen file, with the input cleared so picking the same file again still fires. (No `accept`
+ * filter on these inputs: iPhone greys out .json files when one is set.) */
+function takeFile(e) {
+  const f = e.target.files?.[0]
+  e.target.value = ''
+  return f
+}
 async function importSnapshot(f) {
   if (!f) return
   try {
     const snap = JSON.parse(await f.text())
+    // A Konda backup picked here: restore it instead of reading it as a Lattice snapshot.
+    if (snap?.app === 'Konda') return restoreDump(snap)
     const idxs = fromSnapshot(D, snap).filter((i) => !S.met.has(item(i).id))
     if (!idxs.length) return toast('Nothing new to mark from that snapshot.')
     if (!confirm(`Mark ${idxs.length} items you've answered right in Lattice as known?\n\n${idxs.map((i) => item(i).rom).join(', ')}`)) return
@@ -975,8 +984,8 @@ function settings() {
     voiceSel.disabled = testVoice.disabled = !vs.length
     describeVoice()
   })
-  const backup = h('input', { type: 'file', accept: '.json', hidden: true, onchange: (e) => restore(e.target.files[0]) })
-  const snap = h('input', { type: 'file', accept: '.json', hidden: true, onchange: (e) => importSnapshot(e.target.files[0]) })
+  const backup = h('input', { type: 'file', hidden: true, onchange: (e) => restore(takeFile(e)) })
+  const snap = h('input', { type: 'file', hidden: true, onchange: (e) => importSnapshot(takeFile(e)) })
   async function save(patch) {
     await commit({ settings: { ...S.settings, ...patch } })
     toast('Saved')
@@ -1035,9 +1044,17 @@ async function exportBackup() {
 }
 async function restore(f) {
   if (!f) return
+  let dump
   try {
-    const dump = JSON.parse(await f.text())
-    if (dump.app !== 'Konda') throw new Error('not a Konda backup')
+    dump = JSON.parse(await f.text())
+  } catch (e) {
+    return toast(`Couldn't restore: that file isn't readable JSON (${e.message})`, 5000)
+  }
+  return restoreDump(dump)
+}
+async function restoreDump(dump) {
+  try {
+    if (dump?.app !== 'Konda') throw new Error('not a Konda backup')
     if (!confirm(`Replace everything here with the backup from ${dump.exportedAt}?`)) return
     await db.replaceAll(dump)
     await boot()
