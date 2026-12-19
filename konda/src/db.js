@@ -31,24 +31,40 @@ const all = (store) => new Promise((res, rej) => {
 export async function load() {
   const db = await open()
   const tx = db.transaction(Object.keys(STORES), 'readonly')
-  const [settings, met, cards, sents, log] = await Promise.all([
-    new Promise((res) => {
-      const r = tx.objectStore('kv').get('settings')
-      r.onsuccess = () => res(r.result ?? {})
-      r.onerror = () => res({})
-    }),
+  const kv = (key, fallback) => new Promise((res) => {
+    const r = tx.objectStore('kv').get(key)
+    r.onsuccess = () => res(r.result ?? fallback)
+    r.onerror = () => res(fallback)
+  })
+  const [settings, epoch, dead, met, cards, sents, log] = await Promise.all([
+    kv('settings', {}),
+    kv('epoch', 0),
+    kv('dead', {}),
     all(tx.objectStore('met')),
     all(tx.objectStore('cards')),
     all(tx.objectStore('sents')),
     all(tx.objectStore('log')),
   ])
-  return { settings, met, cards, sents, log }
+  return { settings, epoch, dead, met, cards, sents, log }
 }
 
-/** Write a batch of changes in one transaction: { met:[], cards:[], sents:[], log:[], settings }. */
+/**
+ * Write a batch of changes in one transaction: { met:[], cards:[], sents:[], log:[], settings }.
+ * Rows are stamped with `w` (write time) and deletions leave tombstones, so syncing with another
+ * device can tell which copy is newer (see merge.js).
+ */
 export async function save(ch) {
   const db = await open()
+  const now = Date.now()
+  for (const x of [...(ch.met ?? []), ...(ch.cards ?? []), ...(ch.sents ?? [])]) x.w = now
+  if (ch.settings) ch.settings._at = now
   const tx = db.transaction(Object.keys(STORES), 'readwrite')
+  const deleted = [...(ch.deleteMet ?? []).map((id) => `met:${id}`), ...(ch.deleteCards ?? []).map((id) => `cards:${id}`), ...(ch.deleteLog ?? []).map((k) => `log:${k}`)]
+  if (deleted.length) {
+    const kv = tx.objectStore('kv')
+    const r = kv.get('dead')
+    r.onsuccess = () => kv.put({ ...(r.result ?? {}), ...Object.fromEntries(deleted.map((k) => [k, now])) }, 'dead')
+  }
   for (const m of ch.met ?? []) tx.objectStore('met').put(m)
   for (const c of ch.cards ?? []) tx.objectStore('cards').put(c)
   for (const s of ch.sents ?? []) tx.objectStore('sents').put(s)
@@ -64,6 +80,7 @@ export async function exportAll() {
   return { app: 'Konda', version: 1, exportedAt: new Date().toISOString(), ...(await load()) }
 }
 
+/** Replace everything with `dump` (its epoch and tombstones too, when it has them). */
 export async function replaceAll(dump) {
   const lists = ['met', 'cards', 'sents', 'log']
   if (!lists.every((s) => Array.isArray(dump[s]) && dump[s].every((row) => row?.[STORES[s]] != null))) {
@@ -75,10 +92,25 @@ export async function replaceAll(dump) {
     for (const s of Object.keys(STORES)) tx.objectStore(s).clear()
     for (const s of lists) for (const row of dump[s]) tx.objectStore(s).add(row)
     tx.objectStore('kv').put(dump.settings ?? {}, 'settings')
+    tx.objectStore('kv').put(dump.epoch ?? 0, 'epoch')
+    tx.objectStore('kv').put(dump.dead ?? {}, 'dead')
   } catch (err) {
     tx.abort()
     throw err
   }
+  await done(tx)
+}
+
+/** Rows from a sync merge, written as they are (no new write stamps), plus deletions and tombstones. */
+export async function putRaw(ch, dead) {
+  const db = await open()
+  const tx = db.transaction(Object.keys(STORES), 'readwrite')
+  for (const s of ['met', 'cards', 'sents', 'log']) {
+    for (const row of ch[s] ?? []) tx.objectStore(s).put(row)
+    for (const key of ch[`gone_${s}`] ?? []) tx.objectStore(s).delete(key)
+  }
+  if (ch.settings) tx.objectStore('kv').put(ch.settings, 'settings')
+  if (dead) tx.objectStore('kv').put(dead, 'dead')
   await done(tx)
 }
 

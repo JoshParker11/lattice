@@ -150,3 +150,8 @@ svg.chart text { fill: var(--muted); font-size: 11px; }
 @media (max-width: 640px) {
   .big-te { font-size: 34px; } .tok .te { font-size: 24px; } .grades { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Google Drive sync status, in the header */
+.sync { margin-left: auto; font-size: 13px; color: var(--muted); text-decoration: none; padding: 4px 9px; border-radius: 7px; border: 1px solid var(--line); white-space: nowrap; }
+.sync.ok { color: #7fbf7a; }
+.sync.warn { color: var(--gold); }

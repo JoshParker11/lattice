@@ -113,24 +113,26 @@ with Telugu subtitles.
 
 ## Your data
 
-Everything is stored in this browser's IndexedDB for `localhost:5183`. **Settings → Export backup**
-saves a JSON file, and **Restore** loads one back. A different browser, port or cleared site data
-starts from zero, so export now and then.
+Progress is saved in the browser first, so studying works offline. Connect **Google Drive**
+(the Study page or **Settings**) and it also syncs to `Lattice/Konda/konda-progress.json` in
+your Drive:
+- every device signed in to the same Google account gets the same progress;
+- syncing happens a few seconds after each change, when Konda opens, when you come back to it,
+  and every five minutes;
+- the two copies are merged, not overwritten: answers from both are kept, and for a word studied
+  on both, the later one wins;
+- undo and "forget" aren't brought back by the other copy, and **Reset everything** clears the
+  Drive copy too;
+- Konda can only see files it made in your Drive. Google sign-ins last about an hour; after
+  that, one tap on **Reconnect** catches up, and nothing studied meanwhile is lost.
+
+**Settings → Export backup** still saves a JSON file. **Restore** (or the Study page's import
+button) adds a backup's progress to what's there; anything newer is kept.
 
 To start where you are, import a Lattice progress snapshot (on the Study page the first time, or
 in **Settings**). Words and patterns you've answered right there become known, and their reviews
 are spread over the next few days. You can also mark items in **Words** or press **K** when a known
 word comes up.
-
-**Keys:**
-
-| Key | Does |
-|---|---|
-| Space / Enter | reveal, then accept |
-| 1–4 | Again / Hard / Good / Easy |
-| K | already know this |
-| R | replay audio |
-| Z | undo |
 
 ## Content
 

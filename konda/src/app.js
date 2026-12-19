@@ -7,6 +7,8 @@ import {
 } from './plan.js'
 import { AGAIN, DAY, EASY, GOOD, HARD, addDays, dayStart, preview, recallNow } from './srs.js'
 import { onVoices, refresh, selectedVoice, speak, stop, teluguVoices, voiceLabel } from './speech.js'
+import * as gd from './gdrive.js'
+import { fingerprint, mergeDumps } from './merge.js'
 
 let D
 let S
@@ -97,6 +99,115 @@ async function commit(ch, undo = false) {
   } catch (e) {
     toast(`Couldn't save: ${e.message}`, 6000)
   }
+  queueSync()
+}
+
+// ---------- Google Drive sync ----------
+// Progress is saved in this browser first (works offline), then merged with the copy in Google
+// Drive (Lattice/Konda/konda-progress.json) a few seconds after each change, when the app opens,
+// and when you come back to it. Merging keeps both sides' work (merge.js).
+const sync = { state: 'off', at: 0, msg: '', running: null, again: false, timer: null, pending: false }
+
+function queueSync(ms = 4000) {
+  if (!gd.isSignedIn()) return renderSync()
+  clearTimeout(sync.timer)
+  sync.timer = setTimeout(() => void syncNow(), ms)
+}
+
+async function syncNow() {
+  clearTimeout(sync.timer)
+  if (!gd.isSignedIn()) {
+    sync.state = gd.wasConnected() ? 'expired' : 'off'
+    return renderSync()
+  }
+  if (sync.running) {
+    sync.again = true
+    return sync.running
+  }
+  sync.running = (async () => {
+    sync.state = 'syncing'
+    renderSync()
+    try {
+      const remote = await gd.readProgress()
+      const local = await db.exportAll()
+      const merged = mergeDumps(local, remote)
+      const fm = fingerprint(merged)
+      if (fm !== fingerprint(local)) {
+        // Don't swap progress under a running study session: apply it when the session ends.
+        if (sess.active) sync.pending = true
+        else await takeMerged(merged, local)
+      }
+      if (!remote || fm !== fingerprint(remote)) await gd.writeProgress({ ...merged, exportedAt: new Date().toISOString() })
+      Object.assign(sync, { state: 'ok', at: Date.now(), msg: '' })
+    } catch (e) {
+      Object.assign(sync, { state: e instanceof gd.AuthExpired ? 'expired' : 'error', msg: e.message })
+    } finally {
+      sync.running = null
+      renderSync()
+      if (sync.again) {
+        sync.again = false
+        queueSync(500)
+      }
+    }
+  })()
+  return sync.running
+}
+
+/** Bring in what the other device added: only rows that changed, so a write made meanwhile isn't lost. */
+async function takeMerged(merged, local) {
+  if ((merged.epoch ?? 0) !== (local.epoch ?? 0)) {
+    await db.replaceAll(merged)
+  } else {
+    const ch = { settings: merged.settings }
+    const key = { met: 'id', cards: 'id', sents: 'id', log: 'k' }
+    for (const store of Object.keys(key)) {
+      const mine = new Map(local[store].map((x) => [x[key[store]], JSON.stringify(x)]))
+      const theirs = new Set(merged[store].map((x) => x[key[store]]))
+      ch[store] = merged[store].filter((x) => mine.get(x[key[store]]) !== JSON.stringify(x))
+      ch[`gone_${store}`] = [...mine.keys()].filter((k) => !theirs.has(k))
+    }
+    await db.putRaw(ch, merged.dead)
+  }
+  const onRead = (location.hash.slice(1) || 'study') === 'read' && rs.list.length
+  await boot({ quiet: !!onRead })
+}
+
+function syncLabel() {
+  if (!gd.isSignedIn()) return gd.wasConnected() ? 'Reconnect Drive' : 'Not synced'
+  if (sync.state === 'syncing') return 'Syncing…'
+  if (sync.state === 'error') return 'Sync failed'
+  if (sync.state === 'ok') return 'Synced'
+  return 'Drive'
+}
+function renderSync() {
+  const el = document.getElementById('sync')
+  if (!el) return
+  const signed = gd.isSignedIn()
+  el.textContent = `☁ ${syncLabel()}`
+  el.className = `sync ${signed && sync.state !== 'error' ? 'ok' : 'warn'}`
+  el.title = sync.msg || (sync.at ? `Last synced ${new Date(sync.at).toLocaleTimeString()}` : '')
+}
+async function connectDrive() {
+  try {
+    await gd.signIn()
+    toast('Connected to Google Drive')
+    await syncNow()
+    if (sync.state === 'ok') toast('Synced with Google Drive')
+    route()
+  } catch (e) {
+    toast(`Couldn't connect: ${e.message}`, 6000)
+    renderSync()
+  }
+}
+function syncBanner() {
+  if (gd.isSignedIn()) return null
+  const again = gd.wasConnected()
+  return h(
+    'div',
+    { class: 'banner warn row spread' },
+    h('span', {}, again ? 'Google Drive sync paused (sign-ins last an hour). Reconnect to save today to Drive.' : "Your progress is only in this browser. Connect Google Drive to keep it safe and use the same progress on your phone and computer."),
+    h('button', { class: 'primary', onclick: connectDrive }, again ? 'Reconnect' : 'Connect Google Drive'),
+  )
 }
 async function undo() {
   const u = sess.undo
@@ -248,6 +359,7 @@ function study() {
   const fresh = S.met.size === 0
   mount(
     h('div', { class: 'row spread' }, h('h1', {}, 'Today'), countsBar()),
+    syncBanner(),
     fresh ? onboarding() : null,
     c.braking ? h('div', { class: 'banner warn' }, `Reviews are piling up (${c.due} due), so today's new words are halved. Clearing reviews is the fastest way back to full speed.`) : null,
     h(
@@ -356,6 +468,10 @@ function renderStudy() {
 function endSession() {
   sess.active = false
   study()
+  if (sync.pending) {
+    sync.pending = false
+    void syncNow()
+  } else queueSync(500)
 }
 const autoplay = (text) => {
   if (S.settings.autoplay && !sess.autoplayed) {
@@ -1021,7 +1137,17 @@ function settings() {
       'div',
       { class: 'panel' },
       h('h3', {}, 'Your data'),
-      h('p', { class: 'muted' }, `Everything is stored in this browser (IndexedDB, under ${location.host}). Export a backup before switching browsers or computers.`),
+      h('p', { class: 'muted' }, gd.isSignedIn() || gd.wasConnected()
+        ? 'Saved in this browser and synced with Google Drive (Lattice/Konda/konda-progress.json), so every device signed in to the same Google account has the same progress. Konda can only see files it made in your Drive.'
+        : `Saved only in this browser (${location.host}). Connect Google Drive to keep it safe and share it between your phone and computer.`),
+      h(
+        'div',
+        { class: 'actions' },
+        gd.isSignedIn()
+          ? [h('button', { class: 'primary', onclick: async () => (await syncNow(), toast(sync.state === 'ok' ? 'Synced' : `Sync failed: ${sync.msg}`, 4000), settings()) }, 'Sync now'), h('button', { onclick: () => (gd.signOut(), settings()) }, 'Disconnect Google Drive')]
+          : h('button', { class: 'primary', onclick: connectDrive }, gd.wasConnected() ? 'Reconnect Google Drive' : 'Connect Google Drive'),
+      ),
+      h('p', { class: 'muted small' }, sync.at ? `Last synced ${new Date(sync.at).toLocaleString()}.` : '', sync.msg ? ` ${sync.msg}` : ''),
       h(
         'div',
         { class: 'actions' },
@@ -1055,24 +1181,27 @@ async function restore(f) {
 async function restoreDump(dump) {
   try {
     if (dump?.app !== 'Konda') throw new Error('not a Konda backup')
-    if (!confirm(`Replace everything here with the backup from ${dump.exportedAt}?`)) return
-    await db.replaceAll(dump)
+    if (!confirm(`Add the progress in this backup (from ${dump.exportedAt}) to what's here? Anything newer here is kept.`)) return
+    const here = await db.exportAll()
+    await db.replaceAll(mergeDumps(here, { ...dump, epoch: here.epoch ?? 0 }))
     await boot()
     toast('Backup restored')
+    queueSync(500)
   } catch (e) {
     toast(`Couldn't restore: ${e.message}`, 5000)
   }
 }
 async function resetAll() {
-  if (!confirm('Delete all progress in Konda? (Export a backup first if you might want it.)')) return
+  if (!confirm(`Delete all progress in Konda${gd.isSignedIn() || gd.wasConnected() ? ', here and in Google Drive' : ''}? (Export a backup first if you might want it.)`)) return
   if (!confirm('Really delete everything?')) return
-  await db.replaceAll({ met: [], cards: [], sents: [], log: [], settings: S.settings })
+  await db.replaceAll({ met: [], cards: [], sents: [], log: [], settings: S.settings, epoch: Date.now(), dead: {} })
   await boot()
   toast('Reset')
+  queueSync(500)
 }
 
 // ---------- boot ----------
-async function boot() {
+async function boot({ quiet = false } = {}) {
   if (!D) {
     const res = await fetch('data/konda.json')
     if (!res.ok) throw new Error(`data/konda.json: ${res.status}`)
@@ -1085,11 +1214,19 @@ async function boot() {
   for (const c of saved.cards) S.cards.set(c.id, c)
   for (const s of saved.sents) S.sents.set(s.id, s)
   S.log = saved.log.sort((a, b) => a.t - b.t)
+  if (quiet) return
   sess.active = false
   rs.list = []
   route()
 }
 window.addEventListener('hashchange', route)
+document.querySelector('header .bar')?.append(h('a', { id: 'sync', class: 'sync', href: '#settings' }))
+gd.onAuth(renderSync)
+renderSync()
+// Coming back: pick up the other device's work. Leaving: save this one's now.
+document.addEventListener('visibilitychange', () => void syncNow())
+setInterval(() => document.visibilityState === 'visible' && gd.isSignedIn() && !sync.running && void syncNow(), 5 * 60_000)
 boot()
+  .then(() => void syncNow())
   .then(() => db.persist())
   .catch((e) => mount(h('div', { class: 'banner warn' }, `Konda couldn't start: ${e.message}. Run "npm start" in the konda folder and open http://localhost:5183.`)))
