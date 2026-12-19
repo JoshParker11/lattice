@@ -1,0 +1,11 @@
+{
+  "name": "konda",
+  "private": true,
+  "type": "module",
+  "description": "Konda: climbing the first hill of Telugu (baseline words and grammar, one new thing at a time).",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test test/*.test.js",
+    "build-data": "node build/build.mjs"
+  }
+}

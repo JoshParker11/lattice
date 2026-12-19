@@ -34,10 +34,14 @@ jobs:
           VITE_DRIVE: google
           # Optional: set this repository variable to override the client ID in src/config.ts.
           VITE_GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
+      # Lattice is still tested and built above, but for now the site serves Konda (konda/), the
+      # baseline app. To serve Lattice again, upload `dist` instead of `site` and drop these two steps.
+      - run: node --test konda/test/*.test.js
+      - run: mkdir site && cp -R konda/index.html konda/styles.css konda/src konda/data site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: site
 
   deploy:
     needs: build
