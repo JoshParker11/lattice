@@ -155,3 +155,8 @@ svg.chart text { fill: var(--muted); font-size: 11px; }
 .sync { margin-left: auto; font-size: 13px; color: var(--muted); text-decoration: none; padding: 4px 9px; border-radius: 7px; border: 1px solid var(--line); white-space: nowrap; }
 .sync.ok { color: #7fbf7a; }
 .sync.warn { color: var(--gold); }
+
+/* Overall progress on the Study page */
+.climb { display: block; color: inherit; text-decoration: none; }
+.climb .meter { margin: 8px 0; }
+.climb:hover { border-color: var(--gold); }

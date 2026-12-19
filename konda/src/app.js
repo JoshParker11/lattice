@@ -342,7 +342,7 @@ function countsBar() {
   return h(
     'div',
     { class: 'counts' },
-    h('span', {}, 'New ', h('b', { class: 'n' }, `${c.newToday}/${c.budget}`)),
+    h('span', {}, 'New today ', h('b', { class: 'n' }, `${c.newToday}/${c.budget}`)),
     h('span', {}, 'Due ', h('b', {}, c.due)),
     h('span', {}, 'Learning ', h('b', {}, c.learning)),
     h('span', {}, 'Answered ', h('b', {}, c.reviewsDone)),
@@ -360,6 +360,7 @@ function study() {
   mount(
     h('div', { class: 'row spread' }, h('h1', {}, 'Today'), countsBar()),
     syncBanner(),
+    fresh ? null : climb(now),
     fresh ? onboarding() : null,
     c.braking ? h('div', { class: 'banner warn' }, `Reviews are piling up (${c.due} due), so today's new words are halved. Clearing reviews is the fastest way back to full speed.`) : null,
     h(
@@ -393,6 +394,27 @@ function study() {
       startSession()
     } else if (e.key.toLowerCase() === 'r') location.hash = 'read'
   }
+}
+
+/** Overall progress up the hill: words and patterns met (and how many words are solid), all answers. */
+function climb(now) {
+  const sm = summary(D, S, now)
+  const part = (n, of) => (of ? n / of : 0)
+  return h(
+    'a',
+    { class: 'panel climb', href: '#progress' },
+    h('div', { class: 'row spread' },
+      h('b', {}, 'Your climb'),
+      h('span', { class: 'muted small' }, `${pct(part(sm.words, sm.totalWords))} of the baseline`)),
+    h('div', { class: 'meter' },
+      h('i', { style: `left:0; width:${part(sm.solid, sm.totalWords) * 100}%; background:#7fbf7a` }),
+      h('i', { style: `left:${part(sm.solid, sm.totalWords) * 100}%; width:${part(sm.words - sm.solid, sm.totalWords) * 100}%; background:#e0a84f` })),
+    h('div', { class: 'counts' },
+      h('span', {}, h('b', {}, sm.words), ` of ${sm.totalWords} words`),
+      h('span', {}, h('b', {}, sm.solid), ' solid'),
+      h('span', {}, h('b', {}, sm.grammar), ` of ${sm.totalGrammar} patterns`),
+      h('span', {}, h('b', {}, S.log.length), ' answers in all')),
+  )
 }
 
 function onboarding() {
