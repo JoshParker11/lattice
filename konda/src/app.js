@@ -1306,7 +1306,7 @@ async function boot({ quiet = false } = {}) {
     D = indexData(await res.json())
     D.keys.forEach((k, si) => keyToSent.has(k) || keyToSent.set(k, si))
   }
-  const saved = await db.load()
+  const saved = await loadSaved()
   S = emptyState(saved.settings)
   for (const m of saved.met) S.met.set(m.id, m)
   for (const c of saved.cards) S.cards.set(c.id, c)
@@ -1326,13 +1326,29 @@ renderSync()
 // Coming back: pick up the other device's work. Leaving: save this one's now.
 document.addEventListener('visibilitychange', () => void syncNow())
 setInterval(() => document.visibilityState === 'visible' && gd.isSignedIn() && !sync.running && void syncNow(), 5 * 60_000)
-boot().catch((err) => {
-  // Never leave the page stuck on "Loading…": say what went wrong.
-  console.error(err)
+// Never leave the page stuck on "Loading…": say what went wrong, or what's probably holding it up.
+const startFailed = (title, ...lines) =>
   view.replaceChildren(
-    h('div', { class: 'panel' }, h('h3', {}, 'Konda couldn\'t start'), h('p', {}, String(err?.message ?? err)), h('p', { class: 'muted small' }, 'Close any other Konda tabs or home-screen windows, then reload.'), h('button', { class: 'primary', onclick: () => location.reload() }, 'Reload')),
+    h('div', { class: 'panel' }, h('h3', {}, title), lines.map((l) => h('p', {}, l)), h('p', { class: 'muted small' }, 'Your progress is safe: it\'s still saved in this browser and in Google Drive.'), h('button', { class: 'primary', onclick: () => location.reload() }, 'Reload')),
   )
-})
+/** Opening the saved progress only hangs when another copy of Konda holds it: say so after 8 s. */
+async function loadSaved() {
+  const stuck = setTimeout(() => startFailed(
+    'Konda is waiting for another copy of itself',
+    'Another Konda tab or window in this browser, opened before the last update, is holding its saved progress, so this one can\'t open it yet.',
+    'Close every other Konda tab and window in this browser (check all its windows, and any installed Konda app window), or quit the browser completely and reopen it. Then reload.',
+  ), 8000)
+  try {
+    return await db.load()
+  } finally {
+    clearTimeout(stuck)
+  }
+}
+boot()
+  .catch((err) => {
+    console.error(err)
+    startFailed('Konda couldn\'t start', String(err?.message ?? err), 'Close any other Konda tabs or windows, then reload.')
+  })
   .then(() => void syncNow())
   .then(() => db.persist())
   .catch((e) => mount(h('div', { class: 'banner warn' }, `Konda couldn't start: ${e.message}. Run "npm start" in the konda folder and open http://localhost:5183.`)))
