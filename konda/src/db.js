@@ -1,12 +1,13 @@
 // Local database: IndexedDB in this browser. Stores: kv (settings, misc), met (items you've met),
-// cards (SRS cards), sents (sentence reading history), log (every answer, keyed by k = time:card).
+// cards (SRS cards), sents (sentence reading history), log (every answer, keyed by k = time:card),
+// edits (your own meanings and notes for items, keyed by item id).
 const NAME = 'konda'
-const STORES = { kv: null, met: 'id', cards: 'id', sents: 'id', log: 'k' }
+const STORES = { kv: null, met: 'id', cards: 'id', sents: 'id', log: 'k', edits: 'id' }
 let dbp
 
 function open() {
   dbp ??= new Promise((resolve, reject) => {
-    const r = indexedDB.open(NAME, 1)
+    const r = indexedDB.open(NAME, 2)
     r.onupgradeneeded = () => {
       for (const [s, key] of Object.entries(STORES)) {
         if (r.result.objectStoreNames.contains(s)) continue
@@ -36,7 +37,7 @@ export async function load() {
     r.onsuccess = () => res(r.result ?? fallback)
     r.onerror = () => res(fallback)
   })
-  const [settings, epoch, dead, met, cards, sents, log] = await Promise.all([
+  const [settings, epoch, dead, met, cards, sents, log, edits] = await Promise.all([
     kv('settings', {}),
     kv('epoch', 0),
     kv('dead', {}),
@@ -44,8 +45,9 @@ export async function load() {
     all(tx.objectStore('cards')),
     all(tx.objectStore('sents')),
     all(tx.objectStore('log')),
+    all(tx.objectStore('edits')),
   ])
-  return { settings, epoch, dead, met, cards, sents, log }
+  return { settings, epoch, dead, met, cards, sents, log, edits }
 }
 
 /**
@@ -56,10 +58,10 @@ export async function load() {
 export async function save(ch) {
   const db = await open()
   const now = Date.now()
-  for (const x of [...(ch.met ?? []), ...(ch.cards ?? []), ...(ch.sents ?? [])]) x.w = now
+  for (const x of [...(ch.met ?? []), ...(ch.cards ?? []), ...(ch.sents ?? []), ...(ch.edits ?? [])]) x.w = now
   if (ch.settings) ch.settings._at = now
   const tx = db.transaction(Object.keys(STORES), 'readwrite')
-  const deleted = [...(ch.deleteMet ?? []).map((id) => `met:${id}`), ...(ch.deleteCards ?? []).map((id) => `cards:${id}`), ...(ch.deleteLog ?? []).map((k) => `log:${k}`)]
+  const deleted = [...(ch.deleteMet ?? []).map((id) => `met:${id}`), ...(ch.deleteCards ?? []).map((id) => `cards:${id}`), ...(ch.deleteLog ?? []).map((k) => `log:${k}`), ...(ch.deleteEdits ?? []).map((id) => `edits:${id}`)]
   if (deleted.length) {
     const kv = tx.objectStore('kv')
     const r = kv.get('dead')
@@ -69,6 +71,8 @@ export async function save(ch) {
   for (const c of ch.cards ?? []) tx.objectStore('cards').put(c)
   for (const s of ch.sents ?? []) tx.objectStore('sents').put(s)
   for (const l of ch.log ?? []) tx.objectStore('log').put(l)
+  for (const x of ch.edits ?? []) tx.objectStore('edits').put(x)
+  for (const id of ch.deleteEdits ?? []) tx.objectStore('edits').delete(id)
   if (ch.settings) tx.objectStore('kv').put(ch.settings, 'settings')
   for (const id of ch.deleteMet ?? []) tx.objectStore('met').delete(id)
   for (const id of ch.deleteCards ?? []) tx.objectStore('cards').delete(id)
@@ -82,7 +86,9 @@ export async function exportAll() {
 
 /** Replace everything with `dump` (its epoch and tombstones too, when it has them). */
 export async function replaceAll(dump) {
-  const lists = ['met', 'cards', 'sents', 'log']
+  const lists = ['met', 'cards', 'sents', 'log', 'edits']
+  // Backups from before edits existed have no edits list.
+  dump = { ...dump, edits: dump.edits ?? [] }
   if (!lists.every((s) => Array.isArray(dump[s]) && dump[s].every((row) => row?.[STORES[s]] != null))) {
     throw new Error('Incomplete Konda backup')
   }
@@ -105,7 +111,7 @@ export async function replaceAll(dump) {
 export async function putRaw(ch, dead) {
   const db = await open()
   const tx = db.transaction(Object.keys(STORES), 'readwrite')
-  for (const s of ['met', 'cards', 'sents', 'log']) {
+  for (const s of ['met', 'cards', 'sents', 'log', 'edits']) {
     for (const row of ch[s] ?? []) tx.objectStore(s).put(row)
     for (const key of ch[`gone_${s}`] ?? []) tx.objectStore(s).delete(key)
   }

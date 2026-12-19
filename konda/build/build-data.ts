@@ -107,6 +107,8 @@ for (const l of learnable) {
     topic: l.topic ?? v?.topic,
     ...(l.validation === 'tutor' ? { tutor: 1 as const } : {}),
     ...(l.pos === 'verb' ? { forms: keyForms(l.id) } : {}),
+    // Usage note (literal sense, when it's said), shown with the meaning.
+    ...(v?.note ? { note: v.note } : {}),
   })
 }
 for (const c of cons.constructions) {

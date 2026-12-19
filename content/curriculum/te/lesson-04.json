@@ -72,11 +72,11 @@
         "te.want.pos"
       ],
       "teach": {
-        "rule": "Rendu = two · Raavatam = to come · Paravaaledu = it's OK · Amma = mother · Illu = house · Sare = OK",
+        "rule": "Rendu = two · Raavatam = to come · Paravaaledu = it's all good · Amma = mother · Illu = house · Sare = OK",
         "points": [
           "Rendu: two",
           "Raavatam (vacchaanu · vasthaanu · raanu): to come",
-          "Paravaaledu: it's OK",
+          "Paravaaledu: it's all good",
           "Amma: mother",
           "Illu: house",
           "Sare: OK"
@@ -13466,10 +13466,10 @@
       "prompt": "What does “Paravaaledu” mean?",
       "givenRom": "Paravaaledu",
       "expected": [
-        "it's OK, never mind"
+        "it's all good, don't worry about it"
       ],
       "options": [
-        "it's OK, never mind",
+        "it's all good, don't worry about it",
         "he / she (semi-formal)",
         "house, home",
         "we (not including you)"
@@ -13650,7 +13650,7 @@
         "I won't come to the office.",
         "She isn't at home.",
         "OK, all right",
-        "it's OK, never mind"
+        "it's all good, don't worry about it"
       ],
       "answer": 0,
       "en": "I won't come to the office.",
@@ -13666,12 +13666,12 @@
       ],
       "skill": "production",
       "shape": "translate",
-      "prompt": "Say it in Telugu: “it's OK”",
+      "prompt": "Say it in Telugu: “it's all good”",
       "expected": [
         "Paravaaledu"
       ],
       "expectedTe": "పరవాలేదు",
-      "en": "it's OK, never mind",
+      "en": "it's all good, don't worry about it",
       "check": {
         "verb": "paravaaledu",
         "required": [],
@@ -13689,12 +13689,12 @@
       ],
       "skill": "transfer",
       "shape": "translate",
-      "prompt": "In Telugu: Someone apologises to you. Tell them it's fine.",
+      "prompt": "In Telugu: Someone says \"Sorry I'm late.\" Tell them not to worry about it.",
       "expected": [
         "Paravaaledu"
       ],
       "expectedTe": "పరవాలేదు",
-      "en": "it's OK, never mind",
+      "en": "it's all good, don't worry about it",
       "check": {
         "verb": "paravaaledu",
         "required": [],
@@ -13834,7 +13834,7 @@
         "She isn't at home."
       ],
       "options": [
-        "it's OK, never mind",
+        "it's all good, don't worry about it",
         "OK, all right",
         "She isn't at home.",
         "I won't come to the office."
@@ -16273,7 +16273,7 @@
       ],
       "options": [
         "a lot, too much; more",
-        "it's OK, never mind",
+        "it's all good, don't worry about it",
         "house, home",
         "to say"
       ],
@@ -17338,7 +17338,7 @@
       "options": [
         "like this",
         "three",
-        "it's OK, never mind",
+        "it's all good, don't worry about it",
         "she, this woman"
       ],
       "answer": 1,
@@ -20022,7 +20022,7 @@
         "this week"
       ],
       "options": [
-        "it's OK, never mind",
+        "it's all good, don't worry about it",
         "why?",
         "this week",
         "…isn't it?"
@@ -22298,7 +22298,7 @@
       "options": [
         "small; young",
         "sad; sorrow, pain",
-        "it's OK, never mind",
+        "it's all good, don't worry about it",
         "fever"
       ],
       "answer": 1,
@@ -40438,7 +40438,7 @@
         "to sell"
       ],
       "options": [
-        "it's OK, never mind",
+        "it's all good, don't worry about it",
         "to sell",
         "that's why",
         "far; distance"
@@ -42673,7 +42673,7 @@
         "age"
       ],
       "options": [
-        "it's OK, never mind",
+        "it's all good, don't worry about it",
         "to sleep",
         "near; at (someone's place)",
         "age"
@@ -44819,7 +44819,7 @@
       ],
       "options": [
         "to teach",
-        "it's OK, never mind",
+        "it's all good, don't worry about it",
         "ear",
         "sour"
       ],

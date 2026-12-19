@@ -74,6 +74,79 @@ function apply(ch) {
   for (const id of ch.deleteCards ?? []) S.cards.delete(id)
   if (ch.deleteLog?.length) S.log = S.log.filter((l) => !ch.deleteLog.includes(l.k))
   if (ch.settings) S.settings = ch.settings
+  for (const x of ch.edits ?? []) S.edits.set(x.id, x)
+  for (const id of ch.deleteEdits ?? []) S.edits.delete(id)
+  if (ch.edits?.length || ch.deleteEdits?.length) applyEdits()
+}
+
+// ---------- your own meanings ----------
+// The course's meaning and note for each item are kept as they came; your edits (synced like the
+// rest of your progress) are laid over them everywhere the item shows.
+const BASE = new Map()
+function applyEdits() {
+  for (const it of D.items) {
+    if (!BASE.has(it.id)) BASE.set(it.id, { en: it.en, note: it.note ?? '' })
+    const base = BASE.get(it.id)
+    const e = S.edits.get(it.id)
+    it.en = e?.en || base.en
+    it.note = e ? e.note ?? '' : base.note
+    it.edited = !!e
+  }
+}
+const noteEl = (it) => (it.k === 'w' && it.note ? h('div', { class: 'usage-note' }, it.note) : null)
+const editBtn = (i, after) => h('button', { class: 'ghost small', title: 'Change the meaning or add a note', onclick: (e) => (e.stopPropagation(), editMeaning(i, after)) }, '✎ Edit meaning')
+
+/** A small form over the page: the meaning (what the card asks for) and a usage note. */
+function editMeaning(i, after) {
+  const it = item(i)
+  const base = BASE.get(it.id) ?? { en: it.en, note: '' }
+  const en = h('input', { type: 'text', value: it.en, 'aria-label': 'Meaning' })
+  const note = h('textarea', { rows: 4, 'aria-label': 'Note', placeholder: 'Literal sense, when it\'s said, what it\'s not for…' })
+  note.value = it.note ?? ''
+  const prevKeys = keyHandler
+  const close = () => {
+    overlay.remove()
+    keyHandler = prevKeys
+    after?.()
+  }
+  async function saveIt() {
+    const v = en.value.trim()
+    if (!v) return toast('The meaning can\'t be empty')
+    if (v === base.en && note.value.trim() === (base.note ?? '')) await commit({ deleteEdits: [it.id] })
+    else await commit({ edits: [{ id: it.id, en: v, note: note.value.trim() }] })
+    toast('Meaning saved')
+    close()
+  }
+  async function resetIt() {
+    await commit({ deleteEdits: [it.id] })
+    toast('Back to the course\'s meaning')
+    close()
+  }
+  const overlay = h(
+    'div',
+    { class: 'overlay', onclick: (e) => e.target === overlay && close() },
+    h(
+      'div',
+      { class: 'panel edit-meaning', role: 'dialog', 'aria-label': `Edit ${it.rom}` },
+      h('h3', {}, h('span', { lang: 'te' }, it.te), ' ', it.rom),
+      h('label', {}, 'Meaning', h('span', { class: 'muted small' }, 'What the card shows and asks for. Keep it short.'), en),
+      h('label', {}, 'Note', h('span', { class: 'muted small' }, 'Shown under the meaning: literal sense, when people say it, what to use instead.'), note),
+      it.edited ? h('p', { class: 'muted small' }, `The course had: "${base.en}"${base.note ? ` · ${base.note}` : ''}`) : null,
+      h(
+        'div',
+        { class: 'actions' },
+        h('button', { class: 'primary', onclick: saveIt }, 'Save'),
+        it.edited ? h('button', { onclick: resetIt }, 'Use the course\'s meaning') : null,
+        h('button', { class: 'ghost', onclick: close }, 'Cancel'),
+      ),
+    ),
+  )
+  keyHandler = (e) => {
+    if (e.key === 'Escape') close()
+    else if (e.key === 'Enter' && e.target === en) (e.preventDefault(), saveIt())
+  }
+  document.body.append(overlay)
+  setTimeout(() => en.focus(), 0)
 }
 /** Apply and save a change. With undo, remember how to reverse it. */
 async function commit(ch, undo = false) {
@@ -159,7 +232,7 @@ async function takeMerged(merged, local) {
     await db.replaceAll(merged)
   } else {
     const ch = { settings: merged.settings }
-    const key = { met: 'id', cards: 'id', sents: 'id', log: 'k' }
+    const key = { met: 'id', cards: 'id', sents: 'id', log: 'k', edits: 'id' }
     for (const store of Object.keys(key)) {
       const mine = new Map(local[store].map((x) => [x[key[store]], JSON.stringify(x)]))
       const theirs = new Set(merged[store].map((x) => x[key[store]]))
@@ -291,7 +364,8 @@ function wordBox(i) {
     'div',
     { class: 'wordbox' },
     h('div', { class: 'head' }, h('span', { class: 'te', lang: 'te' }, it.te), h('span', { class: 'rom' }, it.rom), h('span', { class: 'big-en', style: 'font-size:22px' }, it.en)),
-    h('div', { class: 'row muted small' }, it.pos, it.topic ? `· ${it.topic}` : null, it.tutor ? h('span', { class: 'badge tutor' }, 'from tutor') : h('span', { class: 'badge draft' }, 'draft'), speakBtn(it.te, 'Word')),
+    noteEl(it),
+    h('div', { class: 'row muted small' }, it.pos, it.topic ? `· ${it.topic}` : null, it.tutor ? h('span', { class: 'badge tutor' }, 'from tutor') : h('span', { class: 'badge draft' }, 'draft'), it.edited ? h('span', { class: 'badge' }, 'your meaning') : null, speakBtn(it.te, 'Word'), editBtn(i, route)),
     formsEl(it),
   )
 }
@@ -519,7 +593,9 @@ function renderCard(top, card, early) {
         { class: 'answer' },
         rec ? h('div', { class: 'big-en' }, it.en) : h('div', { class: 'row' }, showTe() ? h('span', { class: 'big-te', lang: 'te' }, it.te) : null, h('span', { class: 'big-rom' }, it.rom), speakBtn(it.te)),
         !rec && sess.verdict ? h('div', { class: `verdict ${sess.verdict}` }, { exact: `✓ ${sess.typed}`, close: `≈ ${sess.typed}: nearly (check the spelling)`, wrong: `✗ you typed ${sess.typed}` }[sess.verdict]) : null,
+        noteEl(it),
         rec ? h('div', { class: 'muted small' }, it.pos, it.topic ? ` · ${it.topic}` : '') : null,
+        h('div', { class: 'row' }, editBtn(i, renderStudy)),
         formsEl(it),
         ex >= 0 ? h('div', { class: 'extra' }, sentenceEl(ex, { target: i, small: true }), h('div', { class: 'en-line dim' }, D.sentences[ex].e)) : null,
       )
@@ -1236,6 +1312,8 @@ async function boot({ quiet = false } = {}) {
   for (const c of saved.cards) S.cards.set(c.id, c)
   for (const s of saved.sents) S.sents.set(s.id, s)
   S.log = saved.log.sort((a, b) => a.t - b.t)
+  S.edits = new Map((saved.edits ?? []).map((x) => [x.id, x]))
+  applyEdits()
   if (quiet) return
   sess.active = false
   rs.list = []

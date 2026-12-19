@@ -5434,10 +5434,10 @@
       "lang": "te",
       "target": "పరవాలేదు",
       "rom": "Paravaaledu",
-      "en": "it's OK, never mind",
+      "en": "it's all good, don't worry about it",
       "pos": "phrase",
       "group": "toolkit",
-      "notes": "",
+      "notes": "Literally \"no concern\". The easy reply when someone apologises (\"Sorry I'm late.\" → \"Paravaaledu.\"). Not for agreeing to a plan: that's Sare.",
       "source": "Baseline words (draft)",
       "validation": "draft"
     },

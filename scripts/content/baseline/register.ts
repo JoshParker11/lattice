@@ -103,7 +103,7 @@ function registerWord(v: VocabEntry) {
   spell([v.rom, v.te], v.id)
   for (const k of ['to', 'in', 'pred', 'oblique'] as const) if (v[k]) spell(v[k]!, `${v.id}.${k}`)
   const kind = v.id.startsWith('te.chunk.') ? 'chunk' : 'lexeme'
-  headword(v.id, kind, v.rom, v.te, v.en, v.pos, v.topic, !!v.loanword)
+  headword(v.id, kind, v.rom, v.te, v.en, v.pos, v.topic, !!v.loanword, v.note ?? '')
   const toks = tokensOf(v.rom)
   const experiencer = toks.length > 1 && PRONOUN_OF_DATIVE.has(toks[0])
   for (const t of toks) ext(t, { role: experiencer ? 'experiencer' : ROLE[v.frame], lex: v.id, cells: CELL_OF_FRAME[v.frame] })

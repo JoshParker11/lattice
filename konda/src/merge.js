@@ -1,7 +1,7 @@
 // Merging two copies of Konda's progress (this device and the one in Google Drive), so studying on
 // a phone and a computer never overwrites either. Pure: (a, b) → merged.
 //
-// - Rows (met, cards, sents) carry `w`, when this device last wrote them: the later write wins.
+// - Rows (met, cards, sents, edits) carry `w`, when this device last wrote them: the later write wins.
 //   Rows from before sync have no `w`; then a card's last review (or more reps) decides.
 // - The answer log is append-only: the union of both, keyed by `k`.
 // - Deletions (undo, "forget", resetting a word) leave tombstones in `dead` (key → time), so a
@@ -9,7 +9,7 @@
 // - `epoch` changes only on "Reset all": the copy with the later epoch replaces the other.
 // - Settings: the later `_at` wins.
 
-const STORES = { met: 'id', cards: 'id', sents: 'id', log: 'k' }
+const STORES = { met: 'id', cards: 'id', sents: 'id', log: 'k', edits: 'id' }
 const DEAD_DAYS = 60
 
 const rowTime = (store, r) => r.w ?? (store === 'cards' ? r.last ?? r.created ?? 0 : store === 'met' ? r.at ?? 0 : r.last ?? 0)
@@ -23,7 +23,7 @@ function newer(store, a, b) {
 }
 
 export function emptyDump() {
-  return { app: 'Konda', version: 1, epoch: 0, dead: {}, settings: {}, met: [], cards: [], sents: [], log: [] }
+  return { app: 'Konda', version: 1, epoch: 0, dead: {}, settings: {}, met: [], cards: [], sents: [], log: [], edits: [] }
 }
 
 export function mergeDumps(a, b, now = Date.now()) {
@@ -62,7 +62,7 @@ function normalize(d) {
 /** The parts that matter for "did anything change" (key order and export time ignored). */
 export function fingerprint(d) {
   const n = normalize(d)
-  return JSON.stringify([n.epoch, n.dead, n.settings, n.met, n.cards, n.sents, n.log], (k, v) =>
+  return JSON.stringify([n.epoch, n.dead, n.settings, n.met, n.cards, n.sents, n.log, n.edits], (k, v) =>
     v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((x) => [x, v[x]])) : v,
   )
 }

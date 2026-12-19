@@ -1598,7 +1598,7 @@ list is what the author was least sure of.
 - [ ] Dhanyavaadhaalu — ధన్యవాదాలు — thank you (formal)
 - [ ] Sorry — సారీ — sorry
 - [ ] Kshaminchandi — క్షమించండి — excuse me; I'm sorry (polite)
-- [ ] Paravaaledu — పరవాలేదు — it's OK, never mind
+- [ ] Paravaaledu — పరవాలేదు — it's all good, don't worry about it
 - [ ] No problem — నో ప్రాబ్లం — no problem
 - [ ] Sare — సరే — OK, all right
 - [ ] OK — ఓకే — OK
@@ -2122,7 +2122,7 @@ list is what the author was least sure of.
 - [ ] Ravi ki rendu kaavaali. — రవి కి రెండు కావాలి. — Ravi wants two. _(probe l4u01.p07)_
 - [ ] Nenu repu vasthaanu. — నేను రేపు వస్తాను. — I'll come tomorrow. _(probe l4u01.p08)_
 - [ ] Memu repu vasthaamu. — మేము రేపు వస్తాము. — We'll come tomorrow. _(probe l4u01.p09)_
-- [ ] Paravaaledu — పరవాలేదు — it's OK, never mind _(probe l4u01.p12)_
+- [ ] Paravaaledu — పరవాలేదు — it's all good, don't worry about it _(probe l4u01.p12)_
 - [ ] Nenu ninna naa amma ki phone chesaanu. — నేను నిన్న నా అమ్మ కి ఫోన్ చేశాను. — I called my mother yesterday. _(probe l4u01.p13)_
 - [ ] Naa amma ki coffee ishtam. — నా అమ్మ కి కాఫీ ఇష్టం. — My mother likes coffee. _(probe l4u01.p14)_
 - [ ] Illu ekkada undhi? — ఇల్లు ఎక్కడ ఉంది? — Where is the house? _(probe l4u01.p16)_

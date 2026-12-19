@@ -123,3 +123,17 @@ test('Drive: finds or makes Lattice/Konda/konda-progress.json, reads it empty, t
   assert.equal(await gd.readProgress(), null)
   assert.equal([...files.values()].filter((f) => f.name === 'konda-progress.json').length, 1)
 })
+
+test('your own meanings merge like other rows: the later edit wins, a reset stays reset', () => {
+  const now = Date.now()
+  const a = { ...emptyDump(), edits: [{ id: 'te.x', en: 'old', note: '', w: now - 5000 }] }
+  const b = { ...emptyDump(), edits: [{ id: 'te.x', en: 'new', note: 'n', w: now - 1000 }] }
+  assert.equal(mergeDumps(a, b, now).edits[0].en, 'new')
+  assert.equal(mergeDumps(b, a, now).edits[0].en, 'new')
+  const reset = { ...emptyDump(), dead: { 'edits:te.x': now - 500 } }
+  assert.equal(mergeDumps(b, reset, now).edits.length, 0)
+  // A backup from before edits existed still merges.
+  const old = { ...emptyDump() }
+  delete old.edits
+  assert.equal(mergeDumps(old, b, now).edits.length, 1)
+})

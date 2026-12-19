@@ -54,6 +54,8 @@ export interface VocabEntry {
   gender?: 'm' | 'f' | 'n'
   /** Phrases: when you'd say it, as an instruction ("Say goodbye: see you again."). */
   situation?: string
+  /** Usage note shown with the meaning: the literal sense, when it's said, what it's not for. */
+  note?: string
   /** The author isn't sure of this spelling or usage: flagged first for the tutor. */
   unsure?: boolean
 }
